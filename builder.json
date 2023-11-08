@@ -1,3 +1,5 @@
 {
 	"autogen": "linux/amd64",
+	"autoupdate": "linux/amd64",
+	"test": "linux/amd64"
 }
