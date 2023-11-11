@@ -2,7 +2,7 @@
 # Use of the source code is governed by a BSD-style
 # license that can be found in the LICENSE file.
 
-.PHONY:	all clean dev download edit editor generate test work
+.PHONY:	all clean dbg dev edit editor generate test work
 
 DIR = /tmp/libqbe
 
@@ -28,7 +28,7 @@ editor:
 	go build -v  -o /dev/null ./... 2>&1 | tee -a log-editor
 	go build -o /dev/null generator*.go
 
-generate: download
+generate:
 	mkdir -p $(DIR) || true
 	rm -rf $(DIR)/*
 	echo -n > log-generate
@@ -41,16 +41,17 @@ generate: download
 	grep 'TRC\|TODO\|ERRORF\|FAIL' log-generate-errors || true
 	go build -v ./...  | tee -a log-generate
 	git status
+	grep -o 'libc\.X[a-zA-Z0-9_]\+' ccgo*.go | sort -u | tee -a log-generate
 
-dev: download
+dev:
 	mkdir -p $(DIR) || true
 	rm -rf $(DIR)/*
 	echo -n > /tmp/ccgo.log
 	echo -n > log-generate
 	echo -n > log-generate-errors
 	date 2>&1 | tee -a log-generate
-	GO_GENERATE_DIR=$(DIR) GO_GENERATE_DEV=1 go run -tags=ccgo.dmesg,ccgo.assert generator*.go 2>&1 | tee -a log-generate
 	date 2>&1 | tee -a log-generate
+	GO_GENERATE_DIR=$(DIR) GO_GENERATE_DEV=1 go run -tags=ccgo.dmesg,ccgo.assert generator*.go 2>&1 | tee -a log-generate
 	date 2>&1 | tee -a log-generate
 	grep 'TRC\|TODO\|ERRORF\|FAIL' log-generate || true
 	grep 'TRC\|TODO\|ERRORF\|FAIL' log-generate-errors || true
@@ -58,6 +59,7 @@ dev: download
 	grep $(shell date '+%B') log-generate
 	go build -v ./...  | tee -a log-generate
 	git status
+	grep -o 'libc\.X[a-zA-Z0-9_]\+' ccgo*.go | sort -u | tee -a log-generate
 
 test:
 	go test -v -timeout 24h 2>&1 | tee log-test
@@ -69,4 +71,12 @@ work:
 	go work use ../cc/v4
 	go work use ../ccgo/v3
 	go work use ../ccgo/v4
+	go work use ../gc/v3
 	go work use ../libc
+
+dbg:
+	make dev
+	mv /tmp/libqbe/c9x.me/qbe/qbe ~/bin
+	qbe -dpmncafailsr testdata/test0.ssa 2>&1 | tee log-a
+	make test 2>&1 | tee log-b
+	

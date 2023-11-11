@@ -125,7 +125,7 @@ func main() {
 			"--prefix-tagged-union=_",
 			"--prefix-typename=_",
 			"--prefix-undefined=_",
-			"-DNDEBUG",
+			"-UNDEBUG",
 			"-D__CCGO__",
 			"-extended-errors",
 		)
@@ -155,15 +155,27 @@ func main() {
 			return nil
 		})
 
-		util.MustShell(true, "sed", "-i", `s/\<T__\([a-zA-Z0-9][a-zA-Z0-9_]\+\)/t__\1/g`, result)
-		util.MustShell(true, "sed", "-i", `s/\<x___\([a-zA-Z0-9][a-zA-Z0-9_]\+\)/X__\1/g`, result)
-		util.MustShell(true, "sed", "-i", `s/package main/package libqbe/`, result)
+		util.MustShell(true, "gofmt", "-l", "-s", "-w", ".")
+		// sed meta `$+.*\^`
+		util.MustShell(
+			true, "sed", "-i",
+			"-e", `s/\<T__\([a-zA-Z0-9][a-zA-Z0-9_]\+\)/t__\1/g`,
+			"-e", `s/\<x___\([a-zA-Z0-9][a-zA-Z0-9_]\+\)/X__\1/g`,
+			"-e", `s/package main/package libqbe/`,
+			"-e", `s/libc\.Start/\/\/ libc.Start/`,
+			// (*(*func(*libc.TLS, uintptr, uintptr))(unsafe.Pointer(&struct{ uintptr }{qbe.x_T.emitfn})))(tls, fn, qbe.s_outf)
+			"-e", `s/(\*(\*func(\*libc\.TLS/(*(*func(*libc.TLS, *QBE/g`,
+			"-e", `s/libc\.Xqsort(tls/qsort(tls, qbe/g`,
+
+			result,
+		)
 		return nil
 	})
 
 	fn := fmt.Sprintf("ccgo_%s_%s.go", goos, goarch)
 	util.MustCopyFile(false, fn, filepath.Join(makeRoot, result), nil)
 	util.Shell("sh", "-c", "./unconvert.sh")
+	util.MustShell(true, "gofmt", "-l", "-s", "-w", ".")
 	if err := main2lib(fn); err != nil {
 		fail(1, "%s\n", err)
 	}
@@ -183,7 +195,7 @@ func mustCopyDir(dst, src string, canOverwrite func(fn string, fi os.FileInfo) b
 }
 
 func copyDir(dst, src string, canOverwrite func(fn string, fi os.FileInfo) bool, srcNotExistsOk bool) (files int, bytes int64, rerr error) {
-	trc("%q <- %s", dst, src)
+	// trc("%q <- %s", dst, src)
 	dst = filepath.FromSlash(dst)
 	src = filepath.FromSlash(src)
 	si, err := os.Stat(src)
@@ -263,7 +275,7 @@ func mustCopyFile(dst, src string, canOverwrite func(fn string, fi os.FileInfo) 
 }
 
 func copyFile(dst, src string, canOverwrite func(fn string, fi os.FileInfo) bool) (n int64, rerr error) {
-	trc("%q <- %s", dst, src)
+	// trc("%q <- %s", dst, src)
 	src = filepath.FromSlash(src)
 	si, err := os.Stat(src)
 	if err != nil {
@@ -403,6 +415,26 @@ func trc(s string, args ...interface{}) string {
 }
 
 func main2lib(fn string) (err error) {
+
+	// MIA
+	//
+	//	// /tmp/libqbe/c9x.me/qbe/amd64/targ.c:32:8:
+	//	var x_T_amd64_sysv = _Target{
+	//		name:   [16]int8{'a', 'm', 'd', '6', '4', '_', 's', 'y', 's', 'v'},
+	//		gpr0:   int32(_RAX),
+	//		ngpr:   int32(_NGPR),
+	//		fpr0:   int32(_XMM0),
+	//		nfpr:   int32(_NFPR),
+	//		rglob:  libc.Uint64FromInt32(1)<<int32(_RBP) | libc.Uint64FromInt32(1)<<int32(_RSP),
+	//		nrglob: int32(2),
+	//		rsave:  uintptr(unsafe.Pointer(&x_amd64_sysv_rsave)),
+	//		nrsave: [2]int32{
+	//			0: int32(_NGPS),
+	//			1: int32(_NFPS),
+	//		},
+	//		asloc: [4]int8{'.', 'L'},
+	//	}
+
 	b, err := os.ReadFile(fn)
 	if err != nil {
 		return err
@@ -426,8 +458,32 @@ func main2lib(fn string) (err error) {
 
 	vars := map[*gc.VarDeclNode]string{}
 	xvars := map[string]*gc.VarDeclNode{}
+	funcs := map[string]struct{}{}
 	initFuncs := map[string]*gc.FunctionDeclNode{}
 	initNum := 0
+	for l := src.TopLevelDeclList; l != nil; l = l.List {
+		switch x := l.TopLevelDecl.(type) {
+		case *gc.FunctionDeclNode:
+			switch nm := x.FunctionName.IDENT.Src(); {
+			case nm == "__ccgo_fp":
+				// nop
+			case nm == "main":
+				// nop
+			case nm == "init":
+				// nop
+			default:
+				funcs[nm] = struct{}{}
+			}
+		}
+	}
+	var a []string
+	for k := range funcs {
+		a = append(a, k)
+	}
+	slices.Sort(a)
+	for _, k := range a {
+		trc("FUNC %s", k)
+	}
 	for l := src.TopLevelDeclList; l != nil; l = l.List {
 		switch x := l.TopLevelDecl.(type) {
 		case *gc.VarDeclNode:
@@ -469,18 +525,18 @@ func main2lib(fn string) (err error) {
 				// func init
 				head := s[:ix]
 				tail := s[ix+9:]
-				tail = renameVars(tail)
+				tail = rename(tail, funcs)
 				w("%sfunc (qbe *QBE) init%v%s\n\n", head, initNum, tail)
 			default:
 				s := x.Source(true)
-				ix := strings.Index(s, "func ")
-				// func foo
-				head := s[:ix+6]
-				tail := s[ix+6:]
-				tail = renameVars(tail)
-				s = head + tail
-				s = strings.Replace(s, "func ", "func (qbe *QBE) ", 1)
-				w("%s\n\n", s)
+				ix := strings.Index(s, "{")
+				// func foo(tls *libc.TLS... {
+				head := s[:ix]
+				head = strings.Replace(head, "(tls *libc.TLS", "(tls *libc.TLS, qbe *QBE", 1)
+				tail := s[ix:]
+				tail = rename(tail, funcs)
+				w("%s%s\n\n", head, tail)
+
 			}
 		default:
 			panic(todo("%T", x))
@@ -488,7 +544,7 @@ func main2lib(fn string) (err error) {
 	}
 
 	w("\n\ntype QBE struct{\n")
-	var a []string
+	a = a[:0]
 	for k := range xvars {
 		a = append(a, k)
 	}
@@ -500,6 +556,9 @@ func main2lib(fn string) (err error) {
 		switch {
 		case vs.TypeNode != nil:
 			w("%s %s\n", nm, vs.TypeNode.Source(true))
+			if vs.ExpressionList != nil {
+				panic(todo(""))
+			}
 		default:
 			switch x := vs.ExpressionList.Expression.(type) {
 			case *gc.CompositeLitNode:
@@ -510,6 +569,7 @@ func main2lib(fn string) (err error) {
 				w("%s %s\n", nm, primaryExprType(x))
 			case *gc.OperandNode:
 				if x.OperandName != nil {
+					initializers[nm] = x
 					w("%s %s\n", nm, x.OperandName.Source(true))
 					break
 				}
@@ -521,6 +581,8 @@ func main2lib(fn string) (err error) {
 				if x.LiteralValue != nil {
 					panic(todo("%T\n%s", x, x.Source(true)))
 				}
+
+				panic(todo(""))
 			default:
 				panic(todo("%T\n%s", x, x.Source(true)))
 			}
@@ -536,7 +598,7 @@ func main2lib(fn string) (err error) {
 	}
 	slices.Sort(a)
 	for _, nm := range a {
-		w("qbe.%s = %s\n", nm, renameVars(initializers[nm].Source(true)))
+		w("qbe.%s = %s\n", nm, rename(initializers[nm].Source(true), funcs))
 	}
 	a = a[:0]
 	for k := range initFuncs {
@@ -548,6 +610,7 @@ func main2lib(fn string) (err error) {
 	}
 	w("return qbe")
 	w("}\n")
+
 	return os.WriteFile(fn, buf.Bytes(), 0660)
 }
 
@@ -563,12 +626,23 @@ func primaryExprType(n *gc.PrimaryExprNode) string {
 }
 
 var (
-	rename1 = regexp.MustCompile(`\bs_`)
-	rename2 = regexp.MustCompile(`\bx_`)
+	re  = regexp.MustCompile(`\b[sx]_[a-zA-Z0-9_]+\b`)
+	re2 = regexp.MustCompile(`\b[sx]_[a-zA-Z0-9_]+\b\(tls`)
+	re3 = regexp.MustCompile(`}\)\)\)\(tls\b`)
 )
 
-func renameVars(s string) string {
-	s = rename1.ReplaceAllLiteralString(s, "qbe.s_")
-	s = rename2.ReplaceAllLiteralString(s, "qbe.x_")
-	return s
+func rename(s string, funcs map[string]struct{}) string {
+	s = re.ReplaceAllStringFunc(s, func(s string) string {
+		if _, ok := funcs[s]; !ok {
+			return "qbe." + s
+		}
+
+		return s
+	})
+	s = re2.ReplaceAllStringFunc(s, func(s string) string {
+		return s + ", qbe"
+	})
+	return re3.ReplaceAllStringFunc(s, func(s string) string {
+		return s + ", qbe"
+	})
 }
