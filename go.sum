@@ -11,6 +11,7 @@ github.com/mattn/go-isatty v0.0.16 h1:bq3VjFmv/sOjHtdEhmkEV4x1AJtvUvOJ2PFAZ5+peK
 github.com/mattn/go-isatty v0.0.16/go.mod h1:kYGgaQfpe5nmfYZH+SKPsOc2e4SrIfOl2e/yFXSvRLM=
 github.com/pbnjay/memory v0.0.0-20210728143218-7b4eea64cf58 h1:onHthvaw9LFnH4t2DcNVpwGmV9E1BkGknEliJkfwQj0=
 github.com/pmezard/go-difflib v1.0.0 h1:4DBwDE0NGyQoBHbLQYPwSUPoCMWR5BEzIk/f1lZbAQM=
+github.com/pmezard/go-difflib v1.0.0/go.mod h1:iKH77koFhYxTK1pcRnkKkqfTogsbg7gZNVY4sRDYZ/4=
 github.com/remyoudompheng/bigfft v0.0.0-20230129092748-24d4a6f8daec h1:W09IVJc94icq4NjY3clb7Lk8O1qJ8BdBEF8z0ibU0rE=
 github.com/remyoudompheng/bigfft v0.0.0-20230129092748-24d4a6f8daec/go.mod h1:qqbHyh8v60DhA7CoWK5oRCqLrMHRGoxYCSS9EjAz6Eo=
 golang.org/x/exp v0.0.0-20231108232855-2478ac86f678 h1:mchzmB1XO2pMaKFRqk/+MV3mgGG96aqaPXaMifQU47w=
@@ -30,8 +31,8 @@ modernc.org/cc/v4 v4.14.12 h1:1PK8uemxkbOnZUaInl6/tl+PMndmFR25pMcF7J6SIaY=
 modernc.org/cc/v4 v4.14.12/go.mod h1:DktMnphmgctzrMWxjsF79EabiX/TuqWrfG3D53gRg8U=
 modernc.org/ccgo/v3 v3.16.15 h1:KbDR3ZAVU+wiLyMESPtbtE/Add4elztFyfsWoNTgxS0=
 modernc.org/ccgo/v3 v3.16.15/go.mod h1:yT7B+/E2m43tmMOT51GMoM98/MtHIcQQSleGnddkUNI=
-modernc.org/ccgo/v4 v4.0.31 h1:Q20JhAyY3iJ743BTiYAQmR/2fZtlnFbb383QykELA4E=
-modernc.org/ccgo/v4 v4.0.31/go.mod h1:62H93feZoJEJfYmMRKFsAOo9HWz8J1DoRKegaUhqtVE=
+modernc.org/ccgo/v4 v4.1.0 h1:ClSewlFABEULcY/4LHVAXQmQsoPdcHbW1iRJT+topoU=
+modernc.org/ccgo/v4 v4.1.0/go.mod h1:Kt/jINqcdfBpbStjabdLLcq1mk6LKmyUrraGNzQElIA=
 modernc.org/ccorpus v1.11.6 h1:J16RXiiqiCgua6+ZvQot4yUuUy8zxgqbqEEUuGPlISk=
 modernc.org/ccorpus2 v1.5.1 h1:y/aCOKCHsBy2cAemkZnsuQq/a0eXuf4TTLBNKaiZKso=
 modernc.org/fileutil v1.2.0 h1:c7fsfzHf9WfUFXvv/RY9sStAr+VAKXYGKiAhBQQNoT4=
@@ -42,8 +43,6 @@ modernc.org/gc/v3 v3.0.0-20231110103848-9a4851b8a136/go.mod h1:Qz0X07sNOR1jWYCrJ
 modernc.org/httpfs v1.0.6 h1:AAgIpFZRXuYnkjftxTAZwMIiwEqAfk8aVB2/oA6nAeM=
 modernc.org/lex v1.1.1 h1:prSCNTLw1R4rn7M/RzwsuMtAuOytfyR3cnyM07P+Pas=
 modernc.org/lexer v1.0.4 h1:hU7xVbZsqwPphyzChc7nMSGrsuaD2PDNOmzrzkS5AlE=
-modernc.org/libc v1.33.0 h1:0M9jaxSwKDZ4ZthjsjQnX1Z6odW6vVBzsW8/trw7s+A=
-modernc.org/libc v1.33.0/go.mod h1:YAXkAZ8ktnkCKaN9sw/UDeUVkGYJ/YquGO4FTi5nmHE=
 modernc.org/libc v1.34.0 h1:akq7OQDN7YSoBvTdmaIv3p8RtzAqreMSQxF9u0KHaM4=
 modernc.org/libc v1.34.0/go.mod h1:YAXkAZ8ktnkCKaN9sw/UDeUVkGYJ/YquGO4FTi5nmHE=
 modernc.org/mathutil v1.6.0 h1:fRe9+AmYlaej+64JsEEhoWuAYBkOtQiMEU7n/XgfYi4=

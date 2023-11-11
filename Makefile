@@ -62,7 +62,7 @@ dev:
 	grep -o 'libc\.X[a-zA-Z0-9_]\+' ccgo*.go | sort -u | tee -a log-generate
 
 test:
-	go test -v -timeout 24h 2>&1 | tee log-test
+	go test -v -timeout 24h -trc 2>&1 | tee log-test
 
 work:
 	rm -f go.work*
@@ -77,6 +77,6 @@ work:
 dbg:
 	make dev
 	mv /tmp/libqbe/c9x.me/qbe/qbe ~/bin
-	qbe -dpmncafailsr testdata/test0.ssa 2>&1 | tee log-a
+	qbe -dpmncafailsr /tmp/libqbe/c9x.me/qbe/test/abi1.ssa 2>&1 | tee log-a
 	make test 2>&1 | tee log-b
 	

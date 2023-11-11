@@ -8,6 +8,7 @@
 package libqbe // import "modernc.org/libqbe"
 
 import (
+	"fmt"
 	"sort"
 	"unsafe"
 
@@ -15,25 +16,25 @@ import (
 	"modernc.org/libc/sys/types"
 )
 
-func qsort(t *libc.TLS, qbe *QBE, base uintptr, nmemb, size types.Size_t, compar uintptr) {
+func qsort(t *libc.TLS, qbe *_QBE, base uintptr, nmemb, size types.Size_t, compar uintptr) {
 	sort.Sort(&sorter{
 		qbe:  qbe,
 		len:  int(nmemb),
 		base: base,
 		sz:   uintptr(size),
 		f: (*struct {
-			f func(*libc.TLS, *QBE, uintptr, uintptr) int32
+			f func(*libc.TLS, *_QBE, uintptr, uintptr) int32
 		})(unsafe.Pointer(&struct{ uintptr }{compar})).f,
 		t: t,
 	})
 }
 
 type sorter struct {
-	qbe  *QBE
+	qbe  *_QBE
 	len  int
 	base uintptr
 	sz   uintptr
-	f    func(*libc.TLS, *QBE, uintptr, uintptr) int32
+	f    func(*libc.TLS, *_QBE, uintptr, uintptr) int32
 	t    *libc.TLS
 }
 
@@ -51,4 +52,45 @@ func (s *sorter) Swap(i, j int) {
 		p++
 		q++
 	}
+}
+
+var (
+	str1   = []byte("%s:%d: ")
+	vaList [256]byte
+)
+
+func _err(tls *libc.TLS, qbe *_QBE, s uintptr, va uintptr) {
+	const sz = 1000
+	p := libc.Xmalloc(tls, sz)
+	if p == 0 {
+		panic("OOM")
+	}
+
+	defer libc.Xfree(tls, p)
+
+	n := libc.Xvsnprintf(tls, p, sz, s, va)
+	panic(fmt.Errorf("%s:%d: %s", libc.GoString(qbe.s_inpath), qbe.s_lnum, libc.GoBytes(p, int(n))))
+}
+
+func (qbe *_QBE) main(tls *libc.TLS, argc int32, argv uintptr, outfn uintptr, target uintptr) (err error) {
+	defer func() {
+		switch x := recover().(type) {
+		case nil:
+			// ok
+		case error:
+			if err == nil {
+				err = x
+			}
+		default:
+			if err == nil {
+				err = fmt.Errorf("%v", x)
+			}
+		}
+	}()
+
+	if rc := x_main(tls, qbe, argc, argv, outfn, target); rc != 0 {
+		return fmt.Errorf("FAIL rc=%v", rc)
+	}
+
+	return nil
 }

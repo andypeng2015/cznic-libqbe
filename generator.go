@@ -164,7 +164,7 @@ func main() {
 			"-e", `s/package main/package libqbe/`,
 			"-e", `s/libc\.Start/\/\/ libc.Start/`,
 			// (*(*func(*libc.TLS, uintptr, uintptr))(unsafe.Pointer(&struct{ uintptr }{qbe.x_T.emitfn})))(tls, fn, qbe.s_outf)
-			"-e", `s/(\*(\*func(\*libc\.TLS/(*(*func(*libc.TLS, *QBE/g`,
+			"-e", `s/(\*(\*func(\*libc\.TLS/(*(*func(*libc.TLS, *_QBE/g`,
 			"-e", `s/libc\.Xqsort(tls/qsort(tls, qbe/g`,
 
 			result,
@@ -415,26 +415,6 @@ func trc(s string, args ...interface{}) string {
 }
 
 func main2lib(fn string) (err error) {
-
-	// MIA
-	//
-	//	// /tmp/libqbe/c9x.me/qbe/amd64/targ.c:32:8:
-	//	var x_T_amd64_sysv = _Target{
-	//		name:   [16]int8{'a', 'm', 'd', '6', '4', '_', 's', 'y', 's', 'v'},
-	//		gpr0:   int32(_RAX),
-	//		ngpr:   int32(_NGPR),
-	//		fpr0:   int32(_XMM0),
-	//		nfpr:   int32(_NFPR),
-	//		rglob:  libc.Uint64FromInt32(1)<<int32(_RBP) | libc.Uint64FromInt32(1)<<int32(_RSP),
-	//		nrglob: int32(2),
-	//		rsave:  uintptr(unsafe.Pointer(&x_amd64_sysv_rsave)),
-	//		nrsave: [2]int32{
-	//			0: int32(_NGPS),
-	//			1: int32(_NFPS),
-	//		},
-	//		asloc: [4]int8{'.', 'L'},
-	//	}
-
 	b, err := os.ReadFile(fn)
 	if err != nil {
 		return err
@@ -526,13 +506,13 @@ func main2lib(fn string) (err error) {
 				head := s[:ix]
 				tail := s[ix+9:]
 				tail = rename(tail, funcs)
-				w("%sfunc (qbe *QBE) init%v%s\n\n", head, initNum, tail)
+				w("%sfunc (qbe *_QBE) init%v%s\n\n", head, initNum, tail)
 			default:
 				s := x.Source(true)
 				ix := strings.Index(s, "{")
 				// func foo(tls *libc.TLS... {
 				head := s[:ix]
-				head = strings.Replace(head, "(tls *libc.TLS", "(tls *libc.TLS, qbe *QBE", 1)
+				head = strings.Replace(head, "(tls *libc.TLS", "(tls *libc.TLS, qbe *_QBE", 1)
 				tail := s[ix:]
 				tail = rename(tail, funcs)
 				w("%s%s\n\n", head, tail)
@@ -543,7 +523,7 @@ func main2lib(fn string) (err error) {
 		}
 	}
 
-	w("\n\ntype QBE struct{\n")
+	w("\n\ntype _QBE struct{\n")
 	a = a[:0]
 	for k := range xvars {
 		a = append(a, k)
@@ -590,8 +570,8 @@ func main2lib(fn string) (err error) {
 		}
 	}
 	w("}\n\n")
-	w("func newQBE() (qbe *QBE) {\n")
-	w("qbe = &QBE{}\n")
+	w("func newQBE() (qbe *_QBE) {\n")
+	w("qbe = &_QBE{}\n") //TODO calloc
 	a = a[:0]
 	for k := range initializers {
 		a = append(a, k)
@@ -611,7 +591,21 @@ func main2lib(fn string) (err error) {
 	w("return qbe")
 	w("}\n")
 
-	return os.WriteFile(fn, buf.Bytes(), 0660)
+	if err := os.WriteFile(fn, buf.Bytes(), 0660); err != nil {
+		return err
+	}
+
+	if out, err := util.Shell(
+		"sed", "-i",
+		"-e", `s/x_err(tls/_err(tls/g`,
+		"-e", `s/func _err(/func x_err(/g`,
+
+		fn,
+	); err != nil {
+		return fmt.Errorf("out=%s FAIL err=%v", out, err)
+	}
+
+	return nil
 }
 
 func primaryExprType(n *gc.PrimaryExprNode) string {
