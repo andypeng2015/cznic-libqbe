@@ -1,5 +1,6 @@
 {
 	"autogen": "$libqbe",
 	"autoupdate": "$libqbe",
+	"autotag": "$libqbe",
 	"test": "$libqbe"
 }
