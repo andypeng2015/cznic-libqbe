@@ -113,7 +113,6 @@ func main() {
 			)
 		}
 		args = append(args,
-			"--libc", "modernc.org/libc",
 			"--prefix-enumerator=_",
 			"--prefix-external=x_",
 			// "--prefix-field=F",
@@ -125,7 +124,8 @@ func main() {
 			"--prefix-tagged-union=_",
 			"--prefix-typename=_",
 			"--prefix-undefined=_",
-			"-UNDEBUG",
+			"-import", "runtime",
+			"-DNDEBUG",
 			"-D__CCGO__",
 			"-extended-errors",
 		)
@@ -166,6 +166,16 @@ func main() {
 			// (*(*func(*libc.TLS, uintptr, uintptr))(unsafe.Pointer(&struct{ uintptr }{qbe.x_T.emitfn})))(tls, fn, qbe.s_outf)
 			"-e", `s/(\*(\*func(\*libc\.TLS/(*(*func(*libc.TLS, *_QBE/g`,
 			"-e", `s/libc\.Xqsort(tls/qsort(tls, qbe/g`,
+			"-e", `s/libc\.Xcalloc(tls/calloc(tls, qbe/g`,
+			"-e", `s/libc\.Xfree(tls/free(tls, qbe/g`,
+			"-e", `s/libc\.Xfclose(tls/fclose(tls, qbe/g`,
+			"-e", `s/libc\.Xfgetc(tls/fgetc(tls, qbe/g`,
+			"-e", `s/libc\.Xfopen(tls/fopen(tls, qbe/g`,
+			"-e", `s/libc\.Xfprintf(tls/fprintf(tls, qbe/g`,
+			"-e", `s/libc\.Xfputc(tls/fputc(tls, qbe/g`,
+			"-e", `s/libc\.Xfputs(tls/fputs(tls, qbe/g`,
+			"-e", `s/libc\.Xfscanf(tls/fscanf(tls, qbe/g`,
+			"-e", `s/libc\.Xungetc(tls/ungetc(tls, qbe/g`,
 
 			result,
 		)
@@ -524,6 +534,7 @@ func main2lib(fn string) (err error) {
 	}
 
 	w("\n\ntype _QBE struct{\n")
+	w("mallocs map[uintptr]struct{}\n")
 	a = a[:0]
 	for k := range xvars {
 		a = append(a, k)
@@ -570,8 +581,9 @@ func main2lib(fn string) (err error) {
 		}
 	}
 	w("}\n\n")
-	w("func newQBE() (qbe *_QBE) {\n")
-	w("qbe = &_QBE{}\n") //TODO calloc
+	w("func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {\n")
+	w("qbe = &_QBE{mallocs: map[uintptr]struct{}{}}\n")
+	w("pinner.Pin(qbe)\n")
 	a = a[:0]
 	for k := range initializers {
 		a = append(a, k)
@@ -599,6 +611,8 @@ func main2lib(fn string) (err error) {
 		"sed", "-i",
 		"-e", `s/x_err(tls/_err(tls/g`,
 		"-e", `s/func _err(/func x_err(/g`,
+		"-e", `s/x_die_(tls/_die_(tls/g`,
+		"-e", `s/func _die_(/func x_die_(/g`,
 
 		fn,
 	); err != nil {

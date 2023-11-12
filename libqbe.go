@@ -9,6 +9,7 @@ package libqbe // import "modernc.org/libqbe"
 
 import (
 	"fmt"
+	"io"
 	"sort"
 	"unsafe"
 
@@ -72,6 +73,19 @@ func _err(tls *libc.TLS, qbe *_QBE, s uintptr, va uintptr) {
 	panic(fmt.Errorf("%s:%d: %s", libc.GoString(qbe.s_inpath), qbe.s_lnum, libc.GoBytes(p, int(n))))
 }
 
+func _die_(tls *libc.TLS, qbe *_QBE, file uintptr, s uintptr, va uintptr) {
+	const sz = 1000
+	p := libc.Xmalloc(tls, sz)
+	if p == 0 {
+		panic("OOM")
+	}
+
+	defer libc.Xfree(tls, p)
+
+	n := libc.Xvsnprintf(tls, p, sz, s, va)
+	panic(fmt.Errorf("%s: dying: %s", libc.GoString(file), libc.GoBytes(p, int(n))))
+}
+
 func (qbe *_QBE) main(tls *libc.TLS, argc int32, argv uintptr, outfn uintptr, target uintptr) (err error) {
 	defer func() {
 		switch x := recover().(type) {
@@ -92,5 +106,87 @@ func (qbe *_QBE) main(tls *libc.TLS, argc int32, argv uintptr, outfn uintptr, ta
 		return fmt.Errorf("FAIL rc=%v", rc)
 	}
 
+	return nil
+}
+
+func calloc(t *libc.TLS, qbe *_QBE, n, size types.Size_t) (r uintptr) {
+	if r = libc.Xcalloc(t, n, size); r != 0 {
+		qbe.mallocs[r] = struct{}{}
+	}
+	return r
+}
+
+func free(t *libc.TLS, qbe *_QBE, p uintptr) {
+	if p != 0 {
+		delete(qbe.mallocs, p)
+		libc.Xfree(t, p)
+	}
+}
+
+// type Options struct{}
+//
+// func Main(fname string, r io.Reader, w io.Writer, opts *Options) (err error) {
+// 	panic(todo(""))
+// }
+
+func fclose(t *libc.TLS, qbe *_QBE, stream uintptr) int32 {
+	// trc("stream=%#0x", stream)
+	return libc.Xfclose(t, stream)
+}
+
+func fgetc(t *libc.TLS, qbe *_QBE, stream uintptr) (r int32) {
+	// defer func() { trc("stream=%#0x -> %#U", stream, r) }()
+	return libc.Xfgetc(t, stream)
+}
+
+func fopen(t *libc.TLS, qbe *_QBE, pathname, mode uintptr) (r uintptr) {
+	// defer func() { trc("pathname=%q mode=%q -> r=%#0x", libc.GoString(pathname), libc.GoString(mode), r) }()
+	return libc.Xfopen(t, pathname, mode)
+}
+
+func fprintf(t *libc.TLS, qbe *_QBE, stream, format, args uintptr) int32 {
+	// trc("stream=%#0x format=%q", stream, libc.GoString(format))
+	return libc.Xfprintf(t, stream, format, args)
+}
+
+func fputc(t *libc.TLS, qbe *_QBE, c int32, stream uintptr) int32 {
+	// trc("c=%#U stream=%#0x", c, stream)
+	return libc.Xfputc(t, c, stream)
+}
+
+func fputs(t *libc.TLS, qbe *_QBE, s, stream uintptr) int32 {
+	// trc("s=%q stream=%#0x", libc.GoString(s), stream)
+	return libc.Xfputs(t, s, stream)
+}
+
+func fscanf(t *libc.TLS, qbe *_QBE, stream, format, va uintptr) (r int32) {
+	// defer func() { trc("stream=%#0x format=%q va=%#0x-> r=%#0x", stream, libc.GoString(format), va, r) }()
+	// return libc.Xfscanf(t, stream, format, va)
+	return scanf(&byteScanner{t: t, stream: stream}, format, va)
+}
+
+func ungetc(t *libc.TLS, qbe *_QBE, c int32, stream uintptr) int32 {
+	return libc.Xungetc(t, c, stream)
+}
+
+type byteScanner struct {
+	t      *libc.TLS
+	stream uintptr
+
+	last byte
+}
+
+func (s *byteScanner) ReadByte() (byte, error) {
+	c := libc.Xfgetc(s.t, s.stream)
+	if c < 0 {
+		return 0, io.EOF
+	}
+
+	s.last = byte(c)
+	return byte(c), nil
+}
+
+func (s *byteScanner) UnreadByte() error {
+	libc.Xungetc(s.t, int32(s.last), s.stream)
 	return nil
 }

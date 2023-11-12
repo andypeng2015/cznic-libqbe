@@ -103,7 +103,11 @@ func test0(tls *libc.TLS, temp, path, driver string, args []string) (out []byte,
 
 	argv := libc.Xcalloc(tls, 2, stdlib.Size_t(unsafe.Sizeof(uintptr(0))))
 	*(*uintptr)(unsafe.Pointer(argv)) = cPath
-	q := newQBE()
+	var pinner runtime.Pinner
+	q := newQBE(&pinner)
+
+	defer pinner.Unpin()
+
 	// q.s_dbg = 1
 	// q.x_debug['P'] = 1 /* parsing */
 	// q.x_debug['M'] = 1 /* memory optimization */
@@ -143,8 +147,6 @@ func TestExec(t *testing.T) {
 	tls := libc.NewTLS()
 	blacklist := map[string]struct{}{
 		//TODO
-		"abi8.ssa":   {},
-		"double.ssa": {},
 		"mandel.ssa": {},
 		"puts10.ssa": {},
 	}
@@ -212,16 +214,6 @@ func TestExec(t *testing.T) {
 
 			if len(want) != 0 {
 				g, e := string(out), want
-				g = strings.ReplaceAll(g, "\r", "")
-				e = strings.ReplaceAll(e, "\r", "")
-				switch {
-				case strings.Contains(e, " #\n"):
-					a := strings.Split(e, "\n")
-					for i, v := range a {
-						a[i] = v[:len(v)-1]
-					}
-					e = strings.Join(a, "\n")
-				}
 				if strings.HasSuffix(g, "\n") {
 					g = g[:len(g)-1]
 				}
@@ -259,6 +251,9 @@ func extractDriverAndOutput(b []byte) (d, o string) {
 			continue
 		}
 
+		if strings.HasSuffix(line, "#") {
+			line = line[:len(line)-1]
+		}
 		switch {
 		case strings.HasPrefix(line, "# >>> driver"):
 			p = &driver
