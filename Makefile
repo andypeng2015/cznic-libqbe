@@ -77,6 +77,6 @@ work:
 dbg:
 	make dev
 	mv /tmp/libqbe/c9x.me/qbe/qbe ~/bin
-	qbe -dpmncafailsr /tmp/libqbe/c9x.me/qbe/test/spill1.ssa 2>&1 | tee log-a
-	go test -run TestCompile/amd64_sysv -re spill1.ssa 2>&1 | tee log-b
+	qbe -dpmncafailsr /tmp/libqbe/c9x.me/qbe/test/puts10.ssa 2>&1 | tee log-a
+	go test -run TestCompile/amd64_sysv -re puts10.ssa 2>&1 | tee log-b
 	

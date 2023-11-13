@@ -16,6 +16,7 @@ main:
 	addl $1, %ebx
 	cmpl $9, %ebx
 	jle .Lbb2
+	movl $0, %eax
 	popq %rbx
 	leave
 	ret

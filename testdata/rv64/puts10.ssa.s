@@ -22,6 +22,7 @@ main:
 	slt t0, t0, s1
 	xor t0, t0, 1
 	bnez t0, .L2
+	li a0, 0
 	ld s1, 0(sp)
 	add sp, fp, 16
 	ld ra, 8(fp)

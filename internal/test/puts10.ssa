@@ -1,5 +1,5 @@
 export
-function $main() {
+function w $main() {
 @start
 	%y  =l alloc4 4
 	%y1 =l add %y, 1
@@ -13,7 +13,7 @@ function $main() {
 	%cmp =w cslew %n1, 9
 	jnz %cmp, @loop, @end
 @end
-	ret
+	ret 0
 }
 
 # >>> output

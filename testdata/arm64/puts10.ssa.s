@@ -21,6 +21,7 @@ main:
 	add	w19, w19, w0
 	cmp	w19, #9
 	ble	.L2
+	mov	w0, #0
 	ldr	x19, [x29, 40]
 	ldp	x29, x30, [sp], 48
 	ret

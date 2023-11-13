@@ -157,6 +157,7 @@ func test0(tls *libc.TLS, temp, target, path, driver string, runArgs []string, r
 		compileArgs = append(compileArgs, driver)
 	}
 	if out, err = exec.Command(cc, compileArgs...).CombinedOutput(); err != nil {
+		trc("")
 		s, _ := os.ReadFile(ofn)
 		var d []byte
 		if driver != "" {
@@ -173,7 +174,7 @@ func TestCompile(t *testing.T) {
 	tempDir := t.TempDir()
 	tls := libc.NewTLS()
 	blacklist := map[string]struct{}{
-		//TODO
+		// qsort does not produce defined order when multiple elements compare equal.
 		"spill1.ssa": {},
 	}
 	dir := filepath.Join("internal", "test")
@@ -256,7 +257,7 @@ func TestExec(t *testing.T) {
 	tls := libc.NewTLS()
 	blacklist := map[string]struct{}{
 		//TODO
-		"puts10.ssa": {},
+		// "puts10.ssa": {},
 	}
 	var files, ok int
 	dir := filepath.Join("internal", "test")
