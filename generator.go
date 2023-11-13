@@ -32,9 +32,16 @@ const (
 )
 
 var (
-	goos   = runtime.GOOS
-	goarch = runtime.GOARCH
-	j      = strconv.Itoa(runtime.GOMAXPROCS(-1))
+	goos    = runtime.GOOS
+	goarch  = runtime.GOARCH
+	j       = strconv.Itoa(runtime.GOMAXPROCS(-1))
+	targets = []string{
+		"amd64_apple",
+		"amd64_sysv",
+		"arm64",
+		"arm64_apple",
+		"rv64",
+	}
 )
 
 func fail(rc int, msg string, args ...any) {
@@ -125,10 +132,15 @@ func main() {
 			"--prefix-typename=_",
 			"--prefix-undefined=_",
 			"-import", "runtime",
-			"-DNDEBUG",
 			"-D__CCGO__",
 			"-extended-errors",
 		)
+		switch {
+		case dev:
+			args = append(args, "-UNDEBUG")
+		default:
+			args = append(args, "-DNDEBUG")
+		}
 		if s := cc.LongDouble64Flag(goos, goarch); s != "" {
 			args = append(args, s)
 		}
@@ -168,14 +180,14 @@ func main() {
 			"-e", `s/libc\.Xqsort(tls/qsort(tls, qbe/g`,
 			"-e", `s/libc\.Xcalloc(tls/calloc(tls, qbe/g`,
 			"-e", `s/libc\.Xfree(tls/free(tls, qbe/g`,
-			"-e", `s/libc\.Xfclose(tls/fclose(tls, qbe/g`,
-			"-e", `s/libc\.Xfgetc(tls/fgetc(tls, qbe/g`,
-			"-e", `s/libc\.Xfopen(tls/fopen(tls, qbe/g`,
-			"-e", `s/libc\.Xfprintf(tls/fprintf(tls, qbe/g`,
-			"-e", `s/libc\.Xfputc(tls/fputc(tls, qbe/g`,
-			"-e", `s/libc\.Xfputs(tls/fputs(tls, qbe/g`,
-			"-e", `s/libc\.Xfscanf(tls/fscanf(tls, qbe/g`,
-			"-e", `s/libc\.Xungetc(tls/ungetc(tls, qbe/g`,
+			// "-e", `s/libc\.Xfclose(tls/fclose(tls, qbe/g`,
+			// "-e", `s/libc\.Xfgetc(tls/fgetc(tls, qbe/g`,
+			// "-e", `s/libc\.Xfopen(tls/fopen(tls, qbe/g`,
+			// "-e", `s/libc\.Xfprintf(tls/fprintf(tls, qbe/g`,
+			// "-e", `s/libc\.Xfputc(tls/fputc(tls, qbe/g`,
+			// "-e", `s/libc\.Xfputs(tls/fputs(tls, qbe/g`,
+			// "-e", `s/libc\.Xfscanf(tls/fscanf(tls, qbe/g`,
+			// "-e", `s/libc\.Xungetc(tls/ungetc(tls, qbe/g`,
 
 			result,
 		)
@@ -190,6 +202,7 @@ func main() {
 		fail(1, "%s\n", err)
 	}
 
+	genTestData(makeRoot)
 	util.MustShell(true, "gofmt", "-l", "-s", "-w", ".")
 	util.MustShell(true, "go", "test", "-run", "@")
 	util.Shell("git", "status")
@@ -653,4 +666,22 @@ func rename(s string, funcs map[string]struct{}) string {
 	return re3.ReplaceAllStringFunc(s, func(s string) string {
 		return s + ", qbe"
 	})
+}
+
+func genTestData(makeRoot string) {
+	qbe := filepath.Join(makeRoot, "qbe")
+	for _, target := range targets {
+		oDir := filepath.Join("testdata", target)
+		os.RemoveAll(oDir)
+		os.MkdirAll(oDir, 0770)
+		m, err := filepath.Glob(filepath.Join("internal", "test", "*.ssa"))
+		if err != nil {
+			fail(1, "glob *.ssa: err=%v", err)
+		}
+
+		for _, in := range m {
+			out := filepath.Join(oDir, filepath.Base(in)+".s")
+			util.MustShell(true, qbe, "-t", target, "-o", out, in)
+		}
+	}
 }

@@ -1,0 +1,120 @@
+.text
+.globl _slt
+_slt:
+	pushq %rbp
+	movq %rsp, %rbp
+	cmpl %esi, %edi
+	setl %al
+	movzbl %al, %eax
+	leave
+	ret
+/* end function slt */
+
+.text
+.globl _sle
+_sle:
+	pushq %rbp
+	movq %rsp, %rbp
+	cmpl %esi, %edi
+	setle %al
+	movzbl %al, %eax
+	leave
+	ret
+/* end function sle */
+
+.text
+.globl _sgt
+_sgt:
+	pushq %rbp
+	movq %rsp, %rbp
+	cmpl %esi, %edi
+	setg %al
+	movzbl %al, %eax
+	leave
+	ret
+/* end function sgt */
+
+.text
+.globl _sge
+_sge:
+	pushq %rbp
+	movq %rsp, %rbp
+	cmpl %esi, %edi
+	setge %al
+	movzbl %al, %eax
+	leave
+	ret
+/* end function sge */
+
+.text
+.globl _ult
+_ult:
+	pushq %rbp
+	movq %rsp, %rbp
+	cmpl %esi, %edi
+	setb %al
+	movzbl %al, %eax
+	leave
+	ret
+/* end function ult */
+
+.text
+.globl _ule
+_ule:
+	pushq %rbp
+	movq %rsp, %rbp
+	cmpl %esi, %edi
+	setbe %al
+	movzbl %al, %eax
+	leave
+	ret
+/* end function ule */
+
+.text
+.globl _ugt
+_ugt:
+	pushq %rbp
+	movq %rsp, %rbp
+	cmpl %esi, %edi
+	seta %al
+	movzbl %al, %eax
+	leave
+	ret
+/* end function ugt */
+
+.text
+.globl _uge
+_uge:
+	pushq %rbp
+	movq %rsp, %rbp
+	cmpl %esi, %edi
+	setae %al
+	movzbl %al, %eax
+	leave
+	ret
+/* end function uge */
+
+.text
+.globl _eq
+_eq:
+	pushq %rbp
+	movq %rsp, %rbp
+	cmpl %esi, %edi
+	setz %al
+	movzbl %al, %eax
+	leave
+	ret
+/* end function eq */
+
+.text
+.globl _ne
+_ne:
+	pushq %rbp
+	movq %rsp, %rbp
+	cmpl %esi, %edi
+	setnz %al
+	movzbl %al, %eax
+	leave
+	ret
+/* end function ne */
+

@@ -35,6 +35,14 @@ var (
 
 	oRE  = flag.String("re", "", "")
 	oTrc = flag.Bool("trc", false, "")
+
+	targets = []string{
+		"amd64_apple",
+		"amd64_sysv",
+		"arm64",
+		"arm64_apple",
+		"rv64",
+	}
 )
 
 func init() {
@@ -71,13 +79,13 @@ func Test0(t *testing.T) {
 			return nil
 		}
 
-		out, err := test0(tls, temp, path, "", nil)
+		asm, out, err := test0(tls, temp, "", path, "", nil, true)
 		if err != nil {
 			t.Error(err)
 			return nil
 		}
 
-		t.Logf("%s", out)
+		t.Logf("---- asm\n%s\n---- output\n%s", asm, out)
 		return nil
 	})
 	if err != nil {
@@ -85,18 +93,28 @@ func Test0(t *testing.T) {
 	}
 }
 
-func test0(tls *libc.TLS, temp, path, driver string, args []string) (out []byte, err error) {
+func test0(tls *libc.TLS, temp, target, path, driver string, runArgs []string, run bool) (asm, out []byte, err error) {
+	var cTarget uintptr
+	if target != "" {
+		cTarget, err = libc.CString(target)
+		if cTarget == 0 || err != nil {
+			return nil, nil, fmt.Errorf("OOM: err=%v", err)
+		}
+	}
+
+	defer libc.Xfree(tls, cTarget)
+
 	ofn := filepath.Join(temp, "out.s")
 	cOfn, err := libc.CString(ofn)
 	if cOfn == 0 || err != nil {
-		return nil, fmt.Errorf("OOM: err=%v", err)
+		return nil, nil, fmt.Errorf("OOM: err=%v", err)
 	}
 
 	defer libc.Xfree(tls, cOfn)
 
 	cPath, err := libc.CString(path)
 	if cPath == 0 || err != nil {
-		return nil, fmt.Errorf("OOM: err=%v", err)
+		return nil, nil, fmt.Errorf("OOM: err=%v", err)
 	}
 
 	defer libc.Xfree(tls, cPath)
@@ -119,8 +137,17 @@ func test0(tls *libc.TLS, temp, path, driver string, args []string) (out []byte,
 	// q.x_debug['L'] = 1 /* liveness */
 	// q.x_debug['S'] = 1 /* spilling */
 	// q.x_debug['R'] = 1 /* reg. allocation */
-	if err := q.main(tls, 1, argv, cOfn, 0); err != nil {
-		return nil, fmt.Errorf("FAIL err=%v", err)
+	if err := q.main(tls, 1, argv, cOfn, cTarget); err != nil {
+		return nil, nil, fmt.Errorf("FAIL err=%v", err)
+	}
+
+	asm, err = os.ReadFile(ofn)
+	if err != nil {
+		return nil, nil, fmt.Errorf("FAIL err=%v", err)
+	}
+
+	if !run {
+		return asm, nil, nil
 	}
 
 	bin := filepath.Join(temp, "a.out")
@@ -135,10 +162,92 @@ func test0(tls *libc.TLS, temp, path, driver string, args []string) (out []byte,
 		if driver != "" {
 			d, _ = os.ReadFile(driver)
 		}
-		return nil, fmt.Errorf("compiling %s:\n---- %s\n%s\n---- %s\n%s\n----\nout=%s FAIL err=%v", ofn, ofn, s, driver, d, out, err)
+		return nil, nil, fmt.Errorf("compiling %s:\n---- %s\n%s\n---- %s\n%s\n----\nout=%s FAIL err=%v", ofn, ofn, s, driver, d, out, err)
 	}
 
-	return exec.Command(bin, args...).CombinedOutput()
+	out, err = exec.Command(bin, runArgs...).CombinedOutput()
+	return asm, out, err
+}
+
+func TestCompile(t *testing.T) {
+	tempDir := t.TempDir()
+	tls := libc.NewTLS()
+	blacklist := map[string]struct{}{
+		//TODO
+		"spill1.ssa": {},
+	}
+	dir := filepath.Join("internal", "test")
+	for _, target := range targets {
+		t.Run(target, func(t *testing.T) { testCompile(t, tls, blacklist, tempDir, dir, target) })
+	}
+}
+
+func testCompile(t *testing.T, tls *libc.TLS, blacklist map[string]struct{}, tempDir, dir, target string) {
+	var files, ok int
+	err := filepath.Walk(dir, func(path string, info os.FileInfo, err error) error {
+		if err != nil {
+			return err
+		}
+
+		base := filepath.Base(path)
+
+		if info.IsDir() || strings.HasPrefix(base, "_") {
+			return nil
+		}
+
+		switch {
+		case re != nil:
+			if !re.MatchString(path) {
+				return nil
+			}
+		default:
+			if _, ok := blacklist[base]; ok {
+				return nil
+			}
+		}
+
+		files++
+		switch filepath.Ext(path) {
+		case ".ssa":
+			if *oTrc {
+				fmt.Printf("%s target=%s\n", path, target)
+			}
+
+			wantFn := filepath.Join("testdata", target, base+".s")
+			want, err := os.ReadFile(wantFn)
+			if err != nil {
+				return err
+			}
+
+			asm, _, err := test0(tls, tempDir, target, path, "", nil, false)
+			if err != nil {
+				t.Error(err)
+				return nil
+			}
+
+			g, e := string(asm), string(want)
+			if g != e {
+				diff := difflib.UnifiedDiff{
+					A:        difflib.SplitLines(e),
+					B:        difflib.SplitLines(g),
+					FromFile: wantFn + " - want",
+					ToFile:   base + ".s - got",
+					Context:  3,
+				}
+				text, _ := difflib.GetUnifiedDiffString(diff)
+				t.Errorf("%v: FAIL output differs target=%v:\n%s\n---- asm want\n%s---- asm got\n%s", path, target, text, want, asm)
+				return nil
+			}
+
+			ok++
+			return nil
+		}
+		return nil
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Logf("files %v, ok %v", files, ok)
 }
 
 func TestExec(t *testing.T) {
@@ -147,7 +256,6 @@ func TestExec(t *testing.T) {
 	tls := libc.NewTLS()
 	blacklist := map[string]struct{}{
 		//TODO
-		"mandel.ssa": {},
 		"puts10.ssa": {},
 	}
 	var files, ok int
@@ -187,8 +295,6 @@ func TestExec(t *testing.T) {
 			}
 
 			driver, want := extractDriverAndOutput(b)
-			// trc("driver=%s", driver)
-			// trc("want=%s", want)
 			driverPath := filepath.Join(tempDir, "driver.c")
 			switch {
 			case len(driver) == 0:
@@ -200,13 +306,12 @@ func TestExec(t *testing.T) {
 				}
 			}
 
-			out, err := test0(tls, tempDir, path, driverPath, []string{"a", "b", "c"})
+			_, out, err := test0(tls, tempDir, "", path, driverPath, []string{"a", "b", "c"}, true)
 			if err != nil {
 				t.Error(err)
 				return nil
 			}
 
-			// trc("out=%s", out)
 			if len(out) != 0 && len(want) == 0 {
 				t.Errorf("%s: unexpected output: %s", path, out)
 				return nil

@@ -1,0 +1,131 @@
+.text
+.globl slt
+slt:
+	stp	x29, x30, [sp, -16]!
+	mov	x29, sp
+	cmp	w0, w1
+	cset	w0, lt
+	ldp	x29, x30, [sp], 16
+	ret
+.type slt, @function
+.size slt, .-slt
+/* end function slt */
+
+.text
+.globl sle
+sle:
+	stp	x29, x30, [sp, -16]!
+	mov	x29, sp
+	cmp	w0, w1
+	cset	w0, le
+	ldp	x29, x30, [sp], 16
+	ret
+.type sle, @function
+.size sle, .-sle
+/* end function sle */
+
+.text
+.globl sgt
+sgt:
+	stp	x29, x30, [sp, -16]!
+	mov	x29, sp
+	cmp	w0, w1
+	cset	w0, gt
+	ldp	x29, x30, [sp], 16
+	ret
+.type sgt, @function
+.size sgt, .-sgt
+/* end function sgt */
+
+.text
+.globl sge
+sge:
+	stp	x29, x30, [sp, -16]!
+	mov	x29, sp
+	cmp	w0, w1
+	cset	w0, ge
+	ldp	x29, x30, [sp], 16
+	ret
+.type sge, @function
+.size sge, .-sge
+/* end function sge */
+
+.text
+.globl ult
+ult:
+	stp	x29, x30, [sp, -16]!
+	mov	x29, sp
+	cmp	w0, w1
+	cset	w0, cc
+	ldp	x29, x30, [sp], 16
+	ret
+.type ult, @function
+.size ult, .-ult
+/* end function ult */
+
+.text
+.globl ule
+ule:
+	stp	x29, x30, [sp, -16]!
+	mov	x29, sp
+	cmp	w0, w1
+	cset	w0, ls
+	ldp	x29, x30, [sp], 16
+	ret
+.type ule, @function
+.size ule, .-ule
+/* end function ule */
+
+.text
+.globl ugt
+ugt:
+	stp	x29, x30, [sp, -16]!
+	mov	x29, sp
+	cmp	w0, w1
+	cset	w0, hi
+	ldp	x29, x30, [sp], 16
+	ret
+.type ugt, @function
+.size ugt, .-ugt
+/* end function ugt */
+
+.text
+.globl uge
+uge:
+	stp	x29, x30, [sp, -16]!
+	mov	x29, sp
+	cmp	w0, w1
+	cset	w0, cs
+	ldp	x29, x30, [sp], 16
+	ret
+.type uge, @function
+.size uge, .-uge
+/* end function uge */
+
+.text
+.globl eq
+eq:
+	stp	x29, x30, [sp, -16]!
+	mov	x29, sp
+	cmp	w0, w1
+	cset	w0, eq
+	ldp	x29, x30, [sp], 16
+	ret
+.type eq, @function
+.size eq, .-eq
+/* end function eq */
+
+.text
+.globl ne
+ne:
+	stp	x29, x30, [sp, -16]!
+	mov	x29, sp
+	cmp	w0, w1
+	cset	w0, ne
+	ldp	x29, x30, [sp], 16
+	ret
+.type ne, @function
+.size ne, .-ne
+/* end function ne */
+
+.section .note.GNU-stack,"",@progbits

@@ -1,0 +1,29 @@
+.text
+.globl f
+f:
+	stp	x29, x30, [sp, -16]!
+	mov	x29, sp
+	mov	x1, #42
+.L2:
+	mov	x2, #1
+	sub	x0, x0, x2
+	cmp	w1, #0
+	bne	.L5
+	cmp	w0, #0
+	beq	.L7
+	mov	x1, x0
+	b	.L2
+.L5:
+	cmp	w0, #0
+	beq	.L7
+	mov	x1, x0
+	b	.L2
+.L7:
+	mov	x0, x1
+	ldp	x29, x30, [sp], 16
+	ret
+.type f, @function
+.size f, .-f
+/* end function f */
+
+.section .note.GNU-stack,"",@progbits

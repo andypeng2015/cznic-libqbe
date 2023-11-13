@@ -1,0 +1,32 @@
+.text
+_func:
+	pushq %rbp
+	movq %rsp, %rbp
+	subq $16, %rsp
+	movl $1, -8(%rbp)
+	movl -8(%rbp), %eax
+	movl %eax, -4(%rbp)
+	movl $2, -8(%rbp)
+	movq -8(%rbp), %rax
+	leave
+	ret
+/* end function func */
+
+.text
+.globl _main
+_main:
+	pushq %rbp
+	movq %rsp, %rbp
+	subq $16, %rsp
+	callq _func
+	movq %rax, -8(%rbp)
+	movl -4(%rbp), %eax
+	cmpl $1, %eax
+	jz Lbb4
+	callq _abort
+Lbb4:
+	movl $0, %eax
+	leave
+	ret
+/* end function main */
+
