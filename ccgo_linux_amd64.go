@@ -9961,10 +9961,10 @@ func x_fillcost(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 	}
 }
 
-func s_tcmp0(tls *libc.TLS, qbe *_QBE, pa uintptr, pb uintptr) (r int32) {
+func s_tcmp0(tls *libc.TLS, qbe *_QBE, pa uintptr, pb uintptr) (r1 int32) {
 	var ca, cb _uint
-	var v1 int32
-	_, _, _ = ca, cb, v1
+	var r, v1 int32
+	_, _, _, _ = ca, cb, r, v1
 	ca = (*(*_Tmp)(unsafe.Pointer(qbe.s_tmp + uintptr(*(*int32)(unsafe.Pointer(pa)))*192))).cost
 	cb = (*(*_Tmp)(unsafe.Pointer(qbe.s_tmp + uintptr(*(*int32)(unsafe.Pointer(pb)))*192))).cost
 	if cb < ca {
@@ -9972,7 +9972,11 @@ func s_tcmp0(tls *libc.TLS, qbe *_QBE, pa uintptr, pb uintptr) (r int32) {
 	} else {
 		v1 = libc.BoolInt32(cb > ca)
 	}
-	return v1
+	r = v1
+	if r != 0 {
+		return r
+	}
+	return *(*int32)(unsafe.Pointer(pa)) - *(*int32)(unsafe.Pointer(pb))
 }
 
 func s_tcmp1(tls *libc.TLS, qbe *_QBE, pa uintptr, pb uintptr) (r int32) {
