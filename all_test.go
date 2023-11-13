@@ -15,14 +15,12 @@ import (
 	"runtime"
 	"strings"
 	"testing"
-	"unsafe"
 
 	"github.com/pmezard/go-difflib/difflib"
 	_ "modernc.org/ccgo/v3/lib"
 	_ "modernc.org/ccgo/v4/lib"
 	_ "modernc.org/gc/v3"
 	"modernc.org/libc"
-	"modernc.org/libc/stdlib"
 )
 
 var (
@@ -69,7 +67,7 @@ func Test0(t *testing.T) {
 			return nil
 		}
 
-		asm, out, err := test0(tls, temp, "", path, "", nil, true)
+		asm, out, err := test0(tls, temp, defaultTarget(), path, "", nil, true)
 		if err != nil {
 			t.Error(err)
 			return nil
@@ -83,13 +81,18 @@ func Test0(t *testing.T) {
 	}
 }
 
+func defaultTarget() string {
+	switch fmt.Sprintf("%s/%s", runtime.GOOS, runtime.GOARCH) {
+	//TODO
+	default:
+		return "amd64_sysv"
+	}
+}
+
 func test0(tls *libc.TLS, temp, target, path, driver string, runArgs []string, run bool) (asm, out []byte, err error) {
-	var cTarget uintptr
-	if target != "" {
-		cTarget, err = libc.CString(target)
-		if cTarget == 0 || err != nil {
-			return nil, nil, fmt.Errorf("OOM: err=%v", err)
-		}
+	cTarget, err := libc.CString(target)
+	if cTarget == 0 || err != nil {
+		return nil, nil, fmt.Errorf("OOM: err=%v", err)
 	}
 
 	defer libc.Xfree(tls, cTarget)
@@ -109,8 +112,6 @@ func test0(tls *libc.TLS, temp, target, path, driver string, runArgs []string, r
 
 	defer libc.Xfree(tls, cPath)
 
-	argv := libc.Xcalloc(tls, 2, stdlib.Size_t(unsafe.Sizeof(uintptr(0))))
-	*(*uintptr)(unsafe.Pointer(argv)) = cPath
 	var pinner runtime.Pinner
 	q := newQBE(&pinner)
 
@@ -127,7 +128,7 @@ func test0(tls *libc.TLS, temp, target, path, driver string, runArgs []string, r
 	// q.x_debug['L'] = 1 /* liveness */
 	// q.x_debug['S'] = 1 /* spilling */
 	// q.x_debug['R'] = 1 /* reg. allocation */
-	if err := q.main(tls, 1, argv, cOfn, cTarget); err != nil {
+	if err := q.main(tls, cPath, cOfn, cTarget); err != nil {
 		return nil, nil, fmt.Errorf("FAIL err=%v", err)
 	}
 

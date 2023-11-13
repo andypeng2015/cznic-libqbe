@@ -81,7 +81,7 @@ func TestExec(t *testing.T) {
 				}
 			}
 
-			_, out, err := test0(tls, tempDir, "", path, driverPath, []string{"a", "b", "c"}, true)
+			_, out, err := test0(tls, tempDir, defaultTarget(), path, driverPath, []string{"a", "b", "c"}, true)
 			if err != nil {
 				t.Error(err)
 				return nil

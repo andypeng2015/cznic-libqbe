@@ -116,7 +116,7 @@ static void dbgfile(char *fn)
 }
 
 #ifdef __CCGO__
-int main(int argc, char *argv[], char *outfn, char *target)
+int main(char *infn, char *target)
 {
 	Target **t;
 	FILE *inf, *hf;
@@ -125,46 +125,26 @@ int main(int argc, char *argv[], char *outfn, char *target)
 
 	T = Deftgt;
 	outf = stdout;
-	if (outfn) {
-		outf = fopen(outfn, "w");
-		if (!outf) {
-			fprintf(stderr, "cannot open output '%s'\n", outfn);
+	for (t = tlist;; t++) {
+		if (!*t) {
+			fprintf(stderr, "unknown target '%s'\n",
+				target);
 			return 1;
 		}
-	}
-	if (target) {
-		for (t = tlist;; t++) {
-			if (!*t) {
-				fprintf(stderr, "unknown target '%s'\n",
-					target);
-				return 1;
-			}
 
-			if (strcmp(target, (*t)->name) == 0) {
-				T = **t;
-				break;
-			}
+		if (strcmp(target, (*t)->name) == 0) {
+			T = **t;
+			break;
 		}
 	}
-	if (argv) {
-		int i = 0;
-		for (;;) {
-			f = argv[i];
-			if (!f) {
-				break;
-			}
-
-			i++;
-			inf = fopen(f, "r");
-			if (!inf) {
-				fprintf(stderr, "cannot open input '%s'\n", f);
-				return 1;
-			}
-
-			parse(inf, f, dbgfile, data, func);
-			fclose(inf);
-		}
+	inf = fopen(infn, "r");
+	if (!inf) {
+		fprintf(stderr, "cannot open input '%s'\n", f);
+		return 1;
 	}
+
+	parse(inf, f, dbgfile, data, func);
+	fclose(inf);
 	T.emitfin(outf);
 	return 0;
 }

@@ -131,7 +131,7 @@ func main() {
 			"--prefix-tagged-union=_",
 			"--prefix-typename=_",
 			"--prefix-undefined=_",
-			"-import", "runtime",
+			"-import", "io,runtime",
 			"-D__CCGO__",
 			"-extended-errors",
 		)
@@ -180,14 +180,14 @@ func main() {
 			"-e", `s/libc\.Xqsort(tls/qsort(tls, qbe/g`,
 			"-e", `s/libc\.Xcalloc(tls/calloc(tls, qbe/g`,
 			"-e", `s/libc\.Xfree(tls/free(tls, qbe/g`,
-			// "-e", `s/libc\.Xfclose(tls/fclose(tls, qbe/g`,
-			// "-e", `s/libc\.Xfgetc(tls/fgetc(tls, qbe/g`,
-			// "-e", `s/libc\.Xfopen(tls/fopen(tls, qbe/g`,
-			// "-e", `s/libc\.Xfprintf(tls/fprintf(tls, qbe/g`,
-			// "-e", `s/libc\.Xfputc(tls/fputc(tls, qbe/g`,
-			// "-e", `s/libc\.Xfputs(tls/fputs(tls, qbe/g`,
-			// "-e", `s/libc\.Xfscanf(tls/fscanf(tls, qbe/g`,
-			// "-e", `s/libc\.Xungetc(tls/ungetc(tls, qbe/g`,
+			"-e", `s/libc\.Xfclose(tls/fclose(tls, qbe/g`,
+			"-e", `s/libc\.Xfgetc(tls/fgetc(tls, qbe/g`,
+			"-e", `s/libc\.Xfopen(tls/fopen(tls, qbe/g`,
+			"-e", `s/libc\.Xfprintf(tls/fprintf(tls, qbe/g`,
+			"-e", `s/libc\.Xfputc(tls/fputc(tls, qbe/g`,
+			"-e", `s/libc\.Xfputs(tls/fputs(tls, qbe/g`,
+			"-e", `s/libc\.Xfscanf(tls/fscanf(tls, qbe/g`,
+			"-e", `s/libc\.Xungetc(tls/ungetc(tls, qbe/g`,
 
 			result,
 		)
@@ -548,6 +548,7 @@ func main2lib(fn string) (err error) {
 
 	w("\n\ntype _QBE struct{\n")
 	w("mallocs map[uintptr]struct{}\n")
+	w("w io.Writer\n")
 	a = a[:0]
 	for k := range xvars {
 		a = append(a, k)
