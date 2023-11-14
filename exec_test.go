@@ -2,15 +2,19 @@
 // Use of the source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
 
-//go:build linux && amd64
-// +build linux,amd64
+//go:build linux && (amd64 || arm64 || riscv64)
+// +build linux
+// +build amd64 arm64 riscv64
 
 package libqbe // import "modernc.org/libqbe"
 
 import (
+	"bytes"
 	"fmt"
+	"io/fs"
 	"os"
 	"path/filepath"
+	"runtime"
 	"strings"
 	"testing"
 
@@ -28,12 +32,60 @@ func init() {
 	cc = cfg.CC
 }
 
+func defaultTarget() string {
+	switch fmt.Sprintf("%s/%s", runtime.GOOS, runtime.GOARCH) {
+	case "darwin/amd64":
+		return "amd64_apple"
+	case "darwin/ard64":
+		return "arm64_apple"
+	case "linux/amd64":
+		return "amd64_sysv"
+	case "linux/arm64":
+		return "arm64"
+	case "linux/riscv64":
+		return "rv64"
+	default:
+		return "amd64_sysv"
+	}
+}
+
+func TestExec0(t *testing.T) {
+	t.Logf("using C compiler at %s", cc)
+	temp := t.TempDir()
+	tls := libc.NewTLS()
+
+	defer tls.Close()
+
+	err := filepath.WalkDir(filepath.Join("testdata"), func(path string, d fs.DirEntry, err error) error {
+		if err != nil {
+			return err
+		}
+
+		if d.IsDir() || !strings.HasSuffix(path, ".ssa") {
+			return nil
+		}
+
+		asm, out, err := test0(tls, temp, defaultTarget(), path, "", nil, true)
+		if err != nil {
+			t.Error(err)
+			return nil
+		}
+
+		b, _ := os.ReadFile(path)
+		t.Logf("\n---- qbe\n%s\n---- asm\n%s\n---- output\n%s", b, asm, out)
+		return nil
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestExec(t *testing.T) {
 	t.Logf("using C compiler at %s", cc)
 	tempDir := t.TempDir()
 	tls := libc.NewTLS()
 	blacklist := map[string]struct{}{}
-	var files, ok int
+	var files, skip, ok int
 	dir := filepath.Join("internal", "test")
 	err := filepath.Walk(dir, func(path string, info os.FileInfo, err error) error {
 		if err != nil {
@@ -61,6 +113,28 @@ func TestExec(t *testing.T) {
 		b, err := os.ReadFile(path)
 		if err != nil {
 			return err
+		}
+
+		x := bytes.IndexByte(b, '\n')
+		l0 := string(b[:x])
+		if strings.HasPrefix(l0, "# skip") {
+			a := strings.Fields(l0)
+			m := map[string]struct{}{}
+			for _, v := range a[2:] {
+				m[v] = struct{}{}
+			}
+			switch fmt.Sprintf("%s/%s", runtime.GOOS, runtime.GOARCH) {
+			case "linux/arm64":
+				if _, ok := m["arm64"]; ok {
+					skip++
+					return nil
+				}
+			case "linux/riscv64":
+				if _, ok := m["rv64"]; ok {
+					skip++
+					return nil
+				}
+			}
 		}
 
 		switch filepath.Ext(path) {
@@ -116,7 +190,7 @@ func TestExec(t *testing.T) {
 		}
 		return nil
 	})
-	t.Logf("files %v, ok %v", files, ok)
+	t.Logf("files %v, skip %v, ok %v", files, skip, ok)
 	if err != nil {
 		t.Fatal(err)
 	}

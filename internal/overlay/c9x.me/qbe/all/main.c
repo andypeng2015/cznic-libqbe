@@ -116,11 +116,11 @@ static void dbgfile(char *fn)
 }
 
 #ifdef __CCGO__
-int main(char *infn, char *target)
+int main(char *f, char *target)
 {
 	Target **t;
 	FILE *inf, *hf;
-	char *f, *sep;
+	char *sep;
 	int c;
 
 	T = Deftgt;
@@ -137,14 +137,8 @@ int main(char *infn, char *target)
 			break;
 		}
 	}
-	inf = fopen(infn, "r");
-	if (!inf) {
-		fprintf(stderr, "cannot open input '%s'\n", f);
-		return 1;
-	}
-
+	inf = stdin;
 	parse(inf, f, dbgfile, data, func);
-	fclose(inf);
 	T.emitfin(outf);
 	return 0;
 }

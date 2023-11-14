@@ -41,7 +41,7 @@ generate:
 	grep 'TRC\|TODO\|ERRORF\|FAIL' log-generate-errors || true
 	go build -v ./...  | tee -a log-generate
 	git status
-	grep -o 'libc\.X[a-zA-Z0-9_]\+' ccgo*.go | sort -u | tee -a log-generate
+	# grep -o 'libc\.X[a-zA-Z0-9_]\+' ccgo*.go | sort -u | tee -a log-generate
 
 dev:
 	mkdir -p $(DIR) || true
@@ -59,7 +59,7 @@ dev:
 	grep $(shell date '+%B') log-generate
 	go build -v ./...  | tee -a log-generate
 	git status
-	grep -o 'libc\.X[a-zA-Z0-9_]\+' ccgo*.go | sort -u | tee -a log-generate
+	# grep -o 'libc\.X[a-zA-Z0-9_]\+' ccgo*.go | sort -u | tee -a log-generate
 
 test:
 	go test -v -timeout 24h 2>&1 | tee log-test

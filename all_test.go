@@ -5,9 +5,9 @@
 package libqbe // import "modernc.org/libqbe"
 
 import (
+	"bytes"
 	"flag"
 	"fmt"
-	"io/fs"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -51,94 +51,27 @@ func TestMain(m *testing.M) {
 	os.Exit(rc)
 }
 
-func Test0(t *testing.T) {
-	t.Logf("using C compiler at %s", cc)
-	temp := t.TempDir()
-	tls := libc.NewTLS()
-
-	defer tls.Close()
-
-	err := filepath.WalkDir(filepath.Join("testdata"), func(path string, d fs.DirEntry, err error) error {
-		if err != nil {
-			return err
-		}
-
-		if d.IsDir() || !strings.HasSuffix(path, ".ssa") {
-			return nil
-		}
-
-		asm, out, err := test0(tls, temp, defaultTarget(), path, "", nil, true)
-		if err != nil {
-			t.Error(err)
-			return nil
-		}
-
-		t.Logf("---- asm\n%s\n---- output\n%s", asm, out)
-		return nil
-	})
-	if err != nil {
-		t.Fatal(err)
-	}
-}
-
-func defaultTarget() string {
-	switch fmt.Sprintf("%s/%s", runtime.GOOS, runtime.GOARCH) {
-	//TODO
-	default:
-		return "amd64_sysv"
-	}
-}
-
 func test0(tls *libc.TLS, temp, target, path, driver string, runArgs []string, run bool) (asm, out []byte, err error) {
-	cTarget, err := libc.CString(target)
-	if cTarget == 0 || err != nil {
-		return nil, nil, fmt.Errorf("OOM: err=%v", err)
-	}
-
-	defer libc.Xfree(tls, cTarget)
-
-	ofn := filepath.Join(temp, "out.s")
-	cOfn, err := libc.CString(ofn)
-	if cOfn == 0 || err != nil {
-		return nil, nil, fmt.Errorf("OOM: err=%v", err)
-	}
-
-	defer libc.Xfree(tls, cOfn)
-
-	cPath, err := libc.CString(path)
-	if cPath == 0 || err != nil {
-		return nil, nil, fmt.Errorf("OOM: err=%v", err)
-	}
-
-	defer libc.Xfree(tls, cPath)
-
-	var pinner runtime.Pinner
-	q := newQBE(&pinner)
-
-	defer pinner.Unpin()
-
-	// q.s_dbg = 1
-	// q.x_debug['P'] = 1 /* parsing */
-	// q.x_debug['M'] = 1 /* memory optimization */
-	// q.x_debug['N'] = 1 /* ssa construction */
-	// q.x_debug['C'] = 1 /* copy elimination */
-	// q.x_debug['F'] = 1 /* constant folding */
-	// q.x_debug['A'] = 1 /* abi lowering */
-	// q.x_debug['I'] = 1 /* instruction selection */
-	// q.x_debug['L'] = 1 /* liveness */
-	// q.x_debug['S'] = 1 /* spilling */
-	// q.x_debug['R'] = 1 /* reg. allocation */
-	if err := q.main(tls, cPath, cOfn, cTarget); err != nil {
-		return nil, nil, fmt.Errorf("FAIL err=%v", err)
-	}
-
-	asm, err = os.ReadFile(ofn)
+	r, err := os.Open(path)
 	if err != nil {
-		return nil, nil, fmt.Errorf("FAIL err=%v", err)
+		return nil, nil, err
 	}
 
+	defer r.Close()
+
+	w := bytes.NewBuffer(nil)
+	if err = Main(target, path, r, w, nil); err != nil {
+		return nil, nil, err
+	}
+
+	asm = w.Bytes()
 	if !run {
 		return asm, nil, nil
+	}
+
+	ofn := filepath.Join(temp, "out.s")
+	if err = os.WriteFile(ofn, asm, 0660); err != nil {
+		return nil, nil, err
 	}
 
 	bin := filepath.Join(temp, "a.out")
@@ -148,7 +81,6 @@ func test0(tls *libc.TLS, temp, target, path, driver string, runArgs []string, r
 		compileArgs = append(compileArgs, driver)
 	}
 	if out, err = exec.Command(cc, compileArgs...).CombinedOutput(); err != nil {
-		trc("")
 		s, _ := os.ReadFile(ofn)
 		var d []byte
 		if driver != "" {

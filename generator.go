@@ -122,7 +122,6 @@ func main() {
 		args = append(args,
 			"--prefix-enumerator=_",
 			"--prefix-external=x_",
-			// "--prefix-field=F",
 			"--prefix-macro=m_",
 			"--prefix-static-internal=s_",
 			"--prefix-static-none=s_",
@@ -144,8 +143,20 @@ func main() {
 		if s := cc.LongDouble64Flag(goos, goarch); s != "" {
 			args = append(args, s)
 		}
-		if err := ccgo.NewTask(goos, goarch, append(args, "-exec", "make", "check", "-j", j), os.Stdout, os.Stderr, nil).Exec(); err != nil {
-			return err
+		switch fmt.Sprintf("%s/%s", goos, goarch) {
+		case
+			"linux/amd64",
+			"linux/arm64",
+			"linux/riscv64":
+
+			os.Remove("config.h")
+			if err := ccgo.NewTask(goos, goarch, append(args, "-exec", "make", "check", "-j", j), os.Stdout, os.Stderr, nil).Exec(); err != nil {
+				return err
+			}
+		default:
+			if err := ccgo.NewTask(goos, goarch, append(args, "-exec", "make", "qbe", "-j", j), os.Stdout, os.Stderr, nil).Exec(); err != nil {
+				return err
+			}
 		}
 
 		filepath.Walk("test", func(path string, info fs.FileInfo, err error) error {
@@ -175,14 +186,11 @@ func main() {
 			"-e", `s/\<x___\([a-zA-Z0-9][a-zA-Z0-9_]\+\)/X__\1/g`,
 			"-e", `s/package main/package libqbe/`,
 			"-e", `s/libc\.Start/\/\/ libc.Start/`,
-			// (*(*func(*libc.TLS, uintptr, uintptr))(unsafe.Pointer(&struct{ uintptr }{qbe.x_T.emitfn})))(tls, fn, qbe.s_outf)
 			"-e", `s/(\*(\*func(\*libc\.TLS/(*(*func(*libc.TLS, *_QBE/g`,
 			"-e", `s/libc\.Xqsort(tls/qsort(tls, qbe/g`,
 			"-e", `s/libc\.Xcalloc(tls/calloc(tls, qbe/g`,
 			"-e", `s/libc\.Xfree(tls/free(tls, qbe/g`,
-			"-e", `s/libc\.Xfclose(tls/fclose(tls, qbe/g`,
 			"-e", `s/libc\.Xfgetc(tls/fgetc(tls, qbe/g`,
-			"-e", `s/libc\.Xfopen(tls/fopen(tls, qbe/g`,
 			"-e", `s/libc\.Xfprintf(tls/fprintf(tls, qbe/g`,
 			"-e", `s/libc\.Xfputc(tls/fputc(tls, qbe/g`,
 			"-e", `s/libc\.Xfputs(tls/fputs(tls, qbe/g`,
@@ -196,12 +204,12 @@ func main() {
 
 	fn := fmt.Sprintf("ccgo_%s_%s.go", goos, goarch)
 	util.MustCopyFile(false, fn, filepath.Join(makeRoot, result), nil)
-	util.Shell("sh", "-c", "./unconvert.sh")
 	util.MustShell(true, "gofmt", "-l", "-s", "-w", ".")
 	if err := main2lib(fn); err != nil {
 		fail(1, "%s\n", err)
 	}
 
+	util.Shell("sh", "-c", "./unconvert.sh")
 	genTestData(makeRoot)
 	util.MustShell(true, "gofmt", "-l", "-s", "-w", ".")
 	util.MustShell(true, "go", "test", "-run", "@")
@@ -218,7 +226,6 @@ func mustCopyDir(dst, src string, canOverwrite func(fn string, fi os.FileInfo) b
 }
 
 func copyDir(dst, src string, canOverwrite func(fn string, fi os.FileInfo) bool, srcNotExistsOk bool) (files int, bytes int64, rerr error) {
-	// trc("%q <- %s", dst, src)
 	dst = filepath.FromSlash(dst)
 	src = filepath.FromSlash(src)
 	si, err := os.Stat(src)
@@ -298,7 +305,6 @@ func mustCopyFile(dst, src string, canOverwrite func(fn string, fi os.FileInfo) 
 }
 
 func copyFile(dst, src string, canOverwrite func(fn string, fi os.FileInfo) bool) (n int64, rerr error) {
-	// trc("%q <- %s", dst, src)
 	src = filepath.FromSlash(src)
 	si, err := os.Stat(src)
 	if err != nil {
@@ -383,7 +389,6 @@ func copyFile(dst, src string, canOverwrite func(fn string, fi os.FileInfo) bool
 	return io.Copy(w, r)
 }
 
-// origin returns caller's short position, skipping skip frames.
 func origin(skip int) string {
 	pc, fn, fl, _ := runtime.Caller(skip)
 	f := runtime.FuncForPC(pc)
@@ -409,7 +414,6 @@ func origin(skip int) string {
 	return fmt.Sprintf("%s:%d:%s", filepath.Base(fn), fl, fns)
 }
 
-// todo prints and return caller's position and an optional message tagged with TODO. Output goes to stderr.
 func todo(s string, args ...interface{}) string {
 	switch {
 	case s == "":
@@ -423,7 +427,6 @@ func todo(s string, args ...interface{}) string {
 	return r
 }
 
-// trc prints and return caller's position and an optional message tagged with TRC. Output goes to stderr.
 func trc(s string, args ...interface{}) string {
 	switch {
 	case s == "":
@@ -480,13 +483,13 @@ func main2lib(fn string) (err error) {
 		}
 	}
 	var a []string
-	for k := range funcs {
-		a = append(a, k)
-	}
-	slices.Sort(a)
-	for _, k := range a {
-		trc("FUNC %s", k)
-	}
+	// for k := range funcs {
+	// 	a = append(a, k)
+	// }
+	// slices.Sort(a)
+	// for _, k := range a {
+	// 	trc("FUNC %s", k)
+	// }
 	for l := src.TopLevelDeclList; l != nil; l = l.List {
 		switch x := l.TopLevelDecl.(type) {
 		case *gc.VarDeclNode:
@@ -548,6 +551,8 @@ func main2lib(fn string) (err error) {
 
 	w("\n\ntype _QBE struct{\n")
 	w("mallocs map[uintptr]struct{}\n")
+	w("stderr io.Writer\n")
+	w("r io.ByteScanner\n")
 	w("w io.Writer\n")
 	a = a[:0]
 	for k := range xvars {
