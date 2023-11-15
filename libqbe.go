@@ -184,7 +184,7 @@
 //	GOOS/GOARCH     QBE 'target' argument
 //	-----------     ---------------------
 //	darwin/amd64    amd64_apple
-//	darwin/amd64    arm64_apple
+//	darwin/arm64    arm64_apple
 //	freebsd/amd64   amd64_sysv
 //	freebsd/arm64   arm64
 //	linux/amd64     amd64_sysv
