@@ -140,6 +140,8 @@ func main() {
 			"freebsd/arm64":
 
 			args = append(args, "-D_XLOCALE_INLINE=extern __inline")
+		case "dariwn/amd64":
+			args = append(args, "-D__darwin_check_fd_set_overflow(...)=__builtin_abort()")
 		}
 		switch {
 		case dev:
@@ -152,6 +154,7 @@ func main() {
 		}
 		switch fmt.Sprintf("%s/%s", goos, goarch) {
 		case
+			"darwin/amd64",
 			"freebsd/amd64",
 			"freebsd/arm64",
 			"linux/amd64",
@@ -208,6 +211,7 @@ func main() {
 			"-e", `s/libc\.Xfscanf(tls/fscanf(tls, qbe/g`,
 			"-e", `s/libc\.Xungetc(tls/ungetc(tls, qbe/g`,
 			"-e", `s/iqlibc.qbe.x___builtin_vsnprintf(/libc.Xvsnprintf(/g`,
+			"-e", `s/_fscanf(tls/fscanf(tls, qbe/g`,
 
 			result,
 		)
