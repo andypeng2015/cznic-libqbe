@@ -2,7 +2,7 @@
 // Use of the source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
 
-//go:build (amd64 && (linux || freebsd)) || (arm64 && linux) || (riscv64 && linux)
+//go:build (amd64 && (linux || freebsd)) || (arm64 && (linux || freebsd)) || (riscv64 && linux)
 
 package libqbe // import "modernc.org/libqbe"
 
@@ -36,6 +36,8 @@ func defaultTarget() string {
 		return "amd64_apple"
 	case "darwin/ard64":
 		return "arm64_apple"
+	case "freebsd/arm64":
+		return "arm64"
 	case "linux/amd64":
 		return "amd64_sysv"
 	case "linux/arm64":
@@ -122,7 +124,10 @@ func TestExec(t *testing.T) {
 				m[v] = struct{}{}
 			}
 			switch fmt.Sprintf("%s/%s", runtime.GOOS, runtime.GOARCH) {
-			case "linux/arm64":
+			case
+				"freebsd/arm64",
+				"linux/arm64":
+
 				if _, ok := m["arm64"]; ok {
 					skip++
 					return nil

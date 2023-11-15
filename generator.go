@@ -135,7 +135,10 @@ func main() {
 			"-extended-errors",
 		)
 		switch fmt.Sprintf("%s/%s", goos, goarch) {
-		case "freebsd/amd64":
+		case
+			"freebsd/amd64",
+			"freebsd/arm64":
+
 			args = append(args, "-D_XLOCALE_INLINE=extern __inline")
 		}
 		switch {
@@ -149,6 +152,8 @@ func main() {
 		}
 		switch fmt.Sprintf("%s/%s", goos, goarch) {
 		case
+			"freebsd/amd64",
+			"freebsd/arm64",
 			"linux/amd64",
 			"linux/arm64",
 			"linux/riscv64":

@@ -81,7 +81,10 @@ func test0(tls *libc.TLS, temp, target, path, driver string, runArgs []string, r
 		compileArgs = append(compileArgs, driver)
 	}
 	switch fmt.Sprintf("%s/%s", goos, goarch) {
-	case "freebsd/amd64":
+	case
+		"freebsd/amd64",
+		"freebsd/arm64":
+
 		compileArgs = append(compileArgs, "-lpthread")
 	}
 	if out, err = exec.Command(cc, compileArgs...).CombinedOutput(); err != nil {
