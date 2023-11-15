@@ -166,6 +166,7 @@
 //	GOOS/GOARCH
 //	-----------
 //	freebsd/amd64
+//	freebsd/arm64
 //	linux/386
 //	linux/amd64
 //	linux/arm
@@ -179,6 +180,7 @@
 //	GOOS/GOARCH     QBE 'target' argument
 //	-----------     ---------------------
 //	freebsd/amd64   amd64_sysv
+//	freebsd/arm64   arm64
 //	linux/amd64     amd64_sysv
 //	linux/arm64     arm64
 //	linux/riscv64	rv64
