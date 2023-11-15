@@ -166,6 +166,7 @@
 //	GOOS/GOARCH
 //	-----------
 //	darwin/amd64
+//	darwin/arm64
 //	freebsd/amd64
 //	freebsd/arm64
 //	linux/386
@@ -183,6 +184,7 @@
 //	GOOS/GOARCH     QBE 'target' argument
 //	-----------     ---------------------
 //	darwin/amd64    amd64_apple
+//	darwin/amd64    arm64_apple
 //	freebsd/amd64   amd64_sysv
 //	freebsd/arm64   arm64
 //	linux/amd64     amd64_sysv
@@ -191,7 +193,7 @@
 //	netbsd/amd64    amd64_sysv
 //	openbsd/amd64   amd64_sysv
 //
-// All supported hosts can cross compile for any of the supported targets.
+// All supported hosts can cross compile any of the supported targets.
 //
 // # Example
 //

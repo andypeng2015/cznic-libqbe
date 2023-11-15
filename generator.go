@@ -140,8 +140,6 @@ func main() {
 			"freebsd/arm64":
 
 			args = append(args, "-D_XLOCALE_INLINE=extern __inline")
-		case "dariwn/amd64":
-			args = append(args, "-D__darwin_check_fd_set_overflow(...)=__builtin_abort()")
 		}
 		switch {
 		case dev:
@@ -155,6 +153,7 @@ func main() {
 		switch fmt.Sprintf("%s/%s", goos, goarch) {
 		case
 			"darwin/amd64",
+			"darwin/arm64",
 			"freebsd/amd64",
 			"freebsd/arm64",
 			"linux/amd64",
