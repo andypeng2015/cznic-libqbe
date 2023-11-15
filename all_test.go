@@ -84,7 +84,8 @@ func test0(tls *libc.TLS, temp, target, path, driver string, runArgs []string, r
 	case
 		"freebsd/amd64",
 		"freebsd/arm64",
-		"netbsd/amd64":
+		"netbsd/amd64",
+		"openbsd/amd64":
 
 		compileArgs = append(compileArgs, "-lpthread")
 	}

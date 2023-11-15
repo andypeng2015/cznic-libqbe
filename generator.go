@@ -100,7 +100,7 @@ func main() {
 		fail(1, "%s\n", err)
 	}
 
-	util.MustShell(true, "tar", "xf", archivePath, "-C", tempDir)
+	util.MustShell(true, "tar", "xzf", archivePath, "-C", tempDir)
 	util.MustShell(true, "sh", "-c", fmt.Sprintf("cp %s* LICENSE-QBE", filepath.Join(makeRoot, "LICENSE")))
 	mustCopyDir(libRoot, filepath.Join("internal", "overlay", extractedArchivePath, "all"), nil, true)
 	mustCopyDir(libRoot, filepath.Join("internal", "overlay", extractedArchivePath, goarch), nil, true)
@@ -157,7 +157,8 @@ func main() {
 			"linux/amd64",
 			"linux/arm64",
 			"linux/riscv64",
-			"netbsd/amd64":
+			"netbsd/amd64",
+			"openbsd/amd64":
 
 			os.Remove("config.h")
 			if err := ccgo.NewTask(goos, goarch, append(args, "-exec", "make", "check", "-j", j), os.Stdout, os.Stderr, nil).Exec(); err != nil {
