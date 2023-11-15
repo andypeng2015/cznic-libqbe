@@ -165,6 +165,7 @@
 //
 //	GOOS/GOARCH
 //	-----------
+//	freebsd/amd64
 //	linux/386
 //	linux/amd64
 //	linux/arm
@@ -177,9 +178,12 @@
 //
 //	GOOS/GOARCH     QBE 'target' argument
 //	-----------     ---------------------
+//	freebsd/amd64   amd64_sysv
 //	linux/amd64     amd64_sysv
 //	linux/arm64     arm64
 //	linux/riscv64	rv64
+//
+// All supported hosts can cross compile for any of the supported targets.
 //
 // # Example
 //

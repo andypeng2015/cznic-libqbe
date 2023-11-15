@@ -134,6 +134,10 @@ func main() {
 			"-D__CCGO__",
 			"-extended-errors",
 		)
+		switch fmt.Sprintf("%s/%s", goos, goarch) {
+		case "freebsd/amd64":
+			args = append(args, "-D_XLOCALE_INLINE=extern __inline")
+		}
 		switch {
 		case dev:
 			args = append(args, "-UNDEBUG")
@@ -181,7 +185,7 @@ func main() {
 		util.MustShell(true, "gofmt", "-l", "-s", "-w", ".")
 		// sed meta `$+.*\^`
 		util.MustShell(
-			true, "sed", "-i",
+			true, "sed", "-i.bak",
 			"-e", `s/\<T__\([a-zA-Z0-9][a-zA-Z0-9_]\+\)/t__\1/g`,
 			"-e", `s/\<x___\([a-zA-Z0-9][a-zA-Z0-9_]\+\)/X__\1/g`,
 			"-e", `s/package main/package libqbe/`,
@@ -196,6 +200,7 @@ func main() {
 			"-e", `s/libc\.Xfputs(tls/fputs(tls, qbe/g`,
 			"-e", `s/libc\.Xfscanf(tls/fscanf(tls, qbe/g`,
 			"-e", `s/libc\.Xungetc(tls/ungetc(tls, qbe/g`,
+			"-e", `s/iqlibc.qbe.x___builtin_vsnprintf(/libc.Xvsnprintf(/g`,
 
 			result,
 		)
@@ -211,6 +216,7 @@ func main() {
 
 	util.Shell("sh", "-c", "./unconvert.sh")
 	genTestData(makeRoot)
+	util.Shell("sh", "-c", "rm *.bak")
 	util.MustShell(true, "gofmt", "-l", "-s", "-w", ".")
 	util.MustShell(true, "go", "test", "-run", "@")
 	util.Shell("git", "status")
@@ -627,7 +633,7 @@ func main2lib(fn string) (err error) {
 	}
 
 	if out, err := util.Shell(
-		"sed", "-i",
+		"sed", "-i.bak",
 		"-e", `s/x_err(tls/_err(tls/g`,
 		"-e", `s/func _err(/func x_err(/g`,
 		"-e", `s/x_die_(tls/_die_(tls/g`,

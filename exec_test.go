@@ -2,9 +2,7 @@
 // Use of the source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
 
-//go:build linux && (amd64 || arm64 || riscv64)
-// +build linux
-// +build amd64 arm64 riscv64
+//go:build (amd64 && (linux || freebsd)) || (arm64 && linux) || (riscv64 && linux)
 
 package libqbe // import "modernc.org/libqbe"
 
