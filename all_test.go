@@ -83,7 +83,8 @@ func test0(tls *libc.TLS, temp, target, path, driver string, runArgs []string, r
 	switch fmt.Sprintf("%s/%s", goos, goarch) {
 	case
 		"freebsd/amd64",
-		"freebsd/arm64":
+		"freebsd/arm64",
+		"netbsd/amd64":
 
 		compileArgs = append(compileArgs, "-lpthread")
 	}

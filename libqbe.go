@@ -174,6 +174,7 @@
 //	linux/loong64
 //	linux/ppc64le
 //	linux/riscv64
+//	netbsd/amd64
 //
 // # Supported targets
 //
@@ -184,6 +185,7 @@
 //	linux/amd64     amd64_sysv
 //	linux/arm64     arm64
 //	linux/riscv64	rv64
+//	netbsd/amd64    amd64_sysv
 //
 // All supported hosts can cross compile for any of the supported targets.
 //

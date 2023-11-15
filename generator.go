@@ -156,7 +156,8 @@ func main() {
 			"freebsd/arm64",
 			"linux/amd64",
 			"linux/arm64",
-			"linux/riscv64":
+			"linux/riscv64",
+			"netbsd/amd64":
 
 			os.Remove("config.h")
 			if err := ccgo.NewTask(goos, goarch, append(args, "-exec", "make", "check", "-j", j), os.Stdout, os.Stderr, nil).Exec(); err != nil {
