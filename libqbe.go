@@ -193,7 +193,7 @@
 //	netbsd/amd64    amd64_sysv
 //	openbsd/amd64   amd64_sysv
 //
-// All supported hosts can cross compile any of the supported targets.
+// All supported hosts can cross compile for any of the supported targets.
 //
 // # Example
 //
@@ -537,4 +537,23 @@ func Main(target, name string, r io.Reader, w io.Writer, opts *Options) (err err
 	}
 
 	return nil
+}
+
+// DefaultTarget returns the QBE target string for given goos/goarch. It
+// defaults to "amd64_sysv" on unsupported goos/goarch combinations.
+func DefaultTarget(goos, goarch string) string {
+	switch fmt.Sprintf("%s/%s", goos, goarch) {
+	case "darwin/amd64":
+		return "amd64_apple"
+	case "darwin/arm64":
+		return "arm64_apple"
+	case "freebsd/arm64":
+		return "arm64"
+	case "linux/arm64":
+		return "arm64"
+	case "linux/riscv64":
+		return "rv64"
+	default:
+		return "amd64_sysv"
+	}
 }

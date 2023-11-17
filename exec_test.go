@@ -30,25 +30,6 @@ func init() {
 	cc = cfg.CC
 }
 
-func defaultTarget() string {
-	switch fmt.Sprintf("%s/%s", runtime.GOOS, runtime.GOARCH) {
-	case "darwin/amd64":
-		return "amd64_apple"
-	case "darwin/arm64":
-		return "arm64_apple"
-	case "freebsd/arm64":
-		return "arm64"
-	case "linux/amd64":
-		return "amd64_sysv"
-	case "linux/arm64":
-		return "arm64"
-	case "linux/riscv64":
-		return "rv64"
-	default:
-		return "amd64_sysv"
-	}
-}
-
 func TestExec0(t *testing.T) {
 	t.Logf("using C compiler at %s", cc)
 	temp := t.TempDir()
@@ -65,7 +46,7 @@ func TestExec0(t *testing.T) {
 			return nil
 		}
 
-		asm, out, err := test0(tls, temp, defaultTarget(), path, "", nil, true)
+		asm, out, err := test0(tls, temp, DefaultTarget(goos, goarch), path, "", nil, true)
 		if err != nil {
 			t.Error(err)
 			return nil
@@ -159,7 +140,7 @@ func TestExec(t *testing.T) {
 				}
 			}
 
-			_, out, err := test0(tls, tempDir, defaultTarget(), path, driverPath, []string{"a", "b", "c"}, true)
+			_, out, err := test0(tls, tempDir, DefaultTarget(goos, goarch), path, driverPath, []string{"a", "b", "c"}, true)
 			if err != nil {
 				t.Error(err)
 				return nil
