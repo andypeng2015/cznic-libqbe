@@ -3110,32 +3110,71 @@ func x_bsinit(tls *libc.TLS, qbe *_QBE, bs uintptr, n _uint) {
 
 type _make_sure_NBit_is_64 = [1]int8
 
+func s_popcnt(tls *libc.TLS, qbe *_QBE, b _bits) (r _uint) {
+	b = b&uint64(0x5555555555555555) + b>>libc.Int32FromInt32(1)&uint64(0x5555555555555555)
+	b = b&uint64(0x3333333333333333) + b>>libc.Int32FromInt32(2)&uint64(0x3333333333333333)
+	b = b&uint64(0x0f0f0f0f0f0f0f0f) + b>>libc.Int32FromInt32(4)&uint64(0x0f0f0f0f0f0f0f0f)
+	b += b >> libc.Int32FromInt32(8)
+	b += b >> libc.Int32FromInt32(16)
+	b += b >> libc.Int32FromInt32(32)
+	return uint32(b & uint64(0xff))
+}
+
+func s_firstbit(tls *libc.TLS, qbe *_QBE, b _bits) (r int32) {
+	bp := tls.Alloc(16)
+	defer tls.Free(16)
+	var n int32
+	_ = n
+	n = 0
+	if !(b&libc.Uint64FromUint32(0xffffffff) != 0) {
+		n += int32(32)
+		b >>= uint64(32)
+	}
+	if !(b&libc.Uint64FromInt32(0xffff) != 0) {
+		n += int32(16)
+		b >>= uint64(16)
+	}
+	if !(b&libc.Uint64FromInt32(0xff) != 0) {
+		n += int32(8)
+		b >>= uint64(8)
+	}
+	if !(b&libc.Uint64FromInt32(0xf) != 0) {
+		n += int32(4)
+		b >>= uint64(4)
+	}
+	*(*[16]int8)(unsafe.Pointer(bp)) = [16]int8{
+		0:  int8(4),
+		2:  int8(1),
+		4:  int8(2),
+		6:  int8(1),
+		8:  int8(3),
+		10: int8(1),
+		12: int8(2),
+		14: int8(1),
+	}
+	n += int32(*(*int8)(unsafe.Pointer(bp + uintptr(b&uint64(0xf)))))
+	return n
+}
+
 func x_bscount(tls *libc.TLS, qbe *_QBE, bs uintptr) (r _uint) {
-	var i, n, v3 _uint
-	var v2 _bits
-	_, _, _, _ = i, n, v2, v3
+	var i, n _uint
+	_, _ = i, n
 	n = uint32(0)
 	i = uint32(0)
 	for {
 		if !(i < (*_BSet)(unsafe.Pointer(bs)).nt) {
 			break
 		}
-		v2 = *(*_bits)(unsafe.Pointer((*_BSet)(unsafe.Pointer(bs)).t + uintptr(i)*8))
-		v2 = v2&uint64(0x5555555555555555) + v2>>libc.Int32FromInt32(1)&uint64(0x5555555555555555)
-		v2 = v2&uint64(0x3333333333333333) + v2>>libc.Int32FromInt32(2)&uint64(0x3333333333333333)
-		v2 = v2&uint64(0x0f0f0f0f0f0f0f0f) + v2>>libc.Int32FromInt32(4)&uint64(0x0f0f0f0f0f0f0f0f)
-		v2 += v2 >> libc.Int32FromInt32(8)
-		v2 += v2 >> libc.Int32FromInt32(16)
-		v2 += v2 >> libc.Int32FromInt32(32)
-		v3 = uint32(v2 & uint64(0xff))
-		goto _4
-	_4:
-		n += v3
+		n += s_popcnt(tls, qbe, *(*_bits)(unsafe.Pointer((*_BSet)(unsafe.Pointer(bs)).t + uintptr(i)*8)))
 		goto _1
 	_1:
 		i++
 	}
 	return n
+}
+
+func s_bsmax(tls *libc.TLS, qbe *_QBE, bs uintptr) (r _uint) {
+	return (*_BSet)(unsafe.Pointer(bs)).nt * uint32(_NBit)
 }
 
 func x_bsset(tls *libc.TLS, qbe *_QBE, bs uintptr, elt _uint) {
@@ -3237,12 +3276,9 @@ func x_bszero(tls *libc.TLS, qbe *_QBE, bs uintptr) {
 //	 *
 //	 */
 func x_bsiter(tls *libc.TLS, qbe *_QBE, bs uintptr, elt uintptr) (r int32) {
-	bp := tls.Alloc(16)
-	defer tls.Free(16)
-	var b, v1 _bits
+	var b _bits
 	var i, t _uint
-	var n, v2 int32
-	_, _, _, _, _, _ = b, i, n, t, v1, v2
+	_, _, _ = b, i, t
 	i = uint32(*(*int32)(unsafe.Pointer(elt)))
 	t = i / uint32(_NBit)
 	if t >= (*_BSet)(unsafe.Pointer(bs)).nt {
@@ -3257,39 +3293,7 @@ func x_bsiter(tls *libc.TLS, qbe *_QBE, bs uintptr, elt uintptr) (r int32) {
 		}
 		b = *(*_bits)(unsafe.Pointer((*_BSet)(unsafe.Pointer(bs)).t + uintptr(t)*8))
 	}
-	v1 = b
-	n = 0
-	if !(v1&libc.Uint64FromUint32(0xffffffff) != 0) {
-		n += int32(32)
-		v1 >>= uint64(32)
-	}
-	if !(v1&libc.Uint64FromInt32(0xffff) != 0) {
-		n += int32(16)
-		v1 >>= uint64(16)
-	}
-	if !(v1&libc.Uint64FromInt32(0xff) != 0) {
-		n += int32(8)
-		v1 >>= uint64(8)
-	}
-	if !(v1&libc.Uint64FromInt32(0xf) != 0) {
-		n += int32(4)
-		v1 >>= uint64(4)
-	}
-	*(*[16]int8)(unsafe.Pointer(bp)) = [16]int8{
-		0:  int8(4),
-		2:  int8(1),
-		4:  int8(2),
-		6:  int8(1),
-		8:  int8(3),
-		10: int8(1),
-		12: int8(2),
-		14: int8(1),
-	}
-	n += int32(*(*int8)(unsafe.Pointer(bp + uintptr(v1&uint64(0xf)))))
-	v2 = n
-	goto _3
-_3:
-	*(*int32)(unsafe.Pointer(elt)) = int32(uint32(_NBit)*t + uint32(v2))
+	*(*int32)(unsafe.Pointer(elt)) = int32(uint32(_NBit)*t + uint32(s_firstbit(tls, qbe, b)))
 	return int32(1)
 }
 
@@ -6222,6 +6226,14 @@ type _Slot1 = struct {
 	__ccgo_pad8 [4]byte
 }
 
+func s_rin(tls *libc.TLS, qbe *_QBE, r _Range, n int32) (r1 int32) {
+	return libc.BoolInt32(r.a <= n && n < r.b)
+}
+
+func s_rovlap(tls *libc.TLS, qbe *_QBE, r0 _Range, r1 _Range) (r int32) {
+	return libc.BoolInt32(r0.b != 0 && r1.b != 0 && r0.a < r1.b && r1.a < r0.b)
+}
+
 func s_radd(tls *libc.TLS, qbe *_QBE, r uintptr, n int32) {
 	if !((*_Range)(unsafe.Pointer(r)).b != 0) {
 		*(*_Range)(unsafe.Pointer(r)) = _Range{
@@ -6315,14 +6327,12 @@ func s_maxrpo(tls *libc.TLS, qbe *_QBE, hd uintptr, b uintptr) {
 func x_coalesce(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 	bp := tls.Alloc(128)
 	defer tls.Free(128)
-	var arg, b, br, i, ps, t, ts, u, v31, v33 uintptr
+	var arg, b, br, i, ps, t, ts, u, v22, v24 uintptr
 	var freed, fused, total _uint
-	var ip, m, n, nbl, nsl, sz, v10, v13, v15, v16, v17, v18, v2, v21, v22, v27, v28, v32, v35, v39, v41, v46, v5, v51, v58, v61, v9 int32
+	var ip, m, n, nbl, nsl, sz, v10, v11, v12, v13, v16, v17, v2, v23, v26, v30, v32, v41, v44, v5, v8 int32
 	var x _bits
-	var v12 bool
-	var v20 uint64
-	var v26, v44, v45, v49, v50, v8 _Range
-	var v37, v38, v56, v57 _Ref
+	var v15 uint64
+	var v28, v29, v39, v40 _Ref
 	var _ /* bl at bp+56 */ uintptr
 	var _ /* off0 at bp+64 */ _int64_t
 	var _ /* off1 at bp+72 */ _int64_t
@@ -6332,7 +6342,7 @@ func x_coalesce(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 	var _ /* sl at bp+24 */ uintptr
 	var _ /* stk at bp+80 */ uintptr
 	var _ /* succ at bp+32 */ [3]uintptr
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = arg, b, br, freed, fused, i, ip, m, n, nbl, nsl, ps, sz, t, total, ts, u, x, v10, v12, v13, v15, v16, v17, v18, v2, v20, v21, v22, v26, v27, v28, v31, v32, v33, v35, v37, v38, v39, v41, v44, v45, v46, v49, v5, v50, v51, v56, v57, v58, v61, v8, v9
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = arg, b, br, freed, fused, i, ip, m, n, nbl, nsl, ps, sz, t, total, ts, u, x, v10, v11, v12, v13, v15, v16, v17, v2, v22, v23, v24, v26, v28, v29, v30, v32, v39, v40, v41, v44, v5, v8
 	/* minimize the stack usage
 	 * by coalescing slots
 	 */
@@ -6408,14 +6418,7 @@ func x_coalesce(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 					break
 				}
 				m = int32((*_Blk)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(ps)))).id)
-				if v12 = m > n; v12 {
-					v8 = (*_Slot)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(bp + 8)))).r
-					v9 = (*(*_Range)(unsafe.Pointer(br + uintptr(m)*8))).a
-					v10 = libc.BoolInt32(v8.a <= v9 && v9 < v8.b)
-					goto _11
-				_11:
-				}
-				if v12 && v10 != 0 {
+				if m > n && s_rin(tls, qbe, (*_Slot)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(bp + 8)))).r, (*(*_Range)(unsafe.Pointer(br + uintptr(m)*8))).a) != 0 {
 					(*_Slot)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(bp + 8)))).l = (*_Slot)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(bp + 8)))).m
 					s_radd(tls, qbe, *(*uintptr)(unsafe.Pointer(bp + 8))+24, ip)
 				}
@@ -6429,8 +6432,8 @@ func x_coalesce(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 		}
 		if int32((*_Blk)(unsafe.Pointer(b)).jmp.type1) == int32(_Jretc) {
 			ip--
-			v13 = ip
-			s_load(tls, qbe, (*_Blk)(unsafe.Pointer(b)).jmp.arg, uint64(-libc.Int32FromInt32(1)), v13, fn, *(*uintptr)(unsafe.Pointer(bp + 24)))
+			v8 = ip
+			s_load(tls, qbe, (*_Blk)(unsafe.Pointer(b)).jmp.arg, uint64(-libc.Int32FromInt32(1)), v8, fn, *(*uintptr)(unsafe.Pointer(bp + 24)))
 		}
 		i = (*_Blk)(unsafe.Pointer(b)).ins + uintptr((*_Blk)(unsafe.Pointer(b)).nins)*16
 		for {
@@ -6441,43 +6444,43 @@ func x_coalesce(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 			arg = i + 8
 			if int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0) == int32(_Oargc) {
 				ip--
-				v15 = ip
-				s_load(tls, qbe, *(*_Ref)(unsafe.Pointer(arg + 1*4)), uint64(-libc.Int32FromInt32(1)), v15, fn, *(*uintptr)(unsafe.Pointer(bp + 24)))
+				v10 = ip
+				s_load(tls, qbe, *(*_Ref)(unsafe.Pointer(arg + 1*4)), uint64(-libc.Int32FromInt32(1)), v10, fn, *(*uintptr)(unsafe.Pointer(bp + 24)))
 			}
 			if uint32(int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0))-uint32(_Oloadsb) <= uint32(int32(_Oload)-int32(_Oloadsb)) {
 				x = libc.Uint64FromInt32(1)<<x_loadsz(tls, qbe, i) - uint64(1)
 				ip--
-				v16 = ip
-				s_load(tls, qbe, *(*_Ref)(unsafe.Pointer(arg)), x, v16, fn, *(*uintptr)(unsafe.Pointer(bp + 24)))
+				v11 = ip
+				s_load(tls, qbe, *(*_Ref)(unsafe.Pointer(arg)), x, v11, fn, *(*uintptr)(unsafe.Pointer(bp + 24)))
 			}
 			if uint32(int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0))-uint32(_Ostoreb) <= uint32(int32(_Ostored)-int32(_Ostoreb)) {
 				x = libc.Uint64FromInt32(1)<<x_storesz(tls, qbe, i) - uint64(1)
-				v17 = ip
+				v12 = ip
 				ip--
-				s_store(tls, qbe, *(*_Ref)(unsafe.Pointer(arg + 1*4)), x, v17, i, fn, *(*uintptr)(unsafe.Pointer(bp + 24)))
+				s_store(tls, qbe, *(*_Ref)(unsafe.Pointer(arg + 1*4)), x, v12, i, fn, *(*uintptr)(unsafe.Pointer(bp + 24)))
 			}
 			if int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0) == int32(_Oblit0) {
-				v18 = int32(int64(int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&*(*_Ref)(unsafe.Pointer(i + libc.UintptrFromInt32(1)*16 + 8)))) + 0))&0xfffffff8>>3))<<libc.Int32FromInt32(3)) >> int32(3)
-				goto _19
-			_19:
-				sz = libc.Xabs(tls, v18)
+				v13 = int32(int64(int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&*(*_Ref)(unsafe.Pointer(i + libc.UintptrFromInt32(1)*16 + 8)))) + 0))&0xfffffff8>>3))<<libc.Int32FromInt32(3)) >> int32(3)
+				goto _14
+			_14:
+				sz = libc.Xabs(tls, v13)
 				if sz >= int32(_NBit) {
-					v20 = uint64(-libc.Int32FromInt32(1))
+					v15 = uint64(-libc.Int32FromInt32(1))
 				} else {
-					v20 = libc.Uint64FromInt32(1)<<sz - uint64(1)
+					v15 = libc.Uint64FromInt32(1)<<sz - uint64(1)
 				}
-				x = v20
-				v21 = ip
+				x = v15
+				v16 = ip
 				ip--
-				s_store(tls, qbe, *(*_Ref)(unsafe.Pointer(arg + 1*4)), x, v21, i, fn, *(*uintptr)(unsafe.Pointer(bp + 24)))
+				s_store(tls, qbe, *(*_Ref)(unsafe.Pointer(arg + 1*4)), x, v16, i, fn, *(*uintptr)(unsafe.Pointer(bp + 24)))
 				s_load(tls, qbe, *(*_Ref)(unsafe.Pointer(arg)), x, ip, fn, *(*uintptr)(unsafe.Pointer(bp + 24)))
 				nbl++
-				v22 = nbl
-				x_vgrow(tls, qbe, bp+56, uint64(v22))
+				v17 = nbl
+				x_vgrow(tls, qbe, bp+56, uint64(v17))
 				*(*uintptr)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(bp + 56)) + uintptr(nbl-int32(1))*8)) = i
 			}
-			goto _14
-		_14:
+			goto _9
+		_9:
 		}
 		*(*uintptr)(unsafe.Pointer(bp + 8)) = *(*uintptr)(unsafe.Pointer(bp + 24))
 		for {
@@ -6490,8 +6493,8 @@ func x_coalesce(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 					s_radd(tls, qbe, *(*uintptr)(unsafe.Pointer(bp + 8))+24, (*(*_Range)(unsafe.Pointer(br + uintptr((*_Blk)(unsafe.Pointer(b)).loop)*8))).b-int32(1))
 				}
 			}
-			goto _23
-		_23:
+			goto _18
+		_18:
 			*(*uintptr)(unsafe.Pointer(bp + 8)) += 56
 		}
 		(*(*_Range)(unsafe.Pointer(br + uintptr(n)*8))).a = ip
@@ -6511,12 +6514,7 @@ func x_coalesce(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 			if !(n < (*_Slot)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(bp + 8)))).nst) {
 				break
 			}
-			v26 = (*_Slot)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(bp + 8)))).r
-			v27 = (*(*_Store)(unsafe.Pointer((*_Slot)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(bp + 8)))).st + uintptr(n)*16))).ip
-			v28 = libc.BoolInt32(v26.a <= v27 && v27 < v26.b)
-			goto _29
-		_29:
-			if !(v28 != 0) {
+			if !(s_rin(tls, qbe, (*_Slot)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(bp + 8)))).r, (*(*_Store)(unsafe.Pointer((*_Slot)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(bp + 8)))).st + uintptr(n)*16))).ip) != 0) {
 				i = (*(*_Store)(unsafe.Pointer((*_Slot)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(bp + 8)))).st + uintptr(n)*16))).i
 				if int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0) == int32(_Oblit0) {
 					*(*_Ins)(unsafe.Pointer(i + libc.UintptrFromInt32(1)*16)) = _Ins{
@@ -6527,12 +6525,12 @@ func x_coalesce(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 					__ccgo0: uint32(_Onop) & 0x3fffffff << 0,
 				}
 			}
-			goto _25
-		_25:
+			goto _20
+		_20:
 			n++
 		}
-		goto _24
-	_24:
+		goto _19
+	_19:
 		*(*uintptr)(unsafe.Pointer(bp + 8)) += 56
 	}
 	/* kill slots with an empty live range */
@@ -6540,9 +6538,9 @@ func x_coalesce(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 	freed = uint32(0)
 	*(*uintptr)(unsafe.Pointer(bp + 80)) = x_vnew(tls, qbe, uint64(0), uint64(4), int32(_PHeap))
 	n = 0
-	v31 = *(*uintptr)(unsafe.Pointer(bp + 24))
-	*(*uintptr)(unsafe.Pointer(bp + 16)) = v31
-	*(*uintptr)(unsafe.Pointer(bp + 8)) = v31
+	v22 = *(*uintptr)(unsafe.Pointer(bp + 24))
+	*(*uintptr)(unsafe.Pointer(bp + 16)) = v22
+	*(*uintptr)(unsafe.Pointer(bp + 8)) = v22
 	for {
 		if !(*(*uintptr)(unsafe.Pointer(bp + 8)) < *(*uintptr)(unsafe.Pointer(bp + 24))+uintptr(nsl)*56) {
 			break
@@ -6551,17 +6549,17 @@ func x_coalesce(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 		if !((*_Slot)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(bp + 8)))).r.b != 0) {
 			x_vfree(tls, qbe, (*_Slot)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(bp + 8)))).st)
 			n++
-			v32 = n
-			x_vgrow(tls, qbe, bp+80, uint64(v32))
+			v23 = n
+			x_vgrow(tls, qbe, bp+80, uint64(v23))
 			*(*int32)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(bp + 80)) + uintptr(n-int32(1))*4)) = (*_Slot)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(bp + 8)))).t
 			freed += uint32((*_Slot)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(bp + 8)))).sz)
 		} else {
-			v33 = *(*uintptr)(unsafe.Pointer(bp + 16))
+			v24 = *(*uintptr)(unsafe.Pointer(bp + 16))
 			*(*uintptr)(unsafe.Pointer(bp + 16)) += 56
-			*(*_Slot)(unsafe.Pointer(v33)) = *(*_Slot)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(bp + 8))))
+			*(*_Slot)(unsafe.Pointer(v24)) = *(*_Slot)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(bp + 8))))
 		}
-		goto _30
-	_30:
+		goto _21
+	_21:
 		*(*uintptr)(unsafe.Pointer(bp + 8)) += 56
 	}
 	nsl = int32((int64(*(*uintptr)(unsafe.Pointer(bp + 16))) - int64(*(*uintptr)(unsafe.Pointer(bp + 24)))) / 56)
@@ -6575,17 +6573,17 @@ func x_coalesce(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 					break
 				}
 				fprintf(tls, qbe, libc.X__stderrp, __ccgo_ts+3406, libc.VaList(bp+96, (*_Fn)(unsafe.Pointer(fn)).tmp+uintptr(*(*int32)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(bp + 80)) + uintptr(m)*4)))*192))
-				goto _34
-			_34:
+				goto _25
+			_25:
 				m++
 			}
 			fputs(tls, qbe, __ccgo_ts+267, libc.X__stderrp)
 		}
 	}
 	for {
-		v35 = n
+		v26 = n
 		n--
-		if !(v35 != 0) {
+		if !(v26 != 0) {
 			break
 		}
 		t = (*_Fn)(unsafe.Pointer(fn)).tmp + uintptr(*(*int32)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(bp + 80)) + uintptr(n)*4)))*192
@@ -6609,18 +6607,18 @@ func x_coalesce(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 				b = *(*uintptr)(unsafe.Pointer((*_Fn)(unsafe.Pointer(fn)).rpo + uintptr((*_Use)(unsafe.Pointer(u)).bid)*8))
 				(*_Blk)(unsafe.Pointer(b)).jmp.type1 = int16(_Jret0)
 				(*_Blk)(unsafe.Pointer(b)).jmp.arg = _Ref{}
-				goto _36
+				goto _27
 			}
 			i = *(*uintptr)(unsafe.Pointer(u + 8))
-			v37 = (*_Ins)(unsafe.Pointer(i)).to
-			v38 = _Ref{}
-			v39 = libc.BoolInt32(int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v37)) + 0))&0x7>>0) == int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v38)) + 0))&0x7>>0) && int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v37)) + 0))&0xfffffff8>>3) == int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v38)) + 0))&0xfffffff8>>3))
-			goto _40
-		_40:
-			if !(v39 != 0) {
+			v28 = (*_Ins)(unsafe.Pointer(i)).to
+			v29 = _Ref{}
+			v30 = libc.BoolInt32(int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v28)) + 0))&0x7>>0) == int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v29)) + 0))&0x7>>0) && int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v28)) + 0))&0xfffffff8>>3) == int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v29)) + 0))&0xfffffff8>>3))
+			goto _31
+		_31:
+			if !(v30 != 0) {
 				n++
-				v41 = n
-				x_vgrow(tls, qbe, bp+80, uint64(v41))
+				v32 = n
+				x_vgrow(tls, qbe, bp+80, uint64(v32))
 				*(*int32)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(bp + 80)) + uintptr(n-int32(1))*4)) = int32(*(*uint32)(unsafe.Pointer(i + 4 + 0)) & 0xfffffff8 >> 3)
 			} else {
 				if uint32(int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0))-uint32(_Oarg) <= uint32(int32(_Oargv)-int32(_Oarg)) {
@@ -6638,8 +6636,8 @@ func x_coalesce(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 					}
 				}
 			}
-			goto _36
-		_36:
+			goto _27
+		_27:
 			u += 16
 		}
 	}
@@ -6654,7 +6652,7 @@ func x_coalesce(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 		}
 		*(*uintptr)(unsafe.Pointer(bp + 16)) = *(*uintptr)(unsafe.Pointer(bp + 24)) + uintptr(n)*56
 		if (*_Slot)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(bp + 16)))).s != 0 {
-			goto _42
+			goto _33
 		}
 		(*_Slot)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(bp + 16)))).s = *(*uintptr)(unsafe.Pointer(bp + 16))
 		*(*_Range)(unsafe.Pointer(bp)) = (*_Slot)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(bp + 16)))).r
@@ -6666,12 +6664,7 @@ func x_coalesce(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 			if (*_Slot)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(bp + 8)))).s != 0 || !((*_Slot)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(bp + 8)))).r.b != 0) {
 				goto Skip
 			}
-			v44 = *(*_Range)(unsafe.Pointer(bp))
-			v45 = (*_Slot)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(bp + 8)))).r
-			v46 = libc.BoolInt32(v44.b != 0 && v45.b != 0 && v44.a < v45.b && v45.a < v44.b)
-			goto _47
-		_47:
-			if v46 != 0 {
+			if s_rovlap(tls, qbe, *(*_Range)(unsafe.Pointer(bp)), (*_Slot)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(bp + 8)))).r) != 0 {
 				/* O(n); can be approximated
 				 * by 'goto Skip;' if need be
 				 */
@@ -6681,17 +6674,12 @@ func x_coalesce(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 						break
 					}
 					if (*(*_Slot)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(bp + 24)) + uintptr(m)*56))).s == *(*uintptr)(unsafe.Pointer(bp + 16)) {
-						v49 = (*(*_Slot)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(bp + 24)) + uintptr(m)*56))).r
-						v50 = (*_Slot)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(bp + 8)))).r
-						v51 = libc.BoolInt32(v49.b != 0 && v50.b != 0 && v49.a < v50.b && v50.a < v49.b)
-						goto _52
-					_52:
-						if v51 != 0 {
+						if s_rovlap(tls, qbe, (*(*_Slot)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(bp + 24)) + uintptr(m)*56))).r, (*_Slot)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(bp + 8)))).r) != 0 {
 							goto Skip
 						}
 					}
-					goto _48
-				_48:
+					goto _35
+				_35:
 					m++
 				}
 			}
@@ -6700,12 +6688,12 @@ func x_coalesce(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 			(*_Slot)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(bp + 8)))).s = *(*uintptr)(unsafe.Pointer(bp + 16))
 			fused += uint32((*_Slot)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(bp + 8)))).sz)
 		Skip:
-			goto _43
-		_43:
+			goto _34
+		_34:
 			*(*uintptr)(unsafe.Pointer(bp + 8)) += 56
 		}
-		goto _42
-	_42:
+		goto _33
+	_33:
 		n++
 	}
 	/* substitute fused slots */
@@ -6721,7 +6709,7 @@ func x_coalesce(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 		 */
 		(*_Tmp)(unsafe.Pointer(t)).visit = int32((int64(*(*uintptr)(unsafe.Pointer(bp + 8))) - int64(*(*uintptr)(unsafe.Pointer(bp + 24)))) / 56)
 		if (*_Slot)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(bp + 8)))).s == *(*uintptr)(unsafe.Pointer(bp + 8)) {
-			goto _53
+			goto _36
 		}
 		*(*_Ins)(unsafe.Pointer((*_Tmp)(unsafe.Pointer(t)).def)) = _Ins{
 			__ccgo0: uint32(_Onop) & 0x3fffffff << 0,
@@ -6748,7 +6736,7 @@ func x_coalesce(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 				(*_Blk)(unsafe.Pointer(b)).jmp.arg = _Ref{
 					__ccgo0: uint32(_RTmp)&0x7<<0 | uint32((*_Slot)(unsafe.Pointer((*_Slot)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(bp + 8)))).s)).t)&0x1fffffff<<3,
 				}
-				goto _54
+				goto _37
 			}
 			arg = *(*uintptr)(unsafe.Pointer(u + 8)) + 8
 			n = 0
@@ -6756,28 +6744,28 @@ func x_coalesce(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 				if !(n < int32(2)) {
 					break
 				}
-				v56 = *(*_Ref)(unsafe.Pointer(arg + uintptr(n)*4))
-				v57 = _Ref{
+				v39 = *(*_Ref)(unsafe.Pointer(arg + uintptr(n)*4))
+				v40 = _Ref{
 					__ccgo0: uint32(_RTmp)&0x7<<0 | uint32((*_Slot)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(bp + 8)))).t)&0x1fffffff<<3,
 				}
-				v58 = libc.BoolInt32(int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v56)) + 0))&0x7>>0) == int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v57)) + 0))&0x7>>0) && int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v56)) + 0))&0xfffffff8>>3) == int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v57)) + 0))&0xfffffff8>>3))
-				goto _59
-			_59:
-				if v58 != 0 {
+				v41 = libc.BoolInt32(int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v39)) + 0))&0x7>>0) == int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v40)) + 0))&0x7>>0) && int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v39)) + 0))&0xfffffff8>>3) == int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v40)) + 0))&0xfffffff8>>3))
+				goto _42
+			_42:
+				if v41 != 0 {
 					*(*_Ref)(unsafe.Pointer(arg + uintptr(n)*4)) = _Ref{
 						__ccgo0: uint32(_RTmp)&0x7<<0 | uint32((*_Slot)(unsafe.Pointer((*_Slot)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(bp + 8)))).s)).t)&0x1fffffff<<3,
 					}
 				}
-				goto _55
-			_55:
+				goto _38
+			_38:
 				n++
 			}
-			goto _54
-		_54:
+			goto _37
+		_37:
 			u += 16
 		}
-		goto _53
-	_53:
+		goto _36
+	_36:
 		*(*uintptr)(unsafe.Pointer(bp + 8)) += 56
 	}
 	/* fix newly overlapping blits */
@@ -6791,10 +6779,10 @@ func x_coalesce(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 			if s_slot(tls, qbe, bp+8, bp+64, *(*_Ref)(unsafe.Pointer(i + 8)), fn, *(*uintptr)(unsafe.Pointer(bp + 24))) != 0 {
 				if s_slot(tls, qbe, bp+16, bp+72, *(*_Ref)(unsafe.Pointer(i + 8 + 1*4)), fn, *(*uintptr)(unsafe.Pointer(bp + 24))) != 0 {
 					if (*_Slot)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(bp + 8)))).s == (*_Slot)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(bp + 16)))).s && *(*_int64_t)(unsafe.Pointer(bp + 64)) < *(*_int64_t)(unsafe.Pointer(bp + 72)) {
-						v61 = int32(int64(int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&*(*_Ref)(unsafe.Pointer(i + libc.UintptrFromInt32(1)*16 + 8)))) + 0))&0xfffffff8>>3))<<libc.Int32FromInt32(3)) >> int32(3)
-						goto _62
-					_62:
-						sz = v61
+						v44 = int32(int64(int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&*(*_Ref)(unsafe.Pointer(i + libc.UintptrFromInt32(1)*16 + 8)))) + 0))&0xfffffff8>>3))<<libc.Int32FromInt32(3)) >> int32(3)
+						goto _45
+					_45:
+						sz = v44
 						*(*_Ref)(unsafe.Pointer(i + libc.UintptrFromInt32(1)*16 + 8)) = _Ref{
 							__ccgo0: uint32(_RInt)&0x7<<0 | uint32(-sz&libc.Int32FromInt32(0x1fffffff))&0x1fffffff<<3,
 						}
@@ -6802,8 +6790,8 @@ func x_coalesce(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 				}
 			}
 		}
-		goto _60
-	_60:
+		goto _43
+	_43:
 		n++
 	}
 	x_vfree(tls, qbe, *(*uintptr)(unsafe.Pointer(bp + 56)))
@@ -6814,7 +6802,7 @@ func x_coalesce(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 				break
 			}
 			if (*_Slot)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(bp + 16)))).s != *(*uintptr)(unsafe.Pointer(bp + 16)) {
-				goto _63
+				goto _46
 			}
 			fprintf(tls, qbe, libc.X__stderrp, __ccgo_ts+3412, libc.VaList(bp+96, (*_Slot)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(bp + 16)))).sz))
 			*(*uintptr)(unsafe.Pointer(bp + 8)) = *(*uintptr)(unsafe.Pointer(bp + 16))
@@ -6823,7 +6811,7 @@ func x_coalesce(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 					break
 				}
 				if (*_Slot)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(bp + 8)))).s != *(*uintptr)(unsafe.Pointer(bp + 16)) {
-					goto _64
+					goto _47
 				}
 				fprintf(tls, qbe, libc.X__stderrp, __ccgo_ts+3406, libc.VaList(bp+96, (*_Fn)(unsafe.Pointer(fn)).tmp+uintptr((*_Slot)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(bp + 8)))).t)*192))
 				if (*_Slot)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(bp + 8)))).r.b != 0 {
@@ -6831,13 +6819,13 @@ func x_coalesce(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 				} else {
 					fputs(tls, qbe, __ccgo_ts+3436, libc.X__stderrp)
 				}
-				goto _64
-			_64:
+				goto _47
+			_47:
 				*(*uintptr)(unsafe.Pointer(bp + 8)) += 56
 			}
 			fputs(tls, qbe, __ccgo_ts+267, libc.X__stderrp)
-			goto _63
-		_63:
+			goto _46
+		_46:
 			*(*uintptr)(unsafe.Pointer(bp + 16)) += 56
 		}
 		fprintf(tls, qbe, libc.X__stderrp, __ccgo_ts+3439, libc.VaList(bp+96, freed, fused, total))
@@ -6849,8 +6837,8 @@ func x_coalesce(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 			break
 		}
 		x_vfree(tls, qbe, (*_Slot)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(bp + 8)))).st)
-		goto _65
-	_65:
+		goto _48
+	_48:
 		*(*uintptr)(unsafe.Pointer(bp + 8)) += 56
 	}
 	x_vfree(tls, qbe, *(*uintptr)(unsafe.Pointer(bp + 24)))
@@ -8233,15 +8221,20 @@ _7:
 	}
 }
 
+func s_mask(tls *libc.TLS, qbe *_QBE, cls int32, r uintptr, msk _bits, l uintptr) {
+	s_cast(tls, qbe, r, cls, l)
+	*(*_Ref)(unsafe.Pointer(r)) = s_iins(tls, qbe, cls, int32(_Oand), *(*_Ref)(unsafe.Pointer(r)), x_getcon(tls, qbe, int64(msk), qbe.s_curf1), l)
+}
+
 func s_load1(tls *libc.TLS, qbe *_QBE, sl _Slice, msk _bits, l uintptr) (r _Ref) {
 	bp := tls.Alloc(80)
 	defer tls.Free(80)
-	var a, v10, v11 uintptr
-	var all, cls, ld, v1, v5, v7, v9 int32
+	var a uintptr
+	var all, cls, ld, v1, v5, v7 int32
 	var r1, v2, v3, v4 _Ref
 	var _ /* c at bp+40 */ _Con
 	var _ /* r at bp+36 */ _Ref
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _ = a, all, cls, ld, r1, v1, v10, v11, v2, v3, v4, v5, v7, v9
+	_, _, _, _, _, _, _, _, _, _, _ = a, all, cls, ld, r1, v1, v2, v3, v4, v5, v7
 	*(*[9]int32)(unsafe.Pointer(bp)) = [9]int32{
 		1: int32(_Oloadub),
 		2: int32(_Oloaduh),
@@ -8309,11 +8302,7 @@ _8:
 	}
 	*(*_Ref)(unsafe.Pointer(bp + 36)) = s_iins(tls, qbe, cls, ld, *(*_Ref)(unsafe.Pointer(bp + 36)), _Ref{}, l)
 	if !(all != 0) {
-		v9 = cls
-		v10 = bp + 36
-		v11 = l
-		s_cast(tls, qbe, v10, v9, v11)
-		*(*_Ref)(unsafe.Pointer(v10)) = s_iins(tls, qbe, v9, int32(_Oand), *(*_Ref)(unsafe.Pointer(v10)), x_getcon(tls, qbe, int64(msk), qbe.s_curf1), v11)
+		s_mask(tls, qbe, cls, bp+36, msk, l)
 	}
 	return *(*_Ref)(unsafe.Pointer(bp + 36))
 }
@@ -8380,16 +8369,16 @@ _7:
 func s_def(tls *libc.TLS, qbe *_QBE, sl _Slice, msk _bits, b uintptr, i uintptr, il uintptr) (r _Ref) {
 	bp1 := tls.Alloc(48)
 	defer tls.Free(48)
-	var bp, ist, p, v11, v12, v23, v24, v37, v38, p5 uintptr
-	var cls, cls1, ld, op, sz, v10, v15, v2, v20, v22, v28, v3, v34, v36, v8 int32
+	var bp, ist, p, p5 uintptr
+	var cls, cls1, ld, op, sz, v12, v17, v2, v22, v28, v3, v8 int32
 	var msk1, msks _bits
-	var np, oldl, oldt, v30 _uint
-	var r1, v13, v14, v18, v19, v26, v27, v32, v33, v6, v7 _Ref
+	var np, oldl, oldt, v24 _uint
+	var r1, v10, v11, v15, v16, v20, v21, v26, v27, v6, v7 _Ref
 	var _ /* l at bp+24 */ _Loc
 	var _ /* off at bp+12 */ int32
 	var _ /* r at bp+16 */ _Ref
 	var _ /* sl1 at bp+0 */ _Slice
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = bp, cls, cls1, ist, ld, msk1, msks, np, oldl, oldt, op, p, r1, sz, v10, v11, v12, v13, v14, v15, v18, v19, v2, v20, v22, v23, v24, v26, v27, v28, v3, v30, v32, v33, v34, v36, v37, v38, v6, v7, v8, p5
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = bp, cls, cls1, ist, ld, msk1, msks, np, oldl, oldt, op, p, r1, sz, v10, v11, v12, v15, v16, v17, v2, v20, v21, v22, v24, v26, v27, v28, v3, v6, v7, v8, p5
 	/* invariants:
 	 * -1- b dominates il->blk; so we can use
 	 *     temporaries of b in il->blk
@@ -8502,20 +8491,16 @@ _1:
 				*(*_Ref)(unsafe.Pointer(bp1 + 16)) = s_iins(tls, qbe, cls1, op, *(*_Ref)(unsafe.Pointer(bp1 + 16)), r1, il)
 			}
 			if msk1&msk != msk1 || *(*int32)(unsafe.Pointer(bp1 + 12))+sz < int32(sl.sz) {
-				v10 = cls
-				v11 = bp1 + 16
-				v12 = il
-				s_cast(tls, qbe, v11, v10, v12)
-				*(*_Ref)(unsafe.Pointer(v11)) = s_iins(tls, qbe, v10, int32(_Oand), *(*_Ref)(unsafe.Pointer(v11)), x_getcon(tls, qbe, int64(msk1&msk), qbe.s_curf1), v12)
+				s_mask(tls, qbe, cls, bp1+16, msk1&msk, il)
 			}
 			if msk & ^msk1 != uint64(0) {
 				r1 = s_def(tls, qbe, sl, msk & ^msk1, b, i, il)
-				v13 = r1
-				v14 = _Ref{}
-				v15 = libc.BoolInt32(int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v13)) + 0))&0x7>>0) == int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v14)) + 0))&0x7>>0) && int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v13)) + 0))&0xfffffff8>>3) == int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v14)) + 0))&0xfffffff8>>3))
-				goto _16
-			_16:
-				if v15 != 0 {
+				v10 = r1
+				v11 = _Ref{}
+				v12 = libc.BoolInt32(int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v10)) + 0))&0x7>>0) == int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v11)) + 0))&0x7>>0) && int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v10)) + 0))&0xfffffff8>>3) == int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v11)) + 0))&0xfffffff8>>3))
+				goto _13
+			_13:
+				if v12 != 0 {
 					goto Load
 				}
 				*(*_Ref)(unsafe.Pointer(bp1 + 16)) = s_iins(tls, qbe, cls, int32(_Oor), *(*_Ref)(unsafe.Pointer(bp1 + 16)), r1, il)
@@ -8543,15 +8528,15 @@ _1:
 			break
 		}
 		if int32(*(*uint32)(unsafe.Pointer(ist + 0))&0x1>>0) != 0 && (*_Insert)(unsafe.Pointer(ist)).bid == (*_Blk)(unsafe.Pointer(b)).id {
-			v18 = (*(*struct {
+			v15 = (*(*struct {
 				m _Slice
 				p uintptr
 			})(unsafe.Pointer(ist + 16))).m.ref
-			v19 = sl.ref
-			v20 = libc.BoolInt32(int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v18)) + 0))&0x7>>0) == int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v19)) + 0))&0x7>>0) && int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v18)) + 0))&0xfffffff8>>3) == int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v19)) + 0))&0xfffffff8>>3))
-			goto _21
-		_21:
-			if v20 != 0 {
+			v16 = sl.ref
+			v17 = libc.BoolInt32(int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v15)) + 0))&0x7>>0) == int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v16)) + 0))&0x7>>0) && int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v15)) + 0))&0xfffffff8>>3) == int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v16)) + 0))&0xfffffff8>>3))
+			goto _18
+		_18:
+			if v17 != 0 {
 				if (*(*struct {
 					m _Slice
 					p uintptr
@@ -8565,11 +8550,7 @@ _1:
 							p uintptr
 						})(unsafe.Pointer(ist + 16))).p)).to
 						if msk != msks {
-							v22 = cls
-							v23 = bp1 + 16
-							v24 = il
-							s_cast(tls, qbe, v23, v22, v24)
-							*(*_Ref)(unsafe.Pointer(v23)) = s_iins(tls, qbe, v22, int32(_Oand), *(*_Ref)(unsafe.Pointer(v23)), x_getcon(tls, qbe, int64(msk), qbe.s_curf1), v24)
+							s_mask(tls, qbe, cls, bp1+16, msk, il)
 						} else {
 							s_cast(tls, qbe, bp1+16, int32(sl.cls), il)
 						}
@@ -8578,8 +8559,8 @@ _1:
 				}
 			}
 		}
-		goto _17
-	_17:
+		goto _14
+	_14:
 		ist += 40
 	}
 	p = (*_Blk)(unsafe.Pointer(b)).phi
@@ -8592,8 +8573,8 @@ _1:
 			 * case would be unsafe */
 			goto Load
 		}
-		goto _25
-	_25:
+		goto _19
+	_19:
 		p = (*_Phi)(unsafe.Pointer(p)).link
 	}
 	if (*_Blk)(unsafe.Pointer(b)).npred == uint32(0) {
@@ -8606,12 +8587,12 @@ _1:
 			(*(*_Loc)(unsafe.Pointer(bp1 + 24))).type1 = int32(_LNoLoad)
 		}
 		r1 = s_def(tls, qbe, sl, msk, bp, uintptr(0), bp1+24)
-		v26 = r1
-		v27 = _Ref{}
-		v28 = libc.BoolInt32(int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v26)) + 0))&0x7>>0) == int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v27)) + 0))&0x7>>0) && int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v26)) + 0))&0xfffffff8>>3) == int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v27)) + 0))&0xfffffff8>>3))
-		goto _29
-	_29:
-		if v28 != 0 {
+		v20 = r1
+		v21 = _Ref{}
+		v22 = libc.BoolInt32(int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v20)) + 0))&0x7>>0) == int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v21)) + 0))&0x7>>0) && int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v20)) + 0))&0xfffffff8>>3) == int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v21)) + 0))&0xfffffff8>>3))
+		goto _23
+	_23:
+		if v22 != 0 {
 			goto Load
 		}
 		return r1
@@ -8619,8 +8600,8 @@ _1:
 	*(*_Ref)(unsafe.Pointer(bp1 + 16)) = x_newtmp(tls, qbe, __ccgo_ts+3688, int32(sl.cls), qbe.s_curf1)
 	p = x_alloc(tls, qbe, uint64(40))
 	qbe.s_nlog++
-	v30 = qbe.s_nlog
-	x_vgrow(tls, qbe, uintptr(unsafe.Pointer(&qbe.s_ilog)), uint64(v30))
+	v24 = qbe.s_nlog
+	x_vgrow(tls, qbe, uintptr(unsafe.Pointer(&qbe.s_ilog)), uint64(v24))
 	ist = qbe.s_ilog + uintptr(qbe.s_nlog-uint32(1))*40
 	libc.SetBitFieldPtr32Uint32(ist+0, libc.Uint32FromInt32(1), 0, 0x1)
 	(*_Insert)(unsafe.Pointer(ist)).bid = (*_Blk)(unsafe.Pointer(b)).id
@@ -8651,26 +8632,22 @@ _1:
 		(*(*_Loc)(unsafe.Pointer(bp1 + 24))).blk = bp
 		(*(*_Loc)(unsafe.Pointer(bp1 + 24))).off = (*_Blk)(unsafe.Pointer(bp)).nins
 		r1 = s_def(tls, qbe, sl, msks, bp, uintptr(0), bp1+24)
-		v32 = r1
-		v33 = _Ref{}
-		v34 = libc.BoolInt32(int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v32)) + 0))&0x7>>0) == int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v33)) + 0))&0x7>>0) && int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v32)) + 0))&0xfffffff8>>3) == int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v33)) + 0))&0xfffffff8>>3))
-		goto _35
-	_35:
-		if v34 != 0 {
+		v26 = r1
+		v27 = _Ref{}
+		v28 = libc.BoolInt32(int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v26)) + 0))&0x7>>0) == int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v27)) + 0))&0x7>>0) && int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v26)) + 0))&0xfffffff8>>3) == int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v27)) + 0))&0xfffffff8>>3))
+		goto _29
+	_29:
+		if v28 != 0 {
 			goto Load
 		}
 		*(*_Ref)(unsafe.Pointer((*_Phi)(unsafe.Pointer(p)).arg + uintptr(np)*4)) = r1
 		*(*uintptr)(unsafe.Pointer((*_Phi)(unsafe.Pointer(p)).blk + uintptr(np)*8)) = bp
-		goto _31
-	_31:
+		goto _25
+	_25:
 		np++
 	}
 	if msk != msks {
-		v36 = cls
-		v37 = bp1 + 16
-		v38 = il
-		s_cast(tls, qbe, v37, v36, v38)
-		*(*_Ref)(unsafe.Pointer(v37)) = s_iins(tls, qbe, v36, int32(_Oand), *(*_Ref)(unsafe.Pointer(v37)), x_getcon(tls, qbe, int64(msk), qbe.s_curf1), v38)
+		s_mask(tls, qbe, cls, bp1+16, msk, il)
 	}
 	return *(*_Ref)(unsafe.Pointer(bp1 + 16))
 }
@@ -11207,8 +11184,8 @@ func s_limit2(tls *libc.TLS, qbe *_QBE, b1 uintptr, k1 int32, k2 int32, f uintpt
 	var _ /* b2 at bp+0 */ [1]_BSet
 	x_bsinit(tls, qbe, bp, uint32(qbe.s_ntmp)) /* todo, free those */
 	x_bscopy(tls, qbe, bp, b1)
-	x_bsinter(tls, qbe, b1, uintptr(unsafe.Pointer(&qbe.s_mask)))
-	x_bsinter(tls, qbe, bp, uintptr(unsafe.Pointer(&qbe.s_mask))+1*16)
+	x_bsinter(tls, qbe, b1, uintptr(unsafe.Pointer(&qbe.s_mask1)))
+	x_bsinter(tls, qbe, bp, uintptr(unsafe.Pointer(&qbe.s_mask1))+1*16)
 	s_limit(tls, qbe, b1, qbe.x_T.ngpr-k1, f)
 	s_limit(tls, qbe, bp, qbe.x_T.nfpr-k2, f)
 	x_bsunion(tls, qbe, b1, bp)
@@ -11406,8 +11383,8 @@ func x_spill(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 	x_bsinit(tls, qbe, bp1+8, uint32(qbe.s_ntmp))
 	x_bsinit(tls, qbe, bp1+24, uint32(qbe.s_ntmp))
 	x_bsinit(tls, qbe, bp1+40, uint32(qbe.s_ntmp))
-	x_bsinit(tls, qbe, uintptr(unsafe.Pointer(&qbe.s_mask)), uint32(qbe.s_ntmp))
-	x_bsinit(tls, qbe, uintptr(unsafe.Pointer(&qbe.s_mask))+1*16, uint32(qbe.s_ntmp))
+	x_bsinit(tls, qbe, uintptr(unsafe.Pointer(&qbe.s_mask1)), uint32(qbe.s_ntmp))
+	x_bsinit(tls, qbe, uintptr(unsafe.Pointer(&qbe.s_mask1))+1*16, uint32(qbe.s_ntmp))
 	qbe.s_locs = (*_Fn)(unsafe.Pointer(fn)).slot
 	qbe.s_slot4 = 0
 	qbe.s_slot8 = 0
@@ -11423,7 +11400,7 @@ func x_spill(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 		if *(*int32)(unsafe.Pointer(bp1)) >= int32(_Tmp0) {
 			k = int32((*(*_Tmp)(unsafe.Pointer(qbe.s_tmp + uintptr(*(*int32)(unsafe.Pointer(bp1)))*192))).cls) >> int32(1)
 		}
-		x_bsset(tls, qbe, uintptr(unsafe.Pointer(&qbe.s_mask))+uintptr(k)*16, uint32(*(*int32)(unsafe.Pointer(bp1))))
+		x_bsset(tls, qbe, uintptr(unsafe.Pointer(&qbe.s_mask1))+uintptr(k)*16, uint32(*(*int32)(unsafe.Pointer(bp1))))
 		goto _1
 	_1:
 		*(*int32)(unsafe.Pointer(bp1))++
@@ -11468,7 +11445,7 @@ func x_spill(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 				}
 				n = uint32(v5)
 				x_bscopy(tls, qbe, bp1+8, b+136)
-				x_bsinter(tls, qbe, bp1+8, uintptr(unsafe.Pointer(&qbe.s_mask))+uintptr(k)*16)
+				x_bsinter(tls, qbe, bp1+8, uintptr(unsafe.Pointer(&qbe.s_mask1))+uintptr(k)*16)
 				x_bscopy(tls, qbe, bp1+40, bp1+8)
 				x_bsinter(tls, qbe, bp1+8, hd+152)
 				x_bsdiff(tls, qbe, bp1+40, hd+152)
@@ -12002,6 +11979,10 @@ Found:
 	}
 }
 
+func s_ralloc(tls *libc.TLS, qbe *_QBE, m uintptr, t int32) (r _Ref) {
+	return s_ralloctry(tls, qbe, m, t, 0)
+}
+
 func s_rfree(tls *libc.TLS, qbe *_QBE, m uintptr, t int32) (r1 int32) {
 	var i, r, v2 int32
 	var v1 _uint
@@ -12163,10 +12144,10 @@ func s_move(tls *libc.TLS, qbe *_QBE, r int32, _to _Ref, m uintptr) {
 	bp := tls.Alloc(16)
 	defer tls.Free(16)
 	*(*_Ref)(unsafe.Pointer(bp)) = _to
-	var n, r1, t, v1, v11, v14, v4, v7 int32
-	var v12, v13, v2, v3 _Ref
+	var n, r1, t, v1, v10, v13, v4, v7 int32
+	var v11, v12, v2, v3 _Ref
 	var v6 _uint
-	_, _, _, _, _, _, _, _, _, _, _, _, _ = n, r1, t, v1, v11, v12, v13, v14, v2, v3, v4, v6, v7
+	_, _, _, _, _, _, _, _, _, _, _, _, _ = n, r1, t, v1, v10, v11, v12, v13, v2, v3, v4, v6, v7
 	v2 = *(*_Ref)(unsafe.Pointer(bp))
 	v3 = _Ref{}
 	v4 = libc.BoolInt32(int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v2)) + 0))&0x7>>0) == int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v3)) + 0))&0x7>>0) && int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v2)) + 0))&0xfffffff8>>3) == int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v3)) + 0))&0xfffffff8>>3))
@@ -12196,22 +12177,20 @@ _8:
 		t = *(*int32)(unsafe.Pointer(m + uintptr(n)*4))
 		s_rfree(tls, qbe, m, t)
 		x_bsset(tls, qbe, m+768, uint32(r))
-		_ = s_ralloctry(tls, qbe, m, t, 0)
-		goto _10
-	_10:
+		s_ralloc(tls, qbe, m, t)
 		x_bsclr(tls, qbe, m+768, uint32(r))
 	}
-	v12 = *(*_Ref)(unsafe.Pointer(bp))
-	v13 = _Ref{}
-	v14 = libc.BoolInt32(int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v12)) + 0))&0x7>>0) == int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v13)) + 0))&0x7>>0) && int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v12)) + 0))&0xfffffff8>>3) == int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v13)) + 0))&0xfffffff8>>3))
-	goto _15
-_15:
-	if v14 != 0 {
-		v11 = r
+	v11 = *(*_Ref)(unsafe.Pointer(bp))
+	v12 = _Ref{}
+	v13 = libc.BoolInt32(int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v11)) + 0))&0x7>>0) == int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v12)) + 0))&0x7>>0) && int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v11)) + 0))&0xfffffff8>>3) == int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v12)) + 0))&0xfffffff8>>3))
+	goto _14
+_14:
+	if v13 != 0 {
+		v10 = r
 	} else {
-		v11 = int32(*(*uint32)(unsafe.Pointer(bp + 0)) & 0xfffffff8 >> 3)
+		v10 = int32(*(*uint32)(unsafe.Pointer(bp + 0)) & 0xfffffff8 >> 3)
 	}
-	t = v11
+	t = v10
 	s_radd1(tls, qbe, m, t, r)
 }
 
@@ -12338,14 +12317,14 @@ func s_insert(tls *libc.TLS, qbe *_QBE, r uintptr, rs uintptr, p int32) {
 func s_doblk(tls *libc.TLS, qbe *_QBE, b uintptr, cur uintptr) {
 	bp := tls.Alloc(32)
 	defer tls.Free(32)
-	var i, i1, m, v11 uintptr
-	var nr, r, rf, rt, t, x, v16, v18, v22, v28, v30, v35, v37, v39, v4, v43, v45, v47, v48, v54, v57, v6, v60, v62, v68 int32
+	var i, i1, m, v9 uintptr
+	var nr, r, rf, rt, t, x, v14, v16, v20, v26, v28, v33, v35, v37, v4, v41, v43, v45, v46, v50, v53, v56, v58, v6, v63 int32
 	var rs _bits
-	var v1, v13, v14, v15, v2, v20, v21, v25, v26, v27, v3, v32, v33, v34, v40, v41, v42, v50, v52, v53, v66, v67, v8 _Ref
-	var v56, v58, v63 bool
-	var v59 _uint
+	var v1, v11, v12, v13, v18, v19, v2, v23, v24, v25, v3, v30, v31, v32, v38, v39, v40, v48, v49, v61, v62 _Ref
+	var v52, v54, v59 bool
+	var v55 _uint
 	var _ /* ra at bp+0 */ [4]uintptr
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = i, i1, m, nr, r, rf, rs, rt, t, x, v1, v11, v13, v14, v15, v16, v18, v2, v20, v21, v22, v25, v26, v27, v28, v3, v30, v32, v33, v34, v35, v37, v39, v4, v40, v41, v42, v43, v45, v47, v48, v50, v52, v53, v54, v56, v57, v58, v59, v6, v60, v62, v63, v66, v67, v68, v8
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = i, i1, m, nr, r, rf, rs, rt, t, x, v1, v11, v12, v13, v14, v16, v18, v19, v2, v20, v23, v24, v25, v26, v28, v3, v30, v31, v32, v33, v35, v37, v38, v39, v4, v40, v41, v43, v45, v46, v48, v49, v50, v52, v53, v54, v55, v56, v58, v59, v6, v61, v62, v63, v9
 	v1 = (*_Blk)(unsafe.Pointer(b)).jmp.arg
 	v2 = v1
 	v3 = _Ref{}
@@ -12360,10 +12339,7 @@ _5:
 	goto _7
 _7:
 	if v6 == int32(_RTmp) {
-		v8 = s_ralloctry(tls, qbe, cur, int32(*(*uint32)(unsafe.Pointer(b + 20 + 4 + 0))&0xfffffff8>>3), 0)
-		goto _9
-	_9:
-		(*_Blk)(unsafe.Pointer(b)).jmp.arg = v8
+		(*_Blk)(unsafe.Pointer(b)).jmp.arg = s_ralloc(tls, qbe, cur, int32(*(*uint32)(unsafe.Pointer(b + 20 + 4 + 0))&0xfffffff8>>3))
 	}
 	qbe.x_curi = uintptr(unsafe.Pointer(&qbe.x_insb)) + uintptr(_NIns)*16
 	i1 = (*_Blk)(unsafe.Pointer(b)).ins + uintptr((*_Blk)(unsafe.Pointer(b)).nins)*16
@@ -12372,8 +12348,8 @@ _7:
 			break
 		}
 		i1 -= 16
-		v11 = i1
-		x_emiti(tls, qbe, *(*_Ins)(unsafe.Pointer(v11)))
+		v9 = i1
+		x_emiti(tls, qbe, *(*_Ins)(unsafe.Pointer(v9)))
 		i = qbe.x_curi
 		rf = -int32(1)
 		switch int32(*(*uint32)(unsafe.Pointer(i + 0)) & 0x3fffffff >> 0) {
@@ -12387,8 +12363,8 @@ _7:
 				if !(libc.Uint64FromInt32(1)<<*(*int32)(unsafe.Pointer(qbe.x_T.rsave + uintptr(r)*4))&rs != 0) {
 					s_rfree(tls, qbe, cur, *(*int32)(unsafe.Pointer(qbe.x_T.rsave + uintptr(r)*4)))
 				}
-				goto _12
-			_12:
+				goto _10
+			_10:
 				r++
 			}
 		case int32(_Ocopy):
@@ -12396,35 +12372,35 @@ _7:
 				qbe.x_curi += 16
 				i1 = s_dopm1(tls, qbe, b, i1, cur)
 				qbe.s_stmov = _uint(int64(qbe.s_stmov) + (int64(i+libc.UintptrFromInt32(1)*16)-int64(qbe.x_curi))/16)
-				goto _10
+				goto _8
 			}
 			if x_isreg(tls, qbe, (*_Ins)(unsafe.Pointer(i)).to) != 0 {
-				v13 = *(*_Ref)(unsafe.Pointer(i + 8))
-				v14 = v13
-				v15 = _Ref{}
-				v16 = libc.BoolInt32(int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v14)) + 0))&0x7>>0) == int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v15)) + 0))&0x7>>0) && int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v14)) + 0))&0xfffffff8>>3) == int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v15)) + 0))&0xfffffff8>>3))
+				v11 = *(*_Ref)(unsafe.Pointer(i + 8))
+				v12 = v11
+				v13 = _Ref{}
+				v14 = libc.BoolInt32(int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v12)) + 0))&0x7>>0) == int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v13)) + 0))&0x7>>0) && int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v12)) + 0))&0xfffffff8>>3) == int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v13)) + 0))&0xfffffff8>>3))
+				goto _15
+			_15:
+				if v14 != 0 {
+					v16 = -int32(1)
+					goto _17
+				}
+				v16 = int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v11)) + 0)) & 0x7 >> 0)
 				goto _17
 			_17:
-				if v16 != 0 {
-					v18 = -int32(1)
-					goto _19
-				}
-				v18 = int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v13)) + 0)) & 0x7 >> 0)
-				goto _19
-			_19:
-				if v18 == int32(_RTmp) {
+				if v16 == int32(_RTmp) {
 					s_sethint1(tls, qbe, int32(*(*uint32)(unsafe.Pointer(i + 8 + 0))&0xfffffff8>>3), int32(*(*uint32)(unsafe.Pointer(i + 4 + 0))&0xfffffff8>>3))
 				}
 			}
 			/* fall through */
 			fallthrough
 		default:
-			v20 = (*_Ins)(unsafe.Pointer(i)).to
-			v21 = _Ref{}
-			v22 = libc.BoolInt32(int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v20)) + 0))&0x7>>0) == int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v21)) + 0))&0x7>>0) && int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v20)) + 0))&0xfffffff8>>3) == int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v21)) + 0))&0xfffffff8>>3))
-			goto _23
-		_23:
-			if !(v22 != 0) {
+			v18 = (*_Ins)(unsafe.Pointer(i)).to
+			v19 = _Ref{}
+			v20 = libc.BoolInt32(int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v18)) + 0))&0x7>>0) == int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v19)) + 0))&0x7>>0) && int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v18)) + 0))&0xfffffff8>>3) == int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v19)) + 0))&0xfffffff8>>3))
+			goto _21
+		_21:
+			if !(v20 != 0) {
 				r = int32(*(*uint32)(unsafe.Pointer(i + 4 + 0)) & 0xfffffff8 >> 3)
 				if r < int32(_Tmp0) && libc.Uint64FromInt32(1)<<r&qbe.x_T.rglob != 0 {
 					break
@@ -12432,7 +12408,7 @@ _7:
 				rf = s_rfree(tls, qbe, cur, r)
 				if rf == -int32(1) {
 					qbe.x_curi += 16
-					goto _10
+					goto _8
 				}
 				(*_Ins)(unsafe.Pointer(i)).to = _Ref{
 					__ccgo0: uint32(_RTmp)&0x7<<0 | uint32(rf)&0x1fffffff<<3,
@@ -12446,66 +12422,66 @@ _7:
 			if !(x < int32(2)) {
 				break
 			}
-			v25 = *(*_Ref)(unsafe.Pointer(i + 8 + uintptr(x)*4))
-			v26 = v25
-			v27 = _Ref{}
-			v28 = libc.BoolInt32(int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v26)) + 0))&0x7>>0) == int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v27)) + 0))&0x7>>0) && int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v26)) + 0))&0xfffffff8>>3) == int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v27)) + 0))&0xfffffff8>>3))
+			v23 = *(*_Ref)(unsafe.Pointer(i + 8 + uintptr(x)*4))
+			v24 = v23
+			v25 = _Ref{}
+			v26 = libc.BoolInt32(int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v24)) + 0))&0x7>>0) == int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v25)) + 0))&0x7>>0) && int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v24)) + 0))&0xfffffff8>>3) == int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v25)) + 0))&0xfffffff8>>3))
+			goto _27
+		_27:
+			if v26 != 0 {
+				v28 = -int32(1)
+				goto _29
+			}
+			v28 = int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v23)) + 0)) & 0x7 >> 0)
 			goto _29
 		_29:
-			if v28 != 0 {
-				v30 = -int32(1)
-				goto _31
-			}
-			v30 = int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v25)) + 0)) & 0x7 >> 0)
-			goto _31
-		_31:
-			switch v30 {
+			switch v28 {
 			case int32(_RMem):
 				m = qbe.s_mem + uintptr(int32(*(*uint32)(unsafe.Pointer(i + 8 + uintptr(x)*4 + 0))&0xfffffff8>>3))*48
-				v32 = (*_Mem)(unsafe.Pointer(m)).base
-				v33 = v32
-				v34 = _Ref{}
-				v35 = libc.BoolInt32(int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v33)) + 0))&0x7>>0) == int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v34)) + 0))&0x7>>0) && int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v33)) + 0))&0xfffffff8>>3) == int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v34)) + 0))&0xfffffff8>>3))
+				v30 = (*_Mem)(unsafe.Pointer(m)).base
+				v31 = v30
+				v32 = _Ref{}
+				v33 = libc.BoolInt32(int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v31)) + 0))&0x7>>0) == int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v32)) + 0))&0x7>>0) && int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v31)) + 0))&0xfffffff8>>3) == int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v32)) + 0))&0xfffffff8>>3))
+				goto _34
+			_34:
+				if v33 != 0 {
+					v35 = -int32(1)
+					goto _36
+				}
+				v35 = int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v30)) + 0)) & 0x7 >> 0)
 				goto _36
 			_36:
-				if v35 != 0 {
-					v37 = -int32(1)
-					goto _38
-				}
-				v37 = int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v32)) + 0)) & 0x7 >> 0)
-				goto _38
-			_38:
-				if v37 == int32(_RTmp) {
-					v39 = nr
+				if v35 == int32(_RTmp) {
+					v37 = nr
 					nr++
-					s_insert(tls, qbe, m+32, bp, v39)
+					s_insert(tls, qbe, m+32, bp, v37)
 				}
-				v40 = (*_Mem)(unsafe.Pointer(m)).index
-				v41 = v40
-				v42 = _Ref{}
-				v43 = libc.BoolInt32(int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v41)) + 0))&0x7>>0) == int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v42)) + 0))&0x7>>0) && int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v41)) + 0))&0xfffffff8>>3) == int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v42)) + 0))&0xfffffff8>>3))
+				v38 = (*_Mem)(unsafe.Pointer(m)).index
+				v39 = v38
+				v40 = _Ref{}
+				v41 = libc.BoolInt32(int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v39)) + 0))&0x7>>0) == int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v40)) + 0))&0x7>>0) && int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v39)) + 0))&0xfffffff8>>3) == int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v40)) + 0))&0xfffffff8>>3))
+				goto _42
+			_42:
+				if v41 != 0 {
+					v43 = -int32(1)
+					goto _44
+				}
+				v43 = int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v38)) + 0)) & 0x7 >> 0)
 				goto _44
 			_44:
-				if v43 != 0 {
-					v45 = -int32(1)
-					goto _46
-				}
-				v45 = int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v40)) + 0)) & 0x7 >> 0)
-				goto _46
-			_46:
-				if v45 == int32(_RTmp) {
-					v47 = nr
+				if v43 == int32(_RTmp) {
+					v45 = nr
 					nr++
-					s_insert(tls, qbe, m+36, bp, v47)
+					s_insert(tls, qbe, m+36, bp, v45)
 				}
 			case int32(_RTmp):
-				v48 = nr
+				v46 = nr
 				nr++
-				s_insert(tls, qbe, i+8+uintptr(x)*4, bp, v48)
+				s_insert(tls, qbe, i+8+uintptr(x)*4, bp, v46)
 				break
 			}
-			goto _24
-		_24:
+			goto _22
+		_22:
 			x++
 		}
 		r = 0
@@ -12513,44 +12489,39 @@ _7:
 			if !(r < nr) {
 				break
 			}
-			v50 = s_ralloctry(tls, qbe, cur, int32(*(*uint32)(unsafe.Pointer((*(*[4]uintptr)(unsafe.Pointer(bp)))[r] + 0))&0xfffffff8>>3), 0)
-			goto _51
-		_51:
-			*(*_Ref)(unsafe.Pointer((*(*[4]uintptr)(unsafe.Pointer(bp)))[r])) = v50
-			goto _49
-		_49:
+			*(*_Ref)(unsafe.Pointer((*(*[4]uintptr)(unsafe.Pointer(bp)))[r])) = s_ralloc(tls, qbe, cur, int32(*(*uint32)(unsafe.Pointer((*(*[4]uintptr)(unsafe.Pointer(bp)))[r] + 0))&0xfffffff8>>3))
+			goto _47
+		_47:
 			r++
 		}
-		if v56 = int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0) == int32(_Ocopy); v56 {
-			v52 = (*_Ins)(unsafe.Pointer(i)).to
-			v53 = *(*_Ref)(unsafe.Pointer(i + 8))
-			v54 = libc.BoolInt32(int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v52)) + 0))&0x7>>0) == int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v53)) + 0))&0x7>>0) && int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v52)) + 0))&0xfffffff8>>3) == int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v53)) + 0))&0xfffffff8>>3))
-			goto _55
-		_55:
+		if v52 = int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0) == int32(_Ocopy); v52 {
+			v48 = (*_Ins)(unsafe.Pointer(i)).to
+			v49 = *(*_Ref)(unsafe.Pointer(i + 8))
+			v50 = libc.BoolInt32(int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v48)) + 0))&0x7>>0) == int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v49)) + 0))&0x7>>0) && int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v48)) + 0))&0xfffffff8>>3) == int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v49)) + 0))&0xfffffff8>>3))
+			goto _51
+		_51:
 		}
-		if v56 && v54 != 0 {
+		if v52 && v50 != 0 {
 			qbe.x_curi += 16
 		}
 		/* try to change the register of a hinted
 		 * temporary if rf is available */
-		if v58 = rf != -int32(1); v58 {
-			v57 = *(*int32)(unsafe.Pointer(cur + 512 + uintptr(rf)*4))
-			t = v57
+		if v54 = rf != -int32(1); v54 {
+			v53 = *(*int32)(unsafe.Pointer(cur + 512 + uintptr(rf)*4))
+			t = v53
 		}
-		if v58 && v57 != 0 {
-			v59 = uint32(rf)
-			v60 = libc.BoolInt32(*(*_bits)(unsafe.Pointer((*_BSet)(unsafe.Pointer(cur+768)).t + uintptr(v59/uint32(_NBit))*8))&(libc.Uint64FromInt32(1)<<(v59%uint32(_NBit))) != uint64(0))
-			goto _61
-		_61:
-			if v63 = !(v60 != 0) && *(*int32)(unsafe.Pointer(s_hint(tls, qbe, t))) == rf; v63 {
-				v62 = s_rfree(tls, qbe, cur, t)
-				rt = v62
+		if v54 && v53 != 0 {
+			v55 = uint32(rf)
+			v56 = libc.BoolInt32(*(*_bits)(unsafe.Pointer((*_BSet)(unsafe.Pointer(cur+768)).t + uintptr(v55/uint32(_NBit))*8))&(libc.Uint64FromInt32(1)<<(v55%uint32(_NBit))) != uint64(0))
+			goto _57
+		_57:
+			if v59 = !(v56 != 0) && *(*int32)(unsafe.Pointer(s_hint(tls, qbe, t))) == rf; v59 {
+				v58 = s_rfree(tls, qbe, cur, t)
+				rt = v58
 			}
-			if v63 && v62 != -int32(1) {
+			if v59 && v58 != -int32(1) {
 				(*(*_Tmp)(unsafe.Pointer(qbe.s_tmp1 + uintptr(t)*192))).visit = -int32(1)
-				_ = s_ralloctry(tls, qbe, cur, t, 0)
-				goto _64
-			_64:
+				s_ralloc(tls, qbe, cur, t)
 				x_emit(tls, qbe, int32(_Ocopy), int32((*(*_Tmp)(unsafe.Pointer(qbe.s_tmp1 + uintptr(t)*192))).cls), _Ref{
 					__ccgo0: uint32(_RTmp)&0x7<<0 | uint32(rt)&0x1fffffff<<3,
 				}, _Ref{
@@ -12563,20 +12534,20 @@ _7:
 					if !(r < nr) {
 						break
 					}
-					v66 = *(*_Ref)(unsafe.Pointer((*(*[4]uintptr)(unsafe.Pointer(bp)))[r]))
-					v67 = _Ref{
+					v61 = *(*_Ref)(unsafe.Pointer((*(*[4]uintptr)(unsafe.Pointer(bp)))[r]))
+					v62 = _Ref{
 						__ccgo0: uint32(_RTmp)&0x7<<0 | uint32(rt)&0x1fffffff<<3,
 					}
-					v68 = libc.BoolInt32(int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v66)) + 0))&0x7>>0) == int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v67)) + 0))&0x7>>0) && int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v66)) + 0))&0xfffffff8>>3) == int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v67)) + 0))&0xfffffff8>>3))
-					goto _69
-				_69:
-					if v68 != 0 {
+					v63 = libc.BoolInt32(int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v61)) + 0))&0x7>>0) == int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v62)) + 0))&0x7>>0) && int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v61)) + 0))&0xfffffff8>>3) == int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v62)) + 0))&0xfffffff8>>3))
+					goto _64
+				_64:
+					if v63 != 0 {
 						*(*_Ref)(unsafe.Pointer((*(*[4]uintptr)(unsafe.Pointer(bp)))[r])) = _Ref{
 							__ccgo0: uint32(_RTmp)&0x7<<0 | uint32(rf)&0x1fffffff<<3,
 						}
 					}
-					goto _65
-				_65:
+					goto _60
+				_60:
 					r++
 				}
 				/* one could iterate this logic with
@@ -12584,8 +12555,8 @@ _7:
 				 * the above loop must be changed */
 			}
 		}
-		goto _10
-	_10:
+		goto _8
+	_8:
 	}
 	(*_Blk)(unsafe.Pointer(b)).nins = uint32((___predefined_ptrdiff_t(uintptr(unsafe.Pointer(&qbe.x_insb))+uintptr(_NIns)*16) - int64(qbe.x_curi)) / 16)
 	x_idup(tls, qbe, b+8, qbe.x_curi, uint64((*_Blk)(unsafe.Pointer(b)).nins))
@@ -12653,11 +12624,11 @@ func s_prio2(tls *libc.TLS, qbe *_QBE, t1 int32, t2 int32) (r int32) {
 func x_rega(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 	bp1 := tls.Alloc(1920)
 	defer tls.Free(1920)
-	var b, b1, beg, blist, blk, bp, end, i, m, p, ps, s, v5, v54 uintptr
-	var j, x, v10, v19, v21, v28, v3, v30, v32, v38, v40, v42, v45, v48, v59, v61, v67, v69, v9 int32
-	var n, u, v47 _uint
-	var v16, v17, v18, v25, v26, v27, v35, v36, v37, v56, v57, v58, v64, v65, v66 _Ref
-	var v33, v50 bool
+	var b, b1, beg, blist, blk, bp, end, i, m, p, ps, s, v5, v53 uintptr
+	var j, x, v10, v18, v20, v27, v29, v3, v31, v37, v39, v41, v44, v47, v58, v60, v66, v68, v9 int32
+	var n, u, v46 _uint
+	var v15, v16, v17, v24, v25, v26, v34, v35, v36, v55, v56, v57, v63, v64, v65 _Ref
+	var v32, v49 bool
 	var _ /* cur at bp+296 */ _RMap
 	var _ /* dst at bp+1884 */ _Ref
 	var _ /* old at bp+1088 */ _RMap
@@ -12665,7 +12636,7 @@ func x_rega(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 	var _ /* rl at bp+40 */ [64]int32
 	var _ /* src at bp+1880 */ _Ref
 	var _ /* t at bp+32 */ int32
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = b, b1, beg, blist, blk, bp, end, i, j, m, n, p, ps, s, u, x, v10, v16, v17, v18, v19, v21, v25, v26, v27, v28, v3, v30, v32, v33, v35, v36, v37, v38, v40, v42, v45, v47, v48, v5, v50, v54, v56, v57, v58, v59, v61, v64, v65, v66, v67, v69, v9
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = b, b1, beg, blist, blk, bp, end, i, j, m, n, p, ps, s, u, x, v10, v15, v16, v17, v18, v20, v24, v25, v26, v27, v29, v3, v31, v32, v34, v35, v36, v37, v39, v41, v44, v46, v47, v49, v5, v53, v55, v56, v57, v58, v60, v63, v64, v65, v66, v68, v9
 	/* 1. setup */
 	qbe.s_stmov = uint32(0)
 	qbe.s_stblk = uint32(0)
@@ -12795,9 +12766,7 @@ func x_rega(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 			if !(j < x) {
 				break
 			}
-			_ = s_ralloctry(tls, qbe, bp1+296, (*(*[64]int32)(unsafe.Pointer(bp1 + 40)))[j], 0)
-			goto _14
-		_14:
+			s_ralloc(tls, qbe, bp1+296, (*(*[64]int32)(unsafe.Pointer(bp1 + 40)))[j])
 			goto _13
 		_13:
 			j++
@@ -12810,24 +12779,24 @@ func x_rega(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 			if !(p != 0) {
 				break
 			}
-			v16 = (*_Phi)(unsafe.Pointer(p)).to
-			v17 = v16
-			v18 = _Ref{}
-			v19 = libc.BoolInt32(int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v17)) + 0))&0x7>>0) == int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v18)) + 0))&0x7>>0) && int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v17)) + 0))&0xfffffff8>>3) == int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v18)) + 0))&0xfffffff8>>3))
-			goto _20
-		_20:
-			if v19 != 0 {
-				v21 = -int32(1)
-				goto _22
+			v15 = (*_Phi)(unsafe.Pointer(p)).to
+			v16 = v15
+			v17 = _Ref{}
+			v18 = libc.BoolInt32(int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v16)) + 0))&0x7>>0) == int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v17)) + 0))&0x7>>0) && int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v16)) + 0))&0xfffffff8>>3) == int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v17)) + 0))&0xfffffff8>>3))
+			goto _19
+		_19:
+			if v18 != 0 {
+				v20 = -int32(1)
+				goto _21
 			}
-			v21 = int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v16)) + 0)) & 0x7 >> 0)
-			goto _22
-		_22:
-			if v21 == int32(_RTmp) {
+			v20 = int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v15)) + 0)) & 0x7 >> 0)
+			goto _21
+		_21:
+			if v20 == int32(_RTmp) {
 				x_bsclr(tls, qbe, b+120, uint32(int32(*(*uint32)(unsafe.Pointer(p + 0))&0xfffffff8>>3)))
 			}
-			goto _15
-		_15:
+			goto _14
+		_14:
 			p = (*_Phi)(unsafe.Pointer(p)).link
 		}
 		s_rcopy(tls, qbe, beg+uintptr(n)*792, bp1+296)
@@ -12843,7 +12812,7 @@ func x_rega(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 			break
 		}
 		if (*_Blk)(unsafe.Pointer(s)).npred <= uint32(1) {
-			goto _23
+			goto _22
 		}
 		m = beg + uintptr((*_Blk)(unsafe.Pointer(s)).id)*792
 		/* rl maps a register that is live at the
@@ -12858,25 +12827,25 @@ func x_rega(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 			if !(p != 0) {
 				break
 			}
-			v25 = (*_Phi)(unsafe.Pointer(p)).to
-			v26 = v25
-			v27 = _Ref{}
-			v28 = libc.BoolInt32(int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v26)) + 0))&0x7>>0) == int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v27)) + 0))&0x7>>0) && int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v26)) + 0))&0xfffffff8>>3) == int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v27)) + 0))&0xfffffff8>>3))
-			goto _29
-		_29:
-			if v28 != 0 {
-				v30 = -int32(1)
-				goto _31
+			v24 = (*_Phi)(unsafe.Pointer(p)).to
+			v25 = v24
+			v26 = _Ref{}
+			v27 = libc.BoolInt32(int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v25)) + 0))&0x7>>0) == int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v26)) + 0))&0x7>>0) && int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v25)) + 0))&0xfffffff8>>3) == int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v26)) + 0))&0xfffffff8>>3))
+			goto _28
+		_28:
+			if v27 != 0 {
+				v29 = -int32(1)
+				goto _30
 			}
-			v30 = int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v25)) + 0)) & 0x7 >> 0)
-			goto _31
-		_31:
-			if v33 = v30 != int32(_RTmp); !v33 {
-				v32 = s_rfind(tls, qbe, m, int32(*(*uint32)(unsafe.Pointer(p + 0))&0xfffffff8>>3))
-				*(*int32)(unsafe.Pointer(bp1 + 36)) = v32
+			v29 = int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v24)) + 0)) & 0x7 >> 0)
+			goto _30
+		_30:
+			if v32 = v29 != int32(_RTmp); !v32 {
+				v31 = s_rfind(tls, qbe, m, int32(*(*uint32)(unsafe.Pointer(p + 0))&0xfffffff8>>3))
+				*(*int32)(unsafe.Pointer(bp1 + 36)) = v31
 			}
-			if v33 || v32 == -int32(1) {
-				goto _24
+			if v32 || v31 == -int32(1) {
+				goto _23
 			}
 			u = uint32(0)
 			for {
@@ -12885,41 +12854,41 @@ func x_rega(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 				}
 				b = *(*uintptr)(unsafe.Pointer((*_Phi)(unsafe.Pointer(p)).blk + uintptr(u)*8))
 				*(*_Ref)(unsafe.Pointer(bp1 + 1880)) = *(*_Ref)(unsafe.Pointer((*_Phi)(unsafe.Pointer(p)).arg + uintptr(u)*4))
-				v35 = *(*_Ref)(unsafe.Pointer(bp1 + 1880))
-				v36 = v35
-				v37 = _Ref{}
-				v38 = libc.BoolInt32(int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v36)) + 0))&0x7>>0) == int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v37)) + 0))&0x7>>0) && int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v36)) + 0))&0xfffffff8>>3) == int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v37)) + 0))&0xfffffff8>>3))
-				goto _39
-			_39:
-				if v38 != 0 {
-					v40 = -int32(1)
-					goto _41
+				v34 = *(*_Ref)(unsafe.Pointer(bp1 + 1880))
+				v35 = v34
+				v36 = _Ref{}
+				v37 = libc.BoolInt32(int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v35)) + 0))&0x7>>0) == int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v36)) + 0))&0x7>>0) && int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v35)) + 0))&0xfffffff8>>3) == int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v36)) + 0))&0xfffffff8>>3))
+				goto _38
+			_38:
+				if v37 != 0 {
+					v39 = -int32(1)
+					goto _40
 				}
-				v40 = int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v35)) + 0)) & 0x7 >> 0)
-				goto _41
-			_41:
-				if v40 != int32(_RTmp) {
-					goto _34
+				v39 = int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v34)) + 0)) & 0x7 >> 0)
+				goto _40
+			_40:
+				if v39 != int32(_RTmp) {
+					goto _33
 				}
 				x = s_rfind(tls, qbe, end+uintptr((*_Blk)(unsafe.Pointer(b)).id)*792, int32(*(*uint32)(unsafe.Pointer(bp1 + 1880 + 0))&0xfffffff8>>3))
 				if x == -int32(1) { /* spilled */
-					goto _34
+					goto _33
 				}
 				if !((*(*[64]int32)(unsafe.Pointer(bp1 + 40)))[*(*int32)(unsafe.Pointer(bp1 + 36))] != 0) || (*(*[64]int32)(unsafe.Pointer(bp1 + 40)))[*(*int32)(unsafe.Pointer(bp1 + 36))] == x {
-					v42 = x
+					v41 = x
 				} else {
-					v42 = -int32(1)
+					v41 = -int32(1)
 				}
-				(*(*[64]int32)(unsafe.Pointer(bp1 + 40)))[*(*int32)(unsafe.Pointer(bp1 + 36))] = v42
-				goto _34
-			_34:
+				(*(*[64]int32)(unsafe.Pointer(bp1 + 40)))[*(*int32)(unsafe.Pointer(bp1 + 36))] = v41
+				goto _33
+			_33:
 				u++
 			}
 			if (*(*[64]int32)(unsafe.Pointer(bp1 + 40)))[*(*int32)(unsafe.Pointer(bp1 + 36))] == 0 {
 				(*(*[64]int32)(unsafe.Pointer(bp1 + 40)))[*(*int32)(unsafe.Pointer(bp1 + 36))] = -int32(1)
 			}
-			goto _24
-		_24:
+			goto _23
+		_23:
 			p = (*_Phi)(unsafe.Pointer(p)).link
 		}
 		/* process non-phis temporaries */
@@ -12931,7 +12900,7 @@ func x_rega(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 			*(*int32)(unsafe.Pointer(bp1 + 32)) = *(*int32)(unsafe.Pointer(m + uintptr(j)*4))
 			*(*int32)(unsafe.Pointer(bp1 + 36)) = *(*int32)(unsafe.Pointer(m + 256 + uintptr(j)*4))
 			if (*(*[64]int32)(unsafe.Pointer(bp1 + 40)))[*(*int32)(unsafe.Pointer(bp1 + 36))] != 0 || *(*int32)(unsafe.Pointer(bp1 + 32)) < int32(_Tmp0) {
-				goto _43
+				goto _42
 			}
 			bp = (*_Blk)(unsafe.Pointer(s)).pred
 			for {
@@ -12940,23 +12909,23 @@ func x_rega(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 				}
 				x = s_rfind(tls, qbe, end+uintptr((*_Blk)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(bp)))).id)*792, *(*int32)(unsafe.Pointer(bp1 + 32)))
 				if x == -int32(1) { /* spilled */
-					goto _44
+					goto _43
 				}
 				if !((*(*[64]int32)(unsafe.Pointer(bp1 + 40)))[*(*int32)(unsafe.Pointer(bp1 + 36))] != 0) || (*(*[64]int32)(unsafe.Pointer(bp1 + 40)))[*(*int32)(unsafe.Pointer(bp1 + 36))] == x {
-					v45 = x
+					v44 = x
 				} else {
-					v45 = -int32(1)
+					v44 = -int32(1)
 				}
-				(*(*[64]int32)(unsafe.Pointer(bp1 + 40)))[*(*int32)(unsafe.Pointer(bp1 + 36))] = v45
-				goto _44
-			_44:
+				(*(*[64]int32)(unsafe.Pointer(bp1 + 40)))[*(*int32)(unsafe.Pointer(bp1 + 36))] = v44
+				goto _43
+			_43:
 				bp += 8
 			}
 			if (*(*[64]int32)(unsafe.Pointer(bp1 + 40)))[*(*int32)(unsafe.Pointer(bp1 + 36))] == 0 {
 				(*(*[64]int32)(unsafe.Pointer(bp1 + 40)))[*(*int32)(unsafe.Pointer(bp1 + 36))] = -int32(1)
 			}
-			goto _43
-		_43:
+			goto _42
+		_42:
 			j++
 		}
 		qbe.s_npm = 0
@@ -12968,13 +12937,13 @@ func x_rega(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 			*(*int32)(unsafe.Pointer(bp1 + 32)) = *(*int32)(unsafe.Pointer(m + uintptr(j)*4))
 			*(*int32)(unsafe.Pointer(bp1 + 36)) = *(*int32)(unsafe.Pointer(m + 256 + uintptr(j)*4))
 			x = (*(*[64]int32)(unsafe.Pointer(bp1 + 40)))[*(*int32)(unsafe.Pointer(bp1 + 36))]
-			if v50 = x > 0; v50 {
-				v47 = uint32(x)
-				v48 = libc.BoolInt32(*(*_bits)(unsafe.Pointer((*_BSet)(unsafe.Pointer(m+768)).t + uintptr(v47/uint32(_NBit))*8))&(libc.Uint64FromInt32(1)<<(v47%uint32(_NBit))) != uint64(0))
-				goto _49
-			_49:
+			if v49 = x > 0; v49 {
+				v46 = uint32(x)
+				v47 = libc.BoolInt32(*(*_bits)(unsafe.Pointer((*_BSet)(unsafe.Pointer(m+768)).t + uintptr(v46/uint32(_NBit))*8))&(libc.Uint64FromInt32(1)<<(v46%uint32(_NBit))) != uint64(0))
+				goto _48
+			_48:
 			}
-			if v50 && !(v48 != 0) {
+			if v49 && !(v47 != 0) {
 				s_pmadd(tls, qbe, _Ref{
 					__ccgo0: uint32(_RTmp)&0x7<<0 | uint32(x)&0x1fffffff<<3,
 				}, _Ref{
@@ -12983,23 +12952,23 @@ func x_rega(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 				*(*int32)(unsafe.Pointer(m + 256 + uintptr(j)*4)) = x
 				x_bsset(tls, qbe, m+768, uint32(x))
 			}
-			goto _46
-		_46:
+			goto _45
+		_45:
 			j++
 		}
 		qbe.x_curi = uintptr(unsafe.Pointer(&qbe.x_insb)) + uintptr(_NIns)*16
 		s_pmgen(tls, qbe)
 		j = int32((___predefined_ptrdiff_t(uintptr(unsafe.Pointer(&qbe.x_insb))+uintptr(_NIns)*16) - int64(qbe.x_curi)) / 16)
 		if j == 0 {
-			goto _23
+			goto _22
 		}
 		qbe.s_stmov += uint32(j)
 		*(*_uint)(unsafe.Pointer(s + 16)) += uint32(j)
 		i = x_alloc(tls, qbe, uint64((*_Blk)(unsafe.Pointer(s)).nins)*uint64(16))
 		x_icpy(tls, qbe, x_icpy(tls, qbe, i, qbe.x_curi, uint64(j)), (*_Blk)(unsafe.Pointer(s)).ins, uint64((*_Blk)(unsafe.Pointer(s)).nins-uint32(j)))
 		(*_Blk)(unsafe.Pointer(s)).ins = i
-		goto _23
-	_23:
+		goto _22
+	_22:
 		s = (*_Blk)(unsafe.Pointer(s)).link
 	}
 	if qbe.x_debug[int32('R')] != 0 {
@@ -13014,8 +12983,8 @@ func x_rega(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 			s_mdump(tls, qbe, beg+uintptr(n)*792)
 			fprintf(tls, qbe, libc.X__stderrp, __ccgo_ts+4258, 0)
 			s_mdump(tls, qbe, end+uintptr(n)*792)
-			goto _51
-		_51:
+			goto _50
+		_50:
 			n++
 		}
 		fprintf(tls, qbe, libc.X__stderrp, __ccgo_ts+82, 0)
@@ -13032,9 +13001,9 @@ func x_rega(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 		}
 		ps = bp1
 		for {
-			v54 = *(*uintptr)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(ps))))
-			s = v54
-			if !(v54 != 0) {
+			v53 = *(*uintptr)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(ps))))
+			s = v53
+			if !(v53 != 0) {
 				break
 			}
 			qbe.s_npm = 0
@@ -13044,23 +13013,23 @@ func x_rega(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 					break
 				}
 				*(*_Ref)(unsafe.Pointer(bp1 + 1884)) = (*_Phi)(unsafe.Pointer(p)).to
-				v56 = *(*_Ref)(unsafe.Pointer(bp1 + 1884))
-				v57 = v56
-				v58 = _Ref{}
-				v59 = libc.BoolInt32(int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v57)) + 0))&0x7>>0) == int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v58)) + 0))&0x7>>0) && int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v57)) + 0))&0xfffffff8>>3) == int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v58)) + 0))&0xfffffff8>>3))
-				goto _60
-			_60:
-				if v59 != 0 {
-					v61 = -int32(1)
-					goto _62
+				v55 = *(*_Ref)(unsafe.Pointer(bp1 + 1884))
+				v56 = v55
+				v57 = _Ref{}
+				v58 = libc.BoolInt32(int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v56)) + 0))&0x7>>0) == int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v57)) + 0))&0x7>>0) && int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v56)) + 0))&0xfffffff8>>3) == int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v57)) + 0))&0xfffffff8>>3))
+				goto _59
+			_59:
+				if v58 != 0 {
+					v60 = -int32(1)
+					goto _61
 				}
-				v61 = int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v56)) + 0)) & 0x7 >> 0)
-				goto _62
-			_62:
-				if v61 == int32(_RTmp) {
+				v60 = int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v55)) + 0)) & 0x7 >> 0)
+				goto _61
+			_61:
+				if v60 == int32(_RTmp) {
 					*(*int32)(unsafe.Pointer(bp1 + 36)) = s_rfind(tls, qbe, beg+uintptr((*_Blk)(unsafe.Pointer(s)).id)*792, int32(*(*uint32)(unsafe.Pointer(bp1 + 1884 + 0))&0xfffffff8>>3))
 					if *(*int32)(unsafe.Pointer(bp1 + 36)) == -int32(1) {
-						goto _55
+						goto _54
 					}
 					*(*_Ref)(unsafe.Pointer(bp1 + 1884)) = _Ref{
 						__ccgo0: uint32(_RTmp)&0x7<<0 | uint32(*(*int32)(unsafe.Pointer(bp1 + 36)))&0x1fffffff<<3,
@@ -13071,30 +13040,30 @@ func x_rega(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 					if !(*(*uintptr)(unsafe.Pointer((*_Phi)(unsafe.Pointer(p)).blk + uintptr(u)*8)) != b) {
 						break
 					}
-					goto _63
-				_63:
+					goto _62
+				_62:
 					u++
 				}
 				*(*_Ref)(unsafe.Pointer(bp1 + 1880)) = *(*_Ref)(unsafe.Pointer((*_Phi)(unsafe.Pointer(p)).arg + uintptr(u)*4))
-				v64 = *(*_Ref)(unsafe.Pointer(bp1 + 1880))
-				v65 = v64
-				v66 = _Ref{}
-				v67 = libc.BoolInt32(int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v65)) + 0))&0x7>>0) == int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v66)) + 0))&0x7>>0) && int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v65)) + 0))&0xfffffff8>>3) == int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v66)) + 0))&0xfffffff8>>3))
-				goto _68
-			_68:
-				if v67 != 0 {
-					v69 = -int32(1)
-					goto _70
+				v63 = *(*_Ref)(unsafe.Pointer(bp1 + 1880))
+				v64 = v63
+				v65 = _Ref{}
+				v66 = libc.BoolInt32(int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v64)) + 0))&0x7>>0) == int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v65)) + 0))&0x7>>0) && int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v64)) + 0))&0xfffffff8>>3) == int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v65)) + 0))&0xfffffff8>>3))
+				goto _67
+			_67:
+				if v66 != 0 {
+					v68 = -int32(1)
+					goto _69
 				}
-				v69 = int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v64)) + 0)) & 0x7 >> 0)
-				goto _70
-			_70:
-				if v69 == int32(_RTmp) {
+				v68 = int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v63)) + 0)) & 0x7 >> 0)
+				goto _69
+			_69:
+				if v68 == int32(_RTmp) {
 					*(*_Ref)(unsafe.Pointer(bp1 + 1880)) = s_rref(tls, qbe, end+uintptr((*_Blk)(unsafe.Pointer(b)).id)*792, int32(*(*uint32)(unsafe.Pointer(bp1 + 1880 + 0))&0xfffffff8>>3))
 				}
 				s_pmadd(tls, qbe, *(*_Ref)(unsafe.Pointer(bp1 + 1880)), *(*_Ref)(unsafe.Pointer(bp1 + 1884)), (*_Phi)(unsafe.Pointer(p)).cls)
-				goto _55
-			_55:
+				goto _54
+			_54:
 				p = (*_Phi)(unsafe.Pointer(p)).link
 			}
 			*(*int32)(unsafe.Pointer(bp1 + 32)) = int32(_Tmp0)
@@ -13105,14 +13074,14 @@ func x_rega(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 				*(*_Ref)(unsafe.Pointer(bp1 + 1880)) = s_rref(tls, qbe, end+uintptr((*_Blk)(unsafe.Pointer(b)).id)*792, *(*int32)(unsafe.Pointer(bp1 + 32)))
 				*(*_Ref)(unsafe.Pointer(bp1 + 1884)) = s_rref(tls, qbe, beg+uintptr((*_Blk)(unsafe.Pointer(s)).id)*792, *(*int32)(unsafe.Pointer(bp1 + 32)))
 				s_pmadd(tls, qbe, *(*_Ref)(unsafe.Pointer(bp1 + 1880)), *(*_Ref)(unsafe.Pointer(bp1 + 1884)), int32((*(*_Tmp)(unsafe.Pointer(qbe.s_tmp1 + uintptr(*(*int32)(unsafe.Pointer(bp1 + 32)))*192))).cls))
-				goto _71
-			_71:
+				goto _70
+			_70:
 				*(*int32)(unsafe.Pointer(bp1 + 32))++
 			}
 			qbe.x_curi = uintptr(unsafe.Pointer(&qbe.x_insb)) + uintptr(_NIns)*16
 			s_pmgen(tls, qbe)
 			if qbe.x_curi == uintptr(unsafe.Pointer(&qbe.x_insb))+uintptr(_NIns)*16 {
-				goto _53
+				goto _52
 			}
 			b1 = x_newblk(tls, qbe)
 			(*_Blk)(unsafe.Pointer(b1)).loop = ((*_Blk)(unsafe.Pointer(b)).loop + (*_Blk)(unsafe.Pointer(s)).loop) / int32(2)
@@ -13127,16 +13096,16 @@ func x_rega(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 			(*_Blk)(unsafe.Pointer(b1)).jmp.type1 = int16(_Jjmp)
 			(*_Blk)(unsafe.Pointer(b1)).s1 = s
 			*(*uintptr)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(ps)))) = b1
-			goto _53
-		_53:
+			goto _52
+		_52:
 			ps += 8
 		}
 		if !((*_Blk)(unsafe.Pointer(b)).link != 0) {
 			(*_Blk)(unsafe.Pointer(b)).link = blist
 			break
 		}
-		goto _52
-	_52:
+		goto _51
+	_51:
 		b = (*_Blk)(unsafe.Pointer(b)).link
 	}
 	b = (*_Fn)(unsafe.Pointer(fn)).start
@@ -13145,8 +13114,8 @@ func x_rega(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 			break
 		}
 		(*_Blk)(unsafe.Pointer(b)).phi = uintptr(0)
-		goto _72
-	_72:
+		goto _71
+	_71:
 		b = (*_Blk)(unsafe.Pointer(b)).link
 	}
 	(*_Fn)(unsafe.Pointer(fn)).reg = qbe.s_regu
@@ -21956,7 +21925,7 @@ type _QBE struct {
 	s_lnum    int32
 	s_locs    int32
 	s_loop    int32
-	s_mask    [2][1]_BSet
+	s_mask1   [2][1]_BSet
 	s_maxt    int32
 	s_mem     uintptr
 	s_n       int32
