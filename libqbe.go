@@ -178,6 +178,7 @@
 //	linux/riscv64
 //	netbsd/amd64
 //	openbsd/amd64
+//	openbsd/arm64
 //
 // # Supported targets
 //
@@ -192,6 +193,7 @@
 //	linux/riscv64	rv64
 //	netbsd/amd64    amd64_sysv
 //	openbsd/amd64   amd64_sysv
+//	openbsd/arm64   arm64
 //
 // All supported hosts can cross compile for any of the supported targets.
 //
