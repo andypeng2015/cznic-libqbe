@@ -8,6 +8,7 @@ _dfmt:
 .text
 .globl _f
 _f:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	subq $64, %rsp

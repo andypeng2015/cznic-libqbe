@@ -1,6 +1,7 @@
 .text
 .globl _f
 _f:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	subq $208, %rsp
@@ -62,6 +63,7 @@ Lbb6:
 .text
 .globl _g
 _g:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	subq $208, %rsp

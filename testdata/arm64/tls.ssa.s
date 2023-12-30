@@ -30,6 +30,7 @@ fmtx:
 .text
 .globl main
 main:
+	hint	#34
 	stp	x29, x30, [sp, -32]!
 	mov	x29, sp
 	mov	x3, #0
@@ -91,6 +92,7 @@ main:
 
 .text
 thread:
+	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	mrs	x1, tpidr_el0
@@ -110,6 +112,7 @@ thread:
 
 .text
 xaddr:
+	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	mrs	x0, tpidr_el0
@@ -123,6 +126,7 @@ xaddr:
 
 .text
 xaddroff4:
+	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	mrs	x0, tpidr_el0
@@ -136,6 +140,7 @@ xaddroff4:
 
 .text
 xaddroff:
+	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	mrs	x1, tpidr_el0
@@ -150,6 +155,7 @@ xaddroff:
 
 .text
 xvalcnt:
+	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	mov	x1, #4

@@ -14,6 +14,7 @@ emptystr:
 .text
 .globl qfn0
 qfn0:
+	hint	#34
 	stp	x29, x30, [sp, -32]!
 	mov	x29, sp
 	str	d8, [x29, 24]
@@ -37,6 +38,7 @@ qfn0:
 .text
 .globl qfn1
 qfn1:
+	hint	#34
 	stp	x29, x30, [sp, -48]!
 	mov	x29, sp
 	str	x19, [x29, 40]
@@ -71,6 +73,7 @@ qfn1:
 .text
 .globl qfn2
 qfn2:
+	hint	#34
 	stp	x29, x30, [sp, -48]!
 	mov	x29, sp
 	str	x19, [x29, 40]
@@ -105,6 +108,7 @@ qfn2:
 .text
 .globl qfn3
 qfn3:
+	hint	#34
 	stp	x29, x30, [sp, -48]!
 	mov	x29, sp
 	str	x19, [x29, 40]
@@ -139,6 +143,7 @@ qfn3:
 .text
 .globl qfn4
 qfn4:
+	hint	#34
 	stp	x29, x30, [sp, -32]!
 	mov	x29, sp
 	mov	x1, #4
@@ -167,6 +172,7 @@ qfn4:
 .text
 .globl qfn5
 qfn5:
+	hint	#34
 	stp	x29, x30, [sp, -32]!
 	mov	x29, sp
 	str	x19, [x29, 24]
@@ -199,6 +205,7 @@ qfn5:
 .text
 .globl qfn6
 qfn6:
+	hint	#34
 	stp	x29, x30, [sp, -32]!
 	mov	x29, sp
 	mov	x3, #8
@@ -227,6 +234,7 @@ qfn6:
 .text
 .globl qfn7
 qfn7:
+	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	mov	w1, #7
@@ -247,6 +255,7 @@ qfn7:
 .text
 .globl qfn8
 qfn8:
+	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	mov	w1, #8
@@ -267,6 +276,7 @@ qfn8:
 .text
 .globl qfn9
 qfn9:
+	hint	#34
 	stp	x29, x30, [sp, -32]!
 	mov	x29, sp
 	str	x19, [x29, 24]
@@ -290,6 +300,7 @@ qfn9:
 .text
 .globl qfn10
 qfn10:
+	hint	#34
 	stp	x29, x30, [sp, -48]!
 	mov	x29, sp
 	str	x19, [x29, 40]
@@ -325,6 +336,7 @@ qfn10:
 .text
 .globl main
 main:
+	hint	#34
 	stp	x29, x30, [sp, -64]!
 	mov	x29, sp
 	mov	x0, #16

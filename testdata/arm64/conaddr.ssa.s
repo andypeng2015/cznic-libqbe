@@ -1,6 +1,7 @@
 .text
 .globl f0
 f0:
+	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	adrp	x1, a
@@ -16,6 +17,7 @@ f0:
 .text
 .globl f1
 f1:
+	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	mov	x1, #10
@@ -30,6 +32,7 @@ f1:
 .text
 .globl f2
 f2:
+	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	mov	x2, #2
@@ -48,6 +51,7 @@ f2:
 .text
 .globl f3
 f3:
+	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	adrp	x1, a
@@ -62,6 +66,7 @@ f3:
 .text
 .globl f4
 f4:
+	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	adrp	x1, p
@@ -78,6 +83,7 @@ f4:
 .text
 .globl writeto0
 writeto0:
+	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	mov	x1, #0

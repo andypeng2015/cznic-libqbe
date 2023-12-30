@@ -1,5 +1,6 @@
 .text
 _dragon:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 Lbb1:

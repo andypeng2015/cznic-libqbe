@@ -1,6 +1,7 @@
 .text
 .globl strspn_
 strspn_:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	movq %rsi, %rax

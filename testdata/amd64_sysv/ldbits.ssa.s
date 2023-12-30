@@ -1,6 +1,7 @@
 .text
 .globl tests
 tests:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	movl $1, a(%rip)

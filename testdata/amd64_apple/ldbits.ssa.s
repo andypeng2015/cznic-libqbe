@@ -1,6 +1,7 @@
 .text
 .globl _tests
 _tests:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	movl $1, _a(%rip)

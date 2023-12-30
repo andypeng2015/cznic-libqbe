@@ -1,5 +1,6 @@
 .text
 rand:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	movl $0, %eax
@@ -11,6 +12,7 @@ rand:
 
 .text
 chk:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	cmpl $1, %edi
@@ -30,6 +32,7 @@ chk:
 .text
 .globl main
 main:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	subq $16, %rsp

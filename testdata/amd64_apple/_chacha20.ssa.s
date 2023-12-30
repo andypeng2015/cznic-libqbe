@@ -1,6 +1,7 @@
 .text
 .globl _chacha20_rounds_qbe
 _chacha20_rounds_qbe:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	subq $504, %rsp

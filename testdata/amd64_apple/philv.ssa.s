@@ -1,6 +1,7 @@
 .text
 .globl _t0
 _t0:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	movl $128, %edx
@@ -20,6 +21,7 @@ Lbb4:
 .text
 .globl _t1
 _t1:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	movl $256, %eax
