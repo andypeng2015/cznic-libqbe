@@ -2,7 +2,6 @@
 .balign 4
 .globl _qbeprint0
 _qbeprint0:
-	hint	#34
 	stp	x29, x30, [sp, -80]!
 	mov	x29, sp
 	str	x19, [x29, 72]
@@ -79,7 +78,6 @@ L5:
 .balign 4
 .globl _qbecall0
 _qbecall0:
-	hint	#34
 	stp	x29, x30, [sp, -48]!
 	mov	x29, sp
 	add	x1, x29, #48
@@ -97,7 +95,6 @@ _qbecall0:
 .balign 4
 .globl _qbeprint1
 _qbeprint1:
-	hint	#34
 	stp	x29, x30, [sp, -80]!
 	mov	x29, sp
 	str	x19, [x29, 72]
@@ -174,7 +171,6 @@ L14:
 .balign 4
 .globl _qbecall1
 _qbecall1:
-	hint	#34
 	stp	x29, x30, [sp, -48]!
 	mov	x29, sp
 	mov	x0, x1
@@ -193,7 +189,6 @@ _qbecall1:
 .balign 4
 .globl _qbeprint2
 _qbeprint2:
-	hint	#34
 	stp	x29, x30, [sp, -80]!
 	mov	x29, sp
 	str	x19, [x29, 72]
@@ -270,7 +265,6 @@ L23:
 .balign 4
 .globl _qbecall2
 _qbecall2:
-	hint	#34
 	stp	x29, x30, [sp, -48]!
 	mov	x29, sp
 	add	x1, x29, #48
@@ -288,7 +282,6 @@ _qbecall2:
 .balign 4
 .globl _qbeprint3
 _qbeprint3:
-	hint	#34
 	stp	x29, x30, [sp, -80]!
 	mov	x29, sp
 	str	x19, [x29, 72]
@@ -365,7 +358,6 @@ L32:
 .balign 4
 .globl _qbecall3
 _qbecall3:
-	hint	#34
 	stp	x29, x30, [sp, -48]!
 	mov	x29, sp
 	mov	x0, x4
@@ -384,7 +376,6 @@ _qbecall3:
 .balign 4
 .globl _qbeprint4
 _qbeprint4:
-	hint	#34
 	stp	x29, x30, [sp, -80]!
 	mov	x29, sp
 	str	x19, [x29, 72]
@@ -461,7 +452,6 @@ L41:
 .balign 4
 .globl _qbecall4
 _qbecall4:
-	hint	#34
 	stp	x29, x30, [sp, -48]!
 	mov	x29, sp
 	add	x1, x29, #48
@@ -479,7 +469,6 @@ _qbecall4:
 .balign 4
 .globl _qbeprint5
 _qbeprint5:
-	hint	#34
 	stp	x29, x30, [sp, -80]!
 	mov	x29, sp
 	str	x19, [x29, 72]
@@ -556,7 +545,6 @@ L50:
 .balign 4
 .globl _qbecall5
 _qbecall5:
-	hint	#34
 	stp	x29, x30, [sp, -48]!
 	mov	x29, sp
 	mov	x0, x5
@@ -575,7 +563,6 @@ _qbecall5:
 .balign 4
 .globl _qbeprint6
 _qbeprint6:
-	hint	#34
 	stp	x29, x30, [sp, -80]!
 	mov	x29, sp
 	str	x19, [x29, 72]
@@ -653,7 +640,6 @@ L59:
 .balign 4
 .globl _qbecall6
 _qbecall6:
-	hint	#34
 	stp	x29, x30, [sp, -48]!
 	mov	x29, sp
 	ldr	x8, [x29, 72]
@@ -673,7 +659,6 @@ _qbecall6:
 .balign 4
 .globl _qbeprint7
 _qbeprint7:
-	hint	#34
 	stp	x29, x30, [sp, -80]!
 	mov	x29, sp
 	str	x19, [x29, 72]
@@ -751,7 +736,6 @@ L68:
 .balign 4
 .globl _qbecall7
 _qbecall7:
-	hint	#34
 	stp	x29, x30, [sp, -48]!
 	mov	x29, sp
 	ldr	x8, [x29, 56]

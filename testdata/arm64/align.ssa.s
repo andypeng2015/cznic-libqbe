@@ -1,7 +1,6 @@
 .text
 .globl test
 test:
-	hint	#34
 	stp	x29, x30, [sp, -32]!
 	mov	x29, sp
 	mov	x1, #8

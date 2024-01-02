@@ -1,7 +1,6 @@
 .text
 .globl f
 f:
-	hint	#34
 	stp	x29, x30, [sp, -48]!
 	mov	x29, sp
 	str	x19, [x29, 40]

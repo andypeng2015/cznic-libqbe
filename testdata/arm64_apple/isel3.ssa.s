@@ -2,7 +2,6 @@
 .balign 4
 .globl _slt
 _slt:
-	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	cmp	w0, w1
@@ -15,7 +14,6 @@ _slt:
 .balign 4
 .globl _sle
 _sle:
-	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	cmp	w0, w1
@@ -28,7 +26,6 @@ _sle:
 .balign 4
 .globl _sgt
 _sgt:
-	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	cmp	w0, w1
@@ -41,7 +38,6 @@ _sgt:
 .balign 4
 .globl _sge
 _sge:
-	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	cmp	w0, w1
@@ -54,7 +50,6 @@ _sge:
 .balign 4
 .globl _ult
 _ult:
-	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	cmp	w0, w1
@@ -67,7 +62,6 @@ _ult:
 .balign 4
 .globl _ule
 _ule:
-	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	cmp	w0, w1
@@ -80,7 +74,6 @@ _ule:
 .balign 4
 .globl _ugt
 _ugt:
-	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	cmp	w0, w1
@@ -93,7 +86,6 @@ _ugt:
 .balign 4
 .globl _uge
 _uge:
-	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	cmp	w0, w1
@@ -106,7 +98,6 @@ _uge:
 .balign 4
 .globl _eq
 _eq:
-	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	cmp	w0, w1
@@ -119,7 +110,6 @@ _eq:
 .balign 4
 .globl _ne
 _ne:
-	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	cmp	w0, w1

@@ -1,7 +1,6 @@
 .text
 .globl f
 f:
-	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	subq $56, %rsp

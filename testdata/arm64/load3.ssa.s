@@ -1,6 +1,5 @@
 .text
 rand:
-	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	mov	w0, #0
@@ -12,7 +11,6 @@ rand:
 
 .text
 chk:
-	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	cmp	w0, #1
@@ -31,7 +29,6 @@ chk:
 .text
 .globl main
 main:
-	hint	#34
 	stp	x29, x30, [sp, -32]!
 	mov	x29, sp
 	add	x1, x29, #24

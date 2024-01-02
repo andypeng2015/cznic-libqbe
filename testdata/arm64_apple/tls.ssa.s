@@ -43,7 +43,6 @@ _fmtx:
 .balign 4
 .globl _main
 _main:
-	hint	#34
 	stp	x29, x30, [sp, -32]!
 	mov	x29, sp
 	mov	x3, #0
@@ -164,7 +163,6 @@ _main:
 .text
 .balign 4
 _thread:
-	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	adrp	x0, _i@tlvppage
@@ -186,7 +184,6 @@ _thread:
 .text
 .balign 4
 _xaddr:
-	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	adrp	x0, _x@tlvppage
@@ -200,7 +197,6 @@ _xaddr:
 .text
 .balign 4
 _xaddroff4:
-	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	adrp	x0, _x@tlvppage
@@ -215,7 +211,6 @@ _xaddroff4:
 .text
 .balign 4
 _xaddroff:
-	hint	#34
 	stp	x29, x30, [sp, -32]!
 	mov	x29, sp
 	str	x19, [x29, 24]
@@ -235,7 +230,6 @@ _xaddroff:
 .text
 .balign 4
 _xvalcnt:
-	hint	#34
 	stp	x29, x30, [sp, -32]!
 	mov	x29, sp
 	str	x19, [x29, 24]

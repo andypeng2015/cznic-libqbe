@@ -1,7 +1,6 @@
 .text
 .globl blit
 blit:
-	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	subq $16, %rsp

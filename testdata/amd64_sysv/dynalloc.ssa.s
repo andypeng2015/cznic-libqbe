@@ -1,6 +1,5 @@
 .text
 g:
-	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	leave
@@ -11,7 +10,6 @@ g:
 
 .text
 f:
-	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	subq $8, %rsp
@@ -37,7 +35,6 @@ f:
 .text
 .globl main
 main:
-	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	subq $8, %rsp

@@ -1,6 +1,5 @@
 .text
 alpha:
-	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	add	x2, x0, x2
@@ -24,7 +23,6 @@ alpha:
 .text
 .globl test
 test:
-	hint	#34
 	stp	x29, x30, [sp, -64]!
 	mov	x29, sp
 	str	x19, [x29, 56]

@@ -1,7 +1,6 @@
 .text
 .globl strcmp
 strcmp:
-	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 .Lbb1:

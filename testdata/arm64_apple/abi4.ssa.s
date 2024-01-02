@@ -1,7 +1,6 @@
 .text
 .balign 4
 _alpha:
-	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	add	x2, x0, x2
@@ -24,7 +23,6 @@ L1:
 .balign 4
 .globl _test
 _test:
-	hint	#34
 	stp	x29, x30, [sp, -64]!
 	mov	x29, sp
 	str	x19, [x29, 56]

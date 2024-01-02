@@ -1,7 +1,6 @@
 .text
 .globl _fneg
 _fneg:
-	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	movq %xmm0, %rax
@@ -14,7 +13,6 @@ _fneg:
 .text
 .globl _ftrunc
 _ftrunc:
-	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	cvttsd2sil %xmm0, %eax
@@ -26,7 +24,6 @@ _ftrunc:
 .text
 .globl _wtos
 _wtos:
-	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	movl %edi, %eax
@@ -38,7 +35,6 @@ _wtos:
 .text
 .globl _wtod
 _wtod:
-	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	movl %edi, %eax
@@ -50,7 +46,6 @@ _wtod:
 .text
 .globl _ltos
 _ltos:
-	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	movq %rdi, %rax
@@ -74,7 +69,6 @@ _ltos:
 .text
 .globl _ltod
 _ltod:
-	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	movq %rdi, %rax
@@ -98,7 +92,6 @@ _ltod:
 .text
 .globl _stow
 _stow:
-	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	cvttss2siq %xmm0, %rax
@@ -109,7 +102,6 @@ _stow:
 .text
 .globl _dtow
 _dtow:
-	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	cvttsd2siq %xmm0, %rax
@@ -120,7 +112,6 @@ _dtow:
 .text
 .globl _stol
 _stol:
-	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	cvttss2siq %xmm0, %rax
@@ -137,7 +128,6 @@ _stol:
 .text
 .globl _dtol
 _dtol:
-	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	cvttsd2siq %xmm0, %rax

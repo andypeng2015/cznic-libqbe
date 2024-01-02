@@ -1,7 +1,6 @@
 .text
 .globl f
 f:
-	hint	#34
 	str	q7, [sp, -16]!
 	str	q6, [sp, -16]!
 	str	q5, [sp, -16]!
@@ -105,7 +104,6 @@ f:
 .text
 .globl g
 g:
-	hint	#34
 	str	q7, [sp, -16]!
 	str	q6, [sp, -16]!
 	str	q5, [sp, -16]!

@@ -7,7 +7,6 @@ ret:
 .text
 .globl test
 test:
-	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	movl a(%rip), %eax

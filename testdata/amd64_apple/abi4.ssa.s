@@ -1,6 +1,5 @@
 .text
 _alpha:
-	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	movq %rdi, %rax
@@ -20,7 +19,6 @@ Lbb1:
 .text
 .globl _test
 _test:
-	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	subq $40, %rsp

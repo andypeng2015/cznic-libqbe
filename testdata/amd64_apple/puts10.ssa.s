@@ -1,7 +1,6 @@
 .text
 .globl _main
 _main:
-	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	subq $24, %rsp

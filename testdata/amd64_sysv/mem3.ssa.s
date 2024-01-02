@@ -1,6 +1,5 @@
 .text
 func:
-	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	subq $32, %rsp
@@ -26,7 +25,6 @@ func:
 .text
 .globl main
 main:
-	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	subq $32, %rsp

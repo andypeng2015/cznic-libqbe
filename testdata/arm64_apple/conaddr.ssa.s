@@ -2,7 +2,6 @@
 .balign 4
 .globl _f0
 _f0:
-	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	adrp	x1, _a@page
@@ -17,7 +16,6 @@ _f0:
 .balign 4
 .globl _f1
 _f1:
-	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	mov	x1, #10
@@ -31,7 +29,6 @@ _f1:
 .balign 4
 .globl _f2
 _f2:
-	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	mov	x2, #2
@@ -49,7 +46,6 @@ _f2:
 .balign 4
 .globl _f3
 _f3:
-	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	adrp	x1, _a@page
@@ -63,7 +59,6 @@ _f3:
 .balign 4
 .globl _f4
 _f4:
-	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	adrp	x1, _p@page
@@ -79,7 +74,6 @@ _f4:
 .balign 4
 .globl _writeto0
 _writeto0:
-	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	mov	x1, #0

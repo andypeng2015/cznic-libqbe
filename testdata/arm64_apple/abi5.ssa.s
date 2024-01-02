@@ -79,7 +79,6 @@ _fmtb:
 .balign 4
 .globl _test
 _test:
-	hint	#34
 	stp	x29, x30, [sp, -160]!
 	mov	x29, sp
 	add	x8, x29, #92

@@ -1,7 +1,6 @@
 .text
 .globl f0
 f0:
-	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	leaq a(%rip), %rax
@@ -15,7 +14,6 @@ f0:
 .text
 .globl f1
 f1:
-	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	movzbl 10(%rdi), %eax
@@ -28,7 +26,6 @@ f1:
 .text
 .globl f2
 f2:
-	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	imulq $2, %rsi, %rax
@@ -46,7 +43,6 @@ f2:
 .text
 .globl f3
 f3:
-	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	leaq a(%rip), %rax
@@ -60,7 +56,6 @@ f3:
 .text
 .globl f4
 f4:
-	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	leaq p(%rip), %rax
@@ -74,7 +69,6 @@ f4:
 .text
 .globl writeto0
 writeto0:
-	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	movq $0, 0

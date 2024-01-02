@@ -1,6 +1,5 @@
 .text
 epar:
-	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	addq %rdi, %rax
@@ -13,7 +12,6 @@ epar:
 .text
 .globl earg
 earg:
-	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	movq %rdi, %rax

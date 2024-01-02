@@ -1,7 +1,6 @@
 .text
 .globl f1
 f1:
-	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	movl $4294967295, %eax
@@ -14,7 +13,6 @@ f1:
 .text
 .globl f2
 f2:
-	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	movl $4294967264, %eax
@@ -27,7 +25,6 @@ f2:
 .text
 .globl f3
 f3:
-	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	movl $4294967291, %eax
@@ -40,7 +37,6 @@ f3:
 .text
 .globl f4
 f4:
-	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	movl $0, %eax
@@ -53,7 +49,6 @@ f4:
 .text
 .globl f5
 f5:
-	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	movl $1, %eax
@@ -66,7 +61,6 @@ f5:
 .text
 .globl f6
 f6:
-	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	movl $0, %eax

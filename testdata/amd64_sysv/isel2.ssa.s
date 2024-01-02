@@ -1,7 +1,6 @@
 .text
 .globl lt
 lt:
-	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	ucomisd %xmm0, %xmm1
@@ -16,7 +15,6 @@ lt:
 .text
 .globl le
 le:
-	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	ucomisd %xmm0, %xmm1
@@ -31,7 +29,6 @@ le:
 .text
 .globl gt
 gt:
-	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	ucomisd %xmm1, %xmm0
@@ -46,7 +43,6 @@ gt:
 .text
 .globl ge
 ge:
-	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	ucomisd %xmm1, %xmm0
@@ -61,7 +57,6 @@ ge:
 .text
 .globl eq1
 eq1:
-	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	ucomisd %xmm1, %xmm0
@@ -79,7 +74,6 @@ eq1:
 .text
 .globl eq2
 eq2:
-	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	ucomisd %xmm1, %xmm0
@@ -103,7 +97,6 @@ eq2:
 .text
 .globl eq3
 eq3:
-	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	ucomisd %xmm1, %xmm0
@@ -124,7 +117,6 @@ eq3:
 .text
 .globl ne1
 ne1:
-	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	ucomisd %xmm1, %xmm0
@@ -142,7 +134,6 @@ ne1:
 .text
 .globl ne2
 ne2:
-	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	ucomisd %xmm1, %xmm0
@@ -166,7 +157,6 @@ ne2:
 .text
 .globl ne3
 ne3:
-	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	ucomisd %xmm1, %xmm0
@@ -187,7 +177,6 @@ ne3:
 .text
 .globl o
 o:
-	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	ucomisd %xmm1, %xmm0
@@ -202,7 +191,6 @@ o:
 .text
 .globl uo
 uo:
-	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	ucomisd %xmm1, %xmm0

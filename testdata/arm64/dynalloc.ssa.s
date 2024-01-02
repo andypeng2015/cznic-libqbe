@@ -1,6 +1,5 @@
 .text
 g:
-	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	ldp	x29, x30, [sp], 16
@@ -11,7 +10,6 @@ g:
 
 .text
 f:
-	hint	#34
 	stp	x29, x30, [sp, -32]!
 	mov	x29, sp
 	str	x19, [x29, 24]
@@ -42,7 +40,6 @@ f:
 .text
 .globl main
 main:
-	hint	#34
 	stp	x29, x30, [sp, -32]!
 	mov	x29, sp
 	str	x19, [x29, 24]

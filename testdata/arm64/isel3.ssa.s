@@ -1,7 +1,6 @@
 .text
 .globl slt
 slt:
-	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	cmp	w0, w1
@@ -15,7 +14,6 @@ slt:
 .text
 .globl sle
 sle:
-	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	cmp	w0, w1
@@ -29,7 +27,6 @@ sle:
 .text
 .globl sgt
 sgt:
-	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	cmp	w0, w1
@@ -43,7 +40,6 @@ sgt:
 .text
 .globl sge
 sge:
-	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	cmp	w0, w1
@@ -57,7 +53,6 @@ sge:
 .text
 .globl ult
 ult:
-	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	cmp	w0, w1
@@ -71,7 +66,6 @@ ult:
 .text
 .globl ule
 ule:
-	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	cmp	w0, w1
@@ -85,7 +79,6 @@ ule:
 .text
 .globl ugt
 ugt:
-	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	cmp	w0, w1
@@ -99,7 +92,6 @@ ugt:
 .text
 .globl uge
 uge:
-	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	cmp	w0, w1
@@ -113,7 +105,6 @@ uge:
 .text
 .globl eq
 eq:
-	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	cmp	w0, w1
@@ -127,7 +118,6 @@ eq:
 .text
 .globl ne
 ne:
-	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	cmp	w0, w1

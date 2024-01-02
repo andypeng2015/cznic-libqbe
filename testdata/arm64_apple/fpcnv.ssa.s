@@ -2,7 +2,6 @@
 .balign 4
 .globl _fneg
 _fneg:
-	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	fmov	w1, s0
@@ -17,7 +16,6 @@ _fneg:
 .balign 4
 .globl _ftrunc
 _ftrunc:
-	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	fcvtzs	w0, d0
@@ -30,7 +28,6 @@ _ftrunc:
 .balign 4
 .globl _wtos
 _wtos:
-	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	ucvtf	s0, w0
@@ -42,7 +39,6 @@ _wtos:
 .balign 4
 .globl _wtod
 _wtod:
-	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	ucvtf	d0, w0
@@ -54,7 +50,6 @@ _wtod:
 .balign 4
 .globl _ltos
 _ltos:
-	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	ucvtf	s0, x0
@@ -66,7 +61,6 @@ _ltos:
 .balign 4
 .globl _ltod
 _ltod:
-	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	ucvtf	d0, x0
@@ -78,7 +72,6 @@ _ltod:
 .balign 4
 .globl _stow
 _stow:
-	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	fcvtzu	w0, s0
@@ -90,7 +83,6 @@ _stow:
 .balign 4
 .globl _dtow
 _dtow:
-	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	fcvtzu	w0, d0
@@ -102,7 +94,6 @@ _dtow:
 .balign 4
 .globl _stol
 _stol:
-	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	fcvtzu	x0, s0
@@ -114,7 +105,6 @@ _stol:
 .balign 4
 .globl _dtol
 _dtol:
-	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	fcvtzu	x0, d0

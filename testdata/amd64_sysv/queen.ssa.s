@@ -1,7 +1,6 @@
 .text
 .globl chk
 chk:
-	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	movl $0, %ecx
@@ -121,7 +120,6 @@ chk:
 .text
 .globl go
 go:
-	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	pushq %rbx
@@ -182,7 +180,6 @@ go:
 .text
 .globl main
 main:
-	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	subq $8, %rsp
