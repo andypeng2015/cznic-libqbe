@@ -4,11 +4,11 @@ go 1.20
 
 require (
 	github.com/pmezard/go-difflib v1.0.0
-	modernc.org/cc/v4 v4.18.0
+	modernc.org/cc/v4 v4.18.2
 	modernc.org/ccgo/v3 v3.16.15
-	modernc.org/ccgo/v4 v4.6.2
+	modernc.org/ccgo/v4 v4.7.0
 	modernc.org/gc/v3 v3.0.0-20231110103848-9a4851b8a136
-	modernc.org/libc v1.38.0
+	modernc.org/libc v1.38.1
 )
 
 require (
@@ -20,7 +20,7 @@ require (
 	github.com/remyoudompheng/bigfft v0.0.0-20230129092748-24d4a6f8daec // indirect
 	golang.org/x/mod v0.14.0 // indirect
 	golang.org/x/sys v0.14.0 // indirect
-	golang.org/x/tools v0.15.0 // indirect
+	golang.org/x/tools v0.16.1 // indirect
 	lukechampine.com/uint128 v1.2.0 // indirect
 	modernc.org/cc/v3 v3.41.0 // indirect
 	modernc.org/gc/v2 v2.3.0 // indirect
