@@ -1277,8 +1277,7 @@ type _Con1 = struct {
 		s [0]float32
 		i _int64_t
 	}
-	flt         int8
-	__ccgo_pad4 [3]byte
+	flt int8
 }
 
 type _Addr = struct {
@@ -1341,9 +1340,8 @@ type _Dat1 = struct {
 		num         _int64_t
 		__ccgo_pad5 [4]byte
 	}
-	isref       int8
-	isstr       int8
-	__ccgo_pad6 [2]byte
+	isref int8
+	isstr int8
 }
 
 type _Pool = int32
@@ -18893,15 +18891,14 @@ _Cstk1 = 6
 const _Cfpint = 8
 
 type _Class3 = struct {
-	class       int8
-	type1       uintptr
-	reg         [2]int32
-	cls         [2]int32
-	off         [2]int32
-	ngp         int8
-	nfp         int8
-	nreg        int8
-	__ccgo_pad8 [1]byte
+	class int8
+	type1 uintptr
+	reg   [2]int32
+	cls   [2]int32
+	off   [2]int32
+	ngp   int8
+	nfp   int8
+	nreg  int8
 }
 
 type _Params3 = struct {
