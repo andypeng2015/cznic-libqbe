@@ -327,9 +327,8 @@ type _size_t = uint64
 type _fpos_t = int64
 
 type ___sbuf = struct {
-	_base       uintptr
-	_size       int32
-	__ccgo_pad2 [4]byte
+	_base uintptr
+	_size int32
 }
 
 type _FILE = struct {
@@ -648,10 +647,9 @@ type ___x86_instruction_state = struct {
 }
 
 type ___last_branch_record = struct {
-	__from_ip   ___uint64_t
-	__to_ip     ___uint64_t
-	__ccgo16    uint32
-	__ccgo_pad7 [4]byte
+	__from_ip ___uint64_t
+	__to_ip   ___uint64_t
+	__ccgo16  uint32
 }
 
 type ___last_branch_state = struct {
@@ -940,45 +938,39 @@ type ___darwin_mcontext_avx512_32 = struct {
 }
 
 type ___darwin_mcontext64 = struct {
-	__es        ___darwin_x86_exception_state64
-	__ss        ___darwin_x86_thread_state64
-	__fs        ___darwin_x86_float_state64
-	__ccgo_pad3 [4]byte
+	__es ___darwin_x86_exception_state64
+	__ss ___darwin_x86_thread_state64
+	__fs ___darwin_x86_float_state64
 }
 
 type ___darwin_mcontext64_full = struct {
-	__es        ___darwin_x86_exception_state64
-	__ss        ___darwin_x86_thread_full_state64
-	__fs        ___darwin_x86_float_state64
-	__ccgo_pad3 [4]byte
+	__es ___darwin_x86_exception_state64
+	__ss ___darwin_x86_thread_full_state64
+	__fs ___darwin_x86_float_state64
 }
 
 type ___darwin_mcontext_avx64 = struct {
-	__es        ___darwin_x86_exception_state64
-	__ss        ___darwin_x86_thread_state64
-	__fs        ___darwin_x86_avx_state64
-	__ccgo_pad3 [4]byte
+	__es ___darwin_x86_exception_state64
+	__ss ___darwin_x86_thread_state64
+	__fs ___darwin_x86_avx_state64
 }
 
 type ___darwin_mcontext_avx64_full = struct {
-	__es        ___darwin_x86_exception_state64
-	__ss        ___darwin_x86_thread_full_state64
-	__fs        ___darwin_x86_avx_state64
-	__ccgo_pad3 [4]byte
+	__es ___darwin_x86_exception_state64
+	__ss ___darwin_x86_thread_full_state64
+	__fs ___darwin_x86_avx_state64
 }
 
 type ___darwin_mcontext_avx512_64 = struct {
-	__es        ___darwin_x86_exception_state64
-	__ss        ___darwin_x86_thread_state64
-	__fs        ___darwin_x86_avx512_state64
-	__ccgo_pad3 [4]byte
+	__es ___darwin_x86_exception_state64
+	__ss ___darwin_x86_thread_state64
+	__fs ___darwin_x86_avx512_state64
 }
 
 type ___darwin_mcontext_avx512_64_full = struct {
-	__es        ___darwin_x86_exception_state64
-	__ss        ___darwin_x86_thread_full_state64
-	__fs        ___darwin_x86_avx512_state64
-	__ccgo_pad3 [4]byte
+	__es ___darwin_x86_exception_state64
+	__ss ___darwin_x86_thread_full_state64
+	__fs ___darwin_x86_avx512_state64
 }
 
 type _mcontext_t = uintptr
@@ -989,17 +981,15 @@ type _pthread_attr_t = struct {
 }
 
 type ___darwin_sigaltstack = struct {
-	ss_sp       uintptr
-	ss_size     ___darwin_size_t
-	ss_flags    int32
-	__ccgo_pad3 [4]byte
+	ss_sp    uintptr
+	ss_size  ___darwin_size_t
+	ss_flags int32
 }
 
 type _stack_t = struct {
-	ss_sp       uintptr
-	ss_size     ___darwin_size_t
-	ss_flags    int32
-	__ccgo_pad3 [4]byte
+	ss_sp    uintptr
+	ss_size  ___darwin_size_t
+	ss_flags int32
 }
 
 type ___darwin_ucontext = struct {
@@ -1080,15 +1070,13 @@ type _sigvec = struct {
 }
 
 type _sigstack = struct {
-	ss_sp       uintptr
-	ss_onstack  int32
-	__ccgo_pad2 [4]byte
+	ss_sp      uintptr
+	ss_onstack int32
 }
 
 type _timeval = struct {
-	tv_sec      ___darwin_time_t
-	tv_usec     ___darwin_suseconds_t
-	__ccgo_pad2 [4]byte
+	tv_sec  ___darwin_time_t
+	tv_usec ___darwin_suseconds_t
 }
 
 type _rlim_t = uint64
@@ -2211,10 +2199,9 @@ const _Ks = 2
 const _Kd = 3
 
 type _Op1 = struct {
-	name        uintptr
-	argcls      [2][4]int16
-	canfold     int32
-	__ccgo_pad3 [4]byte
+	name    uintptr
+	argcls  [2][4]int16
+	canfold int32
 }
 
 type _Ins1 = struct {
@@ -2240,25 +2227,24 @@ type _Blk1 = struct {
 		type1 int16
 		arg   _Ref
 	}
-	s1           uintptr
-	s2           uintptr
-	link         uintptr
-	id           _uint
-	visit        _uint
-	idom         uintptr
-	dom          uintptr
-	dlink        uintptr
-	fron         uintptr
-	nfron        _uint
-	pred         uintptr
-	npred        _uint
-	in           [1]_BSet
-	out          [1]_BSet
-	gen          [1]_BSet
-	nlive        [2]int32
-	loop         int32
-	name         [80]int8
-	__ccgo_pad22 [4]byte
+	s1    uintptr
+	s2    uintptr
+	link  uintptr
+	id    _uint
+	visit _uint
+	idom  uintptr
+	dom   uintptr
+	dlink uintptr
+	fron  uintptr
+	nfron _uint
+	pred  uintptr
+	npred _uint
+	in    [1]_BSet
+	out   [1]_BSet
+	gen   [1]_BSet
+	nlive [2]int32
+	loop  int32
+	name  [80]int8
 }
 
 type _Use1 = struct {
@@ -2325,8 +2311,7 @@ type _Con1 = struct {
 		s [0]float32
 		i _int64_t
 	}
-	flt         int8
-	__ccgo_pad4 [7]byte
+	flt int8
 }
 
 type _Addr = struct {
@@ -2389,9 +2374,8 @@ type _Dat1 = struct {
 		num         _int64_t
 		__ccgo_pad5 [8]byte
 	}
-	isref       int8
-	isstr       int8
-	__ccgo_pad6 [6]byte
+	isref int8
+	isstr int8
 }
 
 type _Pool = int32
@@ -2463,11 +2447,10 @@ type _suseconds_t = int32
 type _uuid_t = [16]uint8
 
 type _option = struct {
-	name        uintptr
-	has_arg     int32
-	flag        uintptr
-	val         int32
-	__ccgo_pad4 [4]byte
+	name    uintptr
+	has_arg int32
+	flag    uintptr
+	val     int32
 }
 
 func s_data(tls *libc.TLS, qbe *_QBE, d uintptr) {
@@ -6215,15 +6198,14 @@ type _Store1 = struct {
 }
 
 type _Slot1 = struct {
-	t           int32
-	sz          int32
-	m           _bits
-	l           _bits
-	r           _Range
-	s           uintptr
-	st          uintptr
-	nst         int32
-	__ccgo_pad8 [4]byte
+	t   int32
+	sz  int32
+	m   _bits
+	l   _bits
+	r   _Range
+	s   uintptr
+	st  uintptr
+	nst int32
 }
 
 func s_rin(tls *libc.TLS, qbe *_QBE, r _Range, n int32) (r1 int32) {
@@ -11811,12 +11793,11 @@ type _RMap = struct {
 }
 
 type _RMap1 = struct {
-	t           [64]int32
-	r           [64]int32
-	w           [64]int32
-	b           [1]_BSet
-	n           int32
-	__ccgo_pad5 [4]byte
+	t [64]int32
+	r [64]int32
+	w [64]int32
+	b [1]_BSet
+	n int32
 }
 
 func s_hint(tls *libc.TLS, qbe *_QBE, t int32) (r uintptr) {
@@ -13533,13 +13514,12 @@ type _RAlloc = struct {
 }
 
 type _AClass1 = struct {
-	type1       uintptr
-	inmem       int32
-	align       int32
-	size        _uint
-	cls         [2]int32
-	ref         [2]_Ref
-	__ccgo_pad6 [4]byte
+	type1 uintptr
+	inmem int32
+	align int32
+	size  _uint
+	cls   [2]int32
+	ref   [2]_Ref
 }
 
 type _RAlloc1 = struct {
@@ -17129,15 +17109,14 @@ type _Class1 = struct {
 		base int8
 		size _uchar
 	}
-	size         _uint
-	align        _uint
-	t            uintptr
-	nreg         _uchar
-	ngp          _uchar
-	nfp          _uchar
-	reg          [4]int32
-	cls          [4]int32
-	__ccgo_pad11 [4]byte
+	size  _uint
+	align _uint
+	t     uintptr
+	nreg  _uchar
+	ngp   _uchar
+	nfp   _uchar
+	reg   [4]int32
+	cls   [4]int32
 }
 
 type _Insl1 = struct {
@@ -18897,11 +18876,10 @@ type _E = struct {
 }
 
 type _E1 = struct {
-	f           uintptr
-	fn          uintptr
-	frame       _uint64_t
-	padding     _uint
-	__ccgo_pad4 [4]byte
+	f       uintptr
+	fn      uintptr
+	frame   _uint64_t
+	padding _uint
 }
 
 func s_rname1(tls *libc.TLS, qbe *_QBE, r int32, k int32) (r1 uintptr) {
@@ -19880,15 +19858,14 @@ _Cstk1 = 6
 const _Cfpint = 8
 
 type _Class3 = struct {
-	class       int8
-	type1       uintptr
-	reg         [2]int32
-	cls         [2]int32
-	off         [2]int32
-	ngp         int8
-	nfp         int8
-	nreg        int8
-	__ccgo_pad8 [5]byte
+	class int8
+	type1 uintptr
+	reg   [2]int32
+	cls   [2]int32
+	off   [2]int32
+	ngp   int8
+	nfp   int8
+	nreg  int8
 }
 
 type _Params3 = struct {
