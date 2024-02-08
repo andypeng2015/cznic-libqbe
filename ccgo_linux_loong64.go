@@ -20,9 +20,1333 @@ var (
 	_ unsafe.Pointer
 )
 
+const m_BUFSIZ = 8192
+
+const m_CHAR_BIT = "__CHAR_BIT__"
+
+const m_CHAR_MAX = "SCHAR_MAX"
+
+const m_CHAR_MIN = "SCHAR_MIN"
+
+const m_Deftgt = "T_amd64_sysv"
+
+const m_EXIT_FAILURE = 1
+
+const m_EXIT_SUCCESS = 0
+
+const m_FILENAME_MAX = 4096
+
+const m_FOPEN_MAX = 16
+
+const m_INT16_C = "c"
+
+const m_INT16_MAX = 32767
+
+const m_INT32_C = "c"
+
+const m_INT32_MAX = 2147483647
+
+const m_INT8_C = "c"
+
+const m_INT8_MAX = 127
+
+const m_INTPTR_MAX = 9223372036854775807
+
+const m_INT_FAST16_MAX = 9223372036854775807
+
+const m_INT_FAST32_MAX = 9223372036854775807
+
+const m_INT_FAST8_MAX = 127
+
+const m_INT_LEAST16_MAX = 32767
+
+const m_INT_LEAST32_MAX = 2147483647
+
+const m_INT_LEAST8_MAX = 127
+
+const m_INT_MAX = "__INT_MAX__"
+
+const m_LLONG_MAX = "__LONG_LONG_MAX__"
+
+const m_LONG_MAX = "__LONG_MAX__"
+
 const m_L_tmpnam = 20
 
+const m_MB_LEN_MAX = 16
+
+const m_NDEBUG = 1
+
+const m_PRIX16 = "X"
+
+const m_PRIX32 = "X"
+
+const m_PRIX8 = "X"
+
+const m_PRIXFAST8 = "X"
+
+const m_PRIXLEAST16 = "X"
+
+const m_PRIXLEAST32 = "X"
+
+const m_PRIXLEAST8 = "X"
+
+const m_PRId16 = "d"
+
+const m_PRId32 = "d"
+
+const m_PRId8 = "d"
+
+const m_PRIdFAST8 = "d"
+
+const m_PRIdLEAST16 = "d"
+
+const m_PRIdLEAST32 = "d"
+
+const m_PRIdLEAST8 = "d"
+
+const m_PRIi16 = "i"
+
+const m_PRIi32 = "i"
+
+const m_PRIi8 = "i"
+
+const m_PRIiFAST8 = "i"
+
+const m_PRIiLEAST16 = "i"
+
+const m_PRIiLEAST32 = "i"
+
+const m_PRIiLEAST8 = "i"
+
+const m_PRIo16 = "o"
+
+const m_PRIo32 = "o"
+
+const m_PRIo8 = "o"
+
+const m_PRIoFAST8 = "o"
+
+const m_PRIoLEAST16 = "o"
+
+const m_PRIoLEAST32 = "o"
+
+const m_PRIoLEAST8 = "o"
+
+const m_PRIu16 = "u"
+
+const m_PRIu32 = "u"
+
+const m_PRIu8 = "u"
+
+const m_PRIuFAST8 = "u"
+
+const m_PRIuLEAST16 = "u"
+
+const m_PRIuLEAST32 = "u"
+
+const m_PRIuLEAST8 = "u"
+
+const m_PRIx16 = "x"
+
+const m_PRIx32 = "x"
+
+const m_PRIx8 = "x"
+
+const m_PRIxFAST8 = "x"
+
+const m_PRIxLEAST16 = "x"
+
+const m_PRIxLEAST32 = "x"
+
+const m_PRIxLEAST8 = "x"
+
+const m_PTRDIFF_MAX = 9223372036854775807
+
+const m_RAND_MAX = 2147483647
+
+const m_SCHAR_MAX = "__SCHAR_MAX__"
+
+const m_SCNd16 = "hd"
+
+const m_SCNd32 = "d"
+
+const m_SCNd8 = "hhd"
+
+const m_SCNdFAST8 = "hhd"
+
+const m_SCNdLEAST16 = "hd"
+
+const m_SCNdLEAST32 = "d"
+
+const m_SCNdLEAST8 = "hhd"
+
+const m_SCNi16 = "hi"
+
+const m_SCNi32 = "i"
+
+const m_SCNi8 = "hhi"
+
+const m_SCNiFAST8 = "hhi"
+
+const m_SCNiLEAST16 = "hi"
+
+const m_SCNiLEAST32 = "i"
+
+const m_SCNiLEAST8 = "hhi"
+
+const m_SCNo16 = "ho"
+
+const m_SCNo32 = "o"
+
+const m_SCNo8 = "hho"
+
+const m_SCNoFAST8 = "hho"
+
+const m_SCNoLEAST16 = "ho"
+
+const m_SCNoLEAST32 = "o"
+
+const m_SCNoLEAST8 = "hho"
+
+const m_SCNu16 = "hu"
+
+const m_SCNu32 = "u"
+
+const m_SCNu8 = "hhu"
+
+const m_SCNuFAST8 = "hhu"
+
+const m_SCNuLEAST16 = "hu"
+
+const m_SCNuLEAST32 = "u"
+
+const m_SCNuLEAST8 = "hhu"
+
+const m_SCNx16 = "hx"
+
+const m_SCNx32 = "x"
+
+const m_SCNx8 = "hhx"
+
+const m_SCNxFAST8 = "hhx"
+
+const m_SCNxLEAST16 = "hx"
+
+const m_SCNxLEAST32 = "x"
+
+const m_SCNxLEAST8 = "hhx"
+
+const m_SEEK_CUR = 1
+
+const m_SEEK_END = 2
+
+const m_SEEK_SET = 0
+
+const m_SHRT_MAX = "__SHRT_MAX__"
+
+const m_SIG_ATOMIC_MAX = 2147483647
+
+const m_SIZE_MAX = 18446744073709551615
+
+const m_TMP_MAX = 238328
+
+const m_UINT16_C = "c"
+
+const m_UINT16_MAX = 65535
+
+const m_UINT32_MAX = 4294967295
+
+const m_UINT8_C = "c"
+
+const m_UINT8_MAX = 255
+
+const m_UINTPTR_MAX = 18446744073709551615
+
+const m_UINT_FAST16_MAX = 18446744073709551615
+
+const m_UINT_FAST32_MAX = 18446744073709551615
+
+const m_UINT_FAST8_MAX = 255
+
+const m_UINT_LEAST16_MAX = 65535
+
+const m_UINT_LEAST32_MAX = 4294967295
+
+const m_UINT_LEAST8_MAX = 255
+
+const m_WCHAR_MAX = "__WCHAR_MAX"
+
+const m_WCHAR_MIN = "__WCHAR_MIN"
+
+const m_WINT_MAX = "4294967295u"
+
+const m_WINT_MIN = "0u"
+
+const m__ABILP64 = 3
+
+const m__ASSERT_H = 1
+
+const m__BITS_ENDIANNESS_H = 1
+
+const m__BITS_ENDIAN_H = 1
+
+const m__BITS_STDINT_INTN_H = 1
+
+const m__BITS_STDINT_UINTN_H = 1
+
+const m__BITS_STDIO_LIM_H = 1
+
+const m__BITS_TIME64_H = 1
+
+const m__BITS_TYPESIZES_H = 1
+
+const m__BITS_TYPES_H = 1
+
+const m__BITS_WCHAR_H = 1
+
+const m__CTYPE_H = 1
+
+const m__FEATURES_H = 1
+
+const m__GETOPT_CORE_H = 1
+
+const m__GETOPT_EXT_H = 1
+
+const m__GETOPT_H = 1
+
+const m__INTTYPES_H = 1
+
+const m__IOFBF = 0
+
+const m__IOLBF = 1
+
+const m__IONBF = 2
+
+const m__IO_EOF_SEEN = 0x0010
+
+const m__IO_ERR_SEEN = 0x0020
+
+const m__IO_USER_LOCK = 0x8000
+
+const m__LIBC_LIMITS_H_ = 1
+
+const m__LOONGARCH_ARCH = "loongarch64"
+
+const m__LOONGARCH_ARCH_LOONGARCH64 = 1
+
+const m__LOONGARCH_FPSET = 32
+
+const m__LOONGARCH_SIM = "_ABILP64"
+
+const m__LOONGARCH_SPFPSET = 32
+
+const m__LOONGARCH_SZINT = 32
+
+const m__LOONGARCH_SZLONG = 64
+
+const m__LOONGARCH_SZPTR = 64
+
+const m__LOONGARCH_TUNE = "la464"
+
+const m__LOONGARCH_TUNE_LA464 = 1
+
+const m__LP64 = 1
+
+const m__STDC_PREDEF_H = 1
+
+const m__STDINT_H = 1
+
+const m__STDIO_H = 1
+
+const m__STDLIB_H = 1
+
+const m__STRING_H = 1
+
+const m__SYS_CDEFS_H = 1
+
+const m___ACCUM_EPSILON__ = "0x1P-15K"
+
+const m___ACCUM_FBIT__ = 15
+
+const m___ACCUM_IBIT__ = 16
+
+const m___ACCUM_MAX__ = "0X7FFFFFFFP-15K"
+
+const m___ASSERT_VOID_CAST = "void"
+
+const m___ATOMIC_ACQUIRE = 2
+
+const m___ATOMIC_ACQ_REL = 4
+
+const m___ATOMIC_CONSUME = 1
+
+const m___ATOMIC_RELAXED = 0
+
+const m___ATOMIC_RELEASE = 3
+
+const m___ATOMIC_SEQ_CST = 5
+
+const m___BIGGEST_ALIGNMENT__ = 16
+
+const m___BIG_ENDIAN = 4321
+
+const m___BLKCNT64_T_TYPE = "__SQUAD_TYPE"
+
+const m___BLKCNT_T_TYPE = "__SLONGWORD_TYPE"
+
+const m___BLKSIZE_T_TYPE = "__S32_TYPE"
+
+const m___BYTE_ORDER = "__LITTLE_ENDIAN"
+
+const m___BYTE_ORDER__ = "__ORDER_LITTLE_ENDIAN__"
+
+const m___CCGO__ = 1
+
 const m___CHAR_BIT__ = 8
+
+const m___CLOCKID_T_TYPE = "__S32_TYPE"
+
+const m___CLOCK_T_TYPE = "__SLONGWORD_TYPE"
+
+const m___CPU_MASK_TYPE = "__ULONGWORD_TYPE"
+
+const m___DADDR_T_TYPE = "__S32_TYPE"
+
+const m___DA_FBIT__ = 31
+
+const m___DA_IBIT__ = 32
+
+const m___DBL_DECIMAL_DIG__ = 17
+
+const m___DBL_DIG__ = 15
+
+const m___DBL_HAS_DENORM__ = 1
+
+const m___DBL_HAS_INFINITY__ = 1
+
+const m___DBL_HAS_QUIET_NAN__ = 1
+
+const m___DBL_IS_IEC_60559__ = 1
+
+const m___DBL_MANT_DIG__ = 53
+
+const m___DBL_MAX_10_EXP__ = 308
+
+const m___DBL_MAX_EXP__ = 1024
+
+const m___DECIMAL_DIG__ = 36
+
+const m___DEC_EVAL_METHOD__ = 2
+
+const m___DEV_T_TYPE = "__UQUAD_TYPE"
+
+const m___DQ_FBIT__ = 63
+
+const m___DQ_IBIT__ = 0
+
+const m___ELF__ = 1
+
+const m___FD_SETSIZE = 1024
+
+const m___FILE_defined = 1
+
+const m___FINITE_MATH_ONLY__ = 0
+
+const m___FLOAT_WORD_ORDER = "__BYTE_ORDER"
+
+const m___FLOAT_WORD_ORDER__ = "__ORDER_LITTLE_ENDIAN__"
+
+const m___FLT128_DECIMAL_DIG__ = 36
+
+const m___FLT128_DENORM_MIN__ = 6.47517511943802511092443895822764655e-4966
+
+const m___FLT128_DIG__ = 33
+
+const m___FLT128_EPSILON__ = 1.92592994438723585305597794258492732e-34
+
+const m___FLT128_HAS_DENORM__ = 1
+
+const m___FLT128_HAS_INFINITY__ = 1
+
+const m___FLT128_HAS_QUIET_NAN__ = 1
+
+const m___FLT128_IS_IEC_60559__ = 1
+
+const m___FLT128_MANT_DIG__ = 113
+
+const m___FLT128_MAX_10_EXP__ = 4932
+
+const m___FLT128_MAX_EXP__ = 16384
+
+const m___FLT128_MAX__ = "1.18973149535723176508575932662800702e+4932"
+
+const m___FLT128_MIN__ = 3.36210314311209350626267781732175260e-4932
+
+const m___FLT128_NORM_MAX__ = "1.18973149535723176508575932662800702e+4932"
+
+const m___FLT32X_DECIMAL_DIG__ = 17
+
+const m___FLT32X_DENORM_MIN__ = 4.94065645841246544176568792868221372e-324
+
+const m___FLT32X_DIG__ = 15
+
+const m___FLT32X_EPSILON__ = 2.22044604925031308084726333618164062e-16
+
+const m___FLT32X_HAS_DENORM__ = 1
+
+const m___FLT32X_HAS_INFINITY__ = 1
+
+const m___FLT32X_HAS_QUIET_NAN__ = 1
+
+const m___FLT32X_IS_IEC_60559__ = 1
+
+const m___FLT32X_MANT_DIG__ = 53
+
+const m___FLT32X_MAX_10_EXP__ = 308
+
+const m___FLT32X_MAX_EXP__ = 1024
+
+const m___FLT32X_MAX__ = 1.79769313486231570814527423731704357e+308
+
+const m___FLT32X_MIN__ = 2.22507385850720138309023271733240406e-308
+
+const m___FLT32X_NORM_MAX__ = 1.79769313486231570814527423731704357e+308
+
+const m___FLT32_DECIMAL_DIG__ = 9
+
+const m___FLT32_DENORM_MIN__ = 1.40129846432481707092372958328991613e-45
+
+const m___FLT32_DIG__ = 6
+
+const m___FLT32_EPSILON__ = 1.19209289550781250000000000000000000e-7
+
+const m___FLT32_HAS_DENORM__ = 1
+
+const m___FLT32_HAS_INFINITY__ = 1
+
+const m___FLT32_HAS_QUIET_NAN__ = 1
+
+const m___FLT32_IS_IEC_60559__ = 1
+
+const m___FLT32_MANT_DIG__ = 24
+
+const m___FLT32_MAX_10_EXP__ = 38
+
+const m___FLT32_MAX_EXP__ = 128
+
+const m___FLT32_MAX__ = 3.40282346638528859811704183484516925e+38
+
+const m___FLT32_MIN__ = 1.17549435082228750796873653722224568e-38
+
+const m___FLT32_NORM_MAX__ = 3.40282346638528859811704183484516925e+38
+
+const m___FLT64X_DECIMAL_DIG__ = 36
+
+const m___FLT64X_DENORM_MIN__ = 6.47517511943802511092443895822764655e-4966
+
+const m___FLT64X_DIG__ = 33
+
+const m___FLT64X_EPSILON__ = 1.92592994438723585305597794258492732e-34
+
+const m___FLT64X_HAS_DENORM__ = 1
+
+const m___FLT64X_HAS_INFINITY__ = 1
+
+const m___FLT64X_HAS_QUIET_NAN__ = 1
+
+const m___FLT64X_IS_IEC_60559__ = 1
+
+const m___FLT64X_MANT_DIG__ = 113
+
+const m___FLT64X_MAX_10_EXP__ = 4932
+
+const m___FLT64X_MAX_EXP__ = 16384
+
+const m___FLT64X_MAX__ = "1.18973149535723176508575932662800702e+4932"
+
+const m___FLT64X_MIN__ = 3.36210314311209350626267781732175260e-4932
+
+const m___FLT64X_NORM_MAX__ = "1.18973149535723176508575932662800702e+4932"
+
+const m___FLT64_DECIMAL_DIG__ = 17
+
+const m___FLT64_DENORM_MIN__ = 4.94065645841246544176568792868221372e-324
+
+const m___FLT64_DIG__ = 15
+
+const m___FLT64_EPSILON__ = 2.22044604925031308084726333618164062e-16
+
+const m___FLT64_HAS_DENORM__ = 1
+
+const m___FLT64_HAS_INFINITY__ = 1
+
+const m___FLT64_HAS_QUIET_NAN__ = 1
+
+const m___FLT64_IS_IEC_60559__ = 1
+
+const m___FLT64_MANT_DIG__ = 53
+
+const m___FLT64_MAX_10_EXP__ = 308
+
+const m___FLT64_MAX_EXP__ = 1024
+
+const m___FLT64_MAX__ = 1.79769313486231570814527423731704357e+308
+
+const m___FLT64_MIN__ = 2.22507385850720138309023271733240406e-308
+
+const m___FLT64_NORM_MAX__ = 1.79769313486231570814527423731704357e+308
+
+const m___FLT_DECIMAL_DIG__ = 9
+
+const m___FLT_DENORM_MIN__ = 1.40129846432481707092372958328991613e-45
+
+const m___FLT_DIG__ = 6
+
+const m___FLT_EPSILON__ = 1.19209289550781250000000000000000000e-7
+
+const m___FLT_EVAL_METHOD_TS_18661_3__ = 0
+
+const m___FLT_EVAL_METHOD__ = 0
+
+const m___FLT_HAS_DENORM__ = 1
+
+const m___FLT_HAS_INFINITY__ = 1
+
+const m___FLT_HAS_QUIET_NAN__ = 1
+
+const m___FLT_IS_IEC_60559__ = 1
+
+const m___FLT_MANT_DIG__ = 24
+
+const m___FLT_MAX_10_EXP__ = 38
+
+const m___FLT_MAX_EXP__ = 128
+
+const m___FLT_MAX__ = 3.40282346638528859811704183484516925e+38
+
+const m___FLT_MIN__ = 1.17549435082228750796873653722224568e-38
+
+const m___FLT_NORM_MAX__ = 3.40282346638528859811704183484516925e+38
+
+const m___FLT_RADIX__ = 2
+
+const m___FP_FAST_FMA = 1
+
+const m___FP_FAST_FMAF = 1
+
+const m___FP_FAST_FMAF32 = 1
+
+const m___FP_FAST_FMAF32x = 1
+
+const m___FP_FAST_FMAF64 = 1
+
+const m___FRACT_EPSILON__ = "0x1P-15R"
+
+const m___FRACT_FBIT__ = 15
+
+const m___FRACT_IBIT__ = 0
+
+const m___FRACT_MAX__ = "0X7FFFP-15R"
+
+const m___FSBLKCNT64_T_TYPE = "__UQUAD_TYPE"
+
+const m___FSBLKCNT_T_TYPE = "__ULONGWORD_TYPE"
+
+const m___FSFILCNT64_T_TYPE = "__UQUAD_TYPE"
+
+const m___FSFILCNT_T_TYPE = "__ULONGWORD_TYPE"
+
+const m___FSWORD_T_TYPE = "__SWORD_TYPE"
+
+const m___FUNCTION__ = "__func__"
+
+const m___GCC_ATOMIC_BOOL_LOCK_FREE = 2
+
+const m___GCC_ATOMIC_CHAR16_T_LOCK_FREE = 2
+
+const m___GCC_ATOMIC_CHAR32_T_LOCK_FREE = 2
+
+const m___GCC_ATOMIC_CHAR_LOCK_FREE = 2
+
+const m___GCC_ATOMIC_INT_LOCK_FREE = 2
+
+const m___GCC_ATOMIC_LLONG_LOCK_FREE = 2
+
+const m___GCC_ATOMIC_LONG_LOCK_FREE = 2
+
+const m___GCC_ATOMIC_POINTER_LOCK_FREE = 2
+
+const m___GCC_ATOMIC_SHORT_LOCK_FREE = 2
+
+const m___GCC_ATOMIC_TEST_AND_SET_TRUEVAL = 1
+
+const m___GCC_ATOMIC_WCHAR_T_LOCK_FREE = 2
+
+const m___GCC_HAVE_DWARF2_CFI_ASM = 1
+
+const m___GCC_HAVE_SYNC_COMPARE_AND_SWAP_1 = 1
+
+const m___GCC_HAVE_SYNC_COMPARE_AND_SWAP_2 = 1
+
+const m___GCC_HAVE_SYNC_COMPARE_AND_SWAP_4 = 1
+
+const m___GCC_HAVE_SYNC_COMPARE_AND_SWAP_8 = 1
+
+const m___GCC_IEC_559 = 2
+
+const m___GCC_IEC_559_COMPLEX = 2
+
+const m___GID_T_TYPE = "__U32_TYPE"
+
+const m___GLIBC_MINOR__ = 38
+
+const m___GLIBC_USE_C2X_STRTOL = 0
+
+const m___GLIBC_USE_DEPRECATED_GETS = 1
+
+const m___GLIBC_USE_DEPRECATED_SCANF = 0
+
+const m___GLIBC_USE_IEC_60559_BFP_EXT = 0
+
+const m___GLIBC_USE_IEC_60559_BFP_EXT_C2X = 0
+
+const m___GLIBC_USE_IEC_60559_EXT = 0
+
+const m___GLIBC_USE_IEC_60559_FUNCS_EXT = 0
+
+const m___GLIBC_USE_IEC_60559_FUNCS_EXT_C2X = 0
+
+const m___GLIBC_USE_IEC_60559_TYPES_EXT = 0
+
+const m___GLIBC_USE_ISOC2X = 0
+
+const m___GLIBC_USE_LIB_EXT2 = 0
+
+const m___GLIBC__ = 2
+
+const m___GNUC_EXECUTION_CHARSET_NAME = "UTF-8"
+
+const m___GNUC_MINOR__ = 2
+
+const m___GNUC_PATCHLEVEL__ = 1
+
+const m___GNUC_RH_RELEASE__ = 2
+
+const m___GNUC_STDC_INLINE__ = 1
+
+const m___GNUC_WIDE_EXECUTION_CHARSET_NAME = "UTF-32LE"
+
+const m___GNUC__ = 13
+
+const m___GNU_LIBRARY__ = 6
+
+const m___GXX_ABI_VERSION = 1018
+
+const m___HAVE_DISTINCT_FLOAT128 = 0
+
+const m___HAVE_DISTINCT_FLOAT128X = "__HAVE_FLOAT128X"
+
+const m___HAVE_DISTINCT_FLOAT16 = "__HAVE_FLOAT16"
+
+const m___HAVE_DISTINCT_FLOAT32 = 0
+
+const m___HAVE_DISTINCT_FLOAT32X = 0
+
+const m___HAVE_DISTINCT_FLOAT64 = 0
+
+const m___HAVE_DISTINCT_FLOAT64X = 0
+
+const m___HAVE_FLOAT128 = 1
+
+const m___HAVE_FLOAT128X = 0
+
+const m___HAVE_FLOAT16 = 0
+
+const m___HAVE_FLOAT32 = 1
+
+const m___HAVE_FLOAT32X = 1
+
+const m___HAVE_FLOAT64 = 1
+
+const m___HAVE_FLOAT64X = "__HAVE_FLOAT128"
+
+const m___HAVE_FLOAT64X_LONG_DOUBLE = "__HAVE_FLOAT128"
+
+const m___HAVE_FLOATN_NOT_TYPEDEF = 1
+
+const m___HAVE_GENERIC_SELECTION = 1
+
+const m___HAVE_SPECULATION_SAFE_VALUE = 1
+
+const m___HA_FBIT__ = 7
+
+const m___HA_IBIT__ = 8
+
+const m___HQ_FBIT__ = 15
+
+const m___HQ_IBIT__ = 0
+
+const m___ID_T_TYPE = "__U32_TYPE"
+
+const m___INO64_T_TYPE = "__UQUAD_TYPE"
+
+const m___INO_T_MATCHES_INO64_T = 1
+
+const m___INO_T_TYPE = "__ULONGWORD_TYPE"
+
+const m___INT16_C = "c"
+
+const m___INT16_MAX__ = 0x7fff
+
+const m___INT32_C = "c"
+
+const m___INT32_MAX__ = 0x7fffffff
+
+const m___INT32_TYPE__ = "int"
+
+const m___INT64_MAX__ = 0x7fffffffffffffff
+
+const m___INT8_C = "c"
+
+const m___INT8_MAX__ = 0x7f
+
+const m___INTMAX_MAX__ = 0x7fffffffffffffff
+
+const m___INTMAX_WIDTH__ = 64
+
+const m___INTPTR_MAX__ = 0x7fffffffffffffff
+
+const m___INTPTR_WIDTH__ = 64
+
+const m___INT_FAST16_MAX__ = 0x7fffffffffffffff
+
+const m___INT_FAST16_WIDTH__ = 64
+
+const m___INT_FAST32_MAX__ = 0x7fffffffffffffff
+
+const m___INT_FAST32_WIDTH__ = 64
+
+const m___INT_FAST64_MAX__ = 0x7fffffffffffffff
+
+const m___INT_FAST64_WIDTH__ = 64
+
+const m___INT_FAST8_MAX__ = 0x7f
+
+const m___INT_FAST8_WIDTH__ = 8
+
+const m___INT_LEAST16_MAX__ = 0x7fff
+
+const m___INT_LEAST16_WIDTH__ = 16
+
+const m___INT_LEAST32_MAX__ = 0x7fffffff
+
+const m___INT_LEAST32_TYPE__ = "int"
+
+const m___INT_LEAST32_WIDTH__ = 32
+
+const m___INT_LEAST64_MAX__ = 0x7fffffffffffffff
+
+const m___INT_LEAST64_WIDTH__ = 64
+
+const m___INT_LEAST8_MAX__ = 0x7f
+
+const m___INT_LEAST8_WIDTH__ = 8
+
+const m___INT_MAX__ = 0x7fffffff
+
+const m___INT_WIDTH__ = 32
+
+const m___KEY_T_TYPE = "__S32_TYPE"
+
+const m___LACCUM_EPSILON__ = "0x1P-31LK"
+
+const m___LACCUM_FBIT__ = 31
+
+const m___LACCUM_IBIT__ = 32
+
+const m___LACCUM_MAX__ = "0X7FFFFFFFFFFFFFFFP-31LK"
+
+const m___LDBL_DECIMAL_DIG__ = 36
+
+const m___LDBL_DENORM_MIN__ = 6.47517511943802511092443895822764655e-4966
+
+const m___LDBL_DIG__ = 33
+
+const m___LDBL_EPSILON__ = 1.92592994438723585305597794258492732e-34
+
+const m___LDBL_HAS_DENORM__ = 1
+
+const m___LDBL_HAS_INFINITY__ = 1
+
+const m___LDBL_HAS_QUIET_NAN__ = 1
+
+const m___LDBL_IS_IEC_60559__ = 1
+
+const m___LDBL_MANT_DIG__ = 113
+
+const m___LDBL_MAX_10_EXP__ = 4932
+
+const m___LDBL_MAX_EXP__ = 16384
+
+const m___LDBL_MAX__ = "1.18973149535723176508575932662800702e+4932"
+
+const m___LDBL_MIN__ = 3.36210314311209350626267781732175260e-4932
+
+const m___LDBL_NORM_MAX__ = "1.18973149535723176508575932662800702e+4932"
+
+const m___LDOUBLE_REDIRECTS_TO_FLOAT128_ABI = 0
+
+const m___LFRACT_EPSILON__ = "0x1P-31LR"
+
+const m___LFRACT_FBIT__ = 31
+
+const m___LFRACT_IBIT__ = 0
+
+const m___LFRACT_MAX__ = "0X7FFFFFFFP-31LR"
+
+const m___LITTLE_ENDIAN = 1234
+
+const m___LLACCUM_EPSILON__ = "0x1P-63LLK"
+
+const m___LLACCUM_FBIT__ = 63
+
+const m___LLACCUM_IBIT__ = 64
+
+const m___LLACCUM_MAX__ = "0X7FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFP-63LLK"
+
+const m___LLFRACT_EPSILON__ = "0x1P-63LLR"
+
+const m___LLFRACT_FBIT__ = 63
+
+const m___LLFRACT_IBIT__ = 0
+
+const m___LLFRACT_MAX__ = "0X7FFFFFFFFFFFFFFFP-63LLR"
+
+const m___LONG_LONG_MAX__ = 0x7fffffffffffffff
+
+const m___LONG_LONG_WIDTH__ = 64
+
+const m___LONG_MAX__ = 0x7fffffffffffffff
+
+const m___LONG_WIDTH__ = 64
+
+const m___LP64__ = 1
+
+const m___MODE_T_TYPE = "__U32_TYPE"
+
+const m___NLINK_T_TYPE = "__U32_TYPE"
+
+const m___NO_INLINE__ = 1
+
+const m___OFF64_T_TYPE = "__SQUAD_TYPE"
+
+const m___OFF_T_MATCHES_OFF64_T = 1
+
+const m___OFF_T_TYPE = "__SLONGWORD_TYPE"
+
+const m___ORDER_BIG_ENDIAN__ = 4321
+
+const m___ORDER_LITTLE_ENDIAN__ = 1234
+
+const m___ORDER_PDP_ENDIAN__ = 3412
+
+const m___P = "args"
+
+const m___PDP_ENDIAN = 3412
+
+const m___PID_T_TYPE = "__S32_TYPE"
+
+const m___PMT = "args"
+
+const m___PRAGMA_REDEFINE_EXTNAME = 1
+
+const m___PRETTY_FUNCTION__ = "__func__"
+
+const m___PRI64_PREFIX = "l"
+
+const m___PRIPTR_PREFIX = "l"
+
+const m___PTRDIFF_MAX__ = 0x7fffffffffffffff
+
+const m___PTRDIFF_WIDTH__ = 64
+
+const m___QQ_FBIT__ = 7
+
+const m___QQ_IBIT__ = 0
+
+const m___REDIRECT_FORTIFY = "__REDIRECT"
+
+const m___REDIRECT_FORTIFY_NTH = "__REDIRECT_NTH"
+
+const m___REGISTER_PREFIX__ = "$"
+
+const m___RLIM64_T_TYPE = "__UQUAD_TYPE"
+
+const m___RLIM_T_MATCHES_RLIM64_T = 1
+
+const m___RLIM_T_TYPE = "__ULONGWORD_TYPE"
+
+const m___S32_TYPE = "int"
+
+const m___SACCUM_EPSILON__ = "0x1P-7HK"
+
+const m___SACCUM_FBIT__ = 7
+
+const m___SACCUM_IBIT__ = 8
+
+const m___SACCUM_MAX__ = "0X7FFFP-7HK"
+
+const m___SA_FBIT__ = 15
+
+const m___SA_IBIT__ = 16
+
+const m___SCHAR_MAX__ = 0x7f
+
+const m___SCHAR_WIDTH__ = 8
+
+const m___SFRACT_EPSILON__ = "0x1P-7HR"
+
+const m___SFRACT_FBIT__ = 7
+
+const m___SFRACT_IBIT__ = 0
+
+const m___SFRACT_MAX__ = "0X7FP-7HR"
+
+const m___SHRT_MAX__ = 0x7fff
+
+const m___SHRT_WIDTH__ = 16
+
+const m___SIG_ATOMIC_MAX__ = 0x7fffffff
+
+const m___SIG_ATOMIC_TYPE__ = "int"
+
+const m___SIG_ATOMIC_WIDTH__ = 32
+
+const m___SIZEOF_DOUBLE__ = 8
+
+const m___SIZEOF_FLOAT__ = 4
+
+const m___SIZEOF_INT128__ = 16
+
+const m___SIZEOF_INT__ = 4
+
+const m___SIZEOF_LONG_DOUBLE__ = 8
+
+const m___SIZEOF_LONG_LONG__ = 8
+
+const m___SIZEOF_LONG__ = 8
+
+const m___SIZEOF_POINTER__ = 8
+
+const m___SIZEOF_PTRDIFF_T__ = 8
+
+const m___SIZEOF_SHORT__ = 2
+
+const m___SIZEOF_SIZE_T__ = 8
+
+const m___SIZEOF_WCHAR_T__ = 4
+
+const m___SIZEOF_WINT_T__ = 4
+
+const m___SIZE_MAX__ = 0xffffffffffffffff
+
+const m___SIZE_WIDTH__ = 64
+
+const m___SLONG32_TYPE = "int"
+
+const m___SQ_FBIT__ = 31
+
+const m___SQ_IBIT__ = 0
+
+const m___SSIZE_T_TYPE = "__SWORD_TYPE"
+
+const m___STATFS_MATCHES_STATFS64 = 1
+
+const m___STDC_HOSTED__ = 1
+
+const m___STDC_IEC_559_COMPLEX__ = 1
+
+const m___STDC_IEC_559__ = 1
+
+const m___STDC_IEC_60559_BFP__ = 201404
+
+const m___STDC_IEC_60559_COMPLEX__ = 201404
+
+const m___STDC_ISO_10646__ = 201706
+
+const m___STDC_VERSION__ = 199901
+
+const m___STDC__ = 1
+
+const m___STRICT_ANSI__ = 1
+
+const m___SUSECONDS64_T_TYPE = "__SQUAD_TYPE"
+
+const m___SUSECONDS_T_TYPE = "__SLONGWORD_TYPE"
+
+const m___SYSCALL_SLONG_TYPE = "__SLONGWORD_TYPE"
+
+const m___SYSCALL_ULONG_TYPE = "__ULONGWORD_TYPE"
+
+const m___TA_FBIT__ = 63
+
+const m___TA_IBIT__ = 64
+
+const m___TIME64_T_TYPE = "__TIME_T_TYPE"
+
+const m___TIMESIZE = 64
+
+const m___TIME_T_TYPE = "__SLONGWORD_TYPE"
+
+const m___TQ_FBIT__ = 127
+
+const m___TQ_IBIT__ = 0
+
+const m___UACCUM_EPSILON__ = "0x1P-16UK"
+
+const m___UACCUM_FBIT__ = 16
+
+const m___UACCUM_IBIT__ = 16
+
+const m___UACCUM_MAX__ = "0XFFFFFFFFP-16UK"
+
+const m___UACCUM_MIN__ = "0.0UK"
+
+const m___UDA_FBIT__ = 32
+
+const m___UDA_IBIT__ = 32
+
+const m___UDQ_FBIT__ = 64
+
+const m___UDQ_IBIT__ = 0
+
+const m___UFRACT_EPSILON__ = "0x1P-16UR"
+
+const m___UFRACT_FBIT__ = 16
+
+const m___UFRACT_IBIT__ = 0
+
+const m___UFRACT_MAX__ = "0XFFFFP-16UR"
+
+const m___UFRACT_MIN__ = "0.0UR"
+
+const m___UHA_FBIT__ = 8
+
+const m___UHA_IBIT__ = 8
+
+const m___UHQ_FBIT__ = 16
+
+const m___UHQ_IBIT__ = 0
+
+const m___UID_T_TYPE = "__U32_TYPE"
+
+const m___UINT16_C = "c"
+
+const m___UINT16_MAX__ = 0xffff
+
+const m___UINT32_MAX__ = 0xffffffff
+
+const m___UINT64_MAX__ = 0xffffffffffffffff
+
+const m___UINT8_C = "c"
+
+const m___UINT8_MAX__ = 0xff
+
+const m___UINTMAX_MAX__ = 0xffffffffffffffff
+
+const m___UINTPTR_MAX__ = 0xffffffffffffffff
+
+const m___UINT_FAST16_MAX__ = 0xffffffffffffffff
+
+const m___UINT_FAST32_MAX__ = 0xffffffffffffffff
+
+const m___UINT_FAST64_MAX__ = 0xffffffffffffffff
+
+const m___UINT_FAST8_MAX__ = 0xff
+
+const m___UINT_LEAST16_MAX__ = 0xffff
+
+const m___UINT_LEAST32_MAX__ = 0xffffffff
+
+const m___UINT_LEAST64_MAX__ = 0xffffffffffffffff
+
+const m___UINT_LEAST8_MAX__ = 0xff
+
+const m___ULACCUM_EPSILON__ = "0x1P-32ULK"
+
+const m___ULACCUM_FBIT__ = 32
+
+const m___ULACCUM_IBIT__ = 32
+
+const m___ULACCUM_MAX__ = "0XFFFFFFFFFFFFFFFFP-32ULK"
+
+const m___ULACCUM_MIN__ = "0.0ULK"
+
+const m___ULFRACT_EPSILON__ = "0x1P-32ULR"
+
+const m___ULFRACT_FBIT__ = 32
+
+const m___ULFRACT_IBIT__ = 0
+
+const m___ULFRACT_MAX__ = "0XFFFFFFFFP-32ULR"
+
+const m___ULFRACT_MIN__ = "0.0ULR"
+
+const m___ULLACCUM_EPSILON__ = "0x1P-64ULLK"
+
+const m___ULLACCUM_FBIT__ = 64
+
+const m___ULLACCUM_IBIT__ = 64
+
+const m___ULLACCUM_MAX__ = "0XFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFP-64ULLK"
+
+const m___ULLACCUM_MIN__ = "0.0ULLK"
+
+const m___ULLFRACT_EPSILON__ = "0x1P-64ULLR"
+
+const m___ULLFRACT_FBIT__ = 64
+
+const m___ULLFRACT_IBIT__ = 0
+
+const m___ULLFRACT_MAX__ = "0XFFFFFFFFFFFFFFFFP-64ULLR"
+
+const m___ULLFRACT_MIN__ = "0.0ULLR"
+
+const m___UQQ_FBIT__ = 8
+
+const m___UQQ_IBIT__ = 0
+
+const m___USACCUM_EPSILON__ = "0x1P-8UHK"
+
+const m___USACCUM_FBIT__ = 8
+
+const m___USACCUM_IBIT__ = 8
+
+const m___USACCUM_MAX__ = "0XFFFFP-8UHK"
+
+const m___USACCUM_MIN__ = "0.0UHK"
+
+const m___USA_FBIT__ = 16
+
+const m___USA_IBIT__ = 16
+
+const m___USECONDS_T_TYPE = "__U32_TYPE"
+
+const m___USE_FORTIFY_LEVEL = 0
+
+const m___USE_ISOC95 = 1
+
+const m___USE_ISOC99 = 1
+
+const m___USFRACT_EPSILON__ = "0x1P-8UHR"
+
+const m___USFRACT_FBIT__ = 8
+
+const m___USFRACT_IBIT__ = 0
+
+const m___USFRACT_MAX__ = "0XFFP-8UHR"
+
+const m___USFRACT_MIN__ = "0.0UHR"
+
+const m___USQ_FBIT__ = 32
+
+const m___USQ_IBIT__ = 0
+
+const m___UTA_FBIT__ = 64
+
+const m___UTA_IBIT__ = 64
+
+const m___UTQ_FBIT__ = 128
+
+const m___UTQ_IBIT__ = 0
+
+const m___VERSION__ = "13.2.1 20230728 (Red Hat 13.2.1-2)"
+
+const m___WCHAR_MAX = "__WCHAR_MAX__"
+
+const m___WCHAR_MAX__ = 0x7fffffff
+
+const m___WCHAR_MIN = "__WCHAR_MIN__"
+
+const m___WCHAR_TYPE__ = "int"
+
+const m___WCHAR_WIDTH__ = 32
+
+const m___WINT_MAX__ = 0xffffffff
+
+const m___WINT_MIN__ = 0
+
+const m___WINT_WIDTH__ = 32
+
+const m___WORDSIZE = 64
+
+const m___WORDSIZE_TIME64_COMPAT32 = 0
+
+const m_____FILE_defined = 1
+
+const m______fpos64_t_defined = 1
+
+const m______fpos_t_defined = 1
+
+const m_____gwchar_t_defined = 1
+
+const m_____mbstate_t_defined = 1
+
+const m___builtin_va_list = "__builtin_va_list"
+
+const m___getopt_argv_const = "const"
+
+const m___glibc_c99_flexarr_available = 1
+
+const m___glibc_clang_prereq = 0
+
+const m___glibc_has_attribute = 0
+
+const m___glibc_has_builtin = 0
+
+const m___glibc_has_extension = 0
+
+const m___gnu_linux__ = 1
+
+const m___ldiv_t_defined = 1
+
+const m___linux = 1
+
+const m___linux__ = 1
+
+const m___lldiv_t_defined = 1
+
+const m___loongarch64 = 1
+
+const m___loongarch__ = 1
+
+const m___loongarch_double_float = 1
+
+const m___loongarch_frlen = 64
+
+const m___loongarch_grlen = 64
+
+const m___loongarch_hard_float = 1
+
+const m___loongarch_lp64 = 1
+
+const m___struct_FILE_defined = 1
+
+const m___unix = 1
+
+const m___unix__ = 1
+
+const m_no_argument = 0
+
+const m_optional_argument = 2
+
+const m_required_argument = 1
+
+const m_stderr = "stderr"
+
+const m_stdin = "stdin"
+
+const m_stdout = "stdout"
 
 type ___builtin_va_list = uintptr
 
@@ -1490,7 +2814,7 @@ func x_main(tls *libc.TLS, qbe *_QBE, f uintptr, target uintptr) (r int32) {
 	return 0
 }
 
-const m___INT_MAX__ = 2147483647
+const m___INT_MAX__1 = 2147483647
 
 type _va_list = uintptr
 
@@ -1997,7 +3321,7 @@ _5:
 _7:
 	if v6 == _RCon {
 		sz = *(*_int64_t)(unsafe.Pointer((*_Fn)(unsafe.Pointer(fn)).con + uintptr(int32(*(*uint32)(unsafe.Pointer(bp + 4 + 0))&0xfffffff8>>3))*32 + 16))
-		if sz < 0 || sz >= int64(libc.Int32FromInt32(m___INT_MAX__)-libc.Int32FromInt32(15)) {
+		if sz < 0 || sz >= int64(libc.Int32FromInt32(m___INT_MAX__1)-libc.Int32FromInt32(15)) {
 			_err(tls, qbe, __ccgo_ts+194, libc.VaList(bp+16, sz))
 		}
 		sz = (sz + int64(15)) & int64(-int32(16))
@@ -2234,6 +3558,8 @@ func x_dumpts(tls *libc.TLS, qbe *_QBE, bs uintptr, tmp uintptr, f uintptr) {
 	}
 	fprintf(tls, qbe, f, __ccgo_ts+266, 0)
 }
+
+const m___INT_MAX__2 = 0x7fffffff
 
 const _Ksb = 4
 
@@ -4887,6 +6213,8 @@ func x_simpljmp(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 	free(tls, qbe, uf)
 }
 
+const m___INT_MAX__3 = 2147483647
+
 type _Range = struct {
 	a int32
 	b int32
@@ -5239,7 +6567,7 @@ func x_coalesce(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 	nbl = 0
 	*(*uintptr)(unsafe.Pointer(bp + 56)) = x_vnew(tls, qbe, uint64(0), uint64(8), _PHeap)
 	br = x_emalloc(tls, qbe, uint64((*_Fn)(unsafe.Pointer(fn)).nblk)*uint64(8))
-	ip = libc.Int32FromInt32(m___INT_MAX__) - libc.Int32FromInt32(1)
+	ip = libc.Int32FromInt32(m___INT_MAX__3) - libc.Int32FromInt32(1)
 	n = int32((*_Fn)(unsafe.Pointer(fn)).nblk - uint32(1))
 	for {
 		if !(n >= 0) {
@@ -5701,6 +7029,8 @@ func x_coalesce(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 	}
 	x_vfree(tls, qbe, *(*uintptr)(unsafe.Pointer(bp + 24)))
 }
+
+const m___INT_MAX__4 = 0x7fffffff
 
 func s_adduse(tls *libc.TLS, qbe *_QBE, tmp uintptr, ty int32, b uintptr, va uintptr) {
 	var ap _va_list
@@ -9738,6 +11068,8 @@ Again:
 	}
 }
 
+const m___INT_MAX__5 = 2147483647
+
 func s_aggreg(tls *libc.TLS, qbe *_QBE, hd uintptr, b uintptr) {
 	var k int32
 	_ = k
@@ -9857,7 +11189,7 @@ func x_fillcost(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 			break
 		}
 		if (int64(t)-int64((*_Fn)(unsafe.Pointer(fn)).tmp))/192 < _Tmp0 {
-			v4 = libc.Uint32FromInt32(m___INT_MAX__)*libc.Uint32FromUint32(2) + libc.Uint32FromUint32(1)
+			v4 = libc.Uint32FromInt32(m___INT_MAX__5)*libc.Uint32FromUint32(2) + libc.Uint32FromUint32(1)
 		} else {
 			v4 = uint32(0)
 		}
@@ -11604,7 +12936,7 @@ func x_rega(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 	}
 	x_bsinit(tls, qbe, bp1+296+768, uint32((*_Fn)(unsafe.Pointer(fn)).ntmp))
 	x_bsinit(tls, qbe, bp1+1088+768, uint32((*_Fn)(unsafe.Pointer(fn)).ntmp))
-	qbe.s_loop = int32(m___INT_MAX__)
+	qbe.s_loop = int32(m___INT_MAX__5)
 	*(*int32)(unsafe.Pointer(bp1 + 32)) = 0
 	for {
 		if !(*(*int32)(unsafe.Pointer(bp1 + 32)) < (*_Fn)(unsafe.Pointer(fn)).ntmp) {
@@ -12077,6 +13409,8 @@ func x_rega(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 		x_printfn(tls, qbe, fn, libc.Xstderr)
 	}
 }
+
+const m___INT_MAX__6 = 0x7fffffff
 
 const _SecText = 0
 
@@ -13510,7 +14844,7 @@ func x_amd64_sysv_abi(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 	}
 }
 
-const m_INT32_MAX = 2147483647
+const m___INT_MAX__7 = 2147483647
 
 /* Copyright (C) 1992-2023 Free Software Foundation, Inc.
 
@@ -14900,12 +16234,12 @@ func x_amd64_isel(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 					break
 				}
 				sz = *(*_int64_t)(unsafe.Pointer((*_Fn)(unsafe.Pointer(fn)).con + uintptr(int32(*(*uint32)(unsafe.Pointer(i + 8 + 0))&0xfffffff8>>3))*32 + 16))
-				if sz < 0 || sz >= int64(libc.Int32FromInt32(m___INT_MAX__)-libc.Int32FromInt32(15)) {
+				if sz < 0 || sz >= int64(libc.Int32FromInt32(m___INT_MAX__7)-libc.Int32FromInt32(15)) {
 					_err(tls, qbe, __ccgo_ts+194, libc.VaList(bp+32, sz))
 				}
 				sz = (sz + int64(n) - int64(1)) & int64(-n)
 				sz /= int64(4)
-				if sz > int64(int32(m___INT_MAX__)-(*_Fn)(unsafe.Pointer(fn)).slot) {
+				if sz > int64(int32(m___INT_MAX__7)-(*_Fn)(unsafe.Pointer(fn)).slot) {
 					_die_(tls, qbe, __ccgo_ts+5199, __ccgo_ts+5359, 0)
 				}
 				(*(*_Tmp)(unsafe.Pointer((*_Fn)(unsafe.Pointer(fn)).tmp + uintptr(int32(*(*uint32)(unsafe.Pointer(i + 4 + 0))&0xfffffff8>>3))*192))).slot = (*_Fn)(unsafe.Pointer(fn)).slot
@@ -14993,7 +16327,7 @@ func x_amd64_isel(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 	}
 }
 
-const m_UINT32_MAX = 4294967295
+const m___INT_MAX__8 = 0x7fffffff
 
 const _SLong = 0
 
@@ -17367,6 +18701,8 @@ func x_apple_extsb(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 	}
 }
 
+const m___INT_MAX__9 = 2147483647
+
 type _Imm = int32
 
 const _Iother = 0
@@ -17808,7 +19144,7 @@ func x_arm64_isel(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 					break
 				}
 				sz = *(*_int64_t)(unsafe.Pointer((*_Fn)(unsafe.Pointer(fn)).con + uintptr(int32(*(*uint32)(unsafe.Pointer(i + 8 + 0))&0xfffffff8>>3))*32 + 16))
-				if sz < 0 || sz >= int64(libc.Int32FromInt32(m___INT_MAX__)-libc.Int32FromInt32(15)) {
+				if sz < 0 || sz >= int64(libc.Int32FromInt32(m___INT_MAX__9)-libc.Int32FromInt32(15)) {
 					_err(tls, qbe, __ccgo_ts+194, libc.VaList(bp+32, sz))
 				}
 				sz = (sz + int64(n) - int64(1)) & int64(-n)
@@ -17891,6 +19227,8 @@ func x_arm64_isel(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 		x_printfn(tls, qbe, fn, libc.Xstderr)
 	}
 }
+
+const m___INT_MAX__10 = 0x7fffffff
 
 type _E = struct {
 	f       uintptr
@@ -19840,6 +21178,8 @@ func x_rv64_abi(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 	}
 }
 
+const m___INT_MAX__11 = 2147483647
+
 func s_memarg(tls *libc.TLS, qbe *_QBE, r uintptr, op int32, i uintptr) (r1 int32) {
 	if uint32(op)-_Oloadsb <= uint32(int32(_Oload)-int32(_Oloadsb)) || op == _Ocall {
 		return libc.BoolInt32(r == i+8)
@@ -20168,12 +21508,12 @@ func x_rv64_isel(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 					break
 				}
 				sz = *(*_int64_t)(unsafe.Pointer((*_Fn)(unsafe.Pointer(fn)).con + uintptr(int32(*(*uint32)(unsafe.Pointer(i + 8 + 0))&0xfffffff8>>3))*32 + 16))
-				if sz < 0 || sz >= int64(libc.Int32FromInt32(m___INT_MAX__)-libc.Int32FromInt32(15)) {
+				if sz < 0 || sz >= int64(libc.Int32FromInt32(m___INT_MAX__11)-libc.Int32FromInt32(15)) {
 					_err(tls, qbe, __ccgo_ts+194, libc.VaList(bp+32, sz))
 				}
 				sz = (sz + int64(n) - int64(1)) & int64(-n)
 				sz /= int64(4)
-				if sz > int64(int32(m___INT_MAX__)-(*_Fn)(unsafe.Pointer(fn)).slot) {
+				if sz > int64(int32(m___INT_MAX__11)-(*_Fn)(unsafe.Pointer(fn)).slot) {
 					_die_(tls, qbe, __ccgo_ts+9751, __ccgo_ts+5359, 0)
 				}
 				(*(*_Tmp)(unsafe.Pointer((*_Fn)(unsafe.Pointer(fn)).tmp + uintptr(int32(*(*uint32)(unsafe.Pointer(i + 4 + 0))&0xfffffff8>>3))*192))).slot = (*_Fn)(unsafe.Pointer(fn)).slot
@@ -20254,6 +21594,8 @@ func x_rv64_isel(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 		x_printfn(tls, qbe, fn, libc.Xstderr)
 	}
 }
+
+const m___INT_MAX__12 = 0x7fffffff
 
 func s_slot5(tls *libc.TLS, qbe *_QBE, r _Ref, fn uintptr) (r1 _int64_t) {
 	var s, v1 int32
