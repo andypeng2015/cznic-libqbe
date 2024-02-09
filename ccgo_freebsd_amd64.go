@@ -56,17 +56,11 @@ const m_FOPEN_MAX = 20
 
 const m_GID_MAX = "UINT_MAX"
 
-const m_INT16_C = "c"
-
 const m_INT16_MAX = 0x7fff
-
-const m_INT32_C = "c"
 
 const m_INT32_MAX = 0x7fffffff
 
 const m_INT64_MAX = 0x7fffffffffffffff
-
-const m_INT8_C = "c"
 
 const m_INT8_MAX = 0x7f
 
@@ -436,15 +430,11 @@ const m_UCHAR_MAX = "__UCHAR_MAX"
 
 const m_UID_MAX = "UINT_MAX"
 
-const m_UINT16_C = "c"
-
 const m_UINT16_MAX = 0xffff
 
 const m_UINT32_MAX = 0xffffffff
 
 const m_UINT64_MAX = 0xffffffffffffffff
-
-const m_UINT8_C = "c"
 
 const m_UINT8_MAX = 0xff
 
@@ -1070,8 +1060,6 @@ const m___ORDER_LITTLE_ENDIAN__ = 1234
 
 const m___ORDER_PDP_ENDIAN__ = 3412
 
-const m___P = "protos"
-
 const m___POINTER_WIDTH__ = 64
 
 const m___POSIX_VISIBLE = 200809
@@ -1422,15 +1410,7 @@ const m___code_model_small__ = 1
 
 const m___const = "const"
 
-const m___has_attribute = 0
-
-const m___has_builtin = 0
-
 const m___has_extension = "__has_feature"
-
-const m___has_feature = 0
-
-const m___has_include = 0
 
 const m___k8 = 1
 
