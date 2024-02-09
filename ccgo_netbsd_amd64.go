@@ -134,17 +134,11 @@ const m_HN_GETSCALE = 0x10
 
 const m_HN_NOSPACE = 0x02
 
-const m_INT16_C = "c"
-
 const m_INT16_MAX = "__INT16_MAX__"
-
-const m_INT32_C = "c"
 
 const m_INT32_MAX = "__INT32_MAX__"
 
 const m_INT64_MAX = "__INT64_MAX__"
-
-const m_INT8_C = "c"
 
 const m_INT8_MAX = "__INT8_MAX__"
 
@@ -600,15 +594,11 @@ const m_UCHAR_MAX = 0xff
 
 const m_UID_MAX = 2147483647
 
-const m_UINT16_C = "c"
-
 const m_UINT16_MAX = "__UINT16_MAX__"
 
 const m_UINT32_MAX = "__UINT32_MAX__"
 
 const m_UINT64_MAX = "__UINT64_MAX__"
-
-const m_UINT8_C = "c"
 
 const m_UINT8_MAX = "__UINT8_MAX__"
 
@@ -693,10 +683,6 @@ const m__CTYPE_T = 0x1000
 const m__CTYPE_U = 0x0080
 
 const m__CTYPE_X = 0x0100
-
-const m__C_LABEL = "x"
-
-const m__C_LABEL_STRING = "x"
 
 const m__GETGR_R_SIZE_MAX = 1024
 
@@ -1438,19 +1424,13 @@ const m___GNUC__ = 7
 
 const m___GXX_ABI_VERSION = 1011
 
-const m___INT16_C = "c"
-
 const m___INT16_MAX__ = 0x7fff
-
-const m___INT32_C = "c"
 
 const m___INT32_MAX__ = 0x7fffffff
 
 const m___INT32_TYPE__ = "int"
 
 const m___INT64_MAX__ = 0x7fffffffffffffff
-
-const m___INT8_C = "c"
 
 const m___INT8_MAX__ = 0x7f
 
@@ -1557,8 +1537,6 @@ const m___ORDER_BIG_ENDIAN__ = 4321
 const m___ORDER_LITTLE_ENDIAN__ = 1234
 
 const m___ORDER_PDP_ENDIAN__ = 3412
-
-const m___P = "protos"
 
 const m___PRAGMA_REDEFINE_EXTNAME = 1
 
@@ -1678,15 +1656,11 @@ const m___STRICT_ANSI__ = 1
 
 const m___SWR = 0x0008
 
-const m___UINT16_C = "c"
-
 const m___UINT16_MAX__ = 0xffff
 
 const m___UINT32_MAX__ = 0xffffffff
 
 const m___UINT64_MAX__ = 0xffffffffffffffff
-
-const m___UINT8_C = "c"
 
 const m___UINT8_MAX__ = 0xff
 
@@ -1779,12 +1753,6 @@ const m_fsblkcnt_t = "__fsblkcnt_t"
 const m_fsfilcnt_t = "__fsfilcnt_t"
 
 const m_gid_t = "__gid_t"
-
-const m_htole16 = "x"
-
-const m_htole32 = "x"
-
-const m_htole64 = "x"
 
 const m_in_addr_t = "__in_addr_t"
 
