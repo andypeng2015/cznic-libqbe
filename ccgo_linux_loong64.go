@@ -38,15 +38,9 @@ const m_FILENAME_MAX = 4096
 
 const m_FOPEN_MAX = 16
 
-const m_INT16_C = "c"
-
 const m_INT16_MAX = 32767
 
-const m_INT32_C = "c"
-
 const m_INT32_MAX = 2147483647
-
-const m_INT8_C = "c"
 
 const m_INT8_MAX = 127
 
@@ -250,13 +244,9 @@ const m_SIZE_MAX = 18446744073709551615
 
 const m_TMP_MAX = 238328
 
-const m_UINT16_C = "c"
-
 const m_UINT16_MAX = 65535
 
 const m_UINT32_MAX = 4294967295
-
-const m_UINT8_C = "c"
 
 const m_UINT8_MAX = 255
 
@@ -794,19 +784,13 @@ const m___INO_T_MATCHES_INO64_T = 1
 
 const m___INO_T_TYPE = "__ULONGWORD_TYPE"
 
-const m___INT16_C = "c"
-
 const m___INT16_MAX__ = 0x7fff
-
-const m___INT32_C = "c"
 
 const m___INT32_MAX__ = 0x7fffffff
 
 const m___INT32_TYPE__ = "int"
 
 const m___INT64_MAX__ = 0x7fffffffffffffff
-
-const m___INT8_C = "c"
 
 const m___INT8_MAX__ = 0x7f
 
@@ -950,13 +934,9 @@ const m___ORDER_LITTLE_ENDIAN__ = 1234
 
 const m___ORDER_PDP_ENDIAN__ = 3412
 
-const m___P = "args"
-
 const m___PDP_ENDIAN = 3412
 
 const m___PID_T_TYPE = "__S32_TYPE"
-
-const m___PMT = "args"
 
 const m___PRAGMA_REDEFINE_EXTNAME = 1
 
@@ -1140,15 +1120,11 @@ const m___UHQ_IBIT__ = 0
 
 const m___UID_T_TYPE = "__U32_TYPE"
 
-const m___UINT16_C = "c"
-
 const m___UINT16_MAX__ = 0xffff
 
 const m___UINT32_MAX__ = 0xffffffff
 
 const m___UINT64_MAX__ = 0xffffffffffffffff
-
-const m___UINT8_C = "c"
 
 const m___UINT8_MAX__ = 0xff
 
@@ -1297,14 +1273,6 @@ const m___builtin_va_list = "__builtin_va_list"
 const m___getopt_argv_const = "const"
 
 const m___glibc_c99_flexarr_available = 1
-
-const m___glibc_clang_prereq = 0
-
-const m___glibc_has_attribute = 0
-
-const m___glibc_has_builtin = 0
-
-const m___glibc_has_extension = 0
 
 const m___gnu_linux__ = 1
 
