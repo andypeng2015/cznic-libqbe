@@ -1700,118 +1700,6 @@ const m___CONSTANT_CFSTRINGS__ = 1
 
 const m___DARWIN_64_BIT_INO_T = 1
 
-const m___DARWIN_ALIAS_STARTING_MAC___MAC_10_0 = "x"
-
-const m___DARWIN_ALIAS_STARTING_MAC___MAC_10_1 = "x"
-
-const m___DARWIN_ALIAS_STARTING_MAC___MAC_10_10 = "x"
-
-const m___DARWIN_ALIAS_STARTING_MAC___MAC_10_10_2 = "x"
-
-const m___DARWIN_ALIAS_STARTING_MAC___MAC_10_10_3 = "x"
-
-const m___DARWIN_ALIAS_STARTING_MAC___MAC_10_11 = "x"
-
-const m___DARWIN_ALIAS_STARTING_MAC___MAC_10_11_2 = "x"
-
-const m___DARWIN_ALIAS_STARTING_MAC___MAC_10_11_3 = "x"
-
-const m___DARWIN_ALIAS_STARTING_MAC___MAC_10_11_4 = "x"
-
-const m___DARWIN_ALIAS_STARTING_MAC___MAC_10_12 = "x"
-
-const m___DARWIN_ALIAS_STARTING_MAC___MAC_10_12_1 = "x"
-
-const m___DARWIN_ALIAS_STARTING_MAC___MAC_10_12_2 = "x"
-
-const m___DARWIN_ALIAS_STARTING_MAC___MAC_10_12_4 = "x"
-
-const m___DARWIN_ALIAS_STARTING_MAC___MAC_10_13 = "x"
-
-const m___DARWIN_ALIAS_STARTING_MAC___MAC_10_13_1 = "x"
-
-const m___DARWIN_ALIAS_STARTING_MAC___MAC_10_13_2 = "x"
-
-const m___DARWIN_ALIAS_STARTING_MAC___MAC_10_13_4 = "x"
-
-const m___DARWIN_ALIAS_STARTING_MAC___MAC_10_14 = "x"
-
-const m___DARWIN_ALIAS_STARTING_MAC___MAC_10_14_1 = "x"
-
-const m___DARWIN_ALIAS_STARTING_MAC___MAC_10_14_4 = "x"
-
-const m___DARWIN_ALIAS_STARTING_MAC___MAC_10_14_5 = "x"
-
-const m___DARWIN_ALIAS_STARTING_MAC___MAC_10_14_6 = "x"
-
-const m___DARWIN_ALIAS_STARTING_MAC___MAC_10_15 = "x"
-
-const m___DARWIN_ALIAS_STARTING_MAC___MAC_10_15_1 = "x"
-
-const m___DARWIN_ALIAS_STARTING_MAC___MAC_10_15_4 = "x"
-
-const m___DARWIN_ALIAS_STARTING_MAC___MAC_10_16 = "x"
-
-const m___DARWIN_ALIAS_STARTING_MAC___MAC_10_2 = "x"
-
-const m___DARWIN_ALIAS_STARTING_MAC___MAC_10_3 = "x"
-
-const m___DARWIN_ALIAS_STARTING_MAC___MAC_10_4 = "x"
-
-const m___DARWIN_ALIAS_STARTING_MAC___MAC_10_5 = "x"
-
-const m___DARWIN_ALIAS_STARTING_MAC___MAC_10_6 = "x"
-
-const m___DARWIN_ALIAS_STARTING_MAC___MAC_10_7 = "x"
-
-const m___DARWIN_ALIAS_STARTING_MAC___MAC_10_8 = "x"
-
-const m___DARWIN_ALIAS_STARTING_MAC___MAC_10_9 = "x"
-
-const m___DARWIN_ALIAS_STARTING_MAC___MAC_11_0 = "x"
-
-const m___DARWIN_ALIAS_STARTING_MAC___MAC_11_1 = "x"
-
-const m___DARWIN_ALIAS_STARTING_MAC___MAC_11_3 = "x"
-
-const m___DARWIN_ALIAS_STARTING_MAC___MAC_11_4 = "x"
-
-const m___DARWIN_ALIAS_STARTING_MAC___MAC_11_5 = "x"
-
-const m___DARWIN_ALIAS_STARTING_MAC___MAC_11_6 = "x"
-
-const m___DARWIN_ALIAS_STARTING_MAC___MAC_12_0 = "x"
-
-const m___DARWIN_ALIAS_STARTING_MAC___MAC_12_1 = "x"
-
-const m___DARWIN_ALIAS_STARTING_MAC___MAC_12_2 = "x"
-
-const m___DARWIN_ALIAS_STARTING_MAC___MAC_12_3 = "x"
-
-const m___DARWIN_ALIAS_STARTING_MAC___MAC_12_4 = "x"
-
-const m___DARWIN_ALIAS_STARTING_MAC___MAC_12_5 = "x"
-
-const m___DARWIN_ALIAS_STARTING_MAC___MAC_12_6 = "x"
-
-const m___DARWIN_ALIAS_STARTING_MAC___MAC_12_7 = "x"
-
-const m___DARWIN_ALIAS_STARTING_MAC___MAC_13_0 = "x"
-
-const m___DARWIN_ALIAS_STARTING_MAC___MAC_13_1 = "x"
-
-const m___DARWIN_ALIAS_STARTING_MAC___MAC_13_2 = "x"
-
-const m___DARWIN_ALIAS_STARTING_MAC___MAC_13_3 = "x"
-
-const m___DARWIN_ALIAS_STARTING_MAC___MAC_13_4 = "x"
-
-const m___DARWIN_ALIAS_STARTING_MAC___MAC_13_5 = "x"
-
-const m___DARWIN_ALIAS_STARTING_MAC___MAC_13_6 = "x"
-
-const m___DARWIN_ALIAS_STARTING_MAC___MAC_14_0 = "x"
-
 const m___DARWIN_BIG_ENDIAN = 4321
 
 const m___DARWIN_BYTE_ORDER = "__DARWIN_LITTLE_ENDIAN"
@@ -2482,8 +2370,6 @@ const m___ORDER_LITTLE_ENDIAN__ = 1234
 
 const m___ORDER_PDP_ENDIAN__ = 3412
 
-const m___P = "protos"
-
 const m___PIC__ = 2
 
 const m___POINTER_WIDTH__ = 64
@@ -3002,16 +2888,6 @@ const m___clang_wide_literal_encoding__ = "UTF-32"
 
 const m___const = "const"
 
-const m___has_attribute = 0
-
-const m___has_builtin = 0
-
-const m___has_extension = 0
-
-const m___has_feature = 0
-
-const m___has_include = 0
-
 const m___has_ptrcheck = 0
 
 const m___header_inline = "inline"
@@ -3036,8 +2912,6 @@ const m___llvm__ = 1
 
 const m___nonnull = "_Nonnull"
 
-const m___null_terminated_to_indexable = "P"
-
 const m___null_unspecified = "_Null_unspecified"
 
 const m___nullable = "_Nullable"
@@ -3050,10 +2924,6 @@ const m___restrict_arr = "restrict"
 
 const m___signed = "signed"
 
-const m___swift_compiler_version_at_least = 1
-
-const m___terminated_by_to_indexable = "P"
-
 const m___uint_least16_t = "uint16_t"
 
 const m___uint_least32_t = "uint32_t"
@@ -3061,14 +2931,6 @@ const m___uint_least32_t = "uint32_t"
 const m___uint_least64_t = "uint64_t"
 
 const m___uint_least8_t = "uint8_t"
-
-const m___unsafe_null_terminated_from_indexable = "P"
-
-const m___unsafe_null_terminated_to_indexable = "P"
-
-const m___unsafe_terminated_by_from_indexable = "P"
-
-const m___unsafe_terminated_by_to_indexable = "P"
 
 const m___volatile = "volatile"
 
