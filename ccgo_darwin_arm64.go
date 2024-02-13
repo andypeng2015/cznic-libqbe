@@ -2870,8 +2870,6 @@ const m___arm64 = 1
 
 const m___arm64__ = 1
 
-const m___builtin_va_list = "__builtin_va_list"
-
 const m___clang__ = 1
 
 const m___clang_literal_encoding__ = "UTF-8"
