@@ -1704,8 +1704,6 @@ const m___amd64__ = 1
 
 const m___assert_function__ = "__func__"
 
-const m___builtin_va_list = "__builtin_va_list"
-
 const m___code_model_small__ = 1
 
 const m___const = "const"
