@@ -1268,8 +1268,6 @@ const m_____gwchar_t_defined = 1
 
 const m_____mbstate_t_defined = 1
 
-const m___builtin_va_list = "__builtin_va_list"
-
 const m___getopt_argv_const = "const"
 
 const m___glibc_c99_flexarr_available = 1
@@ -1309,12 +1307,6 @@ const m_no_argument = 0
 const m_optional_argument = 2
 
 const m_required_argument = 1
-
-const m_stderr = "stderr"
-
-const m_stdin = "stdin"
-
-const m_stdout = "stdout"
 
 type ___builtin_va_list = uintptr
 
