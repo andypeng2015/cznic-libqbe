@@ -10694,13 +10694,13 @@ func x_fillalias(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 	bp := tls.Alloc(80)
 	defer tls.Free(80)
 	var a, b, c, i, p uintptr
-	var m, n _uint
-	var sz, t, v13, v15, v19, v21, v8 int32
+	var n _uint
+	var sz, t, v12, v14, v18, v20, v7 int32
 	var x _int64_t
-	var v10, v11, v12, v17, v18, v6, v7 _Ref
+	var v10, v11, v16, v17, v5, v6, v9 _Ref
 	var _ /* a0 at bp+0 */ _Alias
 	var _ /* a1 at bp+40 */ _Alias
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = a, b, c, i, m, n, p, sz, t, x, v10, v11, v12, v13, v15, v17, v18, v19, v21, v6, v7, v8
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = a, b, c, i, n, p, sz, t, x, v10, v11, v12, v14, v16, v17, v18, v20, v5, v6, v7, v9
 	t = 0
 	for {
 		if !(t < (*_Fn)(unsafe.Pointer(fn)).ntmp) {
@@ -10722,16 +10722,6 @@ func x_fillalias(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 			if !(p != 0) {
 				break
 			}
-			m = uint32(0)
-			for {
-				if !(m < (*_Phi)(unsafe.Pointer(p)).narg) {
-					break
-				}
-				s_esc(tls, qbe, *(*_Ref)(unsafe.Pointer((*_Phi)(unsafe.Pointer(p)).arg + uintptr(m)*4)), fn)
-				goto _4
-			_4:
-				m++
-			}
 			a = (*_Fn)(unsafe.Pointer(fn)).tmp + uintptr(int32(*(*uint32)(unsafe.Pointer(p + 0))&0xfffffff8>>3))*192 + 144
 			(*_Alias)(unsafe.Pointer(a)).type1 = _AUnk
 			(*_Alias)(unsafe.Pointer(a)).base = int32(*(*uint32)(unsafe.Pointer(p + 0)) & 0xfffffff8 >> 3)
@@ -10747,12 +10737,12 @@ func x_fillalias(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 				break
 			}
 			a = uintptr(0)
-			v6 = (*_Ins)(unsafe.Pointer(i)).to
-			v7 = _Ref{}
-			v8 = libc.BoolInt32(int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v6)) + 0))&0x7>>0) == int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v7)) + 0))&0x7>>0) && int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v6)) + 0))&0xfffffff8>>3) == int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v7)) + 0))&0xfffffff8>>3))
-			goto _9
-		_9:
-			if !(v8 != 0) {
+			v5 = (*_Ins)(unsafe.Pointer(i)).to
+			v6 = _Ref{}
+			v7 = libc.BoolInt32(int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v5)) + 0))&0x7>>0) == int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v6)) + 0))&0x7>>0) && int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v5)) + 0))&0xfffffff8>>3) == int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v6)) + 0))&0xfffffff8>>3))
+			goto _8
+		_8:
+			if !(v7 != 0) {
 				a = (*_Fn)(unsafe.Pointer(fn)).tmp + uintptr(int32(*(*uint32)(unsafe.Pointer(i + 4 + 0))&0xfffffff8>>3))*192 + 144
 				if _Oalloc <= int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0) && int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0) <= _Oalloc1 {
 					(*_Alias)(unsafe.Pointer(a)).type1 = _ALoc
@@ -10761,20 +10751,20 @@ func x_fillalias(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 						sz int32
 						m  _bits
 					})(unsafe.Pointer(a + 16))).sz = -int32(1)
-					v10 = *(*_Ref)(unsafe.Pointer(i + 8))
-					v11 = v10
-					v12 = _Ref{}
-					v13 = libc.BoolInt32(int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v11)) + 0))&0x7>>0) == int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v12)) + 0))&0x7>>0) && int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v11)) + 0))&0xfffffff8>>3) == int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v12)) + 0))&0xfffffff8>>3))
-					goto _14
-				_14:
-					if v13 != 0 {
-						v15 = -int32(1)
-						goto _16
+					v9 = *(*_Ref)(unsafe.Pointer(i + 8))
+					v10 = v9
+					v11 = _Ref{}
+					v12 = libc.BoolInt32(int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v10)) + 0))&0x7>>0) == int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v11)) + 0))&0x7>>0) && int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v10)) + 0))&0xfffffff8>>3) == int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v11)) + 0))&0xfffffff8>>3))
+					goto _13
+				_13:
+					if v12 != 0 {
+						v14 = -int32(1)
+						goto _15
 					}
-					v15 = int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v10)) + 0)) & 0x7 >> 0)
-					goto _16
-				_16:
-					if v15 == _RCon {
+					v14 = int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v9)) + 0)) & 0x7 >> 0)
+					goto _15
+				_15:
+					if v14 == _RCon {
 						c = (*_Fn)(unsafe.Pointer(fn)).con + uintptr(int32(*(*uint32)(unsafe.Pointer(i + 8 + 0))&0xfffffff8>>3))*32
 						x = *(*_int64_t)(unsafe.Pointer(c + 16))
 						if (*_Con)(unsafe.Pointer(c)).type1 == _CBits {
@@ -10809,12 +10799,12 @@ func x_fillalias(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 					}
 				}
 			}
-			v17 = (*_Ins)(unsafe.Pointer(i)).to
-			v18 = _Ref{}
-			v19 = libc.BoolInt32(int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v17)) + 0))&0x7>>0) == int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v18)) + 0))&0x7>>0) && int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v17)) + 0))&0xfffffff8>>3) == int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v18)) + 0))&0xfffffff8>>3))
-			goto _20
-		_20:
-			if v19 != 0 || (*_Alias)(unsafe.Pointer(a)).type1 == _AUnk {
+			v16 = (*_Ins)(unsafe.Pointer(i)).to
+			v17 = _Ref{}
+			v18 = libc.BoolInt32(int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v16)) + 0))&0x7>>0) == int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v17)) + 0))&0x7>>0) && int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v16)) + 0))&0xfffffff8>>3) == int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&v17)) + 0))&0xfffffff8>>3))
+			goto _19
+		_19:
+			if v18 != 0 || (*_Alias)(unsafe.Pointer(a)).type1 == _AUnk {
 				if int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0) != _Oblit0 {
 					if !(uint32(int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0))-uint32(_Oloadsb) <= uint32(int32(_Oload)-int32(_Oloadsb))) {
 						s_esc(tls, qbe, *(*_Ref)(unsafe.Pointer(i + 8)), fn)
@@ -10828,17 +10818,17 @@ func x_fillalias(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 			}
 			if int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0) == _Oblit0 {
 				i += 16
-				v21 = int32(int64(int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&*(*_Ref)(unsafe.Pointer(i + 8)))) + 0))&0xfffffff8>>3))<<libc.Int32FromInt32(3)) >> int32(3)
-				goto _22
-			_22:
-				sz = libc.Xabs(tls, v21)
+				v20 = int32(int64(int32(*(*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(&*(*_Ref)(unsafe.Pointer(i + 8)))) + 0))&0xfffffff8>>3))<<libc.Int32FromInt32(3)) >> int32(3)
+				goto _21
+			_21:
+				sz = libc.Xabs(tls, v20)
 				s_store1(tls, qbe, *(*_Ref)(unsafe.Pointer(i - libc.UintptrFromInt32(1)*16 + 8 + 1*4)), sz, fn)
 			}
 			if uint32(int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0))-_Ostoreb <= uint32(int32(_Ostored)-int32(_Ostoreb)) {
 				s_store1(tls, qbe, *(*_Ref)(unsafe.Pointer(i + 8 + 1*4)), x_storesz(tls, qbe, i), fn)
 			}
-			goto _5
-		_5:
+			goto _4
+		_4:
 			i += 16
 		}
 		if int32((*_Blk)(unsafe.Pointer(b)).jmp.type1) != _Jretc {
@@ -10847,6 +10837,34 @@ func x_fillalias(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 		goto _2
 	_2:
 		n++
+	}
+	b = (*_Fn)(unsafe.Pointer(fn)).start
+	for {
+		if !(b != 0) {
+			break
+		}
+		p = (*_Blk)(unsafe.Pointer(b)).phi
+		for {
+			if !(p != 0) {
+				break
+			}
+			n = uint32(0)
+			for {
+				if !(n < (*_Phi)(unsafe.Pointer(p)).narg) {
+					break
+				}
+				s_esc(tls, qbe, *(*_Ref)(unsafe.Pointer((*_Phi)(unsafe.Pointer(p)).arg + uintptr(n)*4)), fn)
+				goto _24
+			_24:
+				n++
+			}
+			goto _23
+		_23:
+			p = (*_Phi)(unsafe.Pointer(p)).link
+		}
+		goto _22
+	_22:
+		b = (*_Blk)(unsafe.Pointer(b)).link
 	}
 }
 
