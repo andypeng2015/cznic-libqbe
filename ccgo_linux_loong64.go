@@ -470,9 +470,9 @@ const m__LOONGARCH_SZLONG = 64
 
 const m__LOONGARCH_SZPTR = 64
 
-const m__LOONGARCH_TUNE = "la464"
+const m__LOONGARCH_TUNE = "loongarch64"
 
-const m__LOONGARCH_TUNE_LA464 = 1
+const m__LOONGARCH_TUNE_LOONGARCH64 = 1
 
 const m__LP64 = 1
 
@@ -643,6 +643,8 @@ const m___DQ_IBIT__ = 0
 const m___ELF__ = 1
 
 const m___FINITE_MATH_ONLY__ = 0
+
+const m___FLOAT128_TYPE__ = 1
 
 const m___FLOAT_WORD_ORDER__ = "__ORDER_LITTLE_ENDIAN__"
 
@@ -878,19 +880,19 @@ const m___GCC_IEC_559_COMPLEX = 2
 
 const m___GNUC_EXECUTION_CHARSET_NAME = "UTF-8"
 
-const m___GNUC_MINOR__ = 2
+const m___GNUC_MINOR__ = 0
 
 const m___GNUC_PATCHLEVEL__ = 1
 
-const m___GNUC_RH_RELEASE__ = 2
+const m___GNUC_RH_RELEASE__ = 0
 
 const m___GNUC_STDC_INLINE__ = 1
 
 const m___GNUC_WIDE_EXECUTION_CHARSET_NAME = "UTF-32LE"
 
-const m___GNUC__ = 13
+const m___GNUC__ = 14
 
-const m___GXX_ABI_VERSION = 1018
+const m___GXX_ABI_VERSION = 1019
 
 const m___HAVE_SPECULATION_SAFE_VALUE = 1
 
@@ -1029,6 +1031,10 @@ const m___LONG_MAX = 0x7fffffffffffffff
 const m___LONG_MAX__ = 0x7fffffffffffffff
 
 const m___LONG_WIDTH__ = 64
+
+const m___LOONGARCH_ARCH_LOONGARCH64 = 1
+
+const m___LOONGARCH_TUNE_LOONGARCH64 = 1
 
 const m___LP64__ = 1
 
@@ -1298,7 +1304,7 @@ const m___UTQ_FBIT__ = 128
 
 const m___UTQ_IBIT__ = 0
 
-const m___VERSION__ = "13.2.1 20230728 (Red Hat 13.2.1-2)"
+const m___VERSION__ = "14.0.1 20240228 (Red Hat 14.0.1-0)"
 
 const m___WCHAR_MAX__ = 0x7fffffff
 
@@ -1312,6 +1318,18 @@ const m___WINT_MIN__ = 0
 
 const m___WINT_WIDTH__ = 32
 
+const m___builtin_copysignq = "__builtin_copysignf128"
+
+const m___builtin_fabsq = "__builtin_fabsf128"
+
+const m___builtin_huge_valq = "__builtin_huge_valf128"
+
+const m___builtin_infq = "__builtin_inff128"
+
+const m___builtin_nanq = "__builtin_nanf128"
+
+const m___builtin_nansq = "__builtin_nansf128"
+
 const m___gnu_linux__ = 1
 
 const m___inline = "inline"
@@ -1324,6 +1342,8 @@ const m___loongarch64 = 1
 
 const m___loongarch__ = 1
 
+const m___loongarch_arch = "loongarch64"
+
 const m___loongarch_double_float = 1
 
 const m___loongarch_frlen = 64
@@ -1333,6 +1353,8 @@ const m___loongarch_grlen = 64
 const m___loongarch_hard_float = 1
 
 const m___loongarch_lp64 = 1
+
+const m___loongarch_tune = "loongarch64"
 
 const m___restrict = "restrict"
 
