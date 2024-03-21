@@ -376,12 +376,6 @@ const m_SCNxLEAST32 = "x"
 
 const m_SCNxLEAST8 = "hhx"
 
-const m_SEEK_CUR = 1
-
-const m_SEEK_END = 2
-
-const m_SEEK_SET = 0
-
 const m_SEM_NSEMS_MAX = 256
 
 const m_SEM_VALUE_MAX = 0x7fffffff
