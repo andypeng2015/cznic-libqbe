@@ -22,12 +22,6 @@ var (
 
 const m_BUFSIZ = 8192
 
-const m_CHAR_BIT = "__CHAR_BIT__"
-
-const m_CHAR_MAX = "SCHAR_MAX"
-
-const m_CHAR_MIN = "SCHAR_MIN"
-
 const m_Deftgt = "T_amd64_sysv"
 
 const m_EXIT_FAILURE = 1
@@ -35,8 +29,6 @@ const m_EXIT_FAILURE = 1
 const m_EXIT_SUCCESS = 0
 
 const m_FILENAME_MAX = 4096
-
-const m_FOPEN_MAX = 16
 
 const m_INT16_MAX = 32767
 
@@ -57,12 +49,6 @@ const m_INT_LEAST16_MAX = 32767
 const m_INT_LEAST32_MAX = 2147483647
 
 const m_INT_LEAST8_MAX = 127
-
-const m_INT_MAX = "__INT_MAX__"
-
-const m_LLONG_MAX = "__LONG_LONG_MAX__"
-
-const m_LONG_MAX = "__LONG_MAX__"
 
 const m_L_tmpnam = 20
 
@@ -158,8 +144,6 @@ const m_PTRDIFF_MAX = 2147483647
 
 const m_RAND_MAX = 2147483647
 
-const m_SCHAR_MAX = "__SCHAR_MAX__"
-
 const m_SCNd16 = "hd"
 
 const m_SCNd32 = "d"
@@ -235,8 +219,6 @@ const m_SEEK_CUR = 1
 const m_SEEK_END = 2
 
 const m_SEEK_SET = 0
-
-const m_SHRT_MAX = "__SHRT_MAX__"
 
 const m_SIG_ATOMIC_MAX = 2147483647
 
@@ -684,26 +666,6 @@ const m___GID_T_TYPE = "__U32_TYPE"
 
 const m___GLIBC_MINOR__ = 36
 
-const m___GLIBC_USE_DEPRECATED_GETS = 1
-
-const m___GLIBC_USE_DEPRECATED_SCANF = 0
-
-const m___GLIBC_USE_IEC_60559_BFP_EXT = 0
-
-const m___GLIBC_USE_IEC_60559_BFP_EXT_C2X = 0
-
-const m___GLIBC_USE_IEC_60559_EXT = 0
-
-const m___GLIBC_USE_IEC_60559_FUNCS_EXT = 0
-
-const m___GLIBC_USE_IEC_60559_FUNCS_EXT_C2X = 0
-
-const m___GLIBC_USE_IEC_60559_TYPES_EXT = 0
-
-const m___GLIBC_USE_ISOC2X = 0
-
-const m___GLIBC_USE_LIB_EXT2 = 0
-
 const m___GLIBC__ = 2
 
 const m___GNUC_EXECUTION_CHARSET_NAME = "UTF-8"
@@ -717,8 +679,6 @@ const m___GNUC_STDC_INLINE__ = 1
 const m___GNUC_WIDE_EXECUTION_CHARSET_NAME = "UTF-32LE"
 
 const m___GNUC__ = 12
-
-const m___GNU_LIBRARY__ = 6
 
 const m___GXX_ABI_VERSION = 1017
 
@@ -1047,14 +1007,6 @@ const m___UINT_LEAST8_MAX__ = 0xff
 const m___UQUAD_TYPE = "__uint64_t"
 
 const m___USECONDS_T_TYPE = "__U32_TYPE"
-
-const m___USE_FILE_OFFSET64 = 1
-
-const m___USE_FORTIFY_LEVEL = 0
-
-const m___USE_ISOC95 = 1
-
-const m___USE_ISOC99 = 1
 
 const m___VERSION__ = "12.2.0"
 
