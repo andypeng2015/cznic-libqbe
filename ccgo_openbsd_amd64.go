@@ -958,8 +958,6 @@ const m___INT_LEAST8_MAX__ = 127
 
 const m___INT_MAX__ = 2147483647
 
-const m___ISO_C_VISIBLE = 1999
-
 const m___LDBL_DECIMAL_DIG__ = 17
 
 const m___LDBL_DENORM_MIN__ = 4.9406564584124654e-324
