@@ -331,33 +331,33 @@ main:
 	sub	sp, sp, x0
 	mov	x0, #0
 	add	x0, sp, x0
-	adrp	x1, ".Lfp2"
-	add	x1, x1, #:lo12:".Lfp2"
+	adrp	x1, .Lfp2
+	add	x1, x1, #:lo12:.Lfp2
 	ldr	s0, [x1]
 	str	s0, [x0]
-	adrp	x0, ".Lfp1"
-	add	x0, x0, #:lo12:".Lfp1"
+	adrp	x0, .Lfp1
+	add	x0, x0, #:lo12:.Lfp1
 	ldr	s7, [x0]
-	adrp	x0, ".Lfp1"
-	add	x0, x0, #:lo12:".Lfp1"
+	adrp	x0, .Lfp1
+	add	x0, x0, #:lo12:.Lfp1
 	ldr	s6, [x0]
-	adrp	x0, ".Lfp1"
-	add	x0, x0, #:lo12:".Lfp1"
+	adrp	x0, .Lfp1
+	add	x0, x0, #:lo12:.Lfp1
 	ldr	s5, [x0]
-	adrp	x0, ".Lfp1"
-	add	x0, x0, #:lo12:".Lfp1"
+	adrp	x0, .Lfp1
+	add	x0, x0, #:lo12:.Lfp1
 	ldr	s4, [x0]
-	adrp	x0, ".Lfp1"
-	add	x0, x0, #:lo12:".Lfp1"
+	adrp	x0, .Lfp1
+	add	x0, x0, #:lo12:.Lfp1
 	ldr	s3, [x0]
-	adrp	x0, ".Lfp1"
-	add	x0, x0, #:lo12:".Lfp1"
+	adrp	x0, .Lfp1
+	add	x0, x0, #:lo12:.Lfp1
 	ldr	s2, [x0]
-	adrp	x0, ".Lfp1"
-	add	x0, x0, #:lo12:".Lfp1"
+	adrp	x0, .Lfp1
+	add	x0, x0, #:lo12:.Lfp1
 	ldr	s1, [x0]
-	adrp	x0, ".Lfp1"
-	add	x0, x0, #:lo12:".Lfp1"
+	adrp	x0, .Lfp1
+	add	x0, x0, #:lo12:.Lfp1
 	ldr	s0, [x0]
 	bl	cfn0
 	mov	x0, #16
@@ -367,13 +367,13 @@ main:
 	add	x0, x0, #:lo12:fi1
 	add	x0, x0, x1
 	ldr	x1, [x0]
-	adrp	x0, ".Lfp3"
-	add	x0, x0, #:lo12:".Lfp3"
+	adrp	x0, .Lfp3
+	add	x0, x0, #:lo12:.Lfp3
 	ldr	s0, [x0]
 	mov	w0, #1
 	bl	cfn1
-	adrp	x0, ".Lfp4"
-	add	x0, x0, #:lo12:".Lfp4"
+	adrp	x0, .Lfp4
+	add	x0, x0, #:lo12:.Lfp4
 	ldr	s0, [x0]
 	mov	x1, #0
 	adrp	x0, fi2
@@ -387,8 +387,8 @@ main:
 	add	x0, x0, #:lo12:fi3
 	add	x0, x0, x1
 	ldr	x1, [x0]
-	adrp	x0, ".Lfp3"
-	add	x0, x0, #:lo12:".Lfp3"
+	adrp	x0, .Lfp3
+	add	x0, x0, #:lo12:.Lfp3
 	ldr	s0, [x0]
 	mov	w0, #1
 	bl	cfn3
@@ -407,8 +407,8 @@ main:
 	sub	sp, sp, x0
 	mov	x0, #8
 	add	x0, sp, x0
-	adrp	x1, ".Lfp2"
-	add	x1, x1, #:lo12:".Lfp2"
+	adrp	x1, .Lfp2
+	add	x1, x1, #:lo12:.Lfp2
 	ldr	s0, [x1]
 	str	s0, [x0]
 	mov	x0, #0
@@ -422,26 +422,26 @@ main:
 	add	x1, x1, x2
 	str	x0, [x1]
 	mov	x0, #10
-	adrp	x1, ".Lfp1"
-	add	x1, x1, #:lo12:".Lfp1"
+	adrp	x1, .Lfp1
+	add	x1, x1, #:lo12:.Lfp1
 	ldr	d6, [x1]
-	adrp	x1, ".Lfp1"
-	add	x1, x1, #:lo12:".Lfp1"
+	adrp	x1, .Lfp1
+	add	x1, x1, #:lo12:.Lfp1
 	ldr	d5, [x1]
-	adrp	x1, ".Lfp1"
-	add	x1, x1, #:lo12:".Lfp1"
+	adrp	x1, .Lfp1
+	add	x1, x1, #:lo12:.Lfp1
 	ldr	d4, [x1]
-	adrp	x1, ".Lfp1"
-	add	x1, x1, #:lo12:".Lfp1"
+	adrp	x1, .Lfp1
+	add	x1, x1, #:lo12:.Lfp1
 	ldr	d3, [x1]
-	adrp	x1, ".Lfp1"
-	add	x1, x1, #:lo12:".Lfp1"
+	adrp	x1, .Lfp1
+	add	x1, x1, #:lo12:.Lfp1
 	ldr	d2, [x1]
-	adrp	x1, ".Lfp1"
-	add	x1, x1, #:lo12:".Lfp1"
+	adrp	x1, .Lfp1
+	add	x1, x1, #:lo12:.Lfp1
 	ldr	d1, [x1]
-	adrp	x1, ".Lfp1"
-	add	x1, x1, #:lo12:".Lfp1"
+	adrp	x1, .Lfp1
+	add	x1, x1, #:lo12:.Lfp1
 	ldr	d0, [x1]
 	bl	cfn5
 	mov	x0, #16
@@ -584,8 +584,8 @@ main:
 	add	x1, sp, x0
 	add	x0, x29, #24
 	str	x0, [x1]
-	adrp	x0, ".Lfp0"
-	add	x0, x0, #:lo12:".Lfp0"
+	adrp	x0, .Lfp0
+	add	x0, x0, #:lo12:.Lfp0
 	ldr	s0, [x0]
 	mov	w7, #0
 	mov	w6, #0

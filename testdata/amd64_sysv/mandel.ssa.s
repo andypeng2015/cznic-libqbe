@@ -3,9 +3,9 @@ mandel:
 	pushq %rbp
 	movq %rsp, %rbp
 	movsd %xmm1, %xmm3
-	subsd ".Lfp1"(%rip), %xmm3
-	movsd ".Lfp0"(%rip), %xmm2
-	movsd ".Lfp0"(%rip), %xmm1
+	subsd .Lfp1(%rip), %xmm3
+	movsd .Lfp0(%rip), %xmm2
+	movsd .Lfp0(%rip), %xmm1
 	movl $0, %eax
 .Lbb2:
 	movsd %xmm1, %xmm4
@@ -22,7 +22,7 @@ mandel:
 	addsd %xmm2, %xmm2
 	addsd %xmm0, %xmm2
 	addsd %xmm5, %xmm4
-	ucomisd ".Lfp2"(%rip), %xmm4
+	ucomisd .Lfp2(%rip), %xmm4
 	ja .Lbb5
 	cmpl $1000, %eax
 	jle .Lbb2
@@ -40,10 +40,10 @@ main:
 	pushq %rbp
 	movq %rsp, %rbp
 	subq $16, %rsp
-	movsd ".Lfp3"(%rip), %xmm1
+	movsd .Lfp3(%rip), %xmm1
 .Lbb8:
 	movsd %xmm1, -16(%rbp)
-	movsd ".Lfp3"(%rip), %xmm0
+	movsd .Lfp3(%rip), %xmm0
 .Lbb10:
 	movsd %xmm0, -8(%rbp)
 	callq mandel
@@ -60,14 +60,14 @@ main:
 	movsd -8(%rbp), %xmm0
 	movsd -16(%rbp), %xmm1
 .Lbb13:
-	addsd ".Lfp5"(%rip), %xmm0
-	ucomisd ".Lfp4"(%rip), %xmm0
+	addsd .Lfp5(%rip), %xmm0
+	ucomisd .Lfp4(%rip), %xmm0
 	jbe .Lbb10
 	movl $10, %edi
 	callq putchar
 	movsd -16(%rbp), %xmm1
-	addsd ".Lfp5"(%rip), %xmm1
-	ucomisd ".Lfp4"(%rip), %xmm1
+	addsd .Lfp5(%rip), %xmm1
+	ucomisd .Lfp4(%rip), %xmm1
 	jbe .Lbb8
 	movl $0, %eax
 	leave
