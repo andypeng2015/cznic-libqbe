@@ -2758,7 +2758,7 @@ func x_intern(tls *libc.TLS, qbe *_QBE, s uintptr) (r _uint32_t) {
 		_die_(tls, qbe, __ccgo_ts+105, __ccgo_ts+135, 0)
 	}
 	if n == uint32(0) {
-		(*_Bucket)(unsafe.Pointer(b)).str = x_vnew(tls, qbe, uint32(1), uint32(4), int32(_PHeap))
+		(*_Bucket)(unsafe.Pointer(b)).str = x_vnew(tls, qbe, uint32(1), uint32(4), _PHeap)
 	} else {
 		if n&(n-uint32(1)) == uint32(0) {
 			x_vgrow(tls, qbe, b+4, n+n)
@@ -3671,7 +3671,7 @@ _17:
 	t = int32(_Tstr)
 Quoted:
 	;
-	qbe.s_tokval.str = x_vnew(tls, qbe, uint32(2), uint32(1), int32(_PFn))
+	qbe.s_tokval.str = x_vnew(tls, qbe, uint32(2), uint32(1), _PFn)
 	*(*int8)(unsafe.Pointer(qbe.s_tokval.str)) = int8(c)
 	esc = 0
 	i = int32(1)
@@ -4343,9 +4343,9 @@ _28:
 	phi = x_alloc(tls, qbe, uint32(24))
 	(*_Phi)(unsafe.Pointer(phi)).to = r
 	(*_Phi)(unsafe.Pointer(phi)).cls = k
-	(*_Phi)(unsafe.Pointer(phi)).arg = x_vnew(tls, qbe, uint32(i), uint32(4), int32(_PFn))
+	(*_Phi)(unsafe.Pointer(phi)).arg = x_vnew(tls, qbe, uint32(i), uint32(4), _PFn)
 	libc.Xmemcpy(tls, (*_Phi)(unsafe.Pointer(phi)).arg, bp, uint32(i)*uint32(4))
-	(*_Phi)(unsafe.Pointer(phi)).blk = x_vnew(tls, qbe, uint32(i), uint32(4), int32(_PFn))
+	(*_Phi)(unsafe.Pointer(phi)).blk = x_vnew(tls, qbe, uint32(i), uint32(4), _PFn)
 	libc.Xmemcpy(tls, (*_Phi)(unsafe.Pointer(phi)).blk, bp+252, uint32(i)*uint32(4))
 	(*_Phi)(unsafe.Pointer(phi)).narg = uint32(i)
 	*(*uintptr)(unsafe.Pointer(qbe.s_plink)) = phi
@@ -4707,8 +4707,8 @@ func s_parsefn(tls *libc.TLS, qbe *_QBE, lnk uintptr) (r uintptr) {
 	qbe.s_curf = x_alloc(tls, qbe, uint32(152))
 	(*_Fn)(unsafe.Pointer(qbe.s_curf)).ntmp = 0
 	(*_Fn)(unsafe.Pointer(qbe.s_curf)).ncon = int32(2)
-	(*_Fn)(unsafe.Pointer(qbe.s_curf)).tmp = x_vnew(tls, qbe, uint32((*_Fn)(unsafe.Pointer(qbe.s_curf)).ntmp), uint32(172), int32(_PFn))
-	(*_Fn)(unsafe.Pointer(qbe.s_curf)).con = x_vnew(tls, qbe, uint32((*_Fn)(unsafe.Pointer(qbe.s_curf)).ncon), uint32(24), int32(_PFn))
+	(*_Fn)(unsafe.Pointer(qbe.s_curf)).tmp = x_vnew(tls, qbe, uint32((*_Fn)(unsafe.Pointer(qbe.s_curf)).ntmp), uint32(172), _PFn)
+	(*_Fn)(unsafe.Pointer(qbe.s_curf)).con = x_vnew(tls, qbe, uint32((*_Fn)(unsafe.Pointer(qbe.s_curf)).ncon), uint32(24), _PFn)
 	i = 0
 	for {
 		if !(i < int32(_Tmp0)) {
@@ -4753,7 +4753,7 @@ func s_parsefn(tls *libc.TLS, qbe *_QBE, lnk uintptr) (r uintptr) {
 	if int32((*_Blk)(unsafe.Pointer(qbe.s_curb)).jmp.type1) == int32(_Jxxx) {
 		_err(tls, qbe, __ccgo_ts+2464, 0)
 	}
-	(*_Fn)(unsafe.Pointer(qbe.s_curf)).mem = x_vnew(tls, qbe, uint32(0), uint32(36), int32(_PFn))
+	(*_Fn)(unsafe.Pointer(qbe.s_curf)).mem = x_vnew(tls, qbe, uint32(0), uint32(36), _PFn)
 	(*_Fn)(unsafe.Pointer(qbe.s_curf)).nmem = 0
 	(*_Fn)(unsafe.Pointer(qbe.s_curf)).nblk = uint32(qbe.s_nblk)
 	(*_Fn)(unsafe.Pointer(qbe.s_curf)).rpo = uintptr(0)
@@ -4939,7 +4939,7 @@ func s_parsetyp(tls *libc.TLS, qbe *_QBE) {
 		return
 	}
 	n = uint32(0)
-	(*_Typ)(unsafe.Pointer(ty)).fields = x_vnew(tls, qbe, uint32(1), uint32(264), int32(_PHeap))
+	(*_Typ)(unsafe.Pointer(ty)).fields = x_vnew(tls, qbe, uint32(1), uint32(264), _PHeap)
 	if t == int32(_Tlbrace) {
 		(*_Typ)(unsafe.Pointer(ty)).isunion = int8(1)
 		for cond := true; cond; cond = t != int32(_Trbrace) {
@@ -5138,7 +5138,7 @@ func x_parse(tls *libc.TLS, qbe *_QBE, f uintptr, path uintptr, dbgfile uintptr,
 	qbe.s_lnum = int32(1)
 	qbe.s_thead = int32(_Txxx)
 	qbe.s_ntyp = uint32(0)
-	qbe.x_typ = x_vnew(tls, qbe, uint32(0), uint32(104), int32(_PHeap))
+	qbe.x_typ = x_vnew(tls, qbe, uint32(0), uint32(104), _PHeap)
 	for {
 		*(*_Lnk)(unsafe.Pointer(bp)) = _Lnk{}
 		switch s_parselnk(tls, qbe, bp) {
@@ -5856,7 +5856,7 @@ func s_addfron(tls *libc.TLS, qbe *_QBE, a uintptr, b uintptr) {
 		v3 = a + 56
 		*(*_uint)(unsafe.Pointer(v3))++
 		v2 = *(*_uint)(unsafe.Pointer(v3))
-		(*_Blk)(unsafe.Pointer(a)).fron = x_vnew(tls, qbe, v2, uint32(4), int32(_PFn))
+		(*_Blk)(unsafe.Pointer(a)).fron = x_vnew(tls, qbe, v2, uint32(4), _PFn)
 	} else {
 		v5 = a + 56
 		*(*_uint)(unsafe.Pointer(v5))++
@@ -6396,7 +6396,7 @@ func x_coalesce(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 	 * by coalescing slots
 	 */
 	nsl = 0
-	*(*uintptr)(unsafe.Pointer(bp + 16)) = x_vnew(tls, qbe, uint32(0), uint32(44), int32(_PHeap))
+	*(*uintptr)(unsafe.Pointer(bp + 16)) = x_vnew(tls, qbe, uint32(0), uint32(44), _PHeap)
 	n = int32(_Tmp0)
 	for {
 		if !(n < (*_Fn)(unsafe.Pointer(fn)).ntmp) {
@@ -6417,7 +6417,7 @@ func x_coalesce(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 						(*_Slot)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(bp + 8)))).sz = *(*int32)(unsafe.Pointer(t + 132 + 16))
 						(*_Slot)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(bp + 8)))).m = *(*_bits)(unsafe.Pointer(t + 132 + 16 + 4))
 						(*_Slot)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(bp + 8)))).s = uintptr(0)
-						(*_Slot)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(bp + 8)))).st = x_vnew(tls, qbe, uint32(0), uint32(8), int32(_PHeap))
+						(*_Slot)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(bp + 8)))).st = x_vnew(tls, qbe, uint32(0), uint32(8), _PHeap)
 						(*_Slot)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(bp + 8)))).nst = 0
 					}
 				}
@@ -6442,7 +6442,7 @@ func x_coalesce(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 	}
 	x_loopiter(tls, qbe, fn, __ccgo_fp(s_maxrpo))
 	nbl = 0
-	*(*uintptr)(unsafe.Pointer(bp + 32)) = x_vnew(tls, qbe, uint32(0), uint32(4), int32(_PHeap))
+	*(*uintptr)(unsafe.Pointer(bp + 32)) = x_vnew(tls, qbe, uint32(0), uint32(4), _PHeap)
 	br = x_emalloc(tls, qbe, (*_Fn)(unsafe.Pointer(fn)).nblk*uint32(8))
 	ip = libc.Int32FromInt32(m___INT_MAX__3) - libc.Int32FromInt32(1)
 	n = int32((*_Fn)(unsafe.Pointer(fn)).nblk - uint32(1))
@@ -6596,7 +6596,7 @@ func x_coalesce(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 	/* kill slots with an empty live range */
 	total = uint32(0)
 	freed = uint32(0)
-	*(*uintptr)(unsafe.Pointer(bp + 56)) = x_vnew(tls, qbe, uint32(0), uint32(4), int32(_PHeap))
+	*(*uintptr)(unsafe.Pointer(bp + 56)) = x_vnew(tls, qbe, uint32(0), uint32(4), _PHeap)
 	n = 0
 	v22 = *(*uintptr)(unsafe.Pointer(bp + 16))
 	*(*uintptr)(unsafe.Pointer(bp + 12)) = v22
@@ -6987,7 +6987,7 @@ func x_filluse(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 		(*(*_Tmp)(unsafe.Pointer(tmp + uintptr(t)*172))).phi = 0
 		(*(*_Tmp)(unsafe.Pointer(tmp + uintptr(t)*172))).width = int32(_WFull)
 		if (*(*_Tmp)(unsafe.Pointer(tmp + uintptr(t)*172))).use == uintptr(0) {
-			(*(*_Tmp)(unsafe.Pointer(tmp + uintptr(t)*172))).use = x_vnew(tls, qbe, uint32(0), uint32(12), int32(_PFn))
+			(*(*_Tmp)(unsafe.Pointer(tmp + uintptr(t)*172))).use = x_vnew(tls, qbe, uint32(0), uint32(12), _PFn)
 		}
 		goto _1
 	_1:
@@ -7318,8 +7318,8 @@ func s_phiins(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 							__ccgo0: uint32(_RTmp)&0x7<<0 | uint32(t)&0x1fffffff<<3,
 						}
 						(*_Phi)(unsafe.Pointer(p)).link = (*_Blk)(unsafe.Pointer(a)).phi
-						(*_Phi)(unsafe.Pointer(p)).arg = x_vnew(tls, qbe, uint32(0), uint32(4), int32(_PFn))
-						(*_Phi)(unsafe.Pointer(p)).blk = x_vnew(tls, qbe, uint32(0), uint32(4), int32(_PFn))
+						(*_Phi)(unsafe.Pointer(p)).arg = x_vnew(tls, qbe, uint32(0), uint32(4), _PFn)
+						(*_Phi)(unsafe.Pointer(p)).blk = x_vnew(tls, qbe, uint32(0), uint32(4), _PFn)
 						(*_Blk)(unsafe.Pointer(a)).phi = p
 						v45 = (*_Blk)(unsafe.Pointer(a)).id
 						_ = libc.Int32FromInt32(0)
@@ -8784,8 +8784,8 @@ _1:
 	(*_Phi)(unsafe.Pointer(p)).to = *(*_Ref)(unsafe.Pointer(bp1 + 16))
 	(*_Phi)(unsafe.Pointer(p)).cls = int32(sl.cls)
 	(*_Phi)(unsafe.Pointer(p)).narg = (*_Blk)(unsafe.Pointer(b)).npred
-	(*_Phi)(unsafe.Pointer(p)).arg = x_vnew(tls, qbe, (*_Phi)(unsafe.Pointer(p)).narg, uint32(4), int32(_PFn))
-	(*_Phi)(unsafe.Pointer(p)).blk = x_vnew(tls, qbe, (*_Phi)(unsafe.Pointer(p)).narg, uint32(4), int32(_PFn))
+	(*_Phi)(unsafe.Pointer(p)).arg = x_vnew(tls, qbe, (*_Phi)(unsafe.Pointer(p)).narg, uint32(4), _PFn)
+	(*_Phi)(unsafe.Pointer(p)).blk = x_vnew(tls, qbe, (*_Phi)(unsafe.Pointer(p)).narg, uint32(4), _PFn)
 	np = uint32(0)
 	for {
 		if !(np < (*_Blk)(unsafe.Pointer(b)).npred) {
@@ -8865,7 +8865,7 @@ func x_loadopt(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 	var _ /* l at bp+4 */ _Loc
 	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = b, ext, i, ist, n, ni, nt, sl, sz, v10, v12, v13, v6, v7, v8, v9
 	qbe.s_curf1 = fn
-	qbe.s_ilog = x_vnew(tls, qbe, uint32(0), uint32(28), int32(_PHeap))
+	qbe.s_ilog = x_vnew(tls, qbe, uint32(0), uint32(28), _PHeap)
 	qbe.s_nlog = uint32(0)
 	qbe.s_inum = uint32(0)
 	b = (*_Fn)(unsafe.Pointer(fn)).start
@@ -8905,7 +8905,7 @@ func x_loadopt(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 	qsort(tls, qbe, qbe.s_ilog, qbe.s_nlog, uint32(28), __ccgo_fp(s_icmp))
 	x_vgrow(tls, qbe, uintptr(unsafe.Pointer(&qbe.s_ilog)), qbe.s_nlog+uint32(1))
 	(*(*_Insert)(unsafe.Pointer(qbe.s_ilog + uintptr(qbe.s_nlog)*28))).bid = (*_Fn)(unsafe.Pointer(fn)).nblk /* add a sentinel */
-	*(*uintptr)(unsafe.Pointer(bp)) = x_vnew(tls, qbe, uint32(0), uint32(16), int32(_PHeap))
+	*(*uintptr)(unsafe.Pointer(bp)) = x_vnew(tls, qbe, uint32(0), uint32(16), _PHeap)
 	ist = qbe.s_ilog
 	n = libc.Uint32FromInt32(0)
 	for {
@@ -9278,7 +9278,7 @@ func x_copy(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 	x_bsinit(tls, qbe, bp, uint32((*_Fn)(unsafe.Pointer(fn)).ntmp))
 	x_bsinit(tls, qbe, bp+8, uint32((*_Fn)(unsafe.Pointer(fn)).ntmp))
 	cpy = x_emalloc(tls, qbe, uint32((*_Fn)(unsafe.Pointer(fn)).ntmp)*uint32(4))
-	*(*uintptr)(unsafe.Pointer(bp + 16)) = x_vnew(tls, qbe, uint32(10), uint32(4), int32(_PHeap))
+	*(*uintptr)(unsafe.Pointer(bp + 16)) = x_vnew(tls, qbe, uint32(10), uint32(4), _PHeap)
 	/* 1. build the copy-of map */
 	n = uint32(0)
 	for {
@@ -9795,7 +9795,7 @@ func x_fold(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = a, b, d, e, i, n, p, pb, pp, t, u, v11, v15, v16, v17, v19, v20, v21, v22, v24, v26, v6, v9
 	qbe.s_val = x_emalloc(tls, qbe, uint32((*_Fn)(unsafe.Pointer(fn)).ntmp)*uint32(4))
 	qbe.s_edge = x_emalloc(tls, qbe, (*_Fn)(unsafe.Pointer(fn)).nblk*uint32(24))
-	qbe.s_usewrk = x_vnew(tls, qbe, uint32(0), uint32(4), int32(_PHeap))
+	qbe.s_usewrk = x_vnew(tls, qbe, uint32(0), uint32(4), _PHeap)
 	t = 0
 	for {
 		if !(t < (*_Fn)(unsafe.Pointer(fn)).ntmp) {
@@ -13737,7 +13737,7 @@ func x_emitdbgfile(tls *libc.TLS, qbe *_QBE, fn uintptr, f uintptr) {
 		n++
 	}
 	if !(qbe.s_file != 0) {
-		qbe.s_file = x_vnew(tls, qbe, uint32(0), uint32(4), int32(_PHeap))
+		qbe.s_file = x_vnew(tls, qbe, uint32(0), uint32(4), _PHeap)
 	}
 	qbe.s_nfile++
 	v2 = qbe.s_nfile
@@ -14740,8 +14740,8 @@ func s_selvaarg(tls *libc.TLS, qbe *_QBE, fn uintptr, b uintptr, i uintptr) {
 	(*_Blk)(unsafe.Pointer(b0)).phi = x_alloc(tls, qbe, uint32(24))
 	*(*_Phi)(unsafe.Pointer((*_Blk)(unsafe.Pointer(b0)).phi)) = _Phi{
 		to:   loc,
-		arg:  x_vnew(tls, qbe, uint32(2), uint32(4), int32(_PFn)),
-		blk:  x_vnew(tls, qbe, uint32(2), uint32(4), int32(_PFn)),
+		arg:  x_vnew(tls, qbe, uint32(2), uint32(4), _PFn),
+		blk:  x_vnew(tls, qbe, uint32(2), uint32(4), _PFn),
 		narg: uint32(2),
 		cls:  int32(_Kl),
 	}
@@ -18645,8 +18645,8 @@ func s_arm64_selvaarg(tls *libc.TLS, qbe *_QBE, fn uintptr, b uintptr, i uintptr
 	(*_Blk)(unsafe.Pointer(b0)).phi = x_alloc(tls, qbe, uint32(24))
 	*(*_Phi)(unsafe.Pointer((*_Blk)(unsafe.Pointer(b0)).phi)) = _Phi{
 		to:   loc,
-		arg:  x_vnew(tls, qbe, uint32(2), uint32(4), int32(_PFn)),
-		blk:  x_vnew(tls, qbe, uint32(2), uint32(4), int32(_PFn)),
+		arg:  x_vnew(tls, qbe, uint32(2), uint32(4), _PFn),
+		blk:  x_vnew(tls, qbe, uint32(2), uint32(4), _PFn),
 		narg: uint32(2),
 		cls:  int32(_Kl),
 	}
