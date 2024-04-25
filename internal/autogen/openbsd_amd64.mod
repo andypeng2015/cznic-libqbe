@@ -6,9 +6,9 @@ require (
 	github.com/pmezard/go-difflib v1.0.0
 	modernc.org/cc/v4 v4.21.0
 	modernc.org/ccgo/v3 v3.17.0
-	modernc.org/ccgo/v4 v4.17.0
+	modernc.org/ccgo/v4 v4.17.2
 	modernc.org/gc/v3 v3.0.0-20231110103848-9a4851b8a136
-	modernc.org/libc v1.50.2
+	modernc.org/libc v1.50.3
 )
 
 require (
