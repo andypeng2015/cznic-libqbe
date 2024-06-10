@@ -4,11 +4,11 @@ go 1.20
 
 require (
 	github.com/pmezard/go-difflib v1.0.0
-	modernc.org/cc/v4 v4.21.2
+	modernc.org/cc/v4 v4.21.3
 	modernc.org/ccgo/v3 v3.17.0
-	modernc.org/ccgo/v4 v4.17.8
+	modernc.org/ccgo/v4 v4.17.12
 	modernc.org/gc/v3 v3.0.0-20231110103848-9a4851b8a136
-	modernc.org/libc v1.50.9
+	modernc.org/libc v1.52.1
 )
 
 require (
