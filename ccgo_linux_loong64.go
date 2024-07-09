@@ -447,9 +447,7 @@ const m__IOLBF = 1
 
 const m__IONBF = 2
 
-const m__LOONGARCH_ARCH = "loongarch64"
-
-const m__LOONGARCH_ARCH_LOONGARCH64 = 1
+const m__LOONGARCH_ARCH = "la64v1.0"
 
 const m__LOONGARCH_FPSET = 32
 
@@ -463,9 +461,7 @@ const m__LOONGARCH_SZLONG = 64
 
 const m__LOONGARCH_SZPTR = 64
 
-const m__LOONGARCH_TUNE = "loongarch64"
-
-const m__LOONGARCH_TUNE_LOONGARCH64 = 1
+const m__LOONGARCH_TUNE = "generic"
 
 const m__LP64 = 1
 
@@ -873,11 +869,9 @@ const m___GCC_IEC_559_COMPLEX = 2
 
 const m___GNUC_EXECUTION_CHARSET_NAME = "UTF-8"
 
-const m___GNUC_MINOR__ = 0
+const m___GNUC_MINOR__ = 1
 
-const m___GNUC_PATCHLEVEL__ = 1
-
-const m___GNUC_RH_RELEASE__ = 0
+const m___GNUC_PATCHLEVEL__ = 0
 
 const m___GNUC_STDC_INLINE__ = 1
 
@@ -1024,10 +1018,6 @@ const m___LONG_MAX = 0x7fffffffffffffff
 const m___LONG_MAX__ = 0x7fffffffffffffff
 
 const m___LONG_WIDTH__ = 64
-
-const m___LOONGARCH_ARCH_LOONGARCH64 = 1
-
-const m___LOONGARCH_TUNE_LOONGARCH64 = 1
 
 const m___LP64__ = 1
 
@@ -1297,7 +1287,7 @@ const m___UTQ_FBIT__ = 128
 
 const m___UTQ_IBIT__ = 0
 
-const m___VERSION__ = "14.0.1 20240411 (Red Hat 14.0.1-0)"
+const m___VERSION__ = "14.1.0 20240507 (Red Hat 14.1.0-1)"
 
 const m___WCHAR_MAX__ = 0x7fffffff
 
@@ -1335,7 +1325,7 @@ const m___loongarch64 = 1
 
 const m___loongarch__ = 1
 
-const m___loongarch_arch = "loongarch64"
+const m___loongarch_arch = "la64v1.0"
 
 const m___loongarch_double_float = 1
 
@@ -1347,7 +1337,17 @@ const m___loongarch_hard_float = 1
 
 const m___loongarch_lp64 = 1
 
-const m___loongarch_tune = "loongarch64"
+const m___loongarch_simd = 1
+
+const m___loongarch_simd_width = 128
+
+const m___loongarch_sx = 1
+
+const m___loongarch_tune = "generic"
+
+const m___loongarch_version_major = 1
+
+const m___loongarch_version_minor = 0
 
 const m___restrict = "restrict"
 
