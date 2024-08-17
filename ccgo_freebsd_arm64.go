@@ -773,6 +773,10 @@ const m___ARM_SIZEOF_MINIMAL_ENUM = 4
 
 const m___ARM_SIZEOF_WCHAR_T = 4
 
+const m___ARM_STATE_ZA = 1
+
+const m___ARM_STATE_ZT0 = 1
+
 const m___ATOMIC_ACQUIRE = 2
 
 const m___ATOMIC_ACQ_REL = 4
@@ -921,6 +925,26 @@ const m___FLT_MIN__ = 1.17549435e-38
 
 const m___FLT_RADIX__ = 2
 
+const m___FPCLASS_NEGINF = 0x0004
+
+const m___FPCLASS_NEGNORMAL = 0x0008
+
+const m___FPCLASS_NEGSUBNORMAL = 0x0010
+
+const m___FPCLASS_NEGZERO = 0x0020
+
+const m___FPCLASS_POSINF = 0x0200
+
+const m___FPCLASS_POSNORMAL = 0x0100
+
+const m___FPCLASS_POSSUBNORMAL = 0x0080
+
+const m___FPCLASS_POSZERO = 0x0040
+
+const m___FPCLASS_QNAN = 0x0002
+
+const m___FPCLASS_SNAN = 0x0001
+
 const m___FP_FAST_FMA = 1
 
 const m___FP_FAST_FMAF = 1
@@ -930,6 +954,8 @@ const m___FUNCTION__ = "__func__"
 const m___FreeBSD__ = 14
 
 const m___FreeBSD_cc_version = 1400006
+
+const m___GCC_ASM_FLAG_OUTPUTS__ = 1
 
 const m___GCC_ATOMIC_BOOL_LOCK_FREE = 2
 
@@ -956,6 +982,8 @@ const m___GCC_ATOMIC_WCHAR_T_LOCK_FREE = 2
 const m___GCC_HAVE_DWARF2_CFI_ASM = 1
 
 const m___GCC_HAVE_SYNC_COMPARE_AND_SWAP_1 = 1
+
+const m___GCC_HAVE_SYNC_COMPARE_AND_SWAP_16 = 1
 
 const m___GCC_HAVE_SYNC_COMPARE_AND_SWAP_2 = 1
 
@@ -1168,6 +1196,16 @@ const m___LONG_MAX__ = 9223372036854775807
 const m___LONG_WIDTH__ = 64
 
 const m___LP64__ = 1
+
+const m___MEMORY_SCOPE_DEVICE = 1
+
+const m___MEMORY_SCOPE_SINGLE = 4
+
+const m___MEMORY_SCOPE_SYSTEM = 0
+
+const m___MEMORY_SCOPE_WRKGRP = 2
+
+const m___MEMORY_SCOPE_WVFRNT = 3
 
 const m___NO_INLINE__ = 1
 
@@ -1481,7 +1519,7 @@ const m___UQUAD_MAX = "__ULONG_MAX"
 
 const m___USHRT_MAX = 0xffff
 
-const m___VERSION__ = "FreeBSD Clang 16.0.6 (https://github.com/llvm/llvm-project.git llvmorg-16.0.6-0-g7cbf1a259152)"
+const m___VERSION__ = "FreeBSD Clang 18.1.5 (https://github.com/llvm/llvm-project.git llvmorg-18.1.5-0-g617a15a9eac9)"
 
 const m___WCHAR_MAX = "__UINT_MAX"
 
@@ -1511,13 +1549,13 @@ const m___clang__ = 1
 
 const m___clang_literal_encoding__ = "UTF-8"
 
-const m___clang_major__ = 16
+const m___clang_major__ = 18
 
-const m___clang_minor__ = 0
+const m___clang_minor__ = 1
 
-const m___clang_patchlevel__ = 6
+const m___clang_patchlevel__ = 5
 
-const m___clang_version__ = "16.0.6 (https://github.com/llvm/llvm-project.git llvmorg-16.0.6-0-g7cbf1a259152)"
+const m___clang_version__ = "18.1.5 (https://github.com/llvm/llvm-project.git llvmorg-18.1.5-0-g617a15a9eac9)"
 
 const m___clang_wide_literal_encoding__ = "UTF-32"
 
