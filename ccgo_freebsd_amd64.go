@@ -733,6 +733,8 @@ const m___EXT1_VISIBLE = 1
 
 const m___FINITE_MATH_ONLY__ = 0
 
+const m___FLOAT128__ = 1
+
 const m___FLT16_DECIMAL_DIG__ = 5
 
 const m___FLT16_DENORM_MIN__ = 5.9604644775390625e-8
@@ -782,6 +784,26 @@ const m___FLT_MAX__ = 3.40282347e+38
 const m___FLT_MIN__ = 1.17549435e-38
 
 const m___FLT_RADIX__ = 2
+
+const m___FPCLASS_NEGINF = 0x0004
+
+const m___FPCLASS_NEGNORMAL = 0x0008
+
+const m___FPCLASS_NEGSUBNORMAL = 0x0010
+
+const m___FPCLASS_NEGZERO = 0x0020
+
+const m___FPCLASS_POSINF = 0x0200
+
+const m___FPCLASS_POSNORMAL = 0x0100
+
+const m___FPCLASS_POSSUBNORMAL = 0x0080
+
+const m___FPCLASS_POSZERO = 0x0040
+
+const m___FPCLASS_QNAN = 0x0002
+
+const m___FPCLASS_SNAN = 0x0001
 
 const m___FUNCTION__ = "__func__"
 
@@ -1029,6 +1051,16 @@ const m___LONG_WIDTH__ = 64
 
 const m___LP64__ = 1
 
+const m___MEMORY_SCOPE_DEVICE = 1
+
+const m___MEMORY_SCOPE_SINGLE = 4
+
+const m___MEMORY_SCOPE_SYSTEM = 0
+
+const m___MEMORY_SCOPE_WRKGRP = 2
+
+const m___MEMORY_SCOPE_WVFRNT = 3
+
 const m___MMX__ = 1
 
 const m___NO_INLINE__ = 1
@@ -1114,6 +1146,8 @@ const m___SIG_ATOMIC_MAX__ = 2147483647
 const m___SIG_ATOMIC_WIDTH__ = 32
 
 const m___SIZEOF_DOUBLE__ = 8
+
+const m___SIZEOF_FLOAT128__ = 16
 
 const m___SIZEOF_FLOAT__ = 4
 
@@ -1361,7 +1395,7 @@ const m___UQUAD_MAX = "__ULONG_MAX"
 
 const m___USHRT_MAX = 0xffff
 
-const m___VERSION__ = "FreeBSD Clang 16.0.6 (https://github.com/llvm/llvm-project.git llvmorg-16.0.6-0-g7cbf1a259152)"
+const m___VERSION__ = "FreeBSD Clang 18.1.5 (https://github.com/llvm/llvm-project.git llvmorg-18.1.5-0-g617a15a9eac9)"
 
 const m___WCHAR_MAX = "__INT_MAX"
 
@@ -1393,13 +1427,13 @@ const m___clang__ = 1
 
 const m___clang_literal_encoding__ = "UTF-8"
 
-const m___clang_major__ = 16
+const m___clang_major__ = 18
 
-const m___clang_minor__ = 0
+const m___clang_minor__ = 1
 
-const m___clang_patchlevel__ = 6
+const m___clang_patchlevel__ = 5
 
-const m___clang_version__ = "16.0.6 (https://github.com/llvm/llvm-project.git llvmorg-16.0.6-0-g7cbf1a259152)"
+const m___clang_version__ = "18.1.5 (https://github.com/llvm/llvm-project.git llvmorg-18.1.5-0-g617a15a9eac9)"
 
 const m___clang_wide_literal_encoding__ = "UTF-32"
 
