@@ -855,7 +855,7 @@ const m___GCC_IEC_559_COMPLEX = 2
 
 const m___GNUC_EXECUTION_CHARSET_NAME = "UTF-8"
 
-const m___GNUC_MINOR__ = 3
+const m___GNUC_MINOR__ = 2
 
 const m___GNUC_PATCHLEVEL__ = 0
 
@@ -863,9 +863,9 @@ const m___GNUC_STDC_INLINE__ = 1
 
 const m___GNUC_WIDE_EXECUTION_CHARSET_NAME = "UTF-32LE"
 
-const m___GNUC__ = 13
+const m___GNUC__ = 14
 
-const m___GXX_ABI_VERSION = 1018
+const m___GXX_ABI_VERSION = 1019
 
 const m___INT16_MAX__ = 0x7fff
 
@@ -1081,7 +1081,7 @@ const m___UINT_LEAST8_MAX__ = 0xff
 
 const m___USE_TIME_BITS64 = 1
 
-const m___VERSION__ = "13.3.0"
+const m___VERSION__ = "14.2.0"
 
 const m___WCHAR_MAX__ = 0x7fffffff
 
@@ -1142,6 +1142,8 @@ const m___riscv_fsqrt = 1
 const m___riscv_i = 2001000
 
 const m___riscv_m = 2000000
+
+const m___riscv_misaligned_slow = 1
 
 const m___riscv_mul = 1
 
