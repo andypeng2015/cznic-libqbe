@@ -398,33 +398,33 @@ _main:
 	sub	sp, sp, x0
 	mov	x0, #0
 	add	x0, sp, x0
-	adrp	x1, _Lfp2@page
-	add	x1, x1, _Lfp2@pageoff
+	adrp	x1, "Lfp2"@page
+	add	x1, x1, "Lfp2"@pageoff
 	ldr	s0, [x1]
 	str	s0, [x0]
-	adrp	x0, _Lfp1@page
-	add	x0, x0, _Lfp1@pageoff
+	adrp	x0, "Lfp1"@page
+	add	x0, x0, "Lfp1"@pageoff
 	ldr	s7, [x0]
-	adrp	x0, _Lfp1@page
-	add	x0, x0, _Lfp1@pageoff
+	adrp	x0, "Lfp1"@page
+	add	x0, x0, "Lfp1"@pageoff
 	ldr	s6, [x0]
-	adrp	x0, _Lfp1@page
-	add	x0, x0, _Lfp1@pageoff
+	adrp	x0, "Lfp1"@page
+	add	x0, x0, "Lfp1"@pageoff
 	ldr	s5, [x0]
-	adrp	x0, _Lfp1@page
-	add	x0, x0, _Lfp1@pageoff
+	adrp	x0, "Lfp1"@page
+	add	x0, x0, "Lfp1"@pageoff
 	ldr	s4, [x0]
-	adrp	x0, _Lfp1@page
-	add	x0, x0, _Lfp1@pageoff
+	adrp	x0, "Lfp1"@page
+	add	x0, x0, "Lfp1"@pageoff
 	ldr	s3, [x0]
-	adrp	x0, _Lfp1@page
-	add	x0, x0, _Lfp1@pageoff
+	adrp	x0, "Lfp1"@page
+	add	x0, x0, "Lfp1"@pageoff
 	ldr	s2, [x0]
-	adrp	x0, _Lfp1@page
-	add	x0, x0, _Lfp1@pageoff
+	adrp	x0, "Lfp1"@page
+	add	x0, x0, "Lfp1"@pageoff
 	ldr	s1, [x0]
-	adrp	x0, _Lfp1@page
-	add	x0, x0, _Lfp1@pageoff
+	adrp	x0, "Lfp1"@page
+	add	x0, x0, "Lfp1"@pageoff
 	ldr	s0, [x0]
 	bl	_cfn0
 	mov	x0, #16
@@ -434,13 +434,13 @@ _main:
 	add	x0, x0, _fi1@pageoff
 	add	x0, x0, x1
 	ldr	x1, [x0]
-	adrp	x0, _Lfp3@page
-	add	x0, x0, _Lfp3@pageoff
+	adrp	x0, "Lfp3"@page
+	add	x0, x0, "Lfp3"@pageoff
 	ldr	s0, [x0]
 	mov	w0, #1
 	bl	_cfn1
-	adrp	x0, _Lfp4@page
-	add	x0, x0, _Lfp4@pageoff
+	adrp	x0, "Lfp4"@page
+	add	x0, x0, "Lfp4"@pageoff
 	ldr	s0, [x0]
 	mov	x1, #0
 	adrp	x0, _fi2@page
@@ -454,8 +454,8 @@ _main:
 	add	x0, x0, _fi3@pageoff
 	add	x0, x0, x1
 	ldr	x1, [x0]
-	adrp	x0, _Lfp3@page
-	add	x0, x0, _Lfp3@pageoff
+	adrp	x0, "Lfp3"@page
+	add	x0, x0, "Lfp3"@pageoff
 	ldr	s0, [x0]
 	mov	w0, #1
 	bl	_cfn3
@@ -474,8 +474,8 @@ _main:
 	sub	sp, sp, x0
 	mov	x0, #8
 	add	x0, sp, x0
-	adrp	x1, _Lfp2@page
-	add	x1, x1, _Lfp2@pageoff
+	adrp	x1, "Lfp2"@page
+	add	x1, x1, "Lfp2"@pageoff
 	ldr	s0, [x1]
 	str	s0, [x0]
 	mov	x0, #0
@@ -489,26 +489,26 @@ _main:
 	add	x1, x1, x2
 	str	x0, [x1]
 	mov	x0, #10
-	adrp	x1, _Lfp1@page
-	add	x1, x1, _Lfp1@pageoff
+	adrp	x1, "Lfp1"@page
+	add	x1, x1, "Lfp1"@pageoff
 	ldr	d6, [x1]
-	adrp	x1, _Lfp1@page
-	add	x1, x1, _Lfp1@pageoff
+	adrp	x1, "Lfp1"@page
+	add	x1, x1, "Lfp1"@pageoff
 	ldr	d5, [x1]
-	adrp	x1, _Lfp1@page
-	add	x1, x1, _Lfp1@pageoff
+	adrp	x1, "Lfp1"@page
+	add	x1, x1, "Lfp1"@pageoff
 	ldr	d4, [x1]
-	adrp	x1, _Lfp1@page
-	add	x1, x1, _Lfp1@pageoff
+	adrp	x1, "Lfp1"@page
+	add	x1, x1, "Lfp1"@pageoff
 	ldr	d3, [x1]
-	adrp	x1, _Lfp1@page
-	add	x1, x1, _Lfp1@pageoff
+	adrp	x1, "Lfp1"@page
+	add	x1, x1, "Lfp1"@pageoff
 	ldr	d2, [x1]
-	adrp	x1, _Lfp1@page
-	add	x1, x1, _Lfp1@pageoff
+	adrp	x1, "Lfp1"@page
+	add	x1, x1, "Lfp1"@pageoff
 	ldr	d1, [x1]
-	adrp	x1, _Lfp1@page
-	add	x1, x1, _Lfp1@pageoff
+	adrp	x1, "Lfp1"@page
+	add	x1, x1, "Lfp1"@pageoff
 	ldr	d0, [x1]
 	bl	_cfn5
 	mov	x0, #16
@@ -651,8 +651,8 @@ _main:
 	add	x1, sp, x0
 	add	x0, x29, #24
 	str	x0, [x1]
-	adrp	x0, _Lfp0@page
-	add	x0, x0, _Lfp0@pageoff
+	adrp	x0, "Lfp0"@page
+	add	x0, x0, "Lfp0"@pageoff
 	ldr	s0, [x0]
 	mov	w7, #0
 	mov	w6, #0

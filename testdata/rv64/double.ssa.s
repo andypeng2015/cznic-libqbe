@@ -6,11 +6,11 @@ test:
 	add fp, sp, -16
 	add sp, sp, -16
 	li t0, 0
-	fld ft0, .Lfp0, t6
+	fld ft0, ".Lfp0", t6
 .L1:
 	fadd.d ft0, ft0, ft0
 	addw t0, t0, 1
-	fld ft1, .Lfp1, t6
+	fld ft1, ".Lfp1", t6
 	fle.d t1, ft0, ft1
 	bnez t1, .L1
 	sw t0, a, t6

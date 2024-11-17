@@ -117,7 +117,7 @@ _stol:
 	cvttss2siq %xmm0, %rax
 	movq %rax, %rdx
 	sarq $63, %rdx
-	addss _Lfp0(%rip), %xmm0
+	addss "Lfp0"(%rip), %xmm0
 	cvttss2siq %xmm0, %rcx
 	andq %rdx, %rcx
 	orq %rcx, %rax
@@ -133,7 +133,7 @@ _dtol:
 	cvttsd2siq %xmm0, %rax
 	movq %rax, %rdx
 	sarq $63, %rdx
-	addsd _Lfp1(%rip), %xmm0
+	addsd "Lfp1"(%rip), %xmm0
 	cvttsd2siq %xmm0, %rcx
 	andq %rdx, %rcx
 	orq %rcx, %rax
