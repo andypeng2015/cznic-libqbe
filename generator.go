@@ -18,7 +18,7 @@ import (
 	"regexp"
 	"runtime"
 	"slices"
-	"strconv"
+	//"strconv"
 	"strings"
 
 	"modernc.org/cc/v4"
@@ -28,13 +28,13 @@ import (
 )
 
 const (
-	archivePath = "c9x.me.qbe.tar.gz"
+	archivePath = "c9x.me.tar.gz"
 )
 
 var (
 	goos    = runtime.GOOS
 	goarch  = runtime.GOARCH
-	j       = strconv.Itoa(runtime.GOMAXPROCS(-1))
+	j       = "1" // strconv.Itoa(runtime.GOMAXPROCS(-1))
 	targets = []string{
 		"amd64_apple",
 		"amd64_sysv",
@@ -150,27 +150,26 @@ func main() {
 		if s := cc.LongDouble64Flag(goos, goarch); s != "" {
 			args = append(args, s)
 		}
-		switch fmt.Sprintf("%s/%s", goos, goarch) {
-		case
-			"darwin/amd64",
-			"darwin/arm64",
-			"freebsd/amd64",
-			"freebsd/arm64",
-			"linux/amd64",
-			"linux/arm64",
-			"linux/riscv64",
-			"netbsd/amd64",
-			"openbsd/amd64":
 
-			os.Remove("config.h")
-			if err := ccgo.NewTask(goos, goarch, append(args, "-exec", "make", "check", "-j", j), os.Stdout, os.Stderr, nil).Exec(); err != nil {
-				return err
-			}
-		default:
-			if err := ccgo.NewTask(goos, goarch, append(args, "-exec", "make", "qbe", "-j", j), os.Stdout, os.Stderr, nil).Exec(); err != nil {
-				return err
-			}
+		// switch fmt.Sprintf("%s/%s", goos, goarch) {
+		// case
+		// 	"darwin/amd64",
+		// 	"darwin/arm64",
+		// 	"freebsd/amd64",
+		// 	"freebsd/arm64",
+		// 	"linux/amd64",
+		// 	"linux/arm64",
+		// 	"linux/riscv64":
+
+		os.Remove("config.h")
+		if err := ccgo.NewTask(goos, goarch, append(args, "-exec", "make", "check", "-j", j), os.Stdout, os.Stderr, nil).Exec(); err != nil {
+			return err
 		}
+		// default:
+		// 	if err := ccgo.NewTask(goos, goarch, append(args, "-exec", "make", "qbe", "-j", j), os.Stdout, os.Stderr, nil).Exec(); err != nil {
+		// 		return err
+		// 	}
+		// }
 
 		filepath.Walk("test", func(path string, info fs.FileInfo, err error) error {
 			if err != nil {
