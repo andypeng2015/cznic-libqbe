@@ -17478,7 +17478,7 @@ func s_framesz(tls *libc.TLS, qbe *_QBE, fn uintptr) (r _uint64_t) {
 		if !(i < uint64(_NCLR)) {
 			break
 		}
-		o = _uint64_t(o ^ libc.Uint64FromInt32(1)&((*_Fn)(unsafe.Pointer(fn)).Freg>>qbe.x_amd64_sysv_rclob[i]))
+		o = o ^ libc.Uint64FromInt32(1)&((*_Fn)(unsafe.Pointer(fn)).Freg>>qbe.x_amd64_sysv_rclob[i])
 		goto _1
 	_1:
 		;
