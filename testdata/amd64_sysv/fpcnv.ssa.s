@@ -133,7 +133,7 @@ stol:
 	cvttss2siq %xmm0, %rax
 	movq %rax, %rdx
 	sarq $63, %rdx
-	addss ".Lfp0"(%rip), %xmm0
+	addss .Lfp0(%rip), %xmm0
 	cvttss2siq %xmm0, %rcx
 	andq %rdx, %rcx
 	orq %rcx, %rax
@@ -151,7 +151,7 @@ dtol:
 	cvttsd2siq %xmm0, %rax
 	movq %rax, %rdx
 	sarq $63, %rdx
-	addsd ".Lfp1"(%rip), %xmm0
+	addsd .Lfp1(%rip), %xmm0
 	cvttsd2siq %xmm0, %rcx
 	andq %rdx, %rcx
 	orq %rcx, %rax

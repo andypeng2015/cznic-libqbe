@@ -271,26 +271,26 @@ _main:
 	subq $16, %rsp
 	movq %rsp, %rax
 	movq $1092511334, 0(%rax)
-	movss "Lfp1"(%rip), %xmm7
-	movss "Lfp1"(%rip), %xmm6
-	movss "Lfp1"(%rip), %xmm5
-	movss "Lfp1"(%rip), %xmm4
-	movss "Lfp1"(%rip), %xmm3
-	movss "Lfp1"(%rip), %xmm2
-	movss "Lfp1"(%rip), %xmm1
-	movss "Lfp1"(%rip), %xmm0
+	movss _Lfp1(%rip), %xmm7
+	movss _Lfp1(%rip), %xmm6
+	movss _Lfp1(%rip), %xmm5
+	movss _Lfp1(%rip), %xmm4
+	movss _Lfp1(%rip), %xmm3
+	movss _Lfp1(%rip), %xmm2
+	movss _Lfp1(%rip), %xmm1
+	movss _Lfp1(%rip), %xmm0
 	callq _cfn0
 	subq $-16, %rsp
 	movq _fi1(%rip), %rsi
-	movss "Lfp2"(%rip), %xmm0
+	movss _Lfp2(%rip), %xmm0
 	movl $1, %edi
 	callq _cfn1
-	movss "Lfp3"(%rip), %xmm0
+	movss _Lfp3(%rip), %xmm0
 	movq _fi2(%rip), %rsi
 	movl $1, %edi
 	callq _cfn2
 	movq _fi3(%rip), %rsi
-	movss "Lfp2"(%rip), %xmm0
+	movss _Lfp2(%rip), %xmm0
 	movl $1, %edi
 	callq _cfn3
 	movsd _ss(%rip), %xmm0
@@ -300,13 +300,13 @@ _main:
 	movq $1092511334, 0(%rax)
 	movl $10, %edi
 	movsd _ss(%rip), %xmm7
-	movsd "Lfp1"(%rip), %xmm6
-	movsd "Lfp1"(%rip), %xmm5
-	movsd "Lfp1"(%rip), %xmm4
-	movsd "Lfp1"(%rip), %xmm3
-	movsd "Lfp1"(%rip), %xmm2
-	movsd "Lfp1"(%rip), %xmm1
-	movsd "Lfp1"(%rip), %xmm0
+	movsd _Lfp1(%rip), %xmm6
+	movsd _Lfp1(%rip), %xmm5
+	movsd _Lfp1(%rip), %xmm4
+	movsd _Lfp1(%rip), %xmm3
+	movsd _Lfp1(%rip), %xmm2
+	movsd _Lfp1(%rip), %xmm1
+	movsd _Lfp1(%rip), %xmm0
 	callq _cfn5
 	subq $-16, %rsp
 	movq _lb(%rip), %rdi
@@ -386,7 +386,7 @@ _main:
 	movq %rcx, 25(%rax)
 	movq $0, 8(%rax)
 	movq $0, 0(%rax)
-	movss "Lfp0"(%rip), %xmm0
+	movss _Lfp0(%rip), %xmm0
 	movl $0, %r9d
 	movl $0, %r8d
 	movl $0, %ecx
