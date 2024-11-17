@@ -162,7 +162,7 @@ func main() {
 		// 	"linux/riscv64":
 
 		os.Remove("config.h")
-		if err := ccgo.NewTask(goos, goarch, append(args, "-exec", "make", "check", "-j", j), os.Stdout, os.Stderr, nil).Exec(); err != nil {
+		if err := ccgo.NewTask(goos, goarch, append(args, "-exec", "make", "clean", "check", "-j", j), os.Stdout, os.Stderr, nil).Exec(); err != nil {
 			return err
 		}
 		// default:
