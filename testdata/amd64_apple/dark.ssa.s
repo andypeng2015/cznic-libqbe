@@ -5,8 +5,10 @@ _ret:
 /* end data */
 
 .text
+.balign 16
 .globl _test
 _test:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	movl _a(%rip), %eax

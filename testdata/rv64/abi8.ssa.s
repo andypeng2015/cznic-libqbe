@@ -12,6 +12,7 @@ emptystr:
 /* end data */
 
 .text
+.balign 16
 .globl qfn0
 qfn0:
 	sd fp, -16(sp)
@@ -37,6 +38,7 @@ qfn0:
 /* end function qfn0 */
 
 .text
+.balign 16
 .globl qfn1
 qfn1:
 	sd fp, -16(sp)
@@ -75,6 +77,7 @@ qfn1:
 /* end function qfn1 */
 
 .text
+.balign 16
 .globl qfn2
 qfn2:
 	sd fp, -16(sp)
@@ -113,6 +116,7 @@ qfn2:
 /* end function qfn2 */
 
 .text
+.balign 16
 .globl qfn3
 qfn3:
 	sd fp, -16(sp)
@@ -148,6 +152,7 @@ qfn3:
 /* end function qfn3 */
 
 .text
+.balign 16
 .globl qfn4
 qfn4:
 	sd fp, -16(sp)
@@ -176,6 +181,7 @@ qfn4:
 /* end function qfn4 */
 
 .text
+.balign 16
 .globl qfn5
 qfn5:
 	sd fp, -16(sp)
@@ -215,6 +221,7 @@ qfn5:
 /* end function qfn5 */
 
 .text
+.balign 16
 .globl qfn6
 qfn6:
 	sd fp, -16(sp)
@@ -243,6 +250,7 @@ qfn6:
 /* end function qfn6 */
 
 .text
+.balign 16
 .globl qfn7
 qfn7:
 	sd fp, -16(sp)
@@ -273,6 +281,7 @@ qfn7:
 /* end function qfn7 */
 
 .text
+.balign 16
 .globl qfn8
 qfn8:
 	sd fp, -16(sp)
@@ -295,6 +304,7 @@ qfn8:
 /* end function qfn8 */
 
 .text
+.balign 16
 .globl qfn9
 qfn9:
 	sd fp, -16(sp)
@@ -320,6 +330,7 @@ qfn9:
 /* end function qfn9 */
 
 .text
+.balign 16
 .globl qfn10
 qfn10:
 	sd fp, -16(sp)
@@ -357,22 +368,23 @@ qfn10:
 /* end function qfn10 */
 
 .text
+.balign 16
 .globl main
 main:
 	sd fp, -16(sp)
 	sd ra, -8(sp)
 	add fp, sp, -16
 	add sp, sp, -64
-	flw ft0, .Lfp2, t6
+	flw ft0, ".Lfp2", t6
 	fmv.x.w a0, ft0
-	flw fa7, .Lfp1, t6
-	flw fa6, .Lfp1, t6
-	flw fa5, .Lfp1, t6
-	flw fa4, .Lfp1, t6
-	flw fa3, .Lfp1, t6
-	flw fa2, .Lfp1, t6
-	flw fa1, .Lfp1, t6
-	flw fa0, .Lfp1, t6
+	flw fa7, ".Lfp1", t6
+	flw fa6, ".Lfp1", t6
+	flw fa5, ".Lfp1", t6
+	flw fa4, ".Lfp1", t6
+	flw fa3, ".Lfp1", t6
+	flw fa2, ".Lfp1", t6
+	flw fa1, ".Lfp1", t6
+	flw fa0, ".Lfp1", t6
 	call cfn0
 	la t0, fi1
 	add t0, t0, 4
@@ -380,10 +392,10 @@ main:
 	la t0, fi1
 	add t0, t0, 0
 	lw a1, 0(t0)
-	flw fa0, .Lfp3, t6
+	flw fa0, ".Lfp3", t6
 	li a0, 1
 	call cfn1
-	flw fa1, .Lfp4, t6
+	flw fa1, ".Lfp4", t6
 	la t0, fi2
 	add t0, t0, 4
 	lw a1, 0(t0)
@@ -395,7 +407,7 @@ main:
 	la t0, fi3
 	add t0, t0, 0
 	ld a1, 0(t0)
-	flw fa0, .Lfp3, t6
+	flw fa0, ".Lfp3", t6
 	li a0, 1
 	call cfn3
 	la t0, ss
@@ -406,17 +418,17 @@ main:
 	flw fa0, 0(t0)
 	call cfn4
 	li a1, 10
-	flw fa7, .Lfp2, t6
+	flw fa7, ".Lfp2", t6
 	la t0, ss
 	add t0, t0, 0
 	ld a0, 0(t0)
-	fld fa6, .Lfp1, t6
-	fld fa5, .Lfp1, t6
-	fld fa4, .Lfp1, t6
-	fld fa3, .Lfp1, t6
-	fld fa2, .Lfp1, t6
-	fld fa1, .Lfp1, t6
-	fld fa0, .Lfp1, t6
+	fld fa6, ".Lfp1", t6
+	fld fa5, ".Lfp1", t6
+	fld fa4, ".Lfp1", t6
+	fld fa3, ".Lfp1", t6
+	fld fa2, ".Lfp1", t6
+	fld fa1, ".Lfp1", t6
+	fld fa0, ".Lfp1", t6
 	call cfn5
 	la t0, lb
 	add t0, t0, 8
@@ -515,7 +527,7 @@ main:
 	add t1, fp, -48
 	add t1, t1, 9
 	sd t0, 0(t1)
-	flw fa0, .Lfp0, t6
+	flw fa0, ".Lfp0", t6
 	li a7, 0
 	li a6, 0
 	li a5, 0

@@ -28,6 +28,7 @@ fmtx:
 /* end data */
 
 .text
+.balign 16
 .globl main
 main:
 	sd fp, -16(sp)
@@ -89,6 +90,7 @@ main:
 /* end function main */
 
 .text
+.balign 16
 thread:
 	sd fp, -16(sp)
 	sd ra, -8(sp)
@@ -112,6 +114,7 @@ thread:
 /* end function thread */
 
 .text
+.balign 16
 xaddr:
 	sd fp, -16(sp)
 	sd ra, -8(sp)
@@ -129,6 +132,7 @@ xaddr:
 /* end function xaddr */
 
 .text
+.balign 16
 xaddroff4:
 	sd fp, -16(sp)
 	sd ra, -8(sp)
@@ -146,6 +150,7 @@ xaddroff4:
 /* end function xaddroff4 */
 
 .text
+.balign 16
 xaddroff:
 	sd fp, -16(sp)
 	sd ra, -8(sp)
@@ -164,6 +169,7 @@ xaddroff:
 /* end function xaddroff */
 
 .text
+.balign 16
 xvalcnt:
 	sd fp, -16(sp)
 	sd ra, -8(sp)

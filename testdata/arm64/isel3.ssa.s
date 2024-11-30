@@ -1,6 +1,8 @@
 .text
+.balign 16
 .globl slt
 slt:
+	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	cmp	w0, w1
@@ -12,8 +14,10 @@ slt:
 /* end function slt */
 
 .text
+.balign 16
 .globl sle
 sle:
+	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	cmp	w0, w1
@@ -25,8 +29,10 @@ sle:
 /* end function sle */
 
 .text
+.balign 16
 .globl sgt
 sgt:
+	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	cmp	w0, w1
@@ -38,8 +44,10 @@ sgt:
 /* end function sgt */
 
 .text
+.balign 16
 .globl sge
 sge:
+	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	cmp	w0, w1
@@ -51,8 +59,10 @@ sge:
 /* end function sge */
 
 .text
+.balign 16
 .globl ult
 ult:
+	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	cmp	w0, w1
@@ -64,8 +74,10 @@ ult:
 /* end function ult */
 
 .text
+.balign 16
 .globl ule
 ule:
+	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	cmp	w0, w1
@@ -77,8 +89,10 @@ ule:
 /* end function ule */
 
 .text
+.balign 16
 .globl ugt
 ugt:
+	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	cmp	w0, w1
@@ -90,8 +104,10 @@ ugt:
 /* end function ugt */
 
 .text
+.balign 16
 .globl uge
 uge:
+	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	cmp	w0, w1
@@ -103,8 +119,10 @@ uge:
 /* end function uge */
 
 .text
+.balign 16
 .globl eq
 eq:
+	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	cmp	w0, w1
@@ -116,8 +134,10 @@ eq:
 /* end function eq */
 
 .text
+.balign 16
 .globl ne
 ne:
+	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	cmp	w0, w1

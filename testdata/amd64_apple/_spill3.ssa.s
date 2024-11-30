@@ -1,12 +1,11 @@
 .text
+.balign 16
 _test:
-	pushq %rbp
-	movq %rsp, %rbp
+	endbr64
 	movl _a(%rip), %eax
 Lbb1:
 	cmpl %eax, %eax
 	jle Lbb1
-	leave
 	ret
 /* end function test */
 

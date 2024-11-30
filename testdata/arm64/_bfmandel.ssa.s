@@ -1,6 +1,8 @@
 .text
+.balign 16
 .globl main
 main:
+	hint	#34
 	mov	x16, #4112
 	sub	sp, sp, x16
 	stp	x29, x30, [sp, -16]!

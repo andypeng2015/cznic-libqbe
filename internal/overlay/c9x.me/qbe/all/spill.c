@@ -109,6 +109,8 @@ tcmp0(const void *pa, const void *pb)
 
 	ca = tmp[*(int *)pa].cost;
 	cb = tmp[*(int *)pb].cost;
+	//orig: return (cb < ca) ? -1 : (cb > ca);
+    	//(jnml) stabilize qsort 2072b73865f86b85843bd4514a8fc97cc3200809
 	int r = (cb < ca) ? -1 : (cb > ca);
 	if (r) {
 		return r;

@@ -8,6 +8,7 @@ _ret:
 .balign 4
 .globl _test
 _test:
+	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	mov	x1, x0

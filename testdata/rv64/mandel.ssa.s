@@ -1,13 +1,14 @@
 .text
+.balign 16
 mandel:
 	sd fp, -16(sp)
 	sd ra, -8(sp)
 	add fp, sp, -16
 	add sp, sp, -16
-	fld ft0, .Lfp1, t6
+	fld ft0, ".Lfp1", t6
 	fsub.d ft2, fa1, ft0
-	fld ft1, .Lfp0, t6
-	fld ft0, .Lfp0, t6
+	fld ft1, ".Lfp0", t6
+	fld ft0, ".Lfp0", t6
 	li t0, 0
 .L1:
 	fmv.d ft3, ft0
@@ -22,7 +23,7 @@ mandel:
 	fadd.d ft1, ft1, ft1
 	fadd.d ft1, ft1, fa0
 	fadd.d ft3, ft3, ft4
-	fld ft4, .Lfp2, t6
+	fld ft4, ".Lfp2", t6
 	fgt.d t1, ft3, ft4
 	bnez t1, .L4
 	li t1, 1000
@@ -42,6 +43,7 @@ mandel:
 /* end function mandel */
 
 .text
+.balign 16
 .globl main
 main:
 	sd fp, -16(sp)
@@ -50,10 +52,10 @@ main:
 	add sp, sp, -32
 	fsd fs0, 0(sp)
 	fsd fs1, 8(sp)
-	fld ft0, .Lfp3, t6
+	fld ft0, ".Lfp3", t6
 	fmv.d fs1, ft0
 .L8:
-	fld ft0, .Lfp3, t6
+	fld ft0, ".Lfp3", t6
 	fmv.d fs0, ft0
 .L10:
 	fmv.d fa1, fs1
@@ -68,16 +70,16 @@ main:
 	li a0, 32
 	call putchar
 .L13:
-	fld ft0, .Lfp5, t6
+	fld ft0, ".Lfp5", t6
 	fadd.d fs0, fs0, ft0
-	fld ft0, .Lfp4, t6
+	fld ft0, ".Lfp4", t6
 	fgt.d t0, fs0, ft0
 	beqz t0, .L10
 	li a0, 10
 	call putchar
-	fld ft0, .Lfp5, t6
+	fld ft0, ".Lfp5", t6
 	fadd.d fs1, fs1, ft0
-	fld ft0, .Lfp4, t6
+	fld ft0, ".Lfp4", t6
 	fgt.d t0, fs1, ft0
 	beqz t0, .L8
 	li a0, 0

@@ -1,4 +1,5 @@
 .text
+.balign 16
 .globl chk
 chk:
 	sd fp, -16(sp)
@@ -131,6 +132,7 @@ chk:
 /* end function chk */
 
 .text
+.balign 16
 .globl go
 go:
 	sd fp, -16(sp)
@@ -212,6 +214,7 @@ go:
 /* end function go */
 
 .text
+.balign 16
 .globl main
 main:
 	sd fp, -16(sp)

@@ -1,19 +1,19 @@
 .text
+.balign 16
 .globl _main
 _main:
-	pushq %rbp
-	movq %rsp, %rbp
+	endbr64
 	subq $16, %rsp
-	movl $4, -8(%rbp)
-	movl $5, -4(%rbp)
-	leaq -8(%rbp), %rax
+	movl $4, 0(%rsp)
+	movl $5, 4(%rsp)
+	leaq 0(%rsp), %rax
 Lbb1:
 	movl (%rax), %eax
 	cmpl $5, %eax
-	leaq -4(%rbp), %rax
+	leaq 4(%rsp), %rax
 	jnz Lbb1
 	movl $0, %eax
-	leave
+	addq $16, %rsp
 	ret
 /* end function main */
 

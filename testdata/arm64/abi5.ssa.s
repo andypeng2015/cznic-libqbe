@@ -76,8 +76,10 @@ fmtb:
 /* end data */
 
 .text
+.balign 16
 .globl test
 test:
+	hint	#34
 	stp	x29, x30, [sp, -160]!
 	mov	x29, sp
 	add	x8, x29, #92

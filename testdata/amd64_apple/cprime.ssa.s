@@ -1,8 +1,8 @@
 .text
+.balign 16
 .globl _main
 _main:
-	pushq %rbp
-	movq %rsp, %rbp
+	endbr64
 	movl $5, %r8d
 	movl $11, %ecx
 	movl $12, %esi
@@ -60,7 +60,6 @@ Lbb18:
 Lbb20:
 	movl $1, %eax
 Lbb21:
-	leave
 	ret
 /* end function main */
 

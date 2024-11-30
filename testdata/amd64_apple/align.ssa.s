@@ -1,18 +1,18 @@
 .text
+.balign 16
 .globl _test
 _test:
-	pushq %rbp
-	movq %rsp, %rbp
-	subq $16, %rsp
-	leaq -16(%rbp), %rax
+	endbr64
+	subq $24, %rsp
+	leaq 0(%rsp), %rax
 	addq $8, %rax
 	movl $16, %ecx
 	cltd
 	idivl %ecx
 	movl %edx, %eax
-	movl %eax, -8(%rbp)
+	movl %eax, 8(%rsp)
 	movl %eax, _a(%rip)
-	leave
+	addq $24, %rsp
 	ret
 /* end function test */
 

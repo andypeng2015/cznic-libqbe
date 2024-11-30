@@ -1,8 +1,7 @@
 .text
+.balign 16
 test:
-	pushq %rbp
-	movq %rsp, %rbp
-	leave
+	endbr64
 	ret
 .type test, @function
 .size test, .-test

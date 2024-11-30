@@ -1,4 +1,5 @@
 .text
+.balign 16
 .globl slt
 slt:
 	sd fp, -16(sp)
@@ -15,6 +16,7 @@ slt:
 /* end function slt */
 
 .text
+.balign 16
 .globl sle
 sle:
 	sd fp, -16(sp)
@@ -32,6 +34,7 @@ sle:
 /* end function sle */
 
 .text
+.balign 16
 .globl sgt
 sgt:
 	sd fp, -16(sp)
@@ -48,6 +51,7 @@ sgt:
 /* end function sgt */
 
 .text
+.balign 16
 .globl sge
 sge:
 	sd fp, -16(sp)
@@ -65,6 +69,7 @@ sge:
 /* end function sge */
 
 .text
+.balign 16
 .globl ult
 ult:
 	sd fp, -16(sp)
@@ -81,6 +86,7 @@ ult:
 /* end function ult */
 
 .text
+.balign 16
 .globl ule
 ule:
 	sd fp, -16(sp)
@@ -98,6 +104,7 @@ ule:
 /* end function ule */
 
 .text
+.balign 16
 .globl ugt
 ugt:
 	sd fp, -16(sp)
@@ -114,6 +121,7 @@ ugt:
 /* end function ugt */
 
 .text
+.balign 16
 .globl uge
 uge:
 	sd fp, -16(sp)
@@ -131,6 +139,7 @@ uge:
 /* end function uge */
 
 .text
+.balign 16
 .globl eq
 eq:
 	sd fp, -16(sp)
@@ -148,6 +157,7 @@ eq:
 /* end function eq */
 
 .text
+.balign 16
 .globl ne
 ne:
 	sd fp, -16(sp)

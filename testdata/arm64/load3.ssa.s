@@ -1,5 +1,7 @@
 .text
+.balign 16
 rand:
+	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	mov	w0, #0
@@ -10,7 +12,9 @@ rand:
 /* end function rand */
 
 .text
+.balign 16
 chk:
+	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	cmp	w0, #1
@@ -27,8 +31,10 @@ chk:
 /* end function chk */
 
 .text
+.balign 16
 .globl main
 main:
+	hint	#34
 	stp	x29, x30, [sp, -32]!
 	mov	x29, sp
 	add	x1, x29, #24

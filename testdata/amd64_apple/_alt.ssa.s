@@ -1,7 +1,7 @@
 .text
+.balign 16
 _test:
-	pushq %rbp
-	movq %rsp, %rbp
+	endbr64
 	movl $100, %eax
 	movl $0, %edx
 Lbb2:
@@ -18,7 +18,6 @@ Lbb4:
 Lbb5:
 	subl $10, %eax
 	jnz Lbb2
-	leave
 	ret
 /* end function test */
 

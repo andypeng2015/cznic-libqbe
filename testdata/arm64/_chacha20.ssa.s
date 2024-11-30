@@ -1,6 +1,8 @@
 .text
+.balign 16
 .globl chacha20_rounds_qbe
 chacha20_rounds_qbe:
+	hint	#34
 	stp	x29, x30, [sp, -32]!
 	mov	x29, sp
 	str	x19, [x29, 24]

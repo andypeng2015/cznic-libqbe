@@ -12,8 +12,10 @@ _emptystr:
 /* end data */
 
 .text
+.balign 16
 .globl _qfn0
 _qfn0:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	subq $16, %rsp
@@ -32,8 +34,10 @@ _qfn0:
 /* end function qfn0 */
 
 .text
+.balign 16
 .globl _qfn1
 _qfn1:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	subq $40, %rsp
@@ -59,8 +63,10 @@ _qfn1:
 /* end function qfn1 */
 
 .text
+.balign 16
 .globl _qfn2
 _qfn2:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	subq $40, %rsp
@@ -86,8 +92,10 @@ _qfn2:
 /* end function qfn2 */
 
 .text
+.balign 16
 .globl _qfn3
 _qfn3:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	subq $40, %rsp
@@ -113,8 +121,10 @@ _qfn3:
 /* end function qfn3 */
 
 .text
+.balign 16
 .globl _qfn4
 _qfn4:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	subq $16, %rsp
@@ -132,8 +142,10 @@ _qfn4:
 /* end function qfn4 */
 
 .text
+.balign 16
 .globl _qfn5
 _qfn5:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	subq $40, %rsp
@@ -163,8 +175,10 @@ _qfn5:
 /* end function qfn5 */
 
 .text
+.balign 16
 .globl _qfn6
 _qfn6:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	subq $16, %rsp
@@ -183,8 +197,10 @@ _qfn6:
 /* end function qfn6 */
 
 .text
+.balign 16
 .globl _qfn7
 _qfn7:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	movl $7, %esi
@@ -200,8 +216,10 @@ _qfn7:
 /* end function qfn7 */
 
 .text
+.balign 16
 .globl _qfn8
 _qfn8:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	movl $8, %esi
@@ -217,8 +235,10 @@ _qfn8:
 /* end function qfn8 */
 
 .text
+.balign 16
 .globl _qfn9
 _qfn9:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	movl $9, %esi
@@ -234,8 +254,10 @@ _qfn9:
 /* end function qfn9 */
 
 .text
+.balign 16
 .globl _qfn10
 _qfn10:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	subq $24, %rsp
@@ -264,33 +286,35 @@ _qfn10:
 /* end function qfn10 */
 
 .text
+.balign 16
 .globl _main
 _main:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	subq $16, %rsp
 	movq %rsp, %rax
 	movq $1092511334, 0(%rax)
-	movss _Lfp1(%rip), %xmm7
-	movss _Lfp1(%rip), %xmm6
-	movss _Lfp1(%rip), %xmm5
-	movss _Lfp1(%rip), %xmm4
-	movss _Lfp1(%rip), %xmm3
-	movss _Lfp1(%rip), %xmm2
-	movss _Lfp1(%rip), %xmm1
-	movss _Lfp1(%rip), %xmm0
+	movss "Lfp1"(%rip), %xmm7
+	movss "Lfp1"(%rip), %xmm6
+	movss "Lfp1"(%rip), %xmm5
+	movss "Lfp1"(%rip), %xmm4
+	movss "Lfp1"(%rip), %xmm3
+	movss "Lfp1"(%rip), %xmm2
+	movss "Lfp1"(%rip), %xmm1
+	movss "Lfp1"(%rip), %xmm0
 	callq _cfn0
 	subq $-16, %rsp
 	movq _fi1(%rip), %rsi
-	movss _Lfp2(%rip), %xmm0
+	movss "Lfp2"(%rip), %xmm0
 	movl $1, %edi
 	callq _cfn1
-	movss _Lfp3(%rip), %xmm0
+	movss "Lfp3"(%rip), %xmm0
 	movq _fi2(%rip), %rsi
 	movl $1, %edi
 	callq _cfn2
 	movq _fi3(%rip), %rsi
-	movss _Lfp2(%rip), %xmm0
+	movss "Lfp2"(%rip), %xmm0
 	movl $1, %edi
 	callq _cfn3
 	movsd _ss(%rip), %xmm0
@@ -300,13 +324,13 @@ _main:
 	movq $1092511334, 0(%rax)
 	movl $10, %edi
 	movsd _ss(%rip), %xmm7
-	movsd _Lfp1(%rip), %xmm6
-	movsd _Lfp1(%rip), %xmm5
-	movsd _Lfp1(%rip), %xmm4
-	movsd _Lfp1(%rip), %xmm3
-	movsd _Lfp1(%rip), %xmm2
-	movsd _Lfp1(%rip), %xmm1
-	movsd _Lfp1(%rip), %xmm0
+	movsd "Lfp1"(%rip), %xmm6
+	movsd "Lfp1"(%rip), %xmm5
+	movsd "Lfp1"(%rip), %xmm4
+	movsd "Lfp1"(%rip), %xmm3
+	movsd "Lfp1"(%rip), %xmm2
+	movsd "Lfp1"(%rip), %xmm1
+	movsd "Lfp1"(%rip), %xmm0
 	callq _cfn5
 	subq $-16, %rsp
 	movq _lb(%rip), %rdi
@@ -386,7 +410,7 @@ _main:
 	movq %rcx, 25(%rax)
 	movq $0, 8(%rax)
 	movq $0, 0(%rax)
-	movss _Lfp0(%rip), %xmm0
+	movss "Lfp0"(%rip), %xmm0
 	movl $0, %r9d
 	movl $0, %r8d
 	movl $0, %ecx

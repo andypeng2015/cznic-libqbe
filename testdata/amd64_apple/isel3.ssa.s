@@ -1,120 +1,110 @@
 .text
+.balign 16
 .globl _slt
 _slt:
-	pushq %rbp
-	movq %rsp, %rbp
+	endbr64
 	cmpl %esi, %edi
 	setl %al
 	movzbl %al, %eax
-	leave
 	ret
 /* end function slt */
 
 .text
+.balign 16
 .globl _sle
 _sle:
-	pushq %rbp
-	movq %rsp, %rbp
+	endbr64
 	cmpl %esi, %edi
 	setle %al
 	movzbl %al, %eax
-	leave
 	ret
 /* end function sle */
 
 .text
+.balign 16
 .globl _sgt
 _sgt:
-	pushq %rbp
-	movq %rsp, %rbp
+	endbr64
 	cmpl %esi, %edi
 	setg %al
 	movzbl %al, %eax
-	leave
 	ret
 /* end function sgt */
 
 .text
+.balign 16
 .globl _sge
 _sge:
-	pushq %rbp
-	movq %rsp, %rbp
+	endbr64
 	cmpl %esi, %edi
 	setge %al
 	movzbl %al, %eax
-	leave
 	ret
 /* end function sge */
 
 .text
+.balign 16
 .globl _ult
 _ult:
-	pushq %rbp
-	movq %rsp, %rbp
+	endbr64
 	cmpl %esi, %edi
 	setb %al
 	movzbl %al, %eax
-	leave
 	ret
 /* end function ult */
 
 .text
+.balign 16
 .globl _ule
 _ule:
-	pushq %rbp
-	movq %rsp, %rbp
+	endbr64
 	cmpl %esi, %edi
 	setbe %al
 	movzbl %al, %eax
-	leave
 	ret
 /* end function ule */
 
 .text
+.balign 16
 .globl _ugt
 _ugt:
-	pushq %rbp
-	movq %rsp, %rbp
+	endbr64
 	cmpl %esi, %edi
 	seta %al
 	movzbl %al, %eax
-	leave
 	ret
 /* end function ugt */
 
 .text
+.balign 16
 .globl _uge
 _uge:
-	pushq %rbp
-	movq %rsp, %rbp
+	endbr64
 	cmpl %esi, %edi
 	setae %al
 	movzbl %al, %eax
-	leave
 	ret
 /* end function uge */
 
 .text
+.balign 16
 .globl _eq
 _eq:
-	pushq %rbp
-	movq %rsp, %rbp
+	endbr64
 	cmpl %esi, %edi
 	setz %al
 	movzbl %al, %eax
-	leave
 	ret
 /* end function eq */
 
 .text
+.balign 16
 .globl _ne
 _ne:
-	pushq %rbp
-	movq %rsp, %rbp
+	endbr64
 	cmpl %esi, %edi
 	setnz %al
 	movzbl %al, %eax
-	leave
 	ret
 /* end function ne */
 

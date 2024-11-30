@@ -1,8 +1,8 @@
 .text
+.balign 16
 .globl _sum
 _sum:
-	pushq %rbp
-	movq %rsp, %rbp
+	endbr64
 	movl $0, %eax
 Lbb2:
 	movl %esi, %ecx
@@ -14,7 +14,6 @@ Lbb2:
 	addl %ecx, %eax
 	jmp Lbb2
 Lbb4:
-	leave
 	ret
 /* end function sum */
 

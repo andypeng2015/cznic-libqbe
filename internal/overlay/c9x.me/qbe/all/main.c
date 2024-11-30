@@ -1,7 +1,3 @@
-#include <stdio.h>
-#define trc(FORMAT, ...) fprintf(stderr, "%s:%s:%i: " FORMAT "\n", __func__, __FILE__, __LINE__, __VA_ARGS__);
-// trc("", origin(5), origin(4), origin(3), origin(2))
-
 #include "all.h"
 #include "config.h"
 #include <ctype.h>
@@ -9,17 +5,17 @@
 
 Target T;
 
-char debug['Z' + 1] = {
-	['P'] = 0,		/* parsing */
-	['M'] = 0,		/* memory optimization */
-	['N'] = 0,		/* ssa construction */
-	['C'] = 0,		/* copy elimination */
-	['F'] = 0,		/* constant folding */
-	['A'] = 0,		/* abi lowering */
-	['I'] = 0,		/* instruction selection */
-	['L'] = 0,		/* liveness */
-	['S'] = 0,		/* spilling */
-	['R'] = 0,		/* reg. allocation */
+char debug['Z'+1] = {
+	['P'] = 0, /* parsing */
+	['M'] = 0, /* memory optimization */
+	['N'] = 0, /* ssa construction */
+	['C'] = 0, /* copy elimination */
+	['F'] = 0, /* constant folding */
+	['A'] = 0, /* abi lowering */
+	['I'] = 0, /* instruction selection */
+	['L'] = 0, /* liveness */
+	['S'] = 0, /* spilling */
+	['R'] = 0, /* reg. allocation */
 };
 
 extern Target T_amd64_sysv;
@@ -36,11 +32,11 @@ static Target *tlist[] = {
 	&T_rv64,
 	0
 };
-
 static FILE *outf;
 static int dbg;
 
-static void data(Dat * d)
+static void
+data(Dat *d)
 {
 	if (dbg)
 		return;
@@ -51,7 +47,8 @@ static void data(Dat * d)
 	}
 }
 
-static void func(Fn * fn)
+static void
+func(Fn *fn)
 {
 	uint n;
 
@@ -96,12 +93,12 @@ static void func(Fn * fn)
 	fillpreds(fn);
 	fillrpo(fn);
 	assert(fn->rpo[0] == fn->start);
-	for (n = 0;; n++)
-		if (n == fn->nblk - 1) {
+	for (n=0;; n++)
+		if (n == fn->nblk-1) {
 			fn->rpo[n]->link = 0;
 			break;
 		} else
-			fn->rpo[n]->link = fn->rpo[n + 1];
+			fn->rpo[n]->link = fn->rpo[n+1];
 	if (!dbg) {
 		T.emitfn(fn, outf);
 		fprintf(outf, "/* end function %s */\n\n", fn->name);
@@ -110,7 +107,8 @@ static void func(Fn * fn)
 	freeall();
 }
 
-static void dbgfile(char *fn)
+static void
+dbgfile(char *fn)
 {
 	emitdbgfile(fn, outf);
 }
@@ -165,8 +163,7 @@ int main(int ac, char *av[])
 			if (strcmp(optarg, "-") != 0) {
 				outf = fopen(optarg, "w");
 				if (!outf) {
-					fprintf(stderr, "cannot open '%s'\n",
-						optarg);
+					fprintf(stderr, "cannot open '%s'\n", optarg);
 					exit(1);
 				}
 			}
@@ -176,10 +173,9 @@ int main(int ac, char *av[])
 				puts(T.name);
 				exit(0);
 			}
-			for (t = tlist;; t++) {
+			for (t=tlist;; t++) {
 				if (!*t) {
-					fprintf(stderr, "unknown target '%s'\n",
-						optarg);
+					fprintf(stderr, "unknown target '%s'\n", optarg);
 					exit(1);
 				}
 				if (strcmp(optarg, (*t)->name) == 0) {
@@ -194,17 +190,15 @@ int main(int ac, char *av[])
 			fprintf(hf, "%s [OPTIONS] {file.ssa, -}\n", av[0]);
 			fprintf(hf, "\t%-11s prints this help\n", "-h");
 			fprintf(hf, "\t%-11s output to file\n", "-o file");
-			fprintf(hf, "\t%-11s generate for a target among:\n",
-				"-t <target>");
+			fprintf(hf, "\t%-11s generate for a target among:\n", "-t <target>");
 			fprintf(hf, "\t%-11s ", "");
-			for (t = tlist, sep = ""; *t; t++, sep = ", ") {
+			for (t=tlist, sep=""; *t; t++, sep=", ") {
 				fprintf(hf, "%s%s", sep, (*t)->name);
 				if (*t == &Deftgt)
 					fputs(" (default)", hf);
 			}
 			fprintf(hf, "\n");
-			fprintf(hf, "\t%-11s dump debug information\n",
-				"-d <flags>");
+			fprintf(hf, "\t%-11s dump debug information\n", "-d <flags>");
 			exit(c != 'h');
 		}
 

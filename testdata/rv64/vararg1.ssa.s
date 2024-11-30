@@ -1,4 +1,5 @@
 .text
+.balign 16
 .globl f
 f:
 	add sp, sp, -64
@@ -32,6 +33,7 @@ f:
 /* end function f */
 
 .text
+.balign 16
 .globl g
 g:
 	add sp, sp, -64

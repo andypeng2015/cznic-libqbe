@@ -1,6 +1,8 @@
 .text
+.balign 16
 .globl t0
 t0:
+	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	mov	w0, #128
@@ -20,8 +22,10 @@ t0:
 /* end function t0 */
 
 .text
+.balign 16
 .globl t1
 t1:
+	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	mov	w2, #256

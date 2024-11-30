@@ -1,4 +1,5 @@
 .text
+.balign 16
 .globl f
 f:
 	sd fp, -16(sp)

@@ -2,6 +2,7 @@
 .balign 4
 .globl _tests
 _tests:
+	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	adrp	x1, _a@page

@@ -1,18 +1,17 @@
 .text
+.balign 16
 rand:
-	pushq %rbp
-	movq %rsp, %rbp
+	endbr64
 	movl $0, %eax
-	leave
 	ret
 .type rand, @function
 .size rand, .-rand
 /* end function rand */
 
 .text
+.balign 16
 chk:
-	pushq %rbp
-	movq %rsp, %rbp
+	endbr64
 	cmpl $1, %edi
 	setz %al
 	movzbl %al, %eax
@@ -21,15 +20,16 @@ chk:
 	movzbl %cl, %ecx
 	andl %ecx, %eax
 	xorl $1, %eax
-	leave
 	ret
 .type chk, @function
 .size chk, .-chk
 /* end function chk */
 
 .text
+.balign 16
 .globl main
 main:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	subq $16, %rsp

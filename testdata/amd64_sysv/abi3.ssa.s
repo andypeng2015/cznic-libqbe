@@ -5,8 +5,10 @@ z:
 /* end data */
 
 .text
+.balign 16
 .globl test
 test:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	subq $24, %rsp

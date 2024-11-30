@@ -1,6 +1,8 @@
 .text
+.balign 16
 .globl f
 f:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	subq $208, %rsp
@@ -62,8 +64,10 @@ f:
 /* end function f */
 
 .text
+.balign 16
 .globl g
 g:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	subq $208, %rsp

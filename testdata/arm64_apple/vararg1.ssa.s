@@ -2,6 +2,7 @@
 .balign 4
 .globl _f
 _f:
+	hint	#34
 	stp	x29, x30, [sp, -48]!
 	mov	x29, sp
 	add	x0, x29, #48
@@ -30,6 +31,7 @@ _f:
 .balign 4
 .globl _g
 _g:
+	hint	#34
 	stp	x29, x30, [sp, -48]!
 	mov	x29, sp
 	add	x1, x29, #48

@@ -1,6 +1,8 @@
 .text
+.balign 16
 .globl f
 f:
+	hint	#34
 	str	q7, [sp, -16]!
 	str	q6, [sp, -16]!
 	str	q5, [sp, -16]!
@@ -102,8 +104,10 @@ f:
 /* end function f */
 
 .text
+.balign 16
 .globl g
 g:
+	hint	#34
 	str	q7, [sp, -16]!
 	str	q6, [sp, -16]!
 	str	q5, [sp, -16]!

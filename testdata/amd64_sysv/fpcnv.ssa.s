@@ -1,61 +1,57 @@
 .text
+.balign 16
 .globl fneg
 fneg:
-	pushq %rbp
-	movq %rsp, %rbp
+	endbr64
 	movq %xmm0, %rax
 	xorl $2147483648, %eax
 	movq %rax, %xmm0
-	leave
 	ret
 .type fneg, @function
 .size fneg, .-fneg
 /* end function fneg */
 
 .text
+.balign 16
 .globl ftrunc
 ftrunc:
-	pushq %rbp
-	movq %rsp, %rbp
+	endbr64
 	cvttsd2sil %xmm0, %eax
 	cvtsi2sd %eax, %xmm0
-	leave
 	ret
 .type ftrunc, @function
 .size ftrunc, .-ftrunc
 /* end function ftrunc */
 
 .text
+.balign 16
 .globl wtos
 wtos:
-	pushq %rbp
-	movq %rsp, %rbp
+	endbr64
 	movl %edi, %eax
 	cvtsi2ss %rax, %xmm0
-	leave
 	ret
 .type wtos, @function
 .size wtos, .-wtos
 /* end function wtos */
 
 .text
+.balign 16
 .globl wtod
 wtod:
-	pushq %rbp
-	movq %rsp, %rbp
+	endbr64
 	movl %edi, %eax
 	cvtsi2sd %rax, %xmm0
-	leave
 	ret
 .type wtod, @function
 .size wtod, .-wtod
 /* end function wtod */
 
 .text
+.balign 16
 .globl ltos
 ltos:
-	pushq %rbp
-	movq %rsp, %rbp
+	endbr64
 	movq %rdi, %rax
 	andq $1, %rax
 	movq %rdi, %rdx
@@ -70,17 +66,16 @@ ltos:
 	shll $23, %ecx
 	addl %ecx, %eax
 	movq %rax, %xmm0
-	leave
 	ret
 .type ltos, @function
 .size ltos, .-ltos
 /* end function ltos */
 
 .text
+.balign 16
 .globl ltod
 ltod:
-	pushq %rbp
-	movq %rsp, %rbp
+	endbr64
 	movq %rdi, %rax
 	andq $1, %rax
 	movq %rdi, %rdx
@@ -95,67 +90,62 @@ ltod:
 	shlq $52, %rcx
 	addq %rcx, %rax
 	movq %rax, %xmm0
-	leave
 	ret
 .type ltod, @function
 .size ltod, .-ltod
 /* end function ltod */
 
 .text
+.balign 16
 .globl stow
 stow:
-	pushq %rbp
-	movq %rsp, %rbp
+	endbr64
 	cvttss2siq %xmm0, %rax
-	leave
 	ret
 .type stow, @function
 .size stow, .-stow
 /* end function stow */
 
 .text
+.balign 16
 .globl dtow
 dtow:
-	pushq %rbp
-	movq %rsp, %rbp
+	endbr64
 	cvttsd2siq %xmm0, %rax
-	leave
 	ret
 .type dtow, @function
 .size dtow, .-dtow
 /* end function dtow */
 
 .text
+.balign 16
 .globl stol
 stol:
-	pushq %rbp
-	movq %rsp, %rbp
+	endbr64
 	cvttss2siq %xmm0, %rax
 	movq %rax, %rdx
 	sarq $63, %rdx
-	addss .Lfp0(%rip), %xmm0
+	addss ".Lfp0"(%rip), %xmm0
 	cvttss2siq %xmm0, %rcx
 	andq %rdx, %rcx
 	orq %rcx, %rax
-	leave
 	ret
 .type stol, @function
 .size stol, .-stol
 /* end function stol */
 
 .text
+.balign 16
 .globl dtol
 dtol:
-	pushq %rbp
-	movq %rsp, %rbp
+	endbr64
 	cvttsd2siq %xmm0, %rax
 	movq %rax, %rdx
 	sarq $63, %rdx
-	addsd .Lfp1(%rip), %xmm0
+	addsd ".Lfp1"(%rip), %xmm0
 	cvttsd2siq %xmm0, %rcx
 	andq %rdx, %rcx
 	orq %rcx, %rax
-	leave
 	ret
 .type dtol, @function
 .size dtol, .-dtol

@@ -1,17 +1,18 @@
 .text
 .balign 4
 _mandel:
+	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
-	adrp	x0, _Lfp1@page
-	add	x0, x0, _Lfp1@pageoff
+	adrp	x0, "Lfp1"@page
+	add	x0, x0, "Lfp1"@pageoff
 	ldr	d2, [x0]
 	fsub	d3, d1, d2
-	adrp	x0, _Lfp0@page
-	add	x0, x0, _Lfp0@pageoff
+	adrp	x0, "Lfp0"@page
+	add	x0, x0, "Lfp0"@pageoff
 	ldr	d2, [x0]
-	adrp	x0, _Lfp0@page
-	add	x0, x0, _Lfp0@pageoff
+	adrp	x0, "Lfp0"@page
+	add	x0, x0, "Lfp0"@pageoff
 	ldr	d1, [x0]
 	mov	w0, #0
 L2:
@@ -27,8 +28,8 @@ L2:
 	fadd	d2, d2, d2
 	fadd	d2, d2, d0
 	fadd	d4, d4, d5
-	adrp	x1, _Lfp2@page
-	add	x1, x1, _Lfp2@pageoff
+	adrp	x1, "Lfp2"@page
+	add	x1, x1, "Lfp2"@pageoff
 	ldr	d5, [x1]
 	fcmpe	d4, d5
 	bgt	L5
@@ -44,17 +45,18 @@ L5:
 .balign 4
 .globl _main
 _main:
+	hint	#34
 	stp	x29, x30, [sp, -32]!
 	mov	x29, sp
 	str	d8, [x29, 24]
 	str	d9, [x29, 16]
-	adrp	x0, _Lfp3@page
-	add	x0, x0, _Lfp3@pageoff
+	adrp	x0, "Lfp3"@page
+	add	x0, x0, "Lfp3"@pageoff
 	ldr	d0, [x0]
 	fmov	d9, d0
 L8:
-	adrp	x0, _Lfp3@page
-	add	x0, x0, _Lfp3@pageoff
+	adrp	x0, "Lfp3"@page
+	add	x0, x0, "Lfp3"@pageoff
 	ldr	d0, [x0]
 	fmov	d8, d0
 L10:
@@ -70,23 +72,23 @@ L12:
 	mov	w0, #32
 	bl	_putchar
 L13:
-	adrp	x0, _Lfp5@page
-	add	x0, x0, _Lfp5@pageoff
+	adrp	x0, "Lfp5"@page
+	add	x0, x0, "Lfp5"@pageoff
 	ldr	d0, [x0]
 	fadd	d8, d8, d0
-	adrp	x0, _Lfp4@page
-	add	x0, x0, _Lfp4@pageoff
+	adrp	x0, "Lfp4"@page
+	add	x0, x0, "Lfp4"@pageoff
 	ldr	d0, [x0]
 	fcmpe	d8, d0
 	bls	L10
 	mov	w0, #10
 	bl	_putchar
-	adrp	x0, _Lfp5@page
-	add	x0, x0, _Lfp5@pageoff
+	adrp	x0, "Lfp5"@page
+	add	x0, x0, "Lfp5"@pageoff
 	ldr	d0, [x0]
 	fadd	d9, d9, d0
-	adrp	x0, _Lfp4@page
-	add	x0, x0, _Lfp4@pageoff
+	adrp	x0, "Lfp4"@page
+	add	x0, x0, "Lfp4"@pageoff
 	ldr	d0, [x0]
 	fcmpe	d9, d0
 	bls	L8

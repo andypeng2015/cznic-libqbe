@@ -1,11 +1,11 @@
 .text
+.balign 16
 _mandel:
-	pushq %rbp
-	movq %rsp, %rbp
+	endbr64
 	movsd %xmm1, %xmm3
-	subsd _Lfp1(%rip), %xmm3
-	movsd _Lfp0(%rip), %xmm2
-	movsd _Lfp0(%rip), %xmm1
+	subsd "Lfp1"(%rip), %xmm3
+	movsd "Lfp0"(%rip), %xmm2
+	movsd "Lfp0"(%rip), %xmm1
 	movl $0, %eax
 Lbb2:
 	movsd %xmm1, %xmm4
@@ -22,26 +22,27 @@ Lbb2:
 	addsd %xmm2, %xmm2
 	addsd %xmm0, %xmm2
 	addsd %xmm5, %xmm4
-	ucomisd _Lfp2(%rip), %xmm4
+	ucomisd "Lfp2"(%rip), %xmm4
 	ja Lbb5
 	cmpl $1000, %eax
 	jle Lbb2
 	movl $0, %eax
 Lbb5:
-	leave
 	ret
 /* end function mandel */
 
 .text
+.balign 16
 .globl _main
 _main:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	subq $16, %rsp
-	movsd _Lfp3(%rip), %xmm1
+	movsd "Lfp3"(%rip), %xmm1
 Lbb8:
 	movsd %xmm1, -16(%rbp)
-	movsd _Lfp3(%rip), %xmm0
+	movsd "Lfp3"(%rip), %xmm0
 Lbb10:
 	movsd %xmm0, -8(%rbp)
 	callq _mandel
@@ -58,14 +59,14 @@ Lbb12:
 	movsd -8(%rbp), %xmm0
 	movsd -16(%rbp), %xmm1
 Lbb13:
-	addsd _Lfp5(%rip), %xmm0
-	ucomisd _Lfp4(%rip), %xmm0
+	addsd "Lfp5"(%rip), %xmm0
+	ucomisd "Lfp4"(%rip), %xmm0
 	jbe Lbb10
 	movl $10, %edi
 	callq _putchar
 	movsd -16(%rbp), %xmm1
-	addsd _Lfp5(%rip), %xmm1
-	ucomisd _Lfp4(%rip), %xmm1
+	addsd "Lfp5"(%rip), %xmm1
+	ucomisd "Lfp4"(%rip), %xmm1
 	jbe Lbb8
 	movl $0, %eax
 	leave

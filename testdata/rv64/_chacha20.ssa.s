@@ -1,4 +1,5 @@
 .text
+.balign 16
 .globl chacha20_rounds_qbe
 chacha20_rounds_qbe:
 	sd fp, -16(sp)

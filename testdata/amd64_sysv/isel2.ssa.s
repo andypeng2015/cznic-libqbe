@@ -1,81 +1,76 @@
 .text
+.balign 16
 .globl lt
 lt:
-	pushq %rbp
-	movq %rsp, %rbp
+	endbr64
 	ucomisd %xmm0, %xmm1
 	seta %al
 	movzbl %al, %eax
-	leave
 	ret
 .type lt, @function
 .size lt, .-lt
 /* end function lt */
 
 .text
+.balign 16
 .globl le
 le:
-	pushq %rbp
-	movq %rsp, %rbp
+	endbr64
 	ucomisd %xmm0, %xmm1
 	setae %al
 	movzbl %al, %eax
-	leave
 	ret
 .type le, @function
 .size le, .-le
 /* end function le */
 
 .text
+.balign 16
 .globl gt
 gt:
-	pushq %rbp
-	movq %rsp, %rbp
+	endbr64
 	ucomisd %xmm1, %xmm0
 	seta %al
 	movzbl %al, %eax
-	leave
 	ret
 .type gt, @function
 .size gt, .-gt
 /* end function gt */
 
 .text
+.balign 16
 .globl ge
 ge:
-	pushq %rbp
-	movq %rsp, %rbp
+	endbr64
 	ucomisd %xmm1, %xmm0
 	setae %al
 	movzbl %al, %eax
-	leave
 	ret
 .type ge, @function
 .size ge, .-ge
 /* end function ge */
 
 .text
+.balign 16
 .globl eq1
 eq1:
-	pushq %rbp
-	movq %rsp, %rbp
+	endbr64
 	ucomisd %xmm1, %xmm0
 	setz %al
 	movzbl %al, %eax
 	setnp %cl
 	movzbl %cl, %ecx
 	andl %ecx, %eax
-	leave
 	ret
 .type eq1, @function
 .size eq1, .-eq1
 /* end function eq1 */
 
 .text
+.balign 16
 .globl eq2
 eq2:
-	pushq %rbp
-	movq %rsp, %rbp
+	endbr64
 	ucomisd %xmm1, %xmm0
 	setz %al
 	movzbl %al, %eax
@@ -88,17 +83,16 @@ eq2:
 .Lbb12:
 	movl $1, %eax
 .Lbb13:
-	leave
 	ret
 .type eq2, @function
 .size eq2, .-eq2
 /* end function eq2 */
 
 .text
+.balign 16
 .globl eq3
 eq3:
-	pushq %rbp
-	movq %rsp, %rbp
+	endbr64
 	ucomisd %xmm1, %xmm0
 	setz %al
 	movzbl %al, %eax
@@ -108,34 +102,32 @@ eq3:
 	jnz .Lbb16
 	movl $0, %eax
 .Lbb16:
-	leave
 	ret
 .type eq3, @function
 .size eq3, .-eq3
 /* end function eq3 */
 
 .text
+.balign 16
 .globl ne1
 ne1:
-	pushq %rbp
-	movq %rsp, %rbp
+	endbr64
 	ucomisd %xmm1, %xmm0
 	setnz %al
 	movzbl %al, %eax
 	setp %cl
 	movzbl %cl, %ecx
 	orl %ecx, %eax
-	leave
 	ret
 .type ne1, @function
 .size ne1, .-ne1
 /* end function ne1 */
 
 .text
+.balign 16
 .globl ne2
 ne2:
-	pushq %rbp
-	movq %rsp, %rbp
+	endbr64
 	ucomisd %xmm1, %xmm0
 	setnz %al
 	movzbl %al, %eax
@@ -148,17 +140,16 @@ ne2:
 .Lbb21:
 	movl $1, %eax
 .Lbb22:
-	leave
 	ret
 .type ne2, @function
 .size ne2, .-ne2
 /* end function ne2 */
 
 .text
+.balign 16
 .globl ne3
 ne3:
-	pushq %rbp
-	movq %rsp, %rbp
+	endbr64
 	ucomisd %xmm1, %xmm0
 	setnz %al
 	movzbl %al, %eax
@@ -168,35 +159,32 @@ ne3:
 	jnz .Lbb25
 	movl $0, %eax
 .Lbb25:
-	leave
 	ret
 .type ne3, @function
 .size ne3, .-ne3
 /* end function ne3 */
 
 .text
+.balign 16
 .globl o
 o:
-	pushq %rbp
-	movq %rsp, %rbp
+	endbr64
 	ucomisd %xmm1, %xmm0
 	setnp %al
 	movzbl %al, %eax
-	leave
 	ret
 .type o, @function
 .size o, .-o
 /* end function o */
 
 .text
+.balign 16
 .globl uo
 uo:
-	pushq %rbp
-	movq %rsp, %rbp
+	endbr64
 	ucomisd %xmm1, %xmm0
 	setp %al
 	movzbl %al, %eax
-	leave
 	ret
 .type uo, @function
 .size uo, .-uo

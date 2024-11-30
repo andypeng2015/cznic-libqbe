@@ -1,6 +1,8 @@
 .text
+.balign 16
 .globl f
 f:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	subq $16, %rsp

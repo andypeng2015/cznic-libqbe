@@ -1,16 +1,14 @@
 module modernc.org/libqbe
 
-go 1.21
-
-toolchain go1.23.3
+go 1.20
 
 require (
 	github.com/pmezard/go-difflib v1.0.0
 	modernc.org/cc/v4 v4.23.1
 	modernc.org/ccgo/v3 v3.17.0
-	modernc.org/ccgo/v4 v4.23.0
+	modernc.org/ccgo/v4 v4.22.2
 	modernc.org/gc/v3 v3.0.0-20231110103848-9a4851b8a136
-	modernc.org/libc v1.61.3
+	modernc.org/libc v1.61.0
 )
 
 require (

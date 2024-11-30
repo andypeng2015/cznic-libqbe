@@ -10,10 +10,10 @@ arr:
 /* end data */
 
 .text
+.balign 16
 .globl test
 test:
-	pushq %rbp
-	movq %rsp, %rbp
+	endbr64
 	leaq arr(%rip), %rax
 	movq %rax, %rcx
 	movl $-1, %eax
@@ -28,7 +28,6 @@ test:
 	jmp .Lbb2
 .Lbb5:
 	movl %eax, a(%rip)
-	leave
 	ret
 .type test, @function
 .size test, .-test

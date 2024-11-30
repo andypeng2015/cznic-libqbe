@@ -1,4 +1,5 @@
 .text
+.balign 16
 .globl lt
 lt:
 	sd fp, -16(sp)
@@ -15,6 +16,7 @@ lt:
 /* end function lt */
 
 .text
+.balign 16
 .globl le
 le:
 	sd fp, -16(sp)
@@ -31,6 +33,7 @@ le:
 /* end function le */
 
 .text
+.balign 16
 .globl gt
 gt:
 	sd fp, -16(sp)
@@ -47,6 +50,7 @@ gt:
 /* end function gt */
 
 .text
+.balign 16
 .globl ge
 ge:
 	sd fp, -16(sp)
@@ -63,6 +67,7 @@ ge:
 /* end function ge */
 
 .text
+.balign 16
 .globl eq1
 eq1:
 	sd fp, -16(sp)
@@ -79,6 +84,7 @@ eq1:
 /* end function eq1 */
 
 .text
+.balign 16
 .globl eq2
 eq2:
 	sd fp, -16(sp)
@@ -101,6 +107,7 @@ eq2:
 /* end function eq2 */
 
 .text
+.balign 16
 .globl eq3
 eq3:
 	sd fp, -16(sp)
@@ -120,6 +127,7 @@ eq3:
 /* end function eq3 */
 
 .text
+.balign 16
 .globl ne1
 ne1:
 	sd fp, -16(sp)
@@ -137,6 +145,7 @@ ne1:
 /* end function ne1 */
 
 .text
+.balign 16
 .globl ne2
 ne2:
 	sd fp, -16(sp)
@@ -160,6 +169,7 @@ ne2:
 /* end function ne2 */
 
 .text
+.balign 16
 .globl ne3
 ne3:
 	sd fp, -16(sp)
@@ -180,6 +190,7 @@ ne3:
 /* end function ne3 */
 
 .text
+.balign 16
 .globl o
 o:
 	sd fp, -16(sp)
@@ -198,6 +209,7 @@ o:
 /* end function o */
 
 .text
+.balign 16
 .globl uo
 uo:
 	sd fp, -16(sp)

@@ -1,13 +1,12 @@
 .text
+.balign 16
 .globl tests
 tests:
-	pushq %rbp
-	movq %rsp, %rbp
+	endbr64
 	movl $1, a(%rip)
 	movl $2, a(%rip)
 	movl $3, a(%rip)
 	movl $0, a(%rip)
-	leave
 	ret
 .type tests, @function
 .size tests, .-tests

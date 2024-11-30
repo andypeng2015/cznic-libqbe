@@ -1,8 +1,7 @@
 .text
+.balign 16
 _test:
-	pushq %rbp
-	movq %rsp, %rbp
-	leave
+	endbr64
 	ret
 /* end function test */
 

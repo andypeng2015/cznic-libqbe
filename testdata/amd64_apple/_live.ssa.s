@@ -1,7 +1,7 @@
 .text
+.balign 16
 _test:
-	pushq %rbp
-	movq %rsp, %rbp
+	endbr64
 Lbb1:
 	jmp Lbb1
 /* end function test */

@@ -1,8 +1,8 @@
 .text
+.balign 16
 .globl chk
 chk:
-	pushq %rbp
-	movq %rsp, %rbp
+	endbr64
 	movl $0, %ecx
 	movl $0, %eax
 .Lbb2:
@@ -111,15 +111,16 @@ chk:
 	addl $1, %ecx
 	jmp .Lbb2
 .Lbb12:
-	leave
 	ret
 .type chk, @function
 .size chk, .-chk
 /* end function chk */
 
 .text
+.balign 16
 .globl go
 go:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	pushq %rbx
@@ -178,8 +179,10 @@ go:
 /* end function go */
 
 .text
+.balign 16
 .globl main
 main:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	subq $8, %rsp

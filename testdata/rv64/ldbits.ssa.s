@@ -1,4 +1,5 @@
 .text
+.balign 16
 .globl tests
 tests:
 	sd fp, -16(sp)

@@ -1,15 +1,16 @@
 .text
+.balign 16
 _epar:
-	pushq %rbp
-	movq %rsp, %rbp
+	endbr64
 	addq %rdi, %rax
-	leave
 	ret
 /* end function epar */
 
 .text
+.balign 16
 .globl _earg
 _earg:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	movq %rdi, %rax

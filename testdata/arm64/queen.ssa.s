@@ -1,6 +1,8 @@
 .text
+.balign 16
 .globl chk
 chk:
+	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	mov	w3, #0
@@ -140,8 +142,10 @@ chk:
 /* end function chk */
 
 .text
+.balign 16
 .globl go
 go:
+	hint	#34
 	stp	x29, x30, [sp, -32]!
 	mov	x29, sp
 	str	x19, [x29, 24]
@@ -230,8 +234,10 @@ go:
 /* end function go */
 
 .text
+.balign 16
 .globl main
 main:
+	hint	#34
 	stp	x29, x30, [sp, -32]!
 	mov	x29, sp
 	str	x19, [x29, 24]

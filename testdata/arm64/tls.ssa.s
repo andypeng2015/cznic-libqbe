@@ -28,8 +28,10 @@ fmtx:
 /* end data */
 
 .text
+.balign 16
 .globl main
 main:
+	hint	#34
 	stp	x29, x30, [sp, -32]!
 	mov	x29, sp
 	mov	x3, #0
@@ -90,7 +92,9 @@ main:
 /* end function main */
 
 .text
+.balign 16
 thread:
+	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	mrs	x1, tpidr_el0
@@ -109,7 +113,9 @@ thread:
 /* end function thread */
 
 .text
+.balign 16
 xaddr:
+	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	mrs	x0, tpidr_el0
@@ -122,7 +128,9 @@ xaddr:
 /* end function xaddr */
 
 .text
+.balign 16
 xaddroff4:
+	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	mrs	x0, tpidr_el0
@@ -135,7 +143,9 @@ xaddroff4:
 /* end function xaddroff4 */
 
 .text
+.balign 16
 xaddroff:
+	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	mrs	x1, tpidr_el0
@@ -149,7 +159,9 @@ xaddroff:
 /* end function xaddroff */
 
 .text
+.balign 16
 xvalcnt:
+	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	mov	x1, #4

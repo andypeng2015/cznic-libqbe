@@ -1,4 +1,5 @@
 .text
+.balign 16
 alpha:
 	sd fp, -16(sp)
 	sd ra, -8(sp)
@@ -24,6 +25,7 @@ alpha:
 /* end function alpha */
 
 .text
+.balign 16
 .globl test
 test:
 	sd fp, -16(sp)

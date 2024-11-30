@@ -1,4 +1,5 @@
 .text
+.balign 16
 .globl sum
 sum:
 	sd fp, -16(sp)

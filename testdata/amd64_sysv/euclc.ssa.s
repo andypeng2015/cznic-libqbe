@@ -1,8 +1,8 @@
 .text
+.balign 16
 .globl test
 test:
-	pushq %rbp
-	movq %rsp, %rbp
+	endbr64
 	movl $747, %esi
 	movl $380, %ecx
 .Lbb2:
@@ -16,7 +16,6 @@ test:
 	jmp .Lbb2
 .Lbb5:
 	movl %esi, %eax
-	leave
 	ret
 .type test, @function
 .size test, .-test

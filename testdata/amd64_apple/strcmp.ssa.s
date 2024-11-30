@@ -1,8 +1,8 @@
 .text
+.balign 16
 .globl _strcmp
 _strcmp:
-	pushq %rbp
-	movq %rsp, %rbp
+	endbr64
 Lbb1:
 	movsbl (%rdi), %eax
 	cmpl $0, %eax
@@ -19,7 +19,6 @@ Lbb5:
 	movzbl %al, %eax
 	movzbl (%rsi), %ecx
 	subl %ecx, %eax
-	leave
 	ret
 /* end function strcmp */
 

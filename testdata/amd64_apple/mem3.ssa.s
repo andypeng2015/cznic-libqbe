@@ -1,28 +1,30 @@
 .text
+.balign 16
 _func:
-	pushq %rbp
-	movq %rsp, %rbp
+	endbr64
 	subq $32, %rsp
 	movq %rdi, %rax
-	movq $1, -24(%rbp)
-	movq $2, -16(%rbp)
-	movq -16(%rbp), %rcx
-	movq %rcx, -8(%rbp)
-	movq -24(%rbp), %rcx
-	movq %rcx, -16(%rbp)
-	movq -24(%rbp), %rcx
+	movq $1, 0(%rsp)
+	movq $2, 8(%rsp)
+	movq 8(%rsp), %rcx
+	movq %rcx, 16(%rsp)
+	movq 0(%rsp), %rcx
+	movq %rcx, 8(%rsp)
+	movq 0(%rsp), %rcx
 	movq %rcx, 0(%rax)
-	movq -16(%rbp), %rcx
+	movq 8(%rsp), %rcx
 	movq %rcx, 8(%rax)
-	movq -8(%rbp), %rcx
+	movq 16(%rsp), %rcx
 	movq %rcx, 16(%rax)
-	leave
+	addq $32, %rsp
 	ret
 /* end function func */
 
 .text
+.balign 16
 .globl _main
 _main:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	subq $32, %rsp

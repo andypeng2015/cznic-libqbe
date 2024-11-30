@@ -1,6 +1,8 @@
 .text
+.balign 16
 .globl qbeprint0
 qbeprint0:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	subq $232, %rsp
@@ -89,8 +91,10 @@ qbeprint0:
 /* end function qbeprint0 */
 
 .text
+.balign 16
 .globl qbecall0
 qbecall0:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	subq $208, %rsp
@@ -125,8 +129,10 @@ qbecall0:
 /* end function qbecall0 */
 
 .text
+.balign 16
 .globl qbeprint1
 qbeprint1:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	subq $232, %rsp
@@ -215,8 +221,10 @@ qbeprint1:
 /* end function qbeprint1 */
 
 .text
+.balign 16
 .globl qbecall1
 qbecall1:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	subq $208, %rsp
@@ -252,8 +260,10 @@ qbecall1:
 /* end function qbecall1 */
 
 .text
+.balign 16
 .globl qbeprint2
 qbeprint2:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	subq $232, %rsp
@@ -342,8 +352,10 @@ qbeprint2:
 /* end function qbeprint2 */
 
 .text
+.balign 16
 .globl qbecall2
 qbecall2:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	subq $208, %rsp
@@ -378,8 +390,10 @@ qbecall2:
 /* end function qbecall2 */
 
 .text
+.balign 16
 .globl qbeprint3
 qbeprint3:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	subq $232, %rsp
@@ -468,8 +482,10 @@ qbeprint3:
 /* end function qbeprint3 */
 
 .text
+.balign 16
 .globl qbecall3
 qbecall3:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	subq $208, %rsp
@@ -505,8 +521,10 @@ qbecall3:
 /* end function qbecall3 */
 
 .text
+.balign 16
 .globl qbeprint4
 qbeprint4:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	subq $232, %rsp
@@ -595,8 +613,10 @@ qbeprint4:
 /* end function qbeprint4 */
 
 .text
+.balign 16
 .globl qbecall4
 qbecall4:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	subq $208, %rsp
@@ -631,8 +651,10 @@ qbecall4:
 /* end function qbecall4 */
 
 .text
+.balign 16
 .globl qbeprint5
 qbeprint5:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	subq $232, %rsp
@@ -721,8 +743,10 @@ qbeprint5:
 /* end function qbeprint5 */
 
 .text
+.balign 16
 .globl qbecall5
 qbecall5:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	subq $208, %rsp
@@ -758,8 +782,10 @@ qbecall5:
 /* end function qbecall5 */
 
 .text
+.balign 16
 .globl qbeprint6
 qbeprint6:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	subq $232, %rsp
@@ -849,8 +875,10 @@ qbeprint6:
 /* end function qbeprint6 */
 
 .text
+.balign 16
 .globl qbecall6
 qbecall6:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	subq $208, %rsp
@@ -887,8 +915,10 @@ qbecall6:
 /* end function qbecall6 */
 
 .text
+.balign 16
 .globl qbeprint7
 qbeprint7:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	subq $232, %rsp
@@ -978,8 +1008,10 @@ qbeprint7:
 /* end function qbeprint7 */
 
 .text
+.balign 16
 .globl qbecall7
 qbecall7:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	subq $208, %rsp
