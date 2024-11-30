@@ -10,7 +10,7 @@ require (
 	modernc.org/ccgo/v3 v3.17.0
 	modernc.org/ccgo/v4 v4.23.0
 	modernc.org/gc/v3 v3.0.0-20231110103848-9a4851b8a136
-	modernc.org/libc v1.61.2
+	modernc.org/libc v1.61.3
 )
 
 require (
