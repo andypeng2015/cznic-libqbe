@@ -15,6 +15,7 @@ _emptystr:
 .balign 4
 .globl _qfn0
 _qfn0:
+	hint	#34
 	stp	x29, x30, [sp, -32]!
 	mov	x29, sp
 	str	d8, [x29, 24]
@@ -44,6 +45,7 @@ _qfn0:
 .balign 4
 .globl _qfn1
 _qfn1:
+	hint	#34
 	stp	x29, x30, [sp, -48]!
 	mov	x29, sp
 	str	x19, [x29, 40]
@@ -84,6 +86,7 @@ _qfn1:
 .balign 4
 .globl _qfn2
 _qfn2:
+	hint	#34
 	stp	x29, x30, [sp, -48]!
 	mov	x29, sp
 	str	x19, [x29, 40]
@@ -124,6 +127,7 @@ _qfn2:
 .balign 4
 .globl _qfn3
 _qfn3:
+	hint	#34
 	stp	x29, x30, [sp, -48]!
 	mov	x29, sp
 	str	x19, [x29, 40]
@@ -164,6 +168,7 @@ _qfn3:
 .balign 4
 .globl _qfn4
 _qfn4:
+	hint	#34
 	stp	x29, x30, [sp, -32]!
 	mov	x29, sp
 	mov	x1, #4
@@ -198,6 +203,7 @@ _qfn4:
 .balign 4
 .globl _qfn5
 _qfn5:
+	hint	#34
 	stp	x29, x30, [sp, -32]!
 	mov	x29, sp
 	str	x19, [x29, 24]
@@ -236,6 +242,7 @@ _qfn5:
 .balign 4
 .globl _qfn6
 _qfn6:
+	hint	#34
 	stp	x29, x30, [sp, -32]!
 	mov	x29, sp
 	mov	x3, #8
@@ -270,6 +277,7 @@ _qfn6:
 .balign 4
 .globl _qfn7
 _qfn7:
+	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	mov	x0, #16
@@ -296,6 +304,7 @@ _qfn7:
 .balign 4
 .globl _qfn8
 _qfn8:
+	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	mov	x0, #16
@@ -322,6 +331,7 @@ _qfn8:
 .balign 4
 .globl _qfn9
 _qfn9:
+	hint	#34
 	stp	x29, x30, [sp, -32]!
 	mov	x29, sp
 	str	x19, [x29, 24]
@@ -351,6 +361,7 @@ _qfn9:
 .balign 4
 .globl _qfn10
 _qfn10:
+	hint	#34
 	stp	x29, x30, [sp, -48]!
 	mov	x29, sp
 	str	x19, [x29, 40]
@@ -392,6 +403,7 @@ _qfn10:
 .balign 4
 .globl _main
 _main:
+	hint	#34
 	stp	x29, x30, [sp, -64]!
 	mov	x29, sp
 	mov	x0, #16

@@ -1,6 +1,7 @@
 .text
 .globl _chk
 _chk:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	movl $0, %ecx
@@ -118,6 +119,7 @@ Lbb12:
 .text
 .globl _go
 _go:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	pushq %rbx
@@ -176,6 +178,7 @@ Lbb21:
 .text
 .globl _main
 _main:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	subq $8, %rsp

@@ -1,5 +1,6 @@
 .text
 mandel:
+	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	adrp	x0, ".Lfp1"
@@ -44,6 +45,7 @@ mandel:
 .text
 .globl main
 main:
+	hint	#34
 	stp	x29, x30, [sp, -32]!
 	mov	x29, sp
 	str	d8, [x29, 24]

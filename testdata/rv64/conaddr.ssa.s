@@ -23,8 +23,10 @@ f1:
 	sd ra, -8(sp)
 	add fp, sp, -16
 	add sp, sp, -16
+	li t0, 1
+	mul t1, a0, t0
 	li t0, 10
-	add t0, t0, a0
+	add t0, t0, t1
 	lbu a0, 0(t0)
 	add sp, fp, 16
 	ld ra, 8(fp)

@@ -1,6 +1,7 @@
 .text
 .globl qbeprint0
 qbeprint0:
+	hint	#34
 	str	q7, [sp, -16]!
 	str	q6, [sp, -16]!
 	str	q5, [sp, -16]!
@@ -138,6 +139,7 @@ qbeprint0:
 .text
 .globl qbecall0
 qbecall0:
+	hint	#34
 	str	q7, [sp, -16]!
 	str	q6, [sp, -16]!
 	str	q5, [sp, -16]!
@@ -190,6 +192,7 @@ qbecall0:
 .text
 .globl qbeprint1
 qbeprint1:
+	hint	#34
 	str	q7, [sp, -16]!
 	str	q6, [sp, -16]!
 	str	q5, [sp, -16]!
@@ -327,6 +330,7 @@ qbeprint1:
 .text
 .globl qbecall1
 qbecall1:
+	hint	#34
 	str	q7, [sp, -16]!
 	str	q6, [sp, -16]!
 	str	q5, [sp, -16]!
@@ -380,6 +384,7 @@ qbecall1:
 .text
 .globl qbeprint2
 qbeprint2:
+	hint	#34
 	str	q7, [sp, -16]!
 	str	q6, [sp, -16]!
 	str	q5, [sp, -16]!
@@ -517,6 +522,7 @@ qbeprint2:
 .text
 .globl qbecall2
 qbecall2:
+	hint	#34
 	str	q7, [sp, -16]!
 	str	q6, [sp, -16]!
 	str	q5, [sp, -16]!
@@ -569,6 +575,7 @@ qbecall2:
 .text
 .globl qbeprint3
 qbeprint3:
+	hint	#34
 	str	q7, [sp, -16]!
 	str	q6, [sp, -16]!
 	str	q5, [sp, -16]!
@@ -706,6 +713,7 @@ qbeprint3:
 .text
 .globl qbecall3
 qbecall3:
+	hint	#34
 	str	q7, [sp, -16]!
 	str	q6, [sp, -16]!
 	str	q5, [sp, -16]!
@@ -759,6 +767,7 @@ qbecall3:
 .text
 .globl qbeprint4
 qbeprint4:
+	hint	#34
 	str	q7, [sp, -16]!
 	str	q6, [sp, -16]!
 	str	q5, [sp, -16]!
@@ -896,6 +905,7 @@ qbeprint4:
 .text
 .globl qbecall4
 qbecall4:
+	hint	#34
 	str	q7, [sp, -16]!
 	str	q6, [sp, -16]!
 	str	q5, [sp, -16]!
@@ -948,6 +958,7 @@ qbecall4:
 .text
 .globl qbeprint5
 qbeprint5:
+	hint	#34
 	str	q7, [sp, -16]!
 	str	q6, [sp, -16]!
 	str	q5, [sp, -16]!
@@ -1085,6 +1096,7 @@ qbeprint5:
 .text
 .globl qbecall5
 qbecall5:
+	hint	#34
 	str	q7, [sp, -16]!
 	str	q6, [sp, -16]!
 	str	q5, [sp, -16]!
@@ -1138,6 +1150,7 @@ qbecall5:
 .text
 .globl qbeprint6
 qbeprint6:
+	hint	#34
 	str	q7, [sp, -16]!
 	str	q6, [sp, -16]!
 	str	q5, [sp, -16]!
@@ -1276,6 +1289,7 @@ qbeprint6:
 .text
 .globl qbecall6
 qbecall6:
+	hint	#34
 	str	q7, [sp, -16]!
 	str	q6, [sp, -16]!
 	str	q5, [sp, -16]!
@@ -1330,6 +1344,7 @@ qbecall6:
 .text
 .globl qbeprint7
 qbeprint7:
+	hint	#34
 	str	q7, [sp, -16]!
 	str	q6, [sp, -16]!
 	str	q5, [sp, -16]!
@@ -1468,6 +1483,7 @@ qbeprint7:
 .text
 .globl qbecall7
 qbecall7:
+	hint	#34
 	str	q7, [sp, -16]!
 	str	q6, [sp, -16]!
 	str	q5, [sp, -16]!

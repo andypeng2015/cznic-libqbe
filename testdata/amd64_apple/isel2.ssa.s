@@ -1,6 +1,7 @@
 .text
 .globl _lt
 _lt:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	ucomisd %xmm0, %xmm1
@@ -13,6 +14,7 @@ _lt:
 .text
 .globl _le
 _le:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	ucomisd %xmm0, %xmm1
@@ -25,6 +27,7 @@ _le:
 .text
 .globl _gt
 _gt:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	ucomisd %xmm1, %xmm0
@@ -37,6 +40,7 @@ _gt:
 .text
 .globl _ge
 _ge:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	ucomisd %xmm1, %xmm0
@@ -49,6 +53,7 @@ _ge:
 .text
 .globl _eq1
 _eq1:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	ucomisd %xmm1, %xmm0
@@ -64,6 +69,7 @@ _eq1:
 .text
 .globl _eq2
 _eq2:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	ucomisd %xmm1, %xmm0
@@ -85,6 +91,7 @@ Lbb13:
 .text
 .globl _eq3
 _eq3:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	ucomisd %xmm1, %xmm0
@@ -103,6 +110,7 @@ Lbb16:
 .text
 .globl _ne1
 _ne1:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	ucomisd %xmm1, %xmm0
@@ -118,6 +126,7 @@ _ne1:
 .text
 .globl _ne2
 _ne2:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	ucomisd %xmm1, %xmm0
@@ -139,6 +148,7 @@ Lbb22:
 .text
 .globl _ne3
 _ne3:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	ucomisd %xmm1, %xmm0
@@ -157,6 +167,7 @@ Lbb25:
 .text
 .globl _o
 _o:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	ucomisd %xmm1, %xmm0
@@ -169,6 +180,7 @@ _o:
 .text
 .globl _uo
 _uo:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	ucomisd %xmm1, %xmm0

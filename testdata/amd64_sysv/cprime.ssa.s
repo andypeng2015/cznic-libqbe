@@ -1,6 +1,7 @@
 .text
 .globl main
 main:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	movl $5, %r8d

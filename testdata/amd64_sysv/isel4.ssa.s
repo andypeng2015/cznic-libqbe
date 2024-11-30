@@ -1,6 +1,7 @@
 .text
 .globl f0
 f0:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	movslq 8(%rdi, %rsi, 4), %rax
@@ -13,6 +14,7 @@ f0:
 .text
 .globl f1
 f1:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	movslq 8(%rdi, %rsi, 4), %rax
@@ -25,6 +27,7 @@ f1:
 .text
 .globl f2
 f2:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	movslq 8(%rdi, %rsi, 4), %rax
@@ -37,6 +40,7 @@ f2:
 .text
 .globl f3
 f3:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	imulq $4, %rsi, %rax
@@ -50,6 +54,7 @@ f3:
 .text
 .globl f4
 f4:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	movslq 8(%rdi, %rsi, 4), %rax

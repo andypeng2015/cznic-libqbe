@@ -61,7 +61,10 @@ f:
 	li s4, 1
 	subw a0, a0, s4
 	bnez a0, .L1
-	addw t0, t0, 0
+	li s4, 0
+	li a0, 0
+	subw a0, a0, s4
+	addw t0, t0, a0
 	addw t0, t1, t0
 	addw t0, t2, t0
 	addw t0, t3, t0

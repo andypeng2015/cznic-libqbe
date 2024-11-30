@@ -43,6 +43,7 @@ _fmtx:
 .balign 4
 .globl _main
 _main:
+	hint	#34
 	stp	x29, x30, [sp, -32]!
 	mov	x29, sp
 	mov	x3, #0
@@ -163,13 +164,16 @@ _main:
 .text
 .balign 4
 _thread:
-	stp	x29, x30, [sp, -16]!
+	hint	#34
+	stp	x29, x30, [sp, -32]!
 	mov	x29, sp
+	str	x19, [x29, 24]
+	mov	x19, #3
 	adrp	x0, _i@tlvppage
 	ldr	x0, [x0, _i@tlvppageoff]
 	ldr	x1, [x0]
 	blr	x1
-	add	x1, x0, #3
+	add	x1, x0, x19
 	mov	w0, #24
 	strb	w0, [x1]
 	adrp	x0, _i@tlvppage
@@ -177,13 +181,15 @@ _thread:
 	ldr	x1, [x0]
 	blr	x1
 	ldrsw	x0, [x0]
-	ldp	x29, x30, [sp], 16
+	ldr	x19, [x29, 24]
+	ldp	x29, x30, [sp], 32
 	ret
 /* end function thread */
 
 .text
 .balign 4
 _xaddr:
+	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	adrp	x0, _x@tlvppage
@@ -197,13 +203,16 @@ _xaddr:
 .text
 .balign 4
 _xaddroff4:
+	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	adrp	x0, _x@tlvppage
 	ldr	x0, [x0, _x@tlvppageoff]
 	ldr	x1, [x0]
 	blr	x1
-	add	x0, x0, #4
+	mov	x1, x0
+	mov	x0, #4
+	add	x0, x0, x1
 	ldp	x29, x30, [sp], 16
 	ret
 /* end function xaddroff4 */
@@ -211,6 +220,7 @@ _xaddroff4:
 .text
 .balign 4
 _xaddroff:
+	hint	#34
 	stp	x29, x30, [sp, -32]!
 	mov	x29, sp
 	str	x19, [x29, 24]
@@ -230,6 +240,7 @@ _xaddroff:
 .text
 .balign 4
 _xvalcnt:
+	hint	#34
 	stp	x29, x30, [sp, -32]!
 	mov	x29, sp
 	str	x19, [x29, 24]

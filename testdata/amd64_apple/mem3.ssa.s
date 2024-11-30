@@ -1,5 +1,6 @@
 .text
 _func:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	subq $32, %rsp
@@ -23,6 +24,7 @@ _func:
 .text
 .globl _main
 _main:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	subq $32, %rsp

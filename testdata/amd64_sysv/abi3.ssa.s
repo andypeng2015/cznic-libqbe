@@ -7,6 +7,7 @@ z:
 .text
 .globl test
 test:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	subq $24, %rsp

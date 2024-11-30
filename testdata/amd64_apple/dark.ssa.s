@@ -7,6 +7,7 @@ _ret:
 .text
 .globl _test
 _test:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	movl _a(%rip), %eax

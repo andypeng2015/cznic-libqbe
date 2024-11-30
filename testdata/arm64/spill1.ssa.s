@@ -1,6 +1,7 @@
 .text
 .globl f
 f:
+	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	mov	w16, #0
@@ -56,7 +57,9 @@ f:
 	sub	w0, w0, w17
 	cmp	w0, #0
 	bne	.L2
+	mov	w17, #0
 	mov	w0, #0
+	sub	w0, w0, w17
 	add	w0, w1, w0
 	add	w0, w2, w0
 	add	w0, w3, w0

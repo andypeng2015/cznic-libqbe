@@ -1,6 +1,7 @@
 .text
 .balign 4
 _rand:
+	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	mov	w0, #0
@@ -11,6 +12,7 @@ _rand:
 .text
 .balign 4
 _chk:
+	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	cmp	w0, #1
@@ -28,6 +30,7 @@ _chk:
 .balign 4
 .globl _main
 _main:
+	hint	#34
 	stp	x29, x30, [sp, -32]!
 	mov	x29, sp
 	add	x1, x29, #24

@@ -1,6 +1,7 @@
 .text
 .globl strspn_
 strspn_:
+	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	mov	x2, x1

@@ -1,6 +1,7 @@
 .text
 .globl _f
 _f:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	subq $56, %rsp
@@ -10,10 +11,10 @@ _f:
 	pushq %r14
 	pushq %r15
 	movl %edi, %r14d
-	movl $0, -20(%rbp)
 	movl $0, -16(%rbp)
 	movl $0, -12(%rbp)
 	movl $0, -8(%rbp)
+	movl $0, -4(%rbp)
 	movl $0, %r13d
 	movl $0, %r12d
 	movl $0, %ebx
@@ -40,33 +41,36 @@ Lbb2:
 	addl $11, %r12d
 	addl $12, %r13d
 	movl $13, %r15d
-	addl -8(%rbp), %r15d
-	movl %r15d, -24(%rbp)
+	addl -4(%rbp), %r15d
+	movl %r15d, -20(%rbp)
 	movl $14, %r15d
-	addl -12(%rbp), %r15d
+	addl -8(%rbp), %r15d
 	movl %r15d, -32(%rbp)
 	movl $15, %r15d
-	addl -16(%rbp), %r15d
+	addl -12(%rbp), %r15d
 	movl %r15d, -44(%rbp)
 	movl $16, %r15d
-	addl -20(%rbp), %r15d
+	addl -16(%rbp), %r15d
 	movl %r15d, -40(%rbp)
 	subl $1, %r14d
-	movl %r14d, -28(%rbp)
+	movl %r14d, -24(%rbp)
 	movl -32(%rbp), %r15d
-	movl -24(%rbp), %r14d
+	movl -20(%rbp), %r14d
 	jz Lbb4
 	movss -40(%rbp), %xmm15
-	movss %xmm15, -20(%rbp)
-	movss -44(%rbp), %xmm15
 	movss %xmm15, -16(%rbp)
-	movl %r15d, -12(%rbp)
-	movl %r14d, -8(%rbp)
-	movl -28(%rbp), %r14d
+	movss -44(%rbp), %xmm15
+	movss %xmm15, -12(%rbp)
+	movl %r15d, -8(%rbp)
+	movl %r14d, -4(%rbp)
+	movl -24(%rbp), %r14d
 	jmp Lbb2
 Lbb4:
 	xchgl %ecx, %eax
-	addl $0, %ecx
+	movl $0, %r15d
+	subl $0, %r15d
+	movl %r15d, -28(%rbp)
+	addl -28(%rbp), %ecx
 	movl %ecx, -36(%rbp)
 	movl -32(%rbp), %ecx
 	addl -36(%rbp), %eax

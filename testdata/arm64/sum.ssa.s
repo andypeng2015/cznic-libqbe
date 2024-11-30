@@ -1,6 +1,7 @@
 .text
 .globl sum
 sum:
+	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	mov	w2, #0

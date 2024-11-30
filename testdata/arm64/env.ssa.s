@@ -1,5 +1,6 @@
 .text
 epar:
+	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	add	x0, x9, x0
@@ -12,6 +13,7 @@ epar:
 .text
 .globl earg
 earg:
+	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	mov	x9, x0

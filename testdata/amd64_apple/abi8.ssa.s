@@ -14,6 +14,7 @@ _emptystr:
 .text
 .globl _qfn0
 _qfn0:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	subq $16, %rsp
@@ -34,6 +35,7 @@ _qfn0:
 .text
 .globl _qfn1
 _qfn1:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	subq $40, %rsp
@@ -61,6 +63,7 @@ _qfn1:
 .text
 .globl _qfn2
 _qfn2:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	subq $40, %rsp
@@ -88,6 +91,7 @@ _qfn2:
 .text
 .globl _qfn3
 _qfn3:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	subq $40, %rsp
@@ -115,6 +119,7 @@ _qfn3:
 .text
 .globl _qfn4
 _qfn4:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	subq $16, %rsp
@@ -134,6 +139,7 @@ _qfn4:
 .text
 .globl _qfn5
 _qfn5:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	subq $40, %rsp
@@ -165,6 +171,7 @@ _qfn5:
 .text
 .globl _qfn6
 _qfn6:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	subq $16, %rsp
@@ -185,6 +192,7 @@ _qfn6:
 .text
 .globl _qfn7
 _qfn7:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	movl $7, %esi
@@ -202,6 +210,7 @@ _qfn7:
 .text
 .globl _qfn8
 _qfn8:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	movl $8, %esi
@@ -219,6 +228,7 @@ _qfn8:
 .text
 .globl _qfn9
 _qfn9:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	movl $9, %esi
@@ -236,6 +246,7 @@ _qfn9:
 .text
 .globl _qfn10
 _qfn10:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	subq $24, %rsp
@@ -266,6 +277,7 @@ _qfn10:
 .text
 .globl _main
 _main:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	subq $16, %rsp

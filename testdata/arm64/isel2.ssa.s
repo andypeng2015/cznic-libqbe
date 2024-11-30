@@ -1,6 +1,7 @@
 .text
 .globl lt
 lt:
+	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	fcmpe	d0, d1
@@ -14,6 +15,7 @@ lt:
 .text
 .globl le
 le:
+	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	fcmpe	d0, d1
@@ -27,6 +29,7 @@ le:
 .text
 .globl gt
 gt:
+	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	fcmpe	d0, d1
@@ -40,6 +43,7 @@ gt:
 .text
 .globl ge
 ge:
+	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	fcmpe	d0, d1
@@ -53,6 +57,7 @@ ge:
 .text
 .globl eq1
 eq1:
+	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	fcmpe	d0, d1
@@ -66,6 +71,7 @@ eq1:
 .text
 .globl eq2
 eq2:
+	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	fcmpe	d0, d1
@@ -84,6 +90,7 @@ eq2:
 .text
 .globl eq3
 eq3:
+	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	fcmpe	d0, d1
@@ -101,6 +108,7 @@ eq3:
 .text
 .globl ne1
 ne1:
+	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	fcmpe	d0, d1
@@ -114,6 +122,7 @@ ne1:
 .text
 .globl ne2
 ne2:
+	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	fcmpe	d0, d1
@@ -132,6 +141,7 @@ ne2:
 .text
 .globl ne3
 ne3:
+	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	fcmpe	d0, d1
@@ -149,6 +159,7 @@ ne3:
 .text
 .globl o
 o:
+	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	fcmpe	d0, d1
@@ -162,6 +173,7 @@ o:
 .text
 .globl uo
 uo:
+	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	fcmpe	d0, d1

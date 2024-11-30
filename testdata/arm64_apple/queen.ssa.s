@@ -2,6 +2,7 @@
 .balign 4
 .globl _chk
 _chk:
+	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	mov	w3, #0
@@ -142,6 +143,7 @@ L12:
 .balign 4
 .globl _go
 _go:
+	hint	#34
 	stp	x29, x30, [sp, -32]!
 	mov	x29, sp
 	str	x19, [x29, 24]
@@ -231,6 +233,7 @@ L22:
 .balign 4
 .globl _main
 _main:
+	hint	#34
 	stp	x29, x30, [sp, -32]!
 	mov	x29, sp
 	str	x19, [x29, 24]

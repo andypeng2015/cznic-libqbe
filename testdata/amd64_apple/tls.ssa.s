@@ -42,6 +42,7 @@ _fmtx:
 .text
 .globl _main
 _main:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	subq $16, %rsp
@@ -99,6 +100,7 @@ _main:
 
 .text
 _thread:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	movq _i@TLVP(%rip), %rdi
@@ -116,6 +118,7 @@ _thread:
 
 .text
 _xaddr:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	movq _x@TLVP(%rip), %rdi
@@ -127,6 +130,7 @@ _xaddr:
 
 .text
 _xaddroff4:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	movq _x@TLVP(%rip), %rdi
@@ -139,6 +143,7 @@ _xaddroff4:
 
 .text
 _xaddroff:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	subq $8, %rsp
@@ -156,6 +161,7 @@ _xaddroff:
 
 .text
 _xvalcnt:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	subq $8, %rsp

@@ -1,6 +1,7 @@
 .text
 .globl _test
 _test:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	subq $4000, %rsp

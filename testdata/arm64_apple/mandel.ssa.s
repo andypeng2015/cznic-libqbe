@@ -1,6 +1,7 @@
 .text
 .balign 4
 _mandel:
+	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	adrp	x0, "Lfp1"@page
@@ -44,6 +45,7 @@ L5:
 .balign 4
 .globl _main
 _main:
+	hint	#34
 	stp	x29, x30, [sp, -32]!
 	mov	x29, sp
 	str	d8, [x29, 24]

@@ -30,6 +30,7 @@ fmtx:
 .text
 .globl main
 main:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	subq $16, %rsp
@@ -86,9 +87,13 @@ main:
 
 .text
 thread:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
-	movb $24, %fs:i@tpoff+3
+	movq %fs:0, %rax
+	leaq i@tpoff(%rax), %rax
+	addq $3, %rax
+	movb $24, (%rax)
 	movslq %fs:i@tpoff, %rax
 	leave
 	ret
@@ -98,6 +103,7 @@ thread:
 
 .text
 xaddr:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	movq %fs:0, %rax
@@ -110,10 +116,12 @@ xaddr:
 
 .text
 xaddroff4:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	movq %fs:0, %rax
-	leaq x@tpoff+4(%rax), %rax
+	leaq x@tpoff(%rax), %rax
+	addq $4, %rax
 	leave
 	ret
 .type xaddroff4, @function
@@ -122,6 +130,7 @@ xaddroff4:
 
 .text
 xaddroff:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	movq %fs:0, %rax
@@ -135,6 +144,7 @@ xaddroff:
 
 .text
 xvalcnt:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	movq %fs:0, %rax

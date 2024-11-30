@@ -1,6 +1,7 @@
 .text
 .globl slt
 slt:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	cmpl %esi, %edi
@@ -15,6 +16,7 @@ slt:
 .text
 .globl sle
 sle:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	cmpl %esi, %edi
@@ -29,6 +31,7 @@ sle:
 .text
 .globl sgt
 sgt:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	cmpl %esi, %edi
@@ -43,6 +46,7 @@ sgt:
 .text
 .globl sge
 sge:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	cmpl %esi, %edi
@@ -57,6 +61,7 @@ sge:
 .text
 .globl ult
 ult:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	cmpl %esi, %edi
@@ -71,6 +76,7 @@ ult:
 .text
 .globl ule
 ule:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	cmpl %esi, %edi
@@ -85,6 +91,7 @@ ule:
 .text
 .globl ugt
 ugt:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	cmpl %esi, %edi
@@ -99,6 +106,7 @@ ugt:
 .text
 .globl uge
 uge:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	cmpl %esi, %edi
@@ -113,6 +121,7 @@ uge:
 .text
 .globl eq
 eq:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	cmpl %esi, %edi
@@ -127,6 +136,7 @@ eq:
 .text
 .globl ne
 ne:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	cmpl %esi, %edi

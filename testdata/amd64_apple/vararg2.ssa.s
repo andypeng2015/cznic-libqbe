@@ -1,6 +1,7 @@
 .text
 .globl _qbeprint0
 _qbeprint0:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	subq $232, %rsp
@@ -89,6 +90,7 @@ Lbb11:
 .text
 .globl _qbecall0
 _qbecall0:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	subq $208, %rsp
@@ -123,6 +125,7 @@ _qbecall0:
 .text
 .globl _qbeprint1
 _qbeprint1:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	subq $232, %rsp
@@ -211,6 +214,7 @@ Lbb26:
 .text
 .globl _qbecall1
 _qbecall1:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	subq $208, %rsp
@@ -246,6 +250,7 @@ _qbecall1:
 .text
 .globl _qbeprint2
 _qbeprint2:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	subq $232, %rsp
@@ -334,6 +339,7 @@ Lbb41:
 .text
 .globl _qbecall2
 _qbecall2:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	subq $208, %rsp
@@ -368,6 +374,7 @@ _qbecall2:
 .text
 .globl _qbeprint3
 _qbeprint3:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	subq $232, %rsp
@@ -456,6 +463,7 @@ Lbb56:
 .text
 .globl _qbecall3
 _qbecall3:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	subq $208, %rsp
@@ -491,6 +499,7 @@ _qbecall3:
 .text
 .globl _qbeprint4
 _qbeprint4:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	subq $232, %rsp
@@ -579,6 +588,7 @@ Lbb71:
 .text
 .globl _qbecall4
 _qbecall4:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	subq $208, %rsp
@@ -613,6 +623,7 @@ _qbecall4:
 .text
 .globl _qbeprint5
 _qbeprint5:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	subq $232, %rsp
@@ -701,6 +712,7 @@ Lbb86:
 .text
 .globl _qbecall5
 _qbecall5:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	subq $208, %rsp
@@ -736,6 +748,7 @@ _qbecall5:
 .text
 .globl _qbeprint6
 _qbeprint6:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	subq $232, %rsp
@@ -825,6 +838,7 @@ Lbb101:
 .text
 .globl _qbecall6
 _qbecall6:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	subq $208, %rsp
@@ -861,6 +875,7 @@ _qbecall6:
 .text
 .globl _qbeprint7
 _qbeprint7:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	subq $232, %rsp
@@ -950,6 +965,7 @@ Lbb116:
 .text
 .globl _qbecall7
 _qbecall7:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	subq $208, %rsp

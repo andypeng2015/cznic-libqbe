@@ -1,5 +1,6 @@
 .text
 mandel:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	movsd %xmm1, %xmm3
@@ -37,6 +38,7 @@ mandel:
 .text
 .globl main
 main:
+	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
 	subq $16, %rsp
