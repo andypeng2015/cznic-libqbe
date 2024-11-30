@@ -1,7 +1,3 @@
-#include <stdio.h>
-#define trc(FORMAT, ...) fprintf(stderr, "%s:%s:%i: " FORMAT "\n", __func__, __FILE__, __LINE__, __VA_ARGS__);
-// trc("", origin(5), origin(4), origin(3), origin(2))
-
 #include "all.h"
 #include "config.h"
 #include <ctype.h>

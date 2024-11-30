@@ -101,6 +101,9 @@ func main() {
 	}
 
 	util.MustShell(true, "tar", "xzf", archivePath, "-C", tempDir)
+	util.MustShell(true, "find", tempDir, "-name", "*.o", "-delete")
+	util.MustShell(true, "find", tempDir, "-name", "*.go", "-delete")
+	util.MustShell(true, "find", tempDir, "-name", "*.ago", "-delete")
 	util.MustShell(true, "sh", "-c", fmt.Sprintf("cp %s* LICENSE-QBE", filepath.Join(makeRoot, "LICENSE")))
 	mustCopyDir(libRoot, filepath.Join("internal", "overlay", extractedArchivePath, "all"), nil, true)
 	mustCopyDir(libRoot, filepath.Join("internal", "overlay", extractedArchivePath, goarch), nil, true)
