@@ -4,11 +4,11 @@ test:
 	pushq %rbp
 	movq %rsp, %rbp
 	movl $0, %eax
-	movsd .Lfp0(%rip), %xmm0
+	movsd ".Lfp0"(%rip), %xmm0
 .Lbb2:
 	addsd %xmm0, %xmm0
 	addl $1, %eax
-	movsd .Lfp1(%rip), %xmm1
+	movsd ".Lfp1"(%rip), %xmm1
 	ucomisd %xmm0, %xmm1
 	jae .Lbb2
 	movl %eax, a(%rip)
