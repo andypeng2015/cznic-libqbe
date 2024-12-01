@@ -1,6 +1,6 @@
 {
-	"autogen": "linux/(amd64|arm64)",
-	"autoupdate": "linux/(amd64|arm64)",
-	"autotag": "linux/(amd64|arm64)",
-	"test": "linux/(amd64|arm64)"
+	"autogen": "darwin/amd64|linux/(amd64|arm64)",
+	"autoupdate": "darwin/amd64|linux/(amd64|arm64)",
+	"autotag": "darwin/amd64|linux/(amd64|arm64)",
+	"test": "darwin/amd64|linux/(amd64|arm64)"
 }
