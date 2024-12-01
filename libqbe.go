@@ -175,8 +175,8 @@
 //	linux/arm64
 //	linux/loong64
 //	linux/ppc64le
-//	- planned -
 //	linux/riscv64
+//	- planned -
 //	linux/s390x
 //
 // # Supported targets
