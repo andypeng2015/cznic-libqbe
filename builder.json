@@ -1,6 +1,6 @@
 {
-	"autogen": "darwin/(amd64|arm64)|linux/(amd64|arm64)",
-	"autoupdate": "darwin/(amd64|arm64)|linux/(amd64|arm64)",
-	"autotag": "darwin/(amd64|arm64)|linux/(amd64|arm64)",
-	"test": "darwin/(amd64|arm64)|linux/(amd64|arm64)"
+	"autogen": "darwin/(amd64|arm64)|freebsd/(amd64)|linux/(amd64|arm64)",
+	"autoupdate": "darwin/(amd64|arm64)|freebsd/(amd64)|linux/(amd64|arm64)",
+	"autotag": "darwin/(amd64|arm64)|freebsd/(amd64)|linux/(amd64|arm64)",
+	"test": "darwin/(amd64|arm64)|freebsd/(amd64)|linux/(amd64|arm64)"
 }
