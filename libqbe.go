@@ -165,20 +165,19 @@
 //
 //	GOOS/GOARCH
 //	-----------
+//	linux/amd64
+//	linux/arm
+//	- planned -
 //	darwin/amd64
 //	darwin/arm64
 //	freebsd/amd64
 //	freebsd/arm64
 //	linux/386
-//	linux/amd64
-//	linux/arm
 //	linux/arm64
 //	linux/loong64
 //	linux/ppc64le
 //	linux/riscv64
-//	netbsd/amd64
-//	openbsd/amd64
-//	openbsd/arm64
+//	linux/s390x
 //
 // # Supported targets
 //
@@ -191,9 +190,6 @@
 //	linux/amd64     amd64_sysv
 //	linux/arm64     arm64
 //	linux/riscv64	rv64
-//	netbsd/amd64    amd64_sysv
-//	openbsd/amd64   amd64_sysv
-//	openbsd/arm64   arm64
 //
 // All supported hosts can cross compile for any of the supported targets.
 //
