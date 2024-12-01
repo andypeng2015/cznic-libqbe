@@ -172,10 +172,10 @@
 //	linux/386
 //	linux/amd64
 //	linux/arm
-//	- planned -
 //	linux/arm64
-//	linux/loong64
 //	linux/ppc64le
+//	- planned -
+//	linux/loong64
 //	linux/riscv64
 //	linux/s390x
 //
