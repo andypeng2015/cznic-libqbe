@@ -169,10 +169,10 @@
 //	darwin/arm64
 //	freebsd/amd64
 //	freebsd/arm64
+//	linux/386
 //	linux/amd64
 //	linux/arm
 //	- planned -
-//	linux/386
 //	linux/arm64
 //	linux/loong64
 //	linux/ppc64le

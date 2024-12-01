@@ -154,25 +154,25 @@ func main() {
 			args = append(args, s)
 		}
 
-		// switch fmt.Sprintf("%s/%s", goos, goarch) {
-		// case
-		// 	"darwin/amd64",
-		// 	"darwin/arm64",
-		// 	"freebsd/amd64",
-		// 	"freebsd/arm64",
-		// 	"linux/amd64",
-		// 	"linux/arm64",
-		// 	"linux/riscv64":
+		switch fmt.Sprintf("%s/%s", goos, goarch) {
+		case
+			"darwin/amd64",
+			"darwin/arm64",
+			"freebsd/amd64",
+			"freebsd/arm64",
+			"linux/amd64",
+			"linux/arm64",
+			"linux/riscv64":
 
-		os.Remove("config.h")
-		if err := ccgo.NewTask(goos, goarch, append(args, "-exec", "make", "clean", "check", "-j", j), os.Stdout, os.Stderr, nil).Exec(); err != nil {
-			return err
+			os.Remove("config.h")
+			if err := ccgo.NewTask(goos, goarch, append(args, "-exec", "make", "clean", "check", "-j", j), os.Stdout, os.Stderr, nil).Exec(); err != nil {
+				return err
+			}
+		default:
+			if err := ccgo.NewTask(goos, goarch, append(args, "-exec", "make", "qbe", "-j", j), os.Stdout, os.Stderr, nil).Exec(); err != nil {
+				return err
+			}
 		}
-		// default:
-		// 	if err := ccgo.NewTask(goos, goarch, append(args, "-exec", "make", "qbe", "-j", j), os.Stdout, os.Stderr, nil).Exec(); err != nil {
-		// 		return err
-		// 	}
-		// }
 
 		filepath.Walk("test", func(path string, info fs.FileInfo, err error) error {
 			if err != nil {
