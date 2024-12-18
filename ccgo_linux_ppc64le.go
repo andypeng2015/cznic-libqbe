@@ -14,1363 +14,25 @@ import (
 	"runtime"
 )
 
-var (
-	_ reflect.Type
-	_ unsafe.Pointer
-)
+var _ reflect.Type
 
-const m_ARG_MAX = 131072
-
-const m_BC_BASE_MAX = 99
-
-const m_BC_DIM_MAX = 2048
-
-const m_BC_SCALE_MAX = 99
-
-const m_BC_STRING_MAX = 1000
-
-const m_BUFSIZ = 1024
-
-const m_CHARCLASS_NAME_MAX = 14
-
-const m_CHAR_BIT = 8
+var _ unsafe.Pointer
 
 const m_CHAR_MAX = 255
 
-const m_CHAR_MIN = 0
-
-const m_COLL_WEIGHTS_MAX = 2
-
-const m_DELAYTIMER_MAX = 0x7fffffff
-
-const m_Deftgt = "T_amd64_sysv"
-
-const m_EXIT_FAILURE = 1
-
-const m_EXIT_SUCCESS = 0
-
-const m_EXPR_NEST_MAX = 32
-
-const m_FILENAME_MAX = 4096
-
-const m_FILESIZEBITS = 64
-
-const m_FOPEN_MAX = 1000
-
-const m_HOST_NAME_MAX = 255
-
-const m_INT16_MAX = 0x7fff
-
-const m_INT32_MAX = 0x7fffffff
-
-const m_INT64_MAX = 0x7fffffffffffffff
-
-const m_INT8_MAX = 0x7f
-
-const m_INTMAX_MAX = "INT64_MAX"
-
-const m_INTMAX_MIN = "INT64_MIN"
-
-const m_INTPTR_MAX = "INT64_MAX"
-
-const m_INTPTR_MIN = "INT64_MIN"
-
-const m_INT_FAST16_MAX = "INT32_MAX"
-
-const m_INT_FAST16_MIN = "INT32_MIN"
-
-const m_INT_FAST32_MAX = "INT32_MAX"
-
-const m_INT_FAST32_MIN = "INT32_MIN"
-
-const m_INT_FAST64_MAX = "INT64_MAX"
-
-const m_INT_FAST64_MIN = "INT64_MIN"
-
-const m_INT_FAST8_MAX = "INT8_MAX"
-
-const m_INT_FAST8_MIN = "INT8_MIN"
-
-const m_INT_LEAST16_MAX = "INT16_MAX"
-
-const m_INT_LEAST16_MIN = "INT16_MIN"
-
-const m_INT_LEAST32_MAX = "INT32_MAX"
-
-const m_INT_LEAST32_MIN = "INT32_MIN"
-
-const m_INT_LEAST64_MAX = "INT64_MAX"
-
-const m_INT_LEAST64_MIN = "INT64_MIN"
-
-const m_INT_LEAST8_MAX = "INT8_MAX"
-
-const m_INT_LEAST8_MIN = "INT8_MIN"
-
-const m_INT_MAX = 0x7fffffff
-
-const m_IOV_MAX = 1024
-
-const m_LINE_MAX = 4096
-
-const m_LLONG_MAX = 0x7fffffffffffffff
-
-const m_LOGIN_NAME_MAX = 256
-
-const m_LONG_BIT = 64
-
-const m_LONG_MAX = "__LONG_MAX"
-
-const m_L_ctermid = 20
-
-const m_L_cuserid = 20
-
-const m_L_tmpnam = 20
-
-const m_MB_LEN_MAX = 4
-
-const m_MQ_PRIO_MAX = 32768
-
-const m_NAME_MAX = 255
-
-const m_NDEBUG = 1
-
-const m_NGROUPS_MAX = 32
-
-const m_NL_ARGMAX = 9
-
-const m_NL_LANGMAX = 32
-
-const m_NL_MSGMAX = 32767
-
-const m_NL_NMAX = 16
-
-const m_NL_SETMAX = 255
-
-const m_NL_TEXTMAX = 2048
-
-const m_NZERO = 20
-
-const m_PATH_MAX = 4096
-
-const m_PIPE_BUF = 4096
-
-const m_PRIX16 = "X"
-
-const m_PRIX32 = "X"
-
-const m_PRIX8 = "X"
-
-const m_PRIXFAST16 = "X"
-
-const m_PRIXFAST32 = "X"
-
-const m_PRIXFAST8 = "X"
-
-const m_PRIXLEAST16 = "X"
-
-const m_PRIXLEAST32 = "X"
-
-const m_PRIXLEAST8 = "X"
-
-const m_PRId16 = "d"
-
-const m_PRId32 = "d"
-
-const m_PRId8 = "d"
-
-const m_PRIdFAST16 = "d"
-
-const m_PRIdFAST32 = "d"
-
-const m_PRIdFAST8 = "d"
-
-const m_PRIdLEAST16 = "d"
-
-const m_PRIdLEAST32 = "d"
-
-const m_PRIdLEAST8 = "d"
-
-const m_PRIi16 = "i"
-
-const m_PRIi32 = "i"
-
-const m_PRIi8 = "i"
-
-const m_PRIiFAST16 = "i"
-
-const m_PRIiFAST32 = "i"
-
-const m_PRIiFAST8 = "i"
-
-const m_PRIiLEAST16 = "i"
-
-const m_PRIiLEAST32 = "i"
-
-const m_PRIiLEAST8 = "i"
-
-const m_PRIo16 = "o"
-
-const m_PRIo32 = "o"
-
-const m_PRIo8 = "o"
-
-const m_PRIoFAST16 = "o"
-
-const m_PRIoFAST32 = "o"
-
-const m_PRIoFAST8 = "o"
-
-const m_PRIoLEAST16 = "o"
-
-const m_PRIoLEAST32 = "o"
-
-const m_PRIoLEAST8 = "o"
-
-const m_PRIu16 = "u"
-
-const m_PRIu32 = "u"
-
-const m_PRIu8 = "u"
-
-const m_PRIuFAST16 = "u"
-
-const m_PRIuFAST32 = "u"
-
-const m_PRIuFAST8 = "u"
-
-const m_PRIuLEAST16 = "u"
-
-const m_PRIuLEAST32 = "u"
-
-const m_PRIuLEAST8 = "u"
-
-const m_PRIx16 = "x"
-
-const m_PRIx32 = "x"
-
-const m_PRIx8 = "x"
-
-const m_PRIxFAST16 = "x"
-
-const m_PRIxFAST32 = "x"
-
-const m_PRIxFAST8 = "x"
-
-const m_PRIxLEAST16 = "x"
-
-const m_PRIxLEAST32 = "x"
-
-const m_PRIxLEAST8 = "x"
-
-const m_PTHREAD_DESTRUCTOR_ITERATIONS = 4
-
-const m_PTHREAD_KEYS_MAX = 128
-
-const m_PTHREAD_STACK_MIN = 2048
-
-const m_PTRDIFF_MAX = "INT64_MAX"
-
-const m_PTRDIFF_MIN = "INT64_MIN"
-
-const m_P_tmpdir = "/tmp"
-
-const m_RAND_MAX = 0x7fffffff
-
-const m_RE_DUP_MAX = 255
-
-const m_SCHAR_MAX = 127
-
-const m_SCNd16 = "hd"
-
-const m_SCNd32 = "d"
-
-const m_SCNd8 = "hhd"
-
-const m_SCNdFAST16 = "d"
-
-const m_SCNdFAST32 = "d"
-
-const m_SCNdFAST8 = "hhd"
-
-const m_SCNdLEAST16 = "hd"
-
-const m_SCNdLEAST32 = "d"
-
-const m_SCNdLEAST8 = "hhd"
-
-const m_SCNi16 = "hi"
-
-const m_SCNi32 = "i"
-
-const m_SCNi8 = "hhi"
-
-const m_SCNiFAST16 = "i"
-
-const m_SCNiFAST32 = "i"
-
-const m_SCNiFAST8 = "hhi"
-
-const m_SCNiLEAST16 = "hi"
-
-const m_SCNiLEAST32 = "i"
-
-const m_SCNiLEAST8 = "hhi"
-
-const m_SCNo16 = "ho"
-
-const m_SCNo32 = "o"
-
-const m_SCNo8 = "hho"
-
-const m_SCNoFAST16 = "o"
-
-const m_SCNoFAST32 = "o"
-
-const m_SCNoFAST8 = "hho"
-
-const m_SCNoLEAST16 = "ho"
-
-const m_SCNoLEAST32 = "o"
-
-const m_SCNoLEAST8 = "hho"
-
-const m_SCNu16 = "hu"
-
-const m_SCNu32 = "u"
-
-const m_SCNu8 = "hhu"
-
-const m_SCNuFAST16 = "u"
-
-const m_SCNuFAST32 = "u"
-
-const m_SCNuFAST8 = "hhu"
-
-const m_SCNuLEAST16 = "hu"
-
-const m_SCNuLEAST32 = "u"
-
-const m_SCNuLEAST8 = "hhu"
-
-const m_SCNx16 = "hx"
-
-const m_SCNx32 = "x"
-
-const m_SCNx8 = "hhx"
-
-const m_SCNxFAST16 = "x"
-
-const m_SCNxFAST32 = "x"
-
-const m_SCNxFAST8 = "hhx"
-
-const m_SCNxLEAST16 = "hx"
-
-const m_SCNxLEAST32 = "x"
-
-const m_SCNxLEAST8 = "hhx"
-
-const m_SEM_NSEMS_MAX = 256
-
-const m_SEM_VALUE_MAX = 0x7fffffff
-
-const m_SHRT_MAX = 0x7fff
-
-const m_SIG_ATOMIC_MAX = "INT32_MAX"
-
-const m_SIG_ATOMIC_MIN = "INT32_MIN"
-
-const m_SIZE_MAX = "UINT64_MAX"
-
-const m_SSIZE_MAX = "LONG_MAX"
-
-const m_SYMLOOP_MAX = 40
-
-const m_TMP_MAX = 10000
-
-const m_TTY_NAME_MAX = 32
-
-const m_TZNAME_MAX = 6
-
-const m_UCHAR_MAX = 255
-
-const m_UINT16_MAX = 0xffff
-
-const m_UINT32_MAX = "0xffffffffu"
-
-const m_UINT64_MAX = "0xffffffffffffffffu"
-
-const m_UINT8_MAX = 0xff
-
-const m_UINTMAX_MAX = "UINT64_MAX"
-
-const m_UINTPTR_MAX = "UINT64_MAX"
-
-const m_UINT_FAST16_MAX = "UINT32_MAX"
-
-const m_UINT_FAST32_MAX = "UINT32_MAX"
-
-const m_UINT_FAST64_MAX = "UINT64_MAX"
-
-const m_UINT_FAST8_MAX = "UINT8_MAX"
-
-const m_UINT_LEAST16_MAX = "UINT16_MAX"
-
-const m_UINT_LEAST32_MAX = "UINT32_MAX"
-
-const m_UINT_LEAST64_MAX = "UINT64_MAX"
-
-const m_UINT_LEAST8_MAX = "UINT8_MAX"
-
-const m_UINT_MAX = 0xffffffff
-
-const m_USHRT_MAX = 0xffff
-
-const m_WINT_MAX = "UINT32_MAX"
-
-const m_WINT_MIN = 0
-
-const m_WNOHANG = 1
-
-const m_WORD_BIT = 32
-
-const m_WUNTRACED = 2
-
-const m__ARCH_PPC = 1
-
-const m__ARCH_PPC64 = 1
-
-const m__ARCH_PPCGR = 1
-
-const m__ARCH_PPCSQ = 1
-
-const m__ARCH_PWR4 = 1
-
-const m__ARCH_PWR5 = 1
-
-const m__ARCH_PWR5X = 1
-
-const m__ARCH_PWR6 = 1
-
-const m__ARCH_PWR7 = 1
-
-const m__ARCH_PWR8 = 1
-
-const m__CALL_ELF = 2
-
-const m__CALL_LINUX = 1
-
-const m__GNU_SOURCE = 1
-
-const m__IOFBF = 0
-
-const m__IOLBF = 1
-
-const m__IONBF = 2
-
-const m__LITTLE_ENDIAN = 1
-
-const m__LP64 = 1
-
-const m__POSIX2_BC_BASE_MAX = 99
-
-const m__POSIX2_BC_DIM_MAX = 2048
-
-const m__POSIX2_BC_SCALE_MAX = 99
-
-const m__POSIX2_BC_STRING_MAX = 1000
-
-const m__POSIX2_CHARCLASS_NAME_MAX = 14
-
-const m__POSIX2_COLL_WEIGHTS_MAX = 2
-
-const m__POSIX2_EXPR_NEST_MAX = 32
-
-const m__POSIX2_LINE_MAX = 2048
-
-const m__POSIX2_RE_DUP_MAX = 255
-
-const m__POSIX_AIO_LISTIO_MAX = 2
-
-const m__POSIX_AIO_MAX = 1
-
-const m__POSIX_ARG_MAX = 4096
-
-const m__POSIX_CHILD_MAX = 25
-
-const m__POSIX_CLOCKRES_MIN = 20000000
-
-const m__POSIX_DELAYTIMER_MAX = 32
-
-const m__POSIX_HOST_NAME_MAX = 255
-
-const m__POSIX_LINK_MAX = 8
-
-const m__POSIX_LOGIN_NAME_MAX = 9
-
-const m__POSIX_MAX_CANON = 255
-
-const m__POSIX_MAX_INPUT = 255
-
-const m__POSIX_MQ_OPEN_MAX = 8
-
-const m__POSIX_MQ_PRIO_MAX = 32
-
-const m__POSIX_NAME_MAX = 14
-
-const m__POSIX_NGROUPS_MAX = 8
-
-const m__POSIX_OPEN_MAX = 20
-
-const m__POSIX_PATH_MAX = 256
-
-const m__POSIX_PIPE_BUF = 512
-
-const m__POSIX_RE_DUP_MAX = 255
-
-const m__POSIX_RTSIG_MAX = 8
-
-const m__POSIX_SEM_NSEMS_MAX = 256
-
-const m__POSIX_SEM_VALUE_MAX = 32767
-
-const m__POSIX_SIGQUEUE_MAX = 32
-
-const m__POSIX_SSIZE_MAX = 32767
-
-const m__POSIX_SS_REPL_MAX = 4
-
-const m__POSIX_STREAM_MAX = 8
-
-const m__POSIX_SYMLINK_MAX = 255
-
-const m__POSIX_SYMLOOP_MAX = 8
-
-const m__POSIX_THREAD_DESTRUCTOR_ITERATIONS = 4
-
-const m__POSIX_THREAD_KEYS_MAX = 128
-
-const m__POSIX_THREAD_THREADS_MAX = 64
-
-const m__POSIX_TIMER_MAX = 32
-
-const m__POSIX_TRACE_EVENT_NAME_MAX = 30
-
-const m__POSIX_TRACE_NAME_MAX = 8
-
-const m__POSIX_TRACE_SYS_MAX = 8
-
-const m__POSIX_TRACE_USER_EVENT_MAX = 32
-
-const m__POSIX_TTY_NAME_MAX = 9
-
-const m__POSIX_TZNAME_MAX = 6
-
-const m__STDC_PREDEF_H = 1
-
-const m__XOPEN_IOV_MAX = 16
-
-const m__XOPEN_NAME_MAX = 255
-
-const m__XOPEN_PATH_MAX = 1024
-
-const m___ALTIVEC__ = 1
-
-const m___ATOMIC_ACQUIRE = 2
-
-const m___ATOMIC_ACQ_REL = 4
-
-const m___ATOMIC_CONSUME = 1
-
-const m___ATOMIC_RELAXED = 0
-
-const m___ATOMIC_RELEASE = 3
-
-const m___ATOMIC_SEQ_CST = 5
-
-const m___BIGGEST_ALIGNMENT__ = 16
-
-const m___BIG_ENDIAN = 4321
-
-const m___BUILTIN_CPU_SUPPORTS__ = 1
-
-const m___BYTE_ORDER = 1234
-
-const m___BYTE_ORDER__ = "__ORDER_LITTLE_ENDIAN__"
-
-const m___CCGO__ = 1
-
-const m___CHAR_BIT__ = 8
-
-const m___CHAR_UNSIGNED__ = 1
-
-const m___CMODEL_MEDIUM__ = 1
-
-const m___CRYPTO__ = 1
-
-const m___DBL_DECIMAL_DIG__ = 17
-
-const m___DBL_DIG__ = 15
-
-const m___DBL_HAS_DENORM__ = 1
-
-const m___DBL_HAS_INFINITY__ = 1
-
-const m___DBL_HAS_QUIET_NAN__ = 1
-
-const m___DBL_MANT_DIG__ = 53
-
-const m___DBL_MAX_10_EXP__ = 308
-
-const m___DBL_MAX_EXP__ = 1024
-
-const m___DEC128_EPSILON__ = 1e-33
-
-const m___DEC128_MANT_DIG__ = 34
-
-const m___DEC128_MAX_EXP__ = 6145
-
-const m___DEC128_MAX__ = "9.999999999999999999999999999999999E6144"
-
-const m___DEC128_MIN__ = 1e-6143
-
-const m___DEC128_SUBNORMAL_MIN__ = 0.000000000000000000000000000000001e-6143
-
-const m___DEC32_EPSILON__ = 1e-6
-
-const m___DEC32_MANT_DIG__ = 7
-
-const m___DEC32_MAX_EXP__ = 97
-
-const m___DEC32_MAX__ = 9.999999e96
-
-const m___DEC32_MIN__ = 1e-95
-
-const m___DEC32_SUBNORMAL_MIN__ = 0.000001e-95
-
-const m___DEC64_EPSILON__ = 1e-15
-
-const m___DEC64_MANT_DIG__ = 16
-
-const m___DEC64_MAX_EXP__ = 385
-
-const m___DEC64_MAX__ = "9.999999999999999E384"
-
-const m___DEC64_MIN__ = 1e-383
-
-const m___DEC64_SUBNORMAL_MIN__ = 0.000000000000001e-383
-
-const m___DECIMAL_DIG__ = 17
-
-const m___DEC_EVAL_METHOD__ = 2
-
-const m___ELF__ = 1
-
-const m___FINITE_MATH_ONLY__ = 0
-
-const m___FLOAT128_TYPE__ = 1
-
-const m___FLOAT128__ = 1
-
-const m___FLOAT_WORD_ORDER__ = "__ORDER_LITTLE_ENDIAN__"
-
-const m___FLT128_DECIMAL_DIG__ = 36
-
-const m___FLT128_DENORM_MIN__ = 6.47517511943802511092443895822764655e-4966
-
-const m___FLT128_DIG__ = 33
-
-const m___FLT128_EPSILON__ = 1.92592994438723585305597794258492732e-34
-
-const m___FLT128_HAS_DENORM__ = 1
-
-const m___FLT128_HAS_INFINITY__ = 1
-
-const m___FLT128_HAS_QUIET_NAN__ = 1
-
-const m___FLT128_MANT_DIG__ = 113
-
-const m___FLT128_MAX_10_EXP__ = 4932
-
-const m___FLT128_MAX_EXP__ = 16384
-
-const m___FLT128_MAX__ = "1.18973149535723176508575932662800702e+4932"
-
-const m___FLT128_MIN__ = 3.36210314311209350626267781732175260e-4932
-
-const m___FLT128_NORM_MAX__ = "1.18973149535723176508575932662800702e+4932"
-
-const m___FLT32X_DECIMAL_DIG__ = 17
-
-const m___FLT32X_DENORM_MIN__ = 4.94065645841246544176568792868221372e-324
-
-const m___FLT32X_DIG__ = 15
-
-const m___FLT32X_EPSILON__ = 2.22044604925031308084726333618164062e-16
-
-const m___FLT32X_HAS_DENORM__ = 1
-
-const m___FLT32X_HAS_INFINITY__ = 1
-
-const m___FLT32X_HAS_QUIET_NAN__ = 1
-
-const m___FLT32X_MANT_DIG__ = 53
-
-const m___FLT32X_MAX_10_EXP__ = 308
-
-const m___FLT32X_MAX_EXP__ = 1024
-
-const m___FLT32X_MAX__ = 1.79769313486231570814527423731704357e+308
-
-const m___FLT32X_MIN__ = 2.22507385850720138309023271733240406e-308
-
-const m___FLT32X_NORM_MAX__ = 1.79769313486231570814527423731704357e+308
-
-const m___FLT32_DECIMAL_DIG__ = 9
-
-const m___FLT32_DENORM_MIN__ = 1.40129846432481707092372958328991613e-45
-
-const m___FLT32_DIG__ = 6
-
-const m___FLT32_EPSILON__ = 1.19209289550781250000000000000000000e-7
-
-const m___FLT32_HAS_DENORM__ = 1
-
-const m___FLT32_HAS_INFINITY__ = 1
-
-const m___FLT32_HAS_QUIET_NAN__ = 1
-
-const m___FLT32_MANT_DIG__ = 24
-
-const m___FLT32_MAX_10_EXP__ = 38
-
-const m___FLT32_MAX_EXP__ = 128
-
-const m___FLT32_MAX__ = 3.40282346638528859811704183484516925e+38
-
-const m___FLT32_MIN__ = 1.17549435082228750796873653722224568e-38
-
-const m___FLT32_NORM_MAX__ = 3.40282346638528859811704183484516925e+38
-
-const m___FLT64X_DECIMAL_DIG__ = 36
-
-const m___FLT64X_DENORM_MIN__ = 6.47517511943802511092443895822764655e-4966
-
-const m___FLT64X_DIG__ = 33
-
-const m___FLT64X_EPSILON__ = 1.92592994438723585305597794258492732e-34
-
-const m___FLT64X_HAS_DENORM__ = 1
-
-const m___FLT64X_HAS_INFINITY__ = 1
-
-const m___FLT64X_HAS_QUIET_NAN__ = 1
-
-const m___FLT64X_MANT_DIG__ = 113
-
-const m___FLT64X_MAX_10_EXP__ = 4932
-
-const m___FLT64X_MAX_EXP__ = 16384
-
-const m___FLT64X_MAX__ = "1.18973149535723176508575932662800702e+4932"
-
-const m___FLT64X_MIN__ = 3.36210314311209350626267781732175260e-4932
-
-const m___FLT64X_NORM_MAX__ = "1.18973149535723176508575932662800702e+4932"
-
-const m___FLT64_DECIMAL_DIG__ = 17
-
-const m___FLT64_DENORM_MIN__ = 4.94065645841246544176568792868221372e-324
-
-const m___FLT64_DIG__ = 15
-
-const m___FLT64_EPSILON__ = 2.22044604925031308084726333618164062e-16
-
-const m___FLT64_HAS_DENORM__ = 1
-
-const m___FLT64_HAS_INFINITY__ = 1
-
-const m___FLT64_HAS_QUIET_NAN__ = 1
-
-const m___FLT64_MANT_DIG__ = 53
-
-const m___FLT64_MAX_10_EXP__ = 308
-
-const m___FLT64_MAX_EXP__ = 1024
-
-const m___FLT64_MAX__ = 1.79769313486231570814527423731704357e+308
-
-const m___FLT64_MIN__ = 2.22507385850720138309023271733240406e-308
-
-const m___FLT64_NORM_MAX__ = 1.79769313486231570814527423731704357e+308
-
-const m___FLT_DECIMAL_DIG__ = 9
-
-const m___FLT_DENORM_MIN__ = 1.40129846432481707092372958328991613e-45
-
-const m___FLT_DIG__ = 6
-
-const m___FLT_EPSILON__ = 1.19209289550781250000000000000000000e-7
-
-const m___FLT_EVAL_METHOD_TS_18661_3__ = 0
-
-const m___FLT_EVAL_METHOD__ = 0
-
-const m___FLT_HAS_DENORM__ = 1
-
-const m___FLT_HAS_INFINITY__ = 1
-
-const m___FLT_HAS_QUIET_NAN__ = 1
-
-const m___FLT_MANT_DIG__ = 24
-
-const m___FLT_MAX_10_EXP__ = 38
-
-const m___FLT_MAX_EXP__ = 128
-
-const m___FLT_MAX__ = 3.40282346638528859811704183484516925e+38
-
-const m___FLT_MIN__ = 1.17549435082228750796873653722224568e-38
-
-const m___FLT_NORM_MAX__ = 3.40282346638528859811704183484516925e+38
-
-const m___FLT_RADIX__ = 2
-
-const m___FP_FAST_FMA = 1
-
-const m___FP_FAST_FMAF = 1
-
-const m___FP_FAST_FMAF32 = 1
-
-const m___FP_FAST_FMAF32x = 1
-
-const m___FP_FAST_FMAF64 = 1
-
-const m___FP_FAST_FMAL = 1
-
-const m___FUNCTION__ = "__func__"
-
-const m___GCC_ATOMIC_BOOL_LOCK_FREE = 2
-
-const m___GCC_ATOMIC_CHAR16_T_LOCK_FREE = 2
-
-const m___GCC_ATOMIC_CHAR32_T_LOCK_FREE = 2
-
-const m___GCC_ATOMIC_CHAR_LOCK_FREE = 2
-
-const m___GCC_ATOMIC_INT_LOCK_FREE = 2
-
-const m___GCC_ATOMIC_LLONG_LOCK_FREE = 2
-
-const m___GCC_ATOMIC_LONG_LOCK_FREE = 2
-
-const m___GCC_ATOMIC_POINTER_LOCK_FREE = 2
-
-const m___GCC_ATOMIC_SHORT_LOCK_FREE = 2
-
-const m___GCC_ATOMIC_TEST_AND_SET_TRUEVAL = 1
-
-const m___GCC_ATOMIC_WCHAR_T_LOCK_FREE = 2
-
-const m___GCC_HAVE_DWARF2_CFI_ASM = 1
-
-const m___GCC_HAVE_SYNC_COMPARE_AND_SWAP_1 = 1
-
-const m___GCC_HAVE_SYNC_COMPARE_AND_SWAP_16 = 1
-
-const m___GCC_HAVE_SYNC_COMPARE_AND_SWAP_2 = 1
-
-const m___GCC_HAVE_SYNC_COMPARE_AND_SWAP_4 = 1
-
-const m___GCC_HAVE_SYNC_COMPARE_AND_SWAP_8 = 1
-
-const m___GCC_IEC_559 = 2
-
-const m___GCC_IEC_559_COMPLEX = 2
-
-const m___GNUC_MINOR__ = 2
-
-const m___GNUC_PATCHLEVEL__ = 1
-
-const m___GNUC_STDC_INLINE__ = 1
-
-const m___GNUC__ = 10
-
-const m___GXX_ABI_VERSION = 1014
-
-const m___HAVE_BSWAP__ = 1
-
-const m___HAVE_SPECULATION_SAFE_VALUE = 1
-
-const m___HTM__ = 1
-
-const m___INT16_MAX__ = 0x7fff
-
-const m___INT32_MAX__ = 0x7fffffff
-
-const m___INT32_TYPE__ = "int"
-
-const m___INT64_MAX__ = 0x7fffffffffffffff
-
-const m___INT8_MAX__ = 0x7f
-
-const m___INTMAX_MAX__ = 0x7fffffffffffffff
-
-const m___INTMAX_WIDTH__ = 64
-
-const m___INTPTR_MAX__ = 0x7fffffffffffffff
-
-const m___INTPTR_WIDTH__ = 64
-
-const m___INT_FAST16_MAX__ = 0x7fffffffffffffff
-
-const m___INT_FAST16_WIDTH__ = 64
-
-const m___INT_FAST32_MAX__ = 0x7fffffffffffffff
-
-const m___INT_FAST32_WIDTH__ = 64
-
-const m___INT_FAST64_MAX__ = 0x7fffffffffffffff
-
-const m___INT_FAST64_WIDTH__ = 64
-
-const m___INT_FAST8_MAX__ = 0x7f
-
-const m___INT_FAST8_WIDTH__ = 8
-
-const m___INT_LEAST16_MAX__ = 0x7fff
-
-const m___INT_LEAST16_WIDTH__ = 16
-
-const m___INT_LEAST32_MAX__ = 0x7fffffff
-
-const m___INT_LEAST32_TYPE__ = "int"
-
-const m___INT_LEAST32_WIDTH__ = 32
-
-const m___INT_LEAST64_MAX__ = 0x7fffffffffffffff
-
-const m___INT_LEAST64_WIDTH__ = 64
-
-const m___INT_LEAST8_MAX__ = 0x7f
-
-const m___INT_LEAST8_WIDTH__ = 8
-
-const m___INT_MAX__ = 0x7fffffff
-
-const m___INT_WIDTH__ = 32
-
-const m___LDBL_DECIMAL_DIG__ = 17
-
-const m___LDBL_DENORM_MIN__ = 4.94065645841246544176568792868221372e-324
-
-const m___LDBL_DIG__ = 15
-
-const m___LDBL_EPSILON__ = 2.22044604925031308084726333618164062e-16
-
-const m___LDBL_HAS_DENORM__ = 1
-
-const m___LDBL_HAS_INFINITY__ = 1
-
-const m___LDBL_HAS_QUIET_NAN__ = 1
-
-const m___LDBL_MANT_DIG__ = 53
-
-const m___LDBL_MAX_10_EXP__ = 308
-
-const m___LDBL_MAX_EXP__ = 1024
-
-const m___LDBL_MAX__ = 1.79769313486231570814527423731704357e+308
-
-const m___LDBL_MIN__ = 2.22507385850720138309023271733240406e-308
-
-const m___LDBL_NORM_MAX__ = 1.79769313486231570814527423731704357e+308
-
-const m___LITTLE_ENDIAN = 1234
-
-const m___LITTLE_ENDIAN__ = 1
-
-const m___LONG_LONG_MAX__ = 0x7fffffffffffffff
-
-const m___LONG_LONG_WIDTH__ = 64
-
-const m___LONG_MAX = 0x7fffffffffffffff
-
-const m___LONG_MAX__ = 0x7fffffffffffffff
-
-const m___LONG_WIDTH__ = 64
-
-const m___LP64__ = 1
-
-const m___NO_INLINE__ = 1
-
-const m___ORDER_BIG_ENDIAN__ = 4321
-
-const m___ORDER_LITTLE_ENDIAN__ = 1234
-
-const m___ORDER_PDP_ENDIAN__ = 3412
-
-const m___PIC__ = 2
-
-const m___PIE__ = 2
-
-const m___POWER8_VECTOR__ = 1
-
-const m___PPC64__ = 1
-
-const m___PPC__ = 1
-
-const m___PRAGMA_REDEFINE_EXTNAME = 1
-
-const m___PRETTY_FUNCTION__ = "__func__"
-
-const m___PRI64 = "l"
-
-const m___PRIPTR = "l"
-
-const m___PTRDIFF_MAX__ = 0x7fffffffffffffff
-
-const m___PTRDIFF_WIDTH__ = 64
-
-const m___QUAD_MEMORY_ATOMIC__ = 1
-
-const m___RECIPF__ = 1
-
-const m___RECIP_PRECISION__ = 1
-
-const m___RECIP__ = 1
-
-const m___RSQRTEF__ = 1
-
-const m___RSQRTE__ = 1
-
-const m___SCHAR_MAX__ = 0x7f
-
-const m___SCHAR_WIDTH__ = 8
-
-const m___SHRT_MAX__ = 0x7fff
-
-const m___SHRT_WIDTH__ = 16
-
-const m___SIG_ATOMIC_MAX__ = 0x7fffffff
-
-const m___SIG_ATOMIC_TYPE__ = "int"
-
-const m___SIG_ATOMIC_WIDTH__ = 32
-
-const m___SIZEOF_DOUBLE__ = 8
-
-const m___SIZEOF_FLOAT__ = 4
-
-const m___SIZEOF_INT128__ = 16
-
-const m___SIZEOF_INT__ = 4
-
-const m___SIZEOF_LONG_DOUBLE__ = 8
-
-const m___SIZEOF_LONG_LONG__ = 8
-
-const m___SIZEOF_LONG__ = 8
-
-const m___SIZEOF_POINTER__ = 8
-
-const m___SIZEOF_PTRDIFF_T__ = 8
-
-const m___SIZEOF_SHORT__ = 2
-
-const m___SIZEOF_SIZE_T__ = 8
-
-const m___SIZEOF_WCHAR_T__ = 4
-
-const m___SIZEOF_WINT_T__ = 4
-
-const m___SIZE_MAX__ = 0xffffffffffffffff
-
-const m___SIZE_WIDTH__ = 64
-
-const m___STDC_HOSTED__ = 1
-
-const m___STDC_IEC_559_COMPLEX__ = 1
-
-const m___STDC_IEC_559__ = 1
-
-const m___STDC_ISO_10646__ = 201706
-
-const m___STDC_VERSION__ = 199901
-
-const m___STDC__ = 1
-
-const m___STRICT_ANSI__ = 1
-
-const m___STRUCT_PARM_ALIGN__ = 16
-
-const m___TM_FENCE__ = 1
-
-const m___UINT16_MAX__ = 0xffff
-
-const m___UINT32_MAX__ = 0xffffffff
-
-const m___UINT64_MAX__ = 0xffffffffffffffff
-
-const m___UINT8_MAX__ = 0xff
-
-const m___UINTMAX_MAX__ = 0xffffffffffffffff
-
-const m___UINTPTR_MAX__ = 0xffffffffffffffff
-
-const m___UINT_FAST16_MAX__ = 0xffffffffffffffff
-
-const m___UINT_FAST32_MAX__ = 0xffffffffffffffff
-
-const m___UINT_FAST64_MAX__ = 0xffffffffffffffff
-
-const m___UINT_FAST8_MAX__ = 0xff
-
-const m___UINT_LEAST16_MAX__ = 0xffff
-
-const m___UINT_LEAST32_MAX__ = 0xffffffff
-
-const m___UINT_LEAST64_MAX__ = 0xffffffffffffffff
-
-const m___UINT_LEAST8_MAX__ = 0xff
-
-const m___USE_TIME_BITS64 = 1
-
-const m___VEC_ELEMENT_REG_ORDER__ = "__ORDER_LITTLE_ENDIAN__"
-
-const m___VEC__ = 10206
-
-const m___VERSION__ = "10.2.1 20210110"
-
-const m___VSX__ = 1
-
-const m___WCHAR_MAX__ = 0x7fffffff
-
-const m___WCHAR_TYPE__ = "int"
-
-const m___WCHAR_WIDTH__ = 32
-
-const m___WINT_MAX__ = 0xffffffff
-
-const m___WINT_MIN__ = 0
-
-const m___WINT_WIDTH__ = 32
-
-const m___builtin_copysignq = "__builtin_copysignf128"
-
-const m___builtin_fabsq = "__builtin_fabsf128"
-
-const m___builtin_huge_valq = "__builtin_huge_valf128"
-
-const m___builtin_infq = "__builtin_inff128"
-
-const m___builtin_nanq = "__builtin_nanf128"
-
-const m___builtin_nansq = "__builtin_nansf128"
-
-const m___builtin_vsx_vperm = "__builtin_vec_perm"
-
-const m___builtin_vsx_xvmaddadp = "__builtin_vsx_xvmadddp"
-
-const m___builtin_vsx_xvmaddasp = "__builtin_vsx_xvmaddsp"
-
-const m___builtin_vsx_xvmaddmdp = "__builtin_vsx_xvmadddp"
-
-const m___builtin_vsx_xvmaddmsp = "__builtin_vsx_xvmaddsp"
-
-const m___builtin_vsx_xvmsubadp = "__builtin_vsx_xvmsubdp"
-
-const m___builtin_vsx_xvmsubasp = "__builtin_vsx_xvmsubsp"
-
-const m___builtin_vsx_xvmsubmdp = "__builtin_vsx_xvmsubdp"
-
-const m___builtin_vsx_xvmsubmsp = "__builtin_vsx_xvmsubsp"
-
-const m___builtin_vsx_xvnmaddadp = "__builtin_vsx_xvnmadddp"
-
-const m___builtin_vsx_xvnmaddasp = "__builtin_vsx_xvnmaddsp"
-
-const m___builtin_vsx_xvnmaddmdp = "__builtin_vsx_xvnmadddp"
-
-const m___builtin_vsx_xvnmaddmsp = "__builtin_vsx_xvnmaddsp"
-
-const m___builtin_vsx_xvnmsubadp = "__builtin_vsx_xvnmsubdp"
-
-const m___builtin_vsx_xvnmsubasp = "__builtin_vsx_xvnmsubsp"
-
-const m___builtin_vsx_xvnmsubmdp = "__builtin_vsx_xvnmsubdp"
-
-const m___builtin_vsx_xvnmsubmsp = "__builtin_vsx_xvnmsubsp"
-
-const m___builtin_vsx_xxland = "__builtin_vec_and"
-
-const m___builtin_vsx_xxlandc = "__builtin_vec_andc"
-
-const m___builtin_vsx_xxlnor = "__builtin_vec_nor"
-
-const m___builtin_vsx_xxlor = "__builtin_vec_or"
-
-const m___builtin_vsx_xxlxor = "__builtin_vec_xor"
-
-const m___builtin_vsx_xxsel = "__builtin_vec_sel"
-
-const m___float128 = "__ieee128"
-
-const m___gnu_linux__ = 1
-
-const m___inline = "inline"
-
-const m___linux = 1
-
-const m___linux__ = 1
-
-const m___pic__ = 2
-
-const m___pie__ = 2
-
-const m___powerpc64__ = 1
-
-const m___powerpc__ = 1
-
-const m___restrict = "restrict"
-
-const m___restrict_arr = "restrict"
-
-const m___unix = 1
-
-const m___unix__ = 1
-
-const m_alloca = "__builtin_alloca"
-
-const m_no_argument = 0
-
-const m_optional_argument = 2
-
-const m_required_argument = 1
-
-type ___builtin_va_list = uintptr
-
-type ___predefined_size_t = uint64
-
-type ___predefined_wchar_t = int32
-
 type ___predefined_ptrdiff_t = int64
-
-type _uintptr_t = uint64
-
-type _intptr_t = int64
-
-type _int8_t = int8
-
-type _int16_t = int16
 
 type _int32_t = int32
 
 type _int64_t = int64
 
-type _intmax_t = int64
-
-type _uint8_t = uint8
-
-type _uint16_t = uint16
-
 type _uint32_t = uint32
 
 type _uint64_t = uint64
 
-type _uintmax_t = uint64
-
-type _int_fast8_t = int8
-
-type _int_fast64_t = int64
-
-type _int_least8_t = int8
-
-type _int_least16_t = int16
-
-type _int_least32_t = int32
-
-type _int_least64_t = int64
-
-type _uint_fast8_t = uint8
-
-type _uint_fast64_t = uint64
-
-type _uint_least8_t = uint8
-
-type _uint_least16_t = uint16
-
-type _uint_least32_t = uint32
-
-type _uint_least64_t = uint64
-
-type _int_fast16_t = int32
-
-type _int_fast32_t = int32
-
-type _uint_fast16_t = uint32
-
-type _uint_fast32_t = uint32
-
-type _wchar_t = int32
-
-type _imaxdiv_t = struct {
-	Fquot _intmax_t
-	Frem  _intmax_t
-}
-
 type _size_t = uint64
 
-type _ssize_t = int64
-
-type _off_t = int64
-
-type __IO_FILE = struct {
-	F__x uint8
-}
-
-type _FILE = struct {
-	F__x uint8
-}
-
 type _va_list = uintptr
-
-type ___isoc_va_list = uintptr
-
-type _fpos_t = struct {
-	F__lldata [0]int64
-	F__align  [0]float64
-	F__opaque [16]uint8
-}
-
-type __G_fpos64_t = _fpos_t
-
-type _cookie_io_functions_t = struct {
-	Fread   uintptr
-	Fwrite  uintptr
-	Fseek   uintptr
-	Fclose1 uintptr
-}
-
-type __IO_cookie_io_functions_t = _cookie_io_functions_t
-
-type _div_t = struct {
-	Fquot int32
-	Frem  int32
-}
-
-type _ldiv_t = struct {
-	Fquot int64
-	Frem  int64
-}
-
-type _lldiv_t = struct {
-	Fquot int64
-	Frem  int64
-}
-
-type _locale_t = uintptr
 
 type _uchar = uint8
 
@@ -1446,8 +108,6 @@ type _Use = struct {
 		Fins uintptr
 	}
 }
-
-const _UXXX = 0
 
 const _UPhi = 1
 
@@ -1557,8 +217,6 @@ type _Mem = struct {
 	Findex  _Ref
 	Fscale  int32
 }
-
-type _Addr1 = _Mem
 
 type _Fn = struct {
 	Fstart    uintptr
@@ -1684,47 +342,11 @@ const _NString = 80
 
 const _NIns = 1048576
 
-const _NAlign = 3
-
 const _NField = 32
 
 const _NBit = 64
 
-type _Target1 = struct {
-	Fname    [16]uint8
-	Fapple   uint8
-	Fgpr0    int32
-	Fngpr    int32
-	Ffpr0    int32
-	Fnfpr    int32
-	Frglob   _bits
-	Fnrglob  int32
-	Frsave   uintptr
-	Fnrsave  [2]int32
-	Fretregs uintptr
-	Fargregs uintptr
-	Fmemargs uintptr
-	Fabi0    uintptr
-	Fabi1    uintptr
-	Fisel    uintptr
-	Femitfn  uintptr
-	Femitfin uintptr
-	Fasloc   [4]uint8
-	Fassym   [4]uint8
-}
-
-const _RXX = 0
-
 const _Tmp0 = 64
-
-type _BSet1 = struct {
-	Fnt _uint
-	Ft  uintptr
-}
-
-type _Ref1 = struct {
-	F__ccgo0 uint32
-}
 
 const _RTmp = 0
 
@@ -1739,8 +361,6 @@ const _RSlot = 4
 const _RCall = 5
 
 const _RMem = 6
-
-type _CmpI = int32
 
 const _Cieq = 0
 
@@ -1764,8 +384,6 @@ const _Ciult = 9
 
 const _NCmpI = 10
 
-type _CmpF = int32
-
 const _Cfeq = 0
 
 const _Cfge = 1
@@ -1782,13 +400,7 @@ const _Cfo = 6
 
 const _Cfuo = 7
 
-const _NCmpF = 8
-
 const _NCmp = 18
-
-type _O = int32
-
-const _Oxxx = 0
 
 const _Oadd = 1
 
@@ -1818,43 +430,7 @@ const _Oshr = 13
 
 const _Oshl = 14
 
-const _Oceqw = 15
-
-const _Ocnew = 16
-
-const _Ocsgew = 17
-
-const _Ocsgtw = 18
-
-const _Ocslew = 19
-
-const _Ocsltw = 20
-
-const _Ocugew = 21
-
-const _Ocugtw = 22
-
-const _Oculew = 23
-
-const _Ocultw = 24
-
-const _Oceql = 25
-
-const _Ocnel = 26
-
-const _Ocsgel = 27
-
-const _Ocsgtl = 28
-
-const _Ocslel = 29
-
 const _Ocsltl = 30
-
-const _Ocugel = 31
-
-const _Ocugtl = 32
-
-const _Oculel = 33
 
 const _Ocultl = 34
 
@@ -1868,12 +444,6 @@ const _Ocles = 38
 
 const _Oclts = 39
 
-const _Ocnes = 40
-
-const _Ocos = 41
-
-const _Ocuos = 42
-
 const _Oceqd = 43
 
 const _Ocged = 44
@@ -1883,12 +453,6 @@ const _Ocgtd = 45
 const _Ocled = 46
 
 const _Ocltd = 47
-
-const _Ocned = 48
-
-const _Ocod = 49
-
-const _Ocuod = 50
 
 const _Ostoreb = 51
 
@@ -2028,45 +592,11 @@ const _Oargv = 118
 
 const _Ocall = 119
 
-const _Oflagieq = 120
-
-const _Oflagine = 121
-
-const _Oflagisge = 122
-
-const _Oflagisgt = 123
-
-const _Oflagisle = 124
-
-const _Oflagislt = 125
-
-const _Oflagiuge = 126
-
-const _Oflagiugt = 127
-
-const _Oflagiule = 128
-
-const _Oflagiult = 129
-
-const _Oflagfeq = 130
-
-const _Oflagfge = 131
-
-const _Oflagfgt = 132
-
-const _Oflagfle = 133
-
-const _Oflagflt = 134
-
-const _Oflagfne = 135
-
 const _Oflagfo = 136
 
 const _Oflagfuo = 137
 
 const _NOp = 138
-
-type _J = int32
 
 const _Jxxx = 0
 
@@ -2094,45 +624,9 @@ const _Jjmp = 11
 
 const _Jjnz = 12
 
-const _Jjfieq = 13
-
 const _Jjfine = 14
 
-const _Jjfisge = 15
-
-const _Jjfisgt = 16
-
-const _Jjfisle = 17
-
-const _Jjfislt = 18
-
-const _Jjfiuge = 19
-
-const _Jjfiugt = 20
-
-const _Jjfiule = 21
-
-const _Jjfiult = 22
-
-const _Jjffeq = 23
-
-const _Jjffge = 24
-
-const _Jjffgt = 25
-
-const _Jjffle = 26
-
-const _Jjfflt = 27
-
-const _Jjffne = 28
-
-const _Jjffo = 29
-
-const _Jjffuo = 30
-
 const _Jhlt = 31
-
-const _NJmp = 32
 
 const _Ocmpw = 15
 
@@ -2156,13 +650,9 @@ const _Oalloc1 = 83
 
 const _Oflag = 120
 
-const _Oflag1 = 137
-
 const _NPubOp = 88
 
 const _Jjf = 13
-
-const _Jjf1 = 30
 
 const _Kx = -1
 
@@ -2174,129 +664,11 @@ const _Ks = 2
 
 const _Kd = 3
 
-type _Op1 = struct {
-	Fname     uintptr
-	Fargcls   [2][4]int16
-	F__ccgo24 uint8
-}
-
-type _Ins1 = struct {
-	F__ccgo0 uint32
-	Fto      _Ref
-	Farg     [2]_Ref
-}
-
-type _Phi1 = struct {
-	Fto   _Ref
-	Farg  uintptr
-	Fblk  uintptr
-	Fnarg _uint
-	Fcls  int32
-	Flink uintptr
-}
-
-type _Blk1 = struct {
-	Fphi  uintptr
-	Fins  uintptr
-	Fnins _uint
-	Fjmp  struct {
-		Ftype1 int16
-		Farg   _Ref
-	}
-	Fs1    uintptr
-	Fs2    uintptr
-	Flink  uintptr
-	Fid    _uint
-	Fvisit _uint
-	Fidom  uintptr
-	Fdom   uintptr
-	Fdlink uintptr
-	Ffron  uintptr
-	Fnfron _uint
-	Fpred  uintptr
-	Fnpred _uint
-	Fin    [1]_BSet
-	Fout   [1]_BSet
-	Fgen   [1]_BSet
-	Fnlive [2]int32
-	Floop  int32
-	Fname  [80]uint8
-}
-
-type _Use1 = struct {
-	Ftype1 int32
-	Fbid   _uint
-	Fu     struct {
-		Fphi [0]uintptr
-		Fins uintptr
-	}
-}
-
-type _Sym1 = struct {
-	Ftype1 int32
-	Fid    _uint32_t
-}
-
-type _Num1 = struct {
-	Fn  _uchar
-	Fnl _uchar
-	Fnr _uchar
-	Fl  _Ref
-	Fr  _Ref
-}
-
 const _NoAlias = 0
 
 const _MayAlias = 1
 
 const _MustAlias = 2
-
-type _Alias1 = struct {
-	Ftype1  int32
-	Fbase   int32
-	Foffset _int64_t
-	Fu      struct {
-		Floc [0]struct {
-			Fsz int32
-			Fm  _bits
-		}
-		Fsym         _Sym
-		F__ccgo_pad2 [8]byte
-	}
-	Fslot uintptr
-}
-
-type _Tmp1 = struct {
-	Fname [80]uint8
-	Fdef  uintptr
-	Fuse  uintptr
-	Fndef _uint
-	Fnuse _uint
-	Fbid  _uint
-	Fcost _uint
-	Fslot int32
-	Fcls  int16
-	Fhint struct {
-		Fr int32
-		Fw int32
-		Fm _bits
-	}
-	Fphi   int32
-	Falias _Alias
-	Fwidth int32
-	Fvisit int32
-}
-
-type _Con1 = struct {
-	Ftype1 int32
-	Fsym   _Sym
-	Fbits  struct {
-		Fd [0]float64
-		Fs [0]float32
-		Fi _int64_t
-	}
-	Fflt uint8
-}
 
 type _Addr = struct {
 	Foffset _Con
@@ -2305,78 +677,11 @@ type _Addr = struct {
 	Fscale  int32
 }
 
-type _Lnk1 = struct {
-	Fexport uint8
-	Fthread uint8
-	Fcommon uint8
-	Falign  uint8
-	Fsec    uintptr
-	Fsecf   uintptr
-}
-
-type _Fn1 = struct {
-	Fstart    uintptr
-	Ftmp      uintptr
-	Fcon      uintptr
-	Fmem      uintptr
-	Fntmp     int32
-	Fncon     int32
-	Fnmem     int32
-	Fnblk     _uint
-	Fretty    int32
-	Fretr     _Ref
-	Frpo      uintptr
-	Freg      _bits
-	Fslot     int32
-	Fsalign   int32
-	Fvararg   uint8
-	Fdynalloc uint8
-	Fleaf     uint8
-	Fname     [80]uint8
-	Flnk      _Lnk
-}
-
-type _Typ1 = struct {
-	Fname    [80]uint8
-	Fisdark  uint8
-	Fisunion uint8
-	Falign   int32
-	Fsize    _uint64_t
-	Fnunion  _uint
-	Ffields  uintptr
-}
-
-type _Dat1 = struct {
-	Ftype1 int32
-	Fname  uintptr
-	Flnk   uintptr
-	Fu     struct {
-		Ffltd [0]float64
-		Fflts [0]float32
-		Fstr  [0]uintptr
-		Fref  [0]struct {
-			Fname uintptr
-			Foff  _int64_t
-		}
-		Fnum         _int64_t
-		F__ccgo_pad5 [8]byte
-	}
-	Fisref uint8
-	Fisstr uint8
-}
-
 type _Pool = int32
 
 const _PHeap = 0
 
 const _PFn = 1
-
-type _option = struct {
-	Fname    uintptr
-	Fhas_arg int32
-	Fflag    uintptr
-	Fval     int32
-}
 
 func s_data(tls *libc.TLS, qbe *_QBE, d uintptr) {
 	if qbe.s_dbg != 0 {
@@ -2500,18 +805,6 @@ type _Vec = struct {
 }
 
 type _Bucket = struct {
-	Fnstr _uint
-	Fstr  uintptr
-}
-
-type _Vec1 = struct {
-	Fmag  _ulong
-	Fpool _Pool
-	Fesz  _size_t
-	Fcap1 _ulong
-}
-
-type _Bucket1 = struct {
 	Fnstr _uint
 	Fstr  uintptr
 }
@@ -3034,8 +1327,6 @@ func x_bsinit(tls *libc.TLS, qbe *_QBE, bs uintptr, n _uint) {
 	(*_BSet)(unsafe.Pointer(bs)).Ft = x_alloc(tls, qbe, uint64(n)*uint64(8))
 }
 
-type _make_sure_NBit_is_64 = [1]uint8
-
 func s_popcnt(tls *libc.TLS, qbe *_QBE, b _bits) (r _uint) {
 	b = b&uint64(0x5555555555555555) + b>>libc.Int32FromInt32(1)&uint64(0x5555555555555555)
 	b = b&uint64(0x3333333333333333) + b>>libc.Int32FromInt32(2)&uint64(0x3333333333333333)
@@ -3098,10 +1389,6 @@ func x_bscount(tls *libc.TLS, qbe *_QBE, bs uintptr) (r _uint) {
 		i++
 	}
 	return n
-}
-
-func s_bsmax(tls *libc.TLS, qbe *_QBE, bs uintptr) (r _uint) {
-	return (*_BSet)(unsafe.Pointer(bs)).Fnt * uint32(_NBit)
 }
 
 func x_bsset(tls *libc.TLS, qbe *_QBE, bs uintptr, elt _uint) {
@@ -3325,8 +1612,6 @@ func x_runmatch(tls *libc.TLS, qbe *_QBE, code uintptr, tn uintptr, _ref _Ref, v
 	}
 }
 
-const m_INT_MAX2 = 0x7fffffff
-
 const _Ksb = 4
 
 const /* matches Oarg/Opar/Jret */
@@ -3347,8 +1632,6 @@ _Km = 1
 
 type _PState = int32
 
-const _PXXX = 0
-
 const _PLbl = 1
 
 const _PPhi = 2
@@ -3356,8 +1639,6 @@ const _PPhi = 2
 const _PIns = 3
 
 const _PEnd = 4
-
-type _Token = int32
 
 const _Txxx = 0
 
@@ -3367,8 +1648,6 @@ const
 _Tloadw = 88
 
 const _Tloadl = 89
-
-const _Tloads = 90
 
 const _Tloadd = 91
 
@@ -6364,28 +4643,6 @@ func x_promote(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 	}
 }
 
-/* [a, b) with 0 <= a */
-type _Range1 = struct {
-	Fa int32
-	Fb int32
-}
-
-type _Store1 = struct {
-	Fip int32
-	Fi  uintptr
-}
-
-type _Slot1 = struct {
-	Ft   int32
-	Fsz  int32
-	Fm   _bits
-	Fl   _bits
-	Fr   _Range
-	Fs   uintptr
-	Fst  uintptr
-	Fnst int32
-}
-
 func s_rin(tls *libc.TLS, qbe *_QBE, r _Range, n int32) (r1 int32) {
 	return libc.BoolInt32(r.Fa <= n && n < r.Fb)
 }
@@ -7044,8 +5301,6 @@ func x_coalesce(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 	x_vfree(tls, qbe, *(*uintptr)(unsafe.Pointer(bp + 40)))
 }
 
-const m_INT_MAX4 = 0x7fffffff
-
 func s_adduse(tls *libc.TLS, qbe *_QBE, tmp uintptr, ty int32, b uintptr, va uintptr) {
 	var ap _va_list
 	var n int32
@@ -7493,12 +5748,6 @@ func s_phiins(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 }
 
 type _Name = struct {
-	Fr  _Ref
-	Fb  uintptr
-	Fup uintptr
-}
-
-type _Name1 = struct {
 	Fr  _Ref
 	Fb  uintptr
 	Fup uintptr
@@ -8368,8 +6617,6 @@ type _Loc = struct {
 	Fblk   uintptr
 }
 
-const _LRoot = 0
-
 const /* right above the original load */
 _LLoad = 1
 
@@ -8384,33 +6631,6 @@ type _Slice = struct {
 }
 
 type _Insert = struct {
-	F__ccgo0 uint32
-	Fbid     _uint
-	Foff     _uint
-	Fnew1    struct {
-		Fphi [0]struct {
-			Fm _Slice
-			Fp uintptr
-		}
-		Fins         _Ins
-		F__ccgo_pad2 [8]byte
-	}
-}
-
-type _Loc1 = struct {
-	Ftype1 int32
-	Foff   _uint
-	Fblk   uintptr
-}
-
-type _Slice1 = struct {
-	Fref _Ref
-	Foff int32
-	Fsz  int16
-	Fcls int16
-}
-
-type _Insert1 = struct {
 	F__ccgo0 uint32
 	Fbid     _uint
 	Foff     _uint
@@ -9722,12 +7942,6 @@ const /* lattice bottom */
 _Top = 0
 
 type _Edge = struct {
-	Fdest int32
-	Fdead int32
-	Fwork uintptr
-}
-
-type _Edge1 = struct {
 	Fdest int32
 	Fdead int32
 	Fwork uintptr
@@ -11347,8 +9561,6 @@ Again:
 	}
 }
 
-const m_UINT_MAX1 = 4294967295
-
 func s_aggreg(tls *libc.TLS, qbe *_QBE, hd uintptr, b uintptr) {
 	var k int32
 	_ = k
@@ -12375,17 +10587,7 @@ func x_spill(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 
 const m_INT_MAX5 = 2147483647
 
-const m_UINT_MAX2 = 0xffffffff
-
 type _RMap = struct {
-	Ft [64]int32
-	Fr [64]int32
-	Fw [64]int32
-	Fb [1]_BSet
-	Fn int32
-}
-
-type _RMap1 = struct {
 	Ft [64]int32
 	Fr [64]int32
 	Fw [64]int32
@@ -13792,8 +11994,6 @@ func x_rega(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 	}
 }
 
-const m_INT_MAX6 = 0x7fffffff
-
 const _SecText = 0
 
 const _SecData = 1
@@ -13918,12 +12118,6 @@ func x_emitdat(tls *libc.TLS, qbe *_QBE, d uintptr, f uintptr) {
 }
 
 type _Asmbits = struct {
-	Fbits [16]uint8
-	Fsize int32
-	Flink uintptr
-}
-
-type _Asmbits1 = struct {
 	Fbits [16]uint8
 	Fsize int32
 	Flink uintptr
@@ -14094,8 +12288,6 @@ type _Amd64Op = struct {
 	Flflag uint8
 }
 
-type _Amd64Reg = int32
-
 const _RAX = 1
 
 const _RCX = 2
@@ -14158,8 +12350,6 @@ const _XMM13 = 30
 
 const _XMM14 = 31
 
-const _XMM15 = 32
-
 const _NFPR = 15
 
 const _NGPR = 16
@@ -14169,14 +12359,6 @@ const _NGPS = 9
 const _NFPS = 15
 
 const _NCLR = 5
-
-type _make_sure_reg_not_tmp = [1]uint8
-
-type _Amd64Op1 = struct {
-	Fnmem  uint8
-	Fzflag uint8
-	Flflag uint8
-}
 
 func s_amd64_memargs(tls *libc.TLS, qbe *_QBE, op int32) (r int32) {
 	return libc.Int32FromUint8(qbe.x_amd64_op[op].Fnmem)
@@ -14216,20 +12398,6 @@ type _AClass = struct {
 }
 
 type _RAlloc = struct {
-	Fi    _Ins
-	Flink uintptr
-}
-
-type _AClass1 = struct {
-	Ftype1 uintptr
-	Finmem int32
-	Falign int32
-	Fsize  _uint
-	Fcls   [2]int32
-	Fref   [2]_Ref
-}
-
-type _RAlloc1 = struct {
 	Fi    _Ins
 	Flink uintptr
 }
@@ -14497,8 +12665,6 @@ func s_argsclass(tls *libc.TLS, qbe *_QBE, i0 uintptr, i1 uintptr, ac uintptr, o
 	}
 	return (varc|envc)<<int32(12) | (int32(6)-*(*int32)(unsafe.Pointer(bp)))<<int32(4) | (int32(8)-*(*int32)(unsafe.Pointer(bp + 4)))<<int32(8)
 }
-
-type _make_sure_sysv_arrays_ok = [1]uint8
 
 /* layout of call's second argument (RCall)
  *
@@ -16899,19 +15065,7 @@ func x_amd64_isel(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 	}
 }
 
-const m_INT_MAX8 = 0x7fffffff
-
-const m_UINT32_MAX1 = 4294967295
-
 type _E = struct {
-	Ff     uintptr
-	Ffn    uintptr
-	Ffp    int32
-	Ffsz   _uint64_t
-	Fnclob int32
-}
-
-type _E1 = struct {
 	Ff     uintptr
 	Ffn    uintptr
 	Ffp    int32
@@ -17970,12 +16124,6 @@ func x_amd64_emitfn(tls *libc.TLS, qbe *_QBE, fn uintptr, f uintptr) {
 	}
 }
 
-const m_INT32_MAX2 = 0x7fffffff
-
-const m_UINT32_MAX2 = "0xffffffffu"
-
-type _Arm64Reg = int32
-
 const _R0 = 1
 
 const _R1 = 2
@@ -18110,8 +16258,6 @@ const _NGPS1 = 20
 
 const _NFPS1 = 23
 
-const _NCLR1 = 18
-
 func s_arm64_memargs(tls *libc.TLS, qbe *_QBE, op int32) (r int32) {
 	_ = op
 	return 0
@@ -18140,10 +16286,6 @@ func (qbe *_QBE) init4() {
 	*(*uintptr)(unsafe.Add(p, 120)) = __ccgo_fp(x_arm64_emitfn)
 	*(*uintptr)(unsafe.Add(p, 128)) = __ccgo_fp(x_macho_emitfin)
 }
-
-type _make_sure_globals_are_not_arguments = [1]uint8
-
-type _make_sure_arrays_size_ok = [1]uint8
 
 type _Class = struct {
 	Fclass uint8
@@ -18177,34 +16319,6 @@ const _Cstk = 1
 
 const /* pass on the stack */
 _Cptr = 2
-
-type _Class1 = struct {
-	Fclass uint8
-	Fishfa uint8
-	Fhfa   struct {
-		Fbase uint8
-		Fsize _uchar
-	}
-	Fsize  _uint
-	Falign _uint
-	Ft     uintptr
-	Fnreg  _uchar
-	Fngp   _uchar
-	Fnfp   _uchar
-	Freg   [4]int32
-	Fcls   [4]int32
-}
-
-type _Insl1 = struct {
-	Fi    _Ins
-	Flink uintptr
-}
-
-type _Params1 = struct {
-	Fngp _uint
-	Fnfp _uint
-	Fstk _uint
-}
 
 /* layout of call's second argument (RCall)
  *
@@ -19485,13 +17599,9 @@ const _Iplo12 = 1
 
 const _Iphi12 = 2
 
-const _Iplo24 = 3
-
 const _Inlo12 = 4
 
 const _Inhi12 = 5
-
-const _Inlo24 = 6
 
 func s_imm(tls *libc.TLS, qbe *_QBE, c uintptr, k int32, pn uintptr) (r _Imm) {
 	var i int32
@@ -20028,16 +18138,7 @@ func x_arm64_isel(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 	}
 }
 
-const m_INT_MAX10 = 0x7fffffff
-
 type _E2 = struct {
-	Ff       uintptr
-	Ffn      uintptr
-	Fframe   _uint64_t
-	Fpadding _uint
-}
-
-type _E3 = struct {
 	Ff       uintptr
 	Ffn      uintptr
 	Fframe   _uint64_t
@@ -20886,8 +18987,6 @@ type _Rv64Op = struct {
 	Fimm uint8
 }
 
-type _Rv64Reg = int32
-
 const _T0 = 1
 
 const _T1 = 2
@@ -21012,19 +19111,11 @@ const _FS11 = 61
 
 const _T6 = 62
 
-const _FT11 = 63
-
 const _NGPR2 = 30
 
 const _NGPS2 = 14
 
 const _NFPS2 = 19
-
-const _NCLR2 = 23
-
-type _Rv64Op1 = struct {
-	Fimm uint8
-}
 
 func s_rv64_memargs(tls *libc.TLS, qbe *_QBE, op int32) (r int32) {
 	_ = op
@@ -21042,10 +19133,6 @@ func (qbe *_QBE) init5() {
 	*(*uintptr)(unsafe.Add(p, 120)) = __ccgo_fp(x_rv64_emitfn)
 	*(*uintptr)(unsafe.Add(p, 128)) = __ccgo_fp(x_elf_emitfin)
 }
-
-type _make_sure_rsave_size_ok = [1]uint8
-
-type _make_sure_rclob_size_ok = [1]uint8
 
 /* the risc-v lp64d abi */
 
@@ -21078,23 +19165,6 @@ const /* pass second XLEN on the stack */
 _Cstk1 = 6
 
 const _Cfpint = 8
-
-type _Class3 = struct {
-	Fclass uint8
-	Ftype1 uintptr
-	Freg   [2]int32
-	Fcls   [2]int32
-	Foff   [2]int32
-	Fngp   uint8
-	Fnfp   uint8
-	Fnreg  uint8
-}
-
-type _Params3 = struct {
-	Fngp int32
-	Fnfp int32
-	Fstk int32
-}
 
 /* layout of call's second argument (RCall)
  *
@@ -22475,8 +20545,6 @@ func x_rv64_isel(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 		x_printfn(tls, qbe, fn, libc.Xstderr)
 	}
 }
-
-const m_INT_MAX12 = 0x7fffffff
 
 func s_slot5(tls *libc.TLS, qbe *_QBE, r1 _Ref, fn uintptr) (r _int64_t) {
 	bp := tls.Alloc(16)
