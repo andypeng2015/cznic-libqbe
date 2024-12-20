@@ -16623,11 +16623,11 @@ func s_isfloatv(tls *libc.TLS, qbe *_QBE, t uintptr, cls uintptr) (r int32) {
 }
 
 func s_typclass1(tls *libc.TLS, qbe *_QBE, c uintptr, t uintptr, gp uintptr, fp uintptr) {
+	var hfasz, sz _uint64_t
 	var n _uint
-	var sz _uint64_t
-	var v2 int32
-	var v4, v6, p1 uintptr
-	_, _, _, _, _, _ = n, sz, v2, v4, v6, p1
+	var v1 int32
+	var v4, v7, p2, p5 uintptr
+	_, _, _, _, _, _, _, _ = hfasz, n, sz, v1, v4, v7, p2, p5
 	sz = ((*_Typ)(unsafe.Pointer(t)).Fsize + uint64(7)) & libc.Uint64FromInt32(-libc.Int32FromInt32(8))
 	(*_Class)(unsafe.Pointer(c)).Ft = t
 	(*_Class)(unsafe.Pointer(c)).Fclass = uint8(0)
@@ -16637,31 +16637,22 @@ func s_typclass1(tls *libc.TLS, qbe *_QBE, c uintptr, t uintptr, gp uintptr, fp 
 	if (*_Typ)(unsafe.Pointer(t)).Falign > int32(3) {
 		_err(tls, qbe, __ccgo_ts+7458, 0)
 	}
-	if (*_Typ)(unsafe.Pointer(t)).Fisdark != 0 || sz > uint64(16) || sz == uint64(0) {
-		/* large structs are replaced by a
-		 * pointer to some caller-allocated
-		 * memory */
-		p1 = c
-		*(*uint8)(unsafe.Pointer(p1)) = uint8(int32(*(*uint8)(unsafe.Pointer(p1))) | int32(_Cptr))
-		(*_Class)(unsafe.Pointer(c)).Fsize = uint32(8)
-		(*_Class)(unsafe.Pointer(c)).Fngp = uint8(1)
-		*(*int32)(unsafe.Pointer(c + 28)) = *(*int32)(unsafe.Pointer(gp))
-		*(*int32)(unsafe.Pointer(c + 44)) = int32(_Kl)
-		return
-	}
 	(*_Class)(unsafe.Pointer(c)).Fsize = uint32(sz)
 	(*_Class)(unsafe.Pointer(c)).Fhfa.Fbase = libc.Uint8FromInt32(_Kx)
 	(*_Class)(unsafe.Pointer(c)).Fishfa = libc.Uint8FromInt32(s_isfloatv(tls, qbe, t, c+2))
 	if libc.Int32FromUint8((*_Class)(unsafe.Pointer(c)).Fhfa.Fbase)&int32(1) != 0 {
-		v2 = int32(8)
+		v1 = int32(8)
 	} else {
-		v2 = int32(4)
+		v1 = int32(4)
 	}
-	(*_Class)(unsafe.Pointer(c)).Fhfa.Fsize = uint8((*_Typ)(unsafe.Pointer(t)).Fsize / libc.Uint64FromInt32(v2))
+	hfasz = (*_Typ)(unsafe.Pointer(t)).Fsize / libc.Uint64FromInt32(v1)
+	p2 = c + 1
+	*(*uint8)(unsafe.Pointer(p2)) = uint8(int32(*(*uint8)(unsafe.Pointer(p2))) & libc.BoolInt32(!((*_Typ)(unsafe.Pointer(t)).Fisdark != 0) && hfasz <= uint64(4)))
+	(*_Class)(unsafe.Pointer(c)).Fhfa.Fsize = uint8(hfasz)
 	if (*_Class)(unsafe.Pointer(c)).Fishfa != 0 {
 		n = uint32(0)
 		for {
-			if !(n < uint32((*_Class)(unsafe.Pointer(c)).Fhfa.Fsize)) {
+			if !(uint64(n) < hfasz) {
 				break
 			}
 			v4 = fp
@@ -16674,24 +16665,37 @@ func s_typclass1(tls *libc.TLS, qbe *_QBE, c uintptr, t uintptr, gp uintptr, fp 
 			n++
 			(*_Class)(unsafe.Pointer(c)).Fnfp++
 		}
+		(*_Class)(unsafe.Pointer(c)).Fnreg = uint8(n)
 	} else {
-		n = uint32(0)
-		for {
-			if !(uint64(n) < sz/uint64(8)) {
-				break
+		if (*_Typ)(unsafe.Pointer(t)).Fisdark != 0 || sz > uint64(16) || sz == uint64(0) {
+			/* large structs are replaced by a
+			 * pointer to some caller-allocated
+			 * memory */
+			p5 = c
+			*(*uint8)(unsafe.Pointer(p5)) = uint8(int32(*(*uint8)(unsafe.Pointer(p5))) | int32(_Cptr))
+			(*_Class)(unsafe.Pointer(c)).Fsize = uint32(8)
+			(*_Class)(unsafe.Pointer(c)).Fngp = uint8(1)
+			*(*int32)(unsafe.Pointer(c + 28)) = *(*int32)(unsafe.Pointer(gp))
+			*(*int32)(unsafe.Pointer(c + 44)) = int32(_Kl)
+		} else {
+			n = uint32(0)
+			for {
+				if !(uint64(n) < sz/uint64(8)) {
+					break
+				}
+				v7 = gp
+				gp += 4
+				*(*int32)(unsafe.Pointer(c + 28 + uintptr(n)*4)) = *(*int32)(unsafe.Pointer(v7))
+				*(*int32)(unsafe.Pointer(c + 44 + uintptr(n)*4)) = int32(_Kl)
+				goto _6
+			_6:
+				;
+				n++
+				(*_Class)(unsafe.Pointer(c)).Fngp++
 			}
-			v6 = gp
-			gp += 4
-			*(*int32)(unsafe.Pointer(c + 28 + uintptr(n)*4)) = *(*int32)(unsafe.Pointer(v6))
-			*(*int32)(unsafe.Pointer(c + 44 + uintptr(n)*4)) = int32(_Kl)
-			goto _5
-		_5:
-			;
-			n++
-			(*_Class)(unsafe.Pointer(c)).Fngp++
+			(*_Class)(unsafe.Pointer(c)).Fnreg = uint8(n)
 		}
 	}
-	(*_Class)(unsafe.Pointer(c)).Fnreg = uint8(n)
 }
 
 func s_sttmps(tls *libc.TLS, qbe *_QBE, tmp uintptr, cls uintptr, nreg _uint, mem _Ref, fn uintptr) {
