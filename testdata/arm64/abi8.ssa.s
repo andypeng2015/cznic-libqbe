@@ -346,6 +346,40 @@ qfn10:
 
 .text
 .balign 16
+.globl qfn11
+qfn11:
+	hint	#34
+	stp	x29, x30, [sp, -48]!
+	mov	x29, sp
+	mov	x1, #16
+	add	x0, x29, #24
+	add	x0, x0, x1
+	str	d2, [x0]
+	mov	x1, #8
+	add	x0, x29, #24
+	add	x0, x0, x1
+	str	d1, [x0]
+	mov	x1, #0
+	add	x0, x29, #24
+	add	x0, x0, x1
+	str	d0, [x0]
+	mov	w1, #11
+	adrp	x0, ctoqbestr
+	add	x0, x0, #:lo12:ctoqbestr
+	bl	printf
+	add	x0, x29, #24
+	bl	pddd
+	adrp	x0, emptystr
+	add	x0, x0, #:lo12:emptystr
+	bl	puts
+	ldp	x29, x30, [sp], 48
+	ret
+.type qfn11, @function
+.size qfn11, .-qfn11
+/* end function qfn11 */
+
+.text
+.balign 16
 .globl main
 main:
 	hint	#34
@@ -622,6 +656,22 @@ main:
 	bl	cfn10
 	mov	x0, #16
 	add	sp, sp, x0
+	mov	x1, #16
+	adrp	x0, ddd
+	add	x0, x0, #:lo12:ddd
+	add	x0, x0, x1
+	ldr	d2, [x0]
+	mov	x1, #8
+	adrp	x0, ddd
+	add	x0, x0, #:lo12:ddd
+	add	x0, x0, x1
+	ldr	d1, [x0]
+	mov	x1, #0
+	adrp	x0, ddd
+	add	x0, x0, #:lo12:ddd
+	add	x0, x0, x1
+	ldr	d0, [x0]
+	bl	cfn11
 	mov	w0, #0
 	ldp	x29, x30, [sp], 64
 	ret

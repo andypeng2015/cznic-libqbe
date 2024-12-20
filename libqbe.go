@@ -177,6 +177,9 @@
 //	linux/ppc64le
 //	linux/riscv64
 //
+// The linux/s390x host seems to be currently (upstream@327736b3) broken by
+// unsupported endianess.
+//
 // # Supported targets
 //
 //	GOOS/GOARCH     QBE 'target' argument

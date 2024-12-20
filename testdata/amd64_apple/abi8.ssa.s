@@ -287,6 +287,25 @@ _qfn10:
 
 .text
 .balign 16
+.globl _qfn11
+_qfn11:
+	endbr64
+	pushq %rbp
+	movq %rsp, %rbp
+	movl $11, %esi
+	leaq _ctoqbestr(%rip), %rdi
+	movl $0, %eax
+	callq _printf
+	leaq 16(%rbp), %rdi
+	callq _pddd
+	leaq _emptystr(%rip), %rdi
+	callq _puts
+	leave
+	ret
+/* end function qfn11 */
+
+.text
+.balign 16
 .globl _main
 _main:
 	endbr64
@@ -419,6 +438,22 @@ _main:
 	movl $0, %edi
 	callq _cfn10
 	subq $-48, %rsp
+	subq $32, %rsp
+	movq %rsp, %rcx
+	leaq _ddd(%rip), %rax
+	addq $0, %rax
+	movq (%rax), %rax
+	movq %rax, 0(%rcx)
+	leaq _ddd(%rip), %rax
+	addq $8, %rax
+	movq (%rax), %rax
+	movq %rax, 8(%rcx)
+	leaq _ddd(%rip), %rax
+	addq $16, %rax
+	movq (%rax), %rax
+	movq %rax, 16(%rcx)
+	callq _cfn11
+	subq $-32, %rsp
 	movl $0, %eax
 	leave
 	ret

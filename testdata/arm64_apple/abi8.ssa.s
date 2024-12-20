@@ -401,6 +401,45 @@ _qfn10:
 
 .text
 .balign 4
+.globl _qfn11
+_qfn11:
+	hint	#34
+	stp	x29, x30, [sp, -48]!
+	mov	x29, sp
+	mov	x1, #16
+	add	x0, x29, #24
+	add	x0, x0, x1
+	str	d2, [x0]
+	mov	x1, #8
+	add	x0, x29, #24
+	add	x0, x0, x1
+	str	d1, [x0]
+	mov	x1, #0
+	add	x0, x29, #24
+	add	x0, x0, x1
+	str	d0, [x0]
+	mov	x0, #16
+	sub	sp, sp, x0
+	mov	x0, #0
+	add	x1, sp, x0
+	mov	w0, #11
+	str	w0, [x1]
+	adrp	x0, _ctoqbestr@page
+	add	x0, x0, _ctoqbestr@pageoff
+	bl	_printf
+	mov	x0, #16
+	add	sp, sp, x0
+	add	x0, x29, #24
+	bl	_pddd
+	adrp	x0, _emptystr@page
+	add	x0, x0, _emptystr@pageoff
+	bl	_puts
+	ldp	x29, x30, [sp], 48
+	ret
+/* end function qfn11 */
+
+.text
+.balign 4
 .globl _main
 _main:
 	hint	#34
@@ -677,6 +716,22 @@ _main:
 	bl	_cfn10
 	mov	x0, #16
 	add	sp, sp, x0
+	mov	x1, #16
+	adrp	x0, _ddd@page
+	add	x0, x0, _ddd@pageoff
+	add	x0, x0, x1
+	ldr	d2, [x0]
+	mov	x1, #8
+	adrp	x0, _ddd@page
+	add	x0, x0, _ddd@pageoff
+	add	x0, x0, x1
+	ldr	d1, [x0]
+	mov	x1, #0
+	adrp	x0, _ddd@page
+	add	x0, x0, _ddd@pageoff
+	add	x0, x0, x1
+	ldr	d0, [x0]
+	bl	_cfn11
 	mov	w0, #0
 	ldp	x29, x30, [sp], 64
 	ret
