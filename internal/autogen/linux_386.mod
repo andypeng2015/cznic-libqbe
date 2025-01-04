@@ -4,9 +4,9 @@ go 1.21
 
 require (
 	github.com/pmezard/go-difflib v1.0.0
-	modernc.org/cc/v4 v4.24.3
+	modernc.org/cc/v4 v4.24.4
 	modernc.org/ccgo/v3 v3.17.0
-	modernc.org/ccgo/v4 v4.23.9
+	modernc.org/ccgo/v4 v4.23.10
 	modernc.org/gc/v3 v3.0.0-20241004144649-1aea3fae8852
 	modernc.org/libc v1.61.6
 )
@@ -30,7 +30,7 @@ require (
 	modernc.org/mathutil v1.7.1 // indirect
 	modernc.org/memory v1.8.0 // indirect
 	modernc.org/opt v0.1.4 // indirect
-	modernc.org/sortutil v1.2.0 // indirect
+	modernc.org/sortutil v1.2.1 // indirect
 	modernc.org/strutil v1.2.1 // indirect
 	modernc.org/token v1.1.0 // indirect
 )
