@@ -31,13 +31,13 @@ test:
 .section .rodata
 .p2align 3
 .Lfp0:
-	.int 0
-	.int 1016070144 /* 0.000000 */
+	.int 1016070144
+	.int 0 /* 0.000000 */
 
 .section .rodata
 .p2align 3
 .Lfp1:
-	.int 0
-	.int 1072693248 /* 1.000000 */
+	.int 1072693248
+	.int 0 /* 1.000000 */
 
 .section .note.GNU-stack,"",@progbits

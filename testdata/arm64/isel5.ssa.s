@@ -29,7 +29,7 @@ fmt:
 .section .rodata
 .p2align 3
 .Lfp0:
-	.int 858993459
-	.int 1072902963 /* 1.200000 */
+	.int 1072902963
+	.int 858993459 /* 1.200000 */
 
 .section .note.GNU-stack,"",@progbits

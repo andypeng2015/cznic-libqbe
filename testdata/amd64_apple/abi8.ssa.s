@@ -312,8 +312,9 @@ _main:
 	pushq %rbp
 	movq %rsp, %rbp
 	subq $16, %rsp
-	movq %rsp, %rax
-	movq $1092511334, 0(%rax)
+	movq %rsp, %rcx
+	movq $4692300450039332864, %rax
+	movq %rax, 0(%rcx)
 	movss "Lfp1"(%rip), %xmm7
 	movss "Lfp1"(%rip), %xmm6
 	movss "Lfp1"(%rip), %xmm5
@@ -339,8 +340,9 @@ _main:
 	movsd _ss(%rip), %xmm0
 	callq _cfn4
 	subq $16, %rsp
-	movq %rsp, %rax
-	movq $1092511334, 0(%rax)
+	movq %rsp, %rcx
+	movq $4692300450039332864, %rax
+	movq %rax, 0(%rcx)
 	movl $10, %edi
 	movsd _ss(%rip), %xmm7
 	movsd "Lfp1"(%rip), %xmm6

@@ -34,6 +34,6 @@ _fmt:
 .section __TEXT,__literal8,8byte_literals
 .p2align 3
 Lfp0:
-	.int 858993459
-	.int 1072902963 /* 1.200000 */
+	.int 1072902963
+	.int 858993459 /* 1.200000 */
 
