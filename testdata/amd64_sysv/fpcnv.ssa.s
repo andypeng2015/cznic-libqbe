@@ -155,12 +155,12 @@ dtol:
 .section .rodata
 .p2align 3
 .Lfp1:
-	.int -1008730112
-	.int 0 /* -9223372036854775808.000000 */
+	.int 0
+	.int -1008730112 /* -9223372036854775808.000000 */
 
 .section .rodata
 .p2align 2
 .Lfp0:
-	.int 0 /* 0.000000 */
+	.int -553648128 /* -9223372036854775808.000000 */
 
 .section .note.GNU-stack,"",@progbits

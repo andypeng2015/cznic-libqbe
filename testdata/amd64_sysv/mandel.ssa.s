@@ -87,31 +87,31 @@ main:
 .section .rodata
 .p2align 3
 .Lfp1:
-	.int 1071644672
-	.int 0 /* 0.500000 */
+	.int 0
+	.int 1071644672 /* 0.500000 */
 
 .section .rodata
 .p2align 3
 .Lfp2:
-	.int 1076887552
-	.int 0 /* 16.000000 */
+	.int 0
+	.int 1076887552 /* 16.000000 */
 
 .section .rodata
 .p2align 3
 .Lfp3:
-	.int -1074790400
-	.int 0 /* -1.000000 */
+	.int 0
+	.int -1074790400 /* -1.000000 */
 
 .section .rodata
 .p2align 3
 .Lfp4:
-	.int 1072693248
-	.int 0 /* 1.000000 */
+	.int 0
+	.int 1072693248 /* 1.000000 */
 
 .section .rodata
 .p2align 3
 .Lfp5:
-	.int 1067475533
-	.int -755914244 /* 0.032000 */
+	.int -755914244
+	.int 1067475533 /* 0.032000 */
 
 .section .note.GNU-stack,"",@progbits
