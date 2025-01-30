@@ -1,5 +1,5 @@
 {
-	"autogen": "darwin/(amd64|arm64)|freebsd/(amd64|arm64)|linux/(amd64|arm64|386|arm|ppc64le|loong64|riscv64|s390x)",
+	"autogen": "darwin/(amd64|arm64)|freebsd/(amd64|arm64)|linux/(amd64|arm64|386|arm|ppc64le|loong64|riscv64)",
 	"autoupdate": ".",
 	"autotag": "darwin/(amd64|arm64)|freebsd/(amd64|arm64)|linux/(amd64|arm64|386|arm|ppc64le|loong64|riscv64)",
 	"test": "darwin/(amd64|arm64)|freebsd/(amd64|arm64)|linux/(amd64|arm64|386|arm|ppc64le|loong64|riscv64)"
