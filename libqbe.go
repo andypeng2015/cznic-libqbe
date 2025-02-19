@@ -21,14 +21,14 @@
 //
 // QBE is a much smaller scale project with different goals than LLVM.
 //
-// QBE is for amateur language designers.
+//   - QBE is for amateur language designers.
 //
 // It does not address all the problems faced when conceiving an industry-grade
 // language. If you are toying with some language ideas, using LLVM will be
 // like hauling your backpack with a truck, but using QBE will feel more like
 // riding a bicycle.
 //
-// QBE is about the first 70%, not the last 30%.
+//   - QBE is about the first 70%, not the last 30%.
 //
 // It attempts to pinpoint, in the extremely vast compilation literature, the
 // optimizations that get you 70% of the performance in 10% of the code of full
@@ -37,22 +37,21 @@
 // For example, copy propagation on SSA form is implemented in 160 lines of
 // code in QBE!
 //
-// QBE is extremely hackable.
+//   - QBE is extremely hackable.
 //
 // First, it is, and will remain, a small project (less than 8 kloc). Second,
 // it is programmed in non-fancy C99 without any dependencies. Third, it is
 // able to dump the IL and debug information in a uniform format after each
 // pass.
 //
-// On my Core 2 Duo machine, QBE compiles in half a second (without
-// optimizations).
+// On my Core 2 Duo machine, QBE compiles in half a second (without optimizations).
 //
 // # Features
 //
 // LLVM is definitely more packed with features, but there are a few things
 // provided in QBE to consider.
 //
-// LLVM does NOT provide full C compatibility for you.
+//   - LLVM does NOT provide full C compatibility for you.
 //
 // In more technical terms, any language that provides good C compatibility and
 // uses LLVM as a backend needs to reimplement large chunks of the ABI in its
@@ -65,7 +64,7 @@
 // implementation in QBE has been thoroughly tested by fuzzing and manual
 // tests.
 //
-// LLVM IL is more cluttered with memory operations.
+//   - LLVM IL is more cluttered with memory operations.
 //
 // Implementing SSA construction is hard. To save its users from having to
 // implement it, LLVM provides stack slots. This means that one increment of a
@@ -73,14 +72,12 @@
 // and one store.
 //
 // QBE provides simple non-SSA temporaries, so incrementing v is simply done
-// with one instruction
-//
-//	%v =w add %v, 1.
+// with one instruction %v =w add %v, 1.
 //
 // This could seem cosmetic, but dividing the size of the IL by three makes it
 // easier for the frontend writers to spot bugs in the generated code.
 //
-// LLVM IL is more cluttered with type annotations and casts.
+//   - LLVM IL is more cluttered with type annotations and casts.
 //
 // For the sake of advanced optimizations and correctness, LLVM has complex IL
 // types. However, only a few types are really first class and many operations
