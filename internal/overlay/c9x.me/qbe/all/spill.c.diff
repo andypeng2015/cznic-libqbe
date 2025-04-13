@@ -1,0 +1,18 @@
+--- c9x.me/qbe/spill.c	2024-06-18 14:37:22.000000000 +0200
++++ internal/overlay/c9x.me/qbe/all/spill.c	2025-04-13 13:55:05.628483746 +0200
+@@ -109,7 +109,14 @@
+ 
+ 	ca = tmp[*(int *)pa].cost;
+ 	cb = tmp[*(int *)pb].cost;
+-	return (cb < ca) ? -1 : (cb > ca);
++	//orig: return (cb < ca) ? -1 : (cb > ca);
++    	//(jnml) stabilize qsort 2072b73865f86b85843bd4514a8fc97cc3200809
++	int r = (cb < ca) ? -1 : (cb > ca);
++	if (r) {
++		return r;
++	}
++
++	return *(int *)pa - *(int *)pb;
+ }
+ 
+ static int

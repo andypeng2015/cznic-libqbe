@@ -1,0 +1,18 @@
+--- c9x.me/qbe/test/puts10.ssa	2024-06-18 14:37:22.000000000 +0200
++++ internal/overlay/c9x.me/qbe/all/test/puts10.ssa	2025-04-13 13:55:07.668481020 +0200
+@@ -1,5 +1,5 @@
+ export
+-function $main() {
++function w $main() {
+ @start
+ 	%y  =l alloc4 4
+ 	%y1 =l add %y, 1
+@@ -13,7 +13,7 @@
+ 	%cmp =w cslew %n1, 9
+ 	jnz %cmp, @loop, @end
+ @end
+-	ret
++	ret 0
+ }
+ 
+ # >>> output

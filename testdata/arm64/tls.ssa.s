@@ -151,7 +151,7 @@ xaddroff:
 	mrs	x1, tpidr_el0
 	add	x1, x1, #:tprel_hi12:x, lsl #12
 	add	x1, x1, #:tprel_lo12_nc:x
-	add	x0, x1, x0
+	add	x0, x0, x1
 	ldp	x29, x30, [sp], 16
 	ret
 .type xaddroff, @function
@@ -165,10 +165,10 @@ xvalcnt:
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	mov	x1, #4
-	mul	x1, x1, x0
-	mrs	x0, tpidr_el0
-	add	x0, x0, #:tprel_hi12:x, lsl #12
-	add	x0, x0, #:tprel_lo12_nc:x
+	mul	x0, x0, x1
+	mrs	x1, tpidr_el0
+	add	x1, x1, #:tprel_hi12:x, lsl #12
+	add	x1, x1, #:tprel_lo12_nc:x
 	add	x0, x0, x1
 	ldr	w0, [x0]
 	ldp	x29, x30, [sp], 16

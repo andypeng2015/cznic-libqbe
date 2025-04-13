@@ -15,8 +15,8 @@ sum:
 	str	x0, [x1]
 	add	x0, x29, #16
 	ldr	s0, [x0]
-	add	x1, x29, #16
-	mov	x0, #8
+	mov	x1, #8
+	add	x0, x29, #16
 	add	x0, x0, x1
 	ldr	s1, [x0]
 	fadd	s0, s0, s1

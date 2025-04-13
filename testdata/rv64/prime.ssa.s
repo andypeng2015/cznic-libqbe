@@ -15,15 +15,13 @@ test:
 .L3:
 	remw t4, t1, t0
 	beqz t4, .L9
-	li t4, 2
-	addw t0, t4, t0
+	addw t0, t0, 2
 	mulw t4, t0, t0
 	slt t4, t1, t4
 	beqz t4, .L3
-	li t0, 1
-	addw t2, t0, t2
+	addw t2, t2, 1
 	li t0, 10001
-	xor t0, t0, t2
+	xor t0, t2, t0
 	seqz t0, t0
 	bnez t0, .L7
 	mv t1, t3

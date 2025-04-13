@@ -6,9 +6,9 @@ f:
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	mov	x2, #8
-	mul	x2, x0, x2
-	adrp	x0, a
-	add	x0, x0, #:lo12:a
+	mul	x0, x0, x2
+	adrp	x2, a
+	add	x2, x2, #:lo12:a
 	add	x0, x0, x2
 	mov	x2, #4
 	mul	x1, x1, x2

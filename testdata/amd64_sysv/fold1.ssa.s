@@ -14,7 +14,10 @@ f1:
 .globl f2
 f2:
 	endbr64
-	movl $4294967264, %eax
+	movl $8, %ecx
+	movl $4294967040, %eax
+	cltd
+	idivl %ecx
 	ret
 .type f2, @function
 .size f2, .-f2
@@ -25,7 +28,11 @@ f2:
 .globl f3
 f3:
 	endbr64
-	movl $4294967291, %eax
+	movl $7, %ecx
+	movl $4294967284, %eax
+	cltd
+	idivl %ecx
+	movl %edx, %eax
 	ret
 .type f3, @function
 .size f3, .-f3
@@ -48,6 +55,7 @@ f4:
 f5:
 	endbr64
 	movl $1, %eax
+	shrl $0, %eax
 	ret
 .type f5, @function
 .size f5, .-f5
@@ -58,7 +66,11 @@ f5:
 .globl f6
 f6:
 	endbr64
+	movl $7, %ecx
 	movl $0, %eax
+	movl $0, %edx
+	divl %ecx
+	movl %edx, %eax
 	ret
 .type f6, @function
 .size f6, .-f6

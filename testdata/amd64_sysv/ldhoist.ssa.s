@@ -4,6 +4,7 @@
 f:
 	endbr64
 	movl $0, %eax
+.p2align 4
 .Lbb2:
 	subl $1, %edi
 	cmpl $0, %edi

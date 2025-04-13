@@ -107,6 +107,21 @@ func main() {
 	util.MustShell(true, "sh", "-c", fmt.Sprintf("cp %s* LICENSE-QBE", filepath.Join(makeRoot, "LICENSE")))
 	mustCopyDir(libRoot, filepath.Join("internal", "overlay", extractedArchivePath, "all"), nil, true)
 	mustCopyDir(libRoot, filepath.Join("internal", "overlay", extractedArchivePath, goarch), nil, true)
+	if err := filepath.WalkDir(libRoot, func(path string, d fs.DirEntry, err error) error {
+		if err != nil {
+			return err
+		}
+
+		if d.IsDir() || filepath.Ext(path) != ".diff" {
+			return nil
+		}
+
+		util.MustShell(true, "patch", "-u", path[:len(path)-len(".diff")], path)
+		return nil
+	}); err != nil {
+		fail(1, "%s\n", err)
+	}
+
 	result := filepath.Join("qbe.go")
 	util.MustInDir(true, makeRoot, func() (err error) {
 		util.MustShell(true, "sh", "-c", "go mod init example.com/libqbe; go get modernc.org/libc@latest")

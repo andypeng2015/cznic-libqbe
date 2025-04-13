@@ -23,7 +23,9 @@ f2:
 	sd ra, -8(sp)
 	add fp, sp, -16
 	add sp, sp, -16
-	li a0, -32
+	li t1, 8
+	li t0, -256
+	divw a0, t0, t1
 	add sp, fp, 16
 	ld ra, 8(fp)
 	ld fp, 0(fp)
@@ -40,7 +42,9 @@ f3:
 	sd ra, -8(sp)
 	add fp, sp, -16
 	add sp, sp, -16
-	li a0, -5
+	li t1, 7
+	li t0, -12
+	remw a0, t0, t1
 	add sp, fp, 16
 	ld ra, 8(fp)
 	ld fp, 0(fp)
@@ -74,7 +78,8 @@ f5:
 	sd ra, -8(sp)
 	add fp, sp, -16
 	add sp, sp, -16
-	li a0, 1
+	li t0, 1
+	srlw a0, t0, 0
 	add sp, fp, 16
 	ld ra, 8(fp)
 	ld fp, 0(fp)
@@ -91,7 +96,9 @@ f6:
 	sd ra, -8(sp)
 	add fp, sp, -16
 	add sp, sp, -16
-	li a0, 0
+	li t1, 7
+	li t0, 0
+	remuw a0, t0, t1
 	add sp, fp, 16
 	ld ra, 8(fp)
 	ld fp, 0(fp)

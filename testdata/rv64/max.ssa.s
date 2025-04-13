@@ -21,11 +21,10 @@ test:
 	li t0, -1
 .L1:
 	lbu t2, 0(t1)
-	li t3, 1
-	add t1, t3, t1
 	beqz t2, .L4
 	slt t3, t2, t0
 	xor t3, t3, 1
+	add t1, t1, 1
 	beqz t3, .L1
 	mv t0, t2
 	j .L1
