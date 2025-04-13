@@ -13,8 +13,9 @@ sum:
 	add t0, t0, 0
 	sd a0, 0(t0)
 	flw ft0, -16(fp)
-	add t0, fp, -16
-	add t0, t0, 8
+	add t1, fp, -16
+	li t0, 8
+	add t0, t0, t1
 	flw ft1, 0(t0)
 	fadd.s fa0, ft0, ft1
 	add sp, fp, 16

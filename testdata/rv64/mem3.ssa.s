@@ -12,6 +12,8 @@ func:
 	li t0, 2
 	sd t0, 0(t1)
 	add t0, fp, -24
+	add t1, t0, 8
+	add t0, fp, -24
 	add t0, t0, 8
 	ld t0, 0(t0)
 	add t2, t1, 8

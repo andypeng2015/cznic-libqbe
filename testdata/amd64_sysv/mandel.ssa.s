@@ -7,34 +7,27 @@ mandel:
 	movsd ".Lfp0"(%rip), %xmm2
 	movsd ".Lfp0"(%rip), %xmm1
 	movl $0, %eax
-.p2align 4
 .Lbb2:
-	movl %eax, %ecx
-	addl $1, %eax
 	movsd %xmm1, %xmm4
-	mulsd %xmm1, %xmm1
-	movsd %xmm2, %xmm5
-	mulsd %xmm2, %xmm5
-	movsd %xmm1, %xmm6
-	addsd %xmm5, %xmm6
-	ucomisd ".Lfp2"(%rip), %xmm6
-	ja .Lbb5
-	cmpl $1000, %eax
-	setg %cl
-	movzbl %cl, %ecx
-	subsd %xmm5, %xmm1
-	addsd %xmm3, %xmm1
+	addl $1, %eax
+	movsd %xmm2, %xmm1
 	mulsd %xmm4, %xmm2
+	movsd %xmm4, %xmm5
+	mulsd %xmm4, %xmm5
+	movsd %xmm1, %xmm4
+	mulsd %xmm1, %xmm4
+	movsd %xmm5, %xmm1
+	subsd %xmm4, %xmm1
+	addsd %xmm3, %xmm1
 	addsd %xmm2, %xmm2
 	addsd %xmm0, %xmm2
-	cmpl $0, %ecx
-	jz .Lbb2
+	addsd %xmm5, %xmm4
+	ucomisd ".Lfp2"(%rip), %xmm4
+	ja .Lbb5
+	cmpl $1000, %eax
+	jle .Lbb2
 	movl $0, %eax
-	jmp .Lbb7
 .Lbb5:
-	movl %ecx, %eax
-	addl $1, %eax
-.Lbb7:
 	ret
 .type mandel, @function
 .size mandel, .-mandel
@@ -49,36 +42,34 @@ main:
 	movq %rsp, %rbp
 	subq $16, %rsp
 	movsd ".Lfp3"(%rip), %xmm1
-.p2align 4
-.Lbb10:
+.Lbb8:
 	movsd %xmm1, -16(%rbp)
 	movsd ".Lfp3"(%rip), %xmm0
-.p2align 4
-.Lbb12:
+.Lbb10:
 	movsd %xmm0, -8(%rbp)
 	callq mandel
 	cmpl $0, %eax
-	jnz .Lbb14
+	jnz .Lbb12
 	movl $42, %edi
 	callq putchar
 	movsd -8(%rbp), %xmm0
 	movsd -16(%rbp), %xmm1
-	jmp .Lbb15
-.Lbb14:
+	jmp .Lbb13
+.Lbb12:
 	movl $32, %edi
 	callq putchar
 	movsd -8(%rbp), %xmm0
 	movsd -16(%rbp), %xmm1
-.Lbb15:
+.Lbb13:
 	addsd ".Lfp5"(%rip), %xmm0
 	ucomisd ".Lfp4"(%rip), %xmm0
-	jbe .Lbb12
+	jbe .Lbb10
 	movl $10, %edi
 	callq putchar
 	movsd -16(%rbp), %xmm1
 	addsd ".Lfp5"(%rip), %xmm1
 	ucomisd ".Lfp4"(%rip), %xmm1
-	jbe .Lbb10
+	jbe .Lbb8
 	movl $0, %eax
 	leave
 	ret

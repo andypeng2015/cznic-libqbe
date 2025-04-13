@@ -15,14 +15,14 @@ test:
 	sd s1, 0(sp)
 	lw t0, z
 	addw s1, t0, t0
-	sext.w t0, s1
-	add t1, fp, -16
-	add t2, t1, 12
-	li t1, 4
-	sd t1, -16(fp)
-	li t1, 5
-	sw t1, 0(t2)
-	la t1, F
+	sext.w t1, s1
+	add t0, fp, -16
+	add t2, t0, 12
+	li t0, 4
+	sd t0, -16(fp)
+	li t0, 5
+	sw t0, 0(t2)
+	la t0, F
 	add t0, t0, t1
 	li a6, 6
 	add t1, fp, -16

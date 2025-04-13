@@ -29,18 +29,18 @@ test:
 	b	.L4
 .L8:
 	mov	w4, #3
-	mul	w1, w1, w4
+	mul	w1, w4, w1
 	mov	w4, #1
 	add	w1, w1, w4
 	b	.L4
 .L9:
-	mov	w17, w1
+	mov	w18, w1
 	mov	w1, w2
-	mov	w2, w17
+	mov	w2, w18
 	sxtw	x2, w2
 	mov	x4, #4
-	mul	x4, x2, x4
-	add	x2, x29, #16
+	mul	x2, x2, x4
+	add	x4, x29, #16
 	add	x2, x2, x4
 	ldr	w2, [x2]
 	add	w0, w0, w2
@@ -50,13 +50,13 @@ test:
 .L12:
 	sxtw	x2, w1
 	mov	x4, #4
-	mul	x4, x2, x4
-	add	x2, x29, #16
+	mul	x2, x2, x4
+	add	x4, x29, #16
 	add	x2, x2, x4
 	str	w0, [x2]
 	mov	w2, w1
 	mov	w1, #1
-	add	w1, w2, w1
+	add	w1, w1, w2
 	cmp	w3, w0
 	bgt	.L2
 	mov	w3, w0

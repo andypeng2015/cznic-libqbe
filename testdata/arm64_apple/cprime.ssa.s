@@ -13,8 +13,8 @@ L2:
 	cmp	w3, #201
 	beq	L17
 	mov	w1, #2
-	sdiv	w17, w0, w1
-	msub	w1, w17, w1, w0
+	sdiv	w18, w0, w1
+	msub	w1, w18, w1, w0
 	cmp	w1, #0
 	beq	L5
 	mov	w2, #1
@@ -26,8 +26,8 @@ L6:
 L7:
 	cmp	w1, w0
 	bge	L11
-	sdiv	w17, w0, w1
-	msub	w5, w17, w1, w0
+	sdiv	w18, w0, w1
+	msub	w5, w18, w1, w0
 	cmp	w5, #0
 	beq	L10
 	mov	w5, #2

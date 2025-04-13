@@ -16,10 +16,10 @@ test:
 	movl z(%rip), %eax
 	movl %eax, %ebx
 	addl %eax, %ebx
-	movslq %ebx, %rax
+	movslq %ebx, %rcx
 	movq $4, -16(%rbp)
 	movl $5, -4(%rbp)
-	leaq F(%rip), %rcx
+	leaq F(%rip), %rax
 	addq %rcx, %rax
 	subq $16, %rsp
 	movq %rsp, %rcx

@@ -3,18 +3,15 @@
 _alpha:
 	endbr64
 	movq %rdi, %rax
-	movq %rax, %rcx
-	addq %rdx, %rcx
-	movq %rax, %rdi
-.p2align 4
-Lbb2:
+	addq %rdx, %rax
+Lbb1:
 	movb %sil, (%rdi)
-	movq %rdi, %r8
+	movq %rdi, %rcx
 	addq $1, %rdi
 	addl $1, %esi
-	cmpq %r8, %rcx
-	jnz Lbb2
-	movb $0, (%rax, %rdx, 1)
+	cmpq %rax, %rcx
+	jnz Lbb1
+	movb $0, (%rax)
 	ret
 /* end function alpha */
 

@@ -6,9 +6,9 @@ _f:
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	mov	x2, #8
-	mul	x0, x0, x2
-	adrp	x2, _a@page
-	add	x2, x2, _a@pageoff
+	mul	x2, x0, x2
+	adrp	x0, _a@page
+	add	x0, x0, _a@pageoff
 	add	x0, x0, x2
 	mov	x2, #4
 	mul	x1, x1, x2

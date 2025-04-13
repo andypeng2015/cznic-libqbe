@@ -4,16 +4,14 @@ test:
 	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
-	mov	w2, #0
-	mov	w1, #0
-	mov	w0, #0
-.L2:
-	mov	w3, w1
-	mov	w1, w0
-	add	w0, w0, w3
-	add	w1, w1, w2
-	add	w2, w3, w2
-	b	.L2
+	adrp	x0, a
+	add	x0, x0, #:lo12:a
+	ldr	w0, [x0]
+.L1:
+	cmp	w0, w0
+	ble	.L1
+	ldp	x29, x30, [sp], 16
+	ret
 .type test, @function
 .size test, .-test
 /* end function test */

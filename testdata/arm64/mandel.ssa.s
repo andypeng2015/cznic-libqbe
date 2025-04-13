@@ -16,32 +16,27 @@ mandel:
 	ldr	d1, [x0]
 	mov	w0, #0
 .L2:
-	mov	w1, w0
-	mov	w0, #1
-	add	w0, w1, w0
 	fmov	d4, d1
-	fmul	d1, d1, d1
-	fmul	d5, d2, d2
-	fadd	d6, d1, d5
-	adrp	x2, ".Lfp2"
-	add	x2, x2, #:lo12:".Lfp2"
-	ldr	d7, [x2]
-	fcmpe	d6, d7
-	bgt	.L5
-	fsub	d1, d1, d5
-	fadd	d1, d3, d1
+	mov	w1, #1
+	add	w0, w1, w0
+	fmov	d1, d2
 	fmul	d2, d4, d2
+	fmul	d5, d4, d4
+	fmul	d4, d1, d1
+	fsub	d1, d5, d4
+	fadd	d1, d1, d3
 	fadd	d2, d2, d2
-	fadd	d2, d0, d2
+	fadd	d2, d2, d0
+	fadd	d4, d4, d5
+	adrp	x1, ".Lfp2"
+	add	x1, x1, #:lo12:".Lfp2"
+	ldr	d5, [x1]
+	fcmpe	d4, d5
+	bgt	.L5
 	cmp	w0, #1000
 	ble	.L2
 	mov	w0, #0
-	b	.L7
 .L5:
-	mov	w0, w1
-	mov	w1, #1
-	add	w0, w0, w1
-.L7:
 	ldp	x29, x30, [sp], 16
 	ret
 .type mandel, @function
@@ -61,24 +56,24 @@ main:
 	add	x0, x0, #:lo12:".Lfp3"
 	ldr	d0, [x0]
 	fmov	d9, d0
-.L10:
+.L8:
 	adrp	x0, ".Lfp3"
 	add	x0, x0, #:lo12:".Lfp3"
 	ldr	d0, [x0]
 	fmov	d8, d0
-.L12:
+.L10:
 	fmov	d1, d9
 	fmov	d0, d8
 	bl	mandel
 	cmp	w0, #0
-	bne	.L14
+	bne	.L12
 	mov	w0, #42
 	bl	putchar
-	b	.L15
-.L14:
+	b	.L13
+.L12:
 	mov	w0, #32
 	bl	putchar
-.L15:
+.L13:
 	adrp	x0, ".Lfp5"
 	add	x0, x0, #:lo12:".Lfp5"
 	ldr	d0, [x0]
@@ -87,7 +82,7 @@ main:
 	add	x0, x0, #:lo12:".Lfp4"
 	ldr	d0, [x0]
 	fcmpe	d8, d0
-	bls	.L12
+	bls	.L10
 	mov	w0, #10
 	bl	putchar
 	adrp	x0, ".Lfp5"
@@ -98,7 +93,7 @@ main:
 	add	x0, x0, #:lo12:".Lfp4"
 	ldr	d0, [x0]
 	fcmpe	d9, d0
-	bls	.L10
+	bls	.L8
 	mov	w0, #0
 	ldr	d8, [x29, 24]
 	ldr	d9, [x29, 16]

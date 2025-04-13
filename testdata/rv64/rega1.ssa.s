@@ -7,28 +7,21 @@ f:
 	add fp, sp, -16
 	add sp, sp, -16
 	li t0, 42
-	mv t1, a0
-	mv a0, t0
-.L2:
-	li t2, 1
+.L1:
+	li t1, 1
+	sub a0, a0, t1
+	sext.w t1, t0
+	bnez t1, .L4
+	sext.w t1, a0
+	beqz t1, .L6
 	mv t0, a0
-	sub a0, t1, t2
-	sext.w t2, t0
-	bnez t2, .L5
-	li t2, 1
-	sub t1, t1, t2
-	sext.w t1, t1
-	beqz t1, .L7
-	mv t1, a0
-	j .L2
-.L5:
-	li t2, 1
-	sub t1, t1, t2
-	sext.w t1, t1
-	beqz t1, .L7
-	mv t1, a0
-	j .L2
-.L7:
+	j .L1
+.L4:
+	sext.w t1, a0
+	beqz t1, .L6
+	mv t0, a0
+	j .L1
+.L6:
 	mv a0, t0
 	add sp, fp, 16
 	ld ra, 8(fp)

@@ -36,7 +36,8 @@ f2:
 .globl f3
 f3:
 	endbr64
-	movslq 8(%rdi, %rsi, 4), %rax
+	imulq $4, %rsi, %rax
+	movslq 8(%rdi, %rax, 1), %rax
 	ret
 .type f3, @function
 .size f3, .-f3

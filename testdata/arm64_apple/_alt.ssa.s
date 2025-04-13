@@ -21,9 +21,12 @@ L4:
 	b	L4
 L5:
 	mov	w1, #10
-	sub	w0, w0, w1
-	cmp	w0, #0
-	bne	L2
+	sub	w1, w0, w1
+	cmp	w1, #0
+	beq	L7
+	mov	w0, w1
+	b	L2
+L7:
 	ldp	x29, x30, [sp], 16
 	ret
 /* end function test */

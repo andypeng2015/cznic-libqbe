@@ -7,7 +7,7 @@ f0:
 	mov	x29, sp
 	adrp	x1, a
 	add	x1, x1, #:lo12:a
-	add	x0, x0, x1
+	add	x0, x1, x0
 	ldrb	w0, [x0]
 	ldp	x29, x30, [sp], 16
 	ret
@@ -23,7 +23,7 @@ f1:
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	mov	x1, #10
-	add	x0, x0, x1
+	add	x0, x1, x0
 	ldrb	w0, [x0]
 	ldp	x29, x30, [sp], 16
 	ret
@@ -40,9 +40,9 @@ f2:
 	mov	x29, sp
 	mov	x2, #2
 	mul	x1, x1, x2
-	add	x0, x0, x1
-	adrp	x1, a
-	add	x1, x1, #:lo12:a
+	add	x1, x0, x1
+	adrp	x0, a
+	add	x0, x0, #:lo12:a
 	add	x0, x0, x1
 	ldrb	w0, [x0]
 	ldp	x29, x30, [sp], 16

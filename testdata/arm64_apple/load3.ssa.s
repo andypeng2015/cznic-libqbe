@@ -36,8 +36,8 @@ _main:
 	add	x1, x29, #24
 	mov	w0, #1
 	str	w0, [x1]
-	mov	x1, #4
-	add	x0, x29, #24
+	add	x1, x29, #24
+	mov	x0, #4
 	add	x1, x0, x1
 	mov	w0, #0
 	str	w0, [x1]

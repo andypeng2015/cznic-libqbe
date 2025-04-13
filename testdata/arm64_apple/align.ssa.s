@@ -9,8 +9,8 @@ _test:
 	add	x0, x29, #16
 	add	x1, x0, x1
 	mov	w0, #16
-	sdiv	w17, w1, w0
-	msub	w0, w17, w0, w1
+	sdiv	w18, w1, w0
+	msub	w0, w18, w0, w1
 	str	w0, [x1]
 	adrp	x1, _a@page
 	add	x1, x1, _a@pageoff

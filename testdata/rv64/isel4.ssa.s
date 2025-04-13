@@ -28,10 +28,12 @@ f1:
 	sd ra, -8(sp)
 	add fp, sp, -16
 	add sp, sp, -16
-	add t0, a1, 2
+	li t0, 1
+	add t0, t0, a1
+	add t0, t0, 1
 	li t1, 4
 	mul t0, t0, t1
-	add t0, a0, t0
+	add t0, t0, a0
 	lw t0, 0(t0)
 	sext.w a0, t0
 	add sp, fp, 16
@@ -51,8 +53,9 @@ f2:
 	add fp, sp, -16
 	add sp, sp, -16
 	li t0, 4
-	mul t0, a1, t0
-	add t0, t0, 8
+	mul t1, a1, t0
+	li t0, 8
+	add t0, t0, t1
 	add t0, a0, t0
 	lw t0, 0(t0)
 	sext.w a0, t0
@@ -73,8 +76,11 @@ f3:
 	add fp, sp, -16
 	add sp, sp, -16
 	li t0, 4
-	mul t0, a1, t0
-	add t0, t0, 8
+	mul t1, a1, t0
+	li t0, 4
+	add t1, t0, t1
+	li t0, 4
+	add t0, t0, t1
 	add t0, a0, t0
 	lw t0, 0(t0)
 	sext.w a0, t0
@@ -94,11 +100,13 @@ f4:
 	sd ra, -8(sp)
 	add fp, sp, -16
 	add sp, sp, -16
-	add t0, a1, 1
+	li t0, 1
+	add t0, t0, a1
 	li t1, 4
-	mul t0, t0, t1
-	add t0, t0, 4
-	add t0, a0, t0
+	mul t1, t0, t1
+	li t0, 4
+	add t0, t0, t1
+	add t0, t0, a0
 	lw t0, 0(t0)
 	sext.w a0, t0
 	add sp, fp, 16

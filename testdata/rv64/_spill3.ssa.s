@@ -5,16 +5,15 @@ test:
 	sd ra, -8(sp)
 	add fp, sp, -16
 	add sp, sp, -16
-	li t2, 0
-	li t1, 0
-	li t0, 0
+	lw t0, a
 .L1:
-	mv t3, t1
-	mv t1, t0
-	addw t0, t0, t3
-	addw t1, t1, t2
-	addw t2, t3, t2
-	j .L1
+	slt t1, t0, t0
+	xor t1, t1, 1
+	bnez t1, .L1
+	add sp, fp, 16
+	ld ra, 8(fp)
+	ld fp, 0(fp)
+	ret
 .type test, @function
 .size test, .-test
 /* end function test */

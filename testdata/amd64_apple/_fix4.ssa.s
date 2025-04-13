@@ -4,13 +4,11 @@ _test:
 	endbr64
 	movl $3, %ecx
 	movl $2, %esi
-.p2align 4
 Lbb2:
 	cmpl $10000, %esi
 	jz Lbb9
 	addl $2, %ecx
 	movl $3, %edi
-.p2align 4
 Lbb5:
 	movl %edi, %eax
 	imull %edi, %eax

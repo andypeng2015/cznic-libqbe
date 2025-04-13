@@ -89,13 +89,11 @@ _eq3:
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	fcmpe	d0, d1
-	beq	L16
-	mov	w0, #0
-	b	L17
-L16:
-	fcmpe	d0, d1
 	cset	w0, eq
-L17:
+	cmp	w0, #0
+	bne	L16
+	mov	w0, #0
+L16:
 	ldp	x29, x30, [sp], 16
 	ret
 /* end function eq3 */
@@ -121,12 +119,12 @@ _ne2:
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	fcmpe	d0, d1
-	bne	L22
+	bne	L21
 	mov	w0, #0
-	b	L23
-L22:
+	b	L22
+L21:
 	mov	w0, #1
-L23:
+L22:
 	ldp	x29, x30, [sp], 16
 	ret
 /* end function ne2 */
@@ -139,13 +137,11 @@ _ne3:
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	fcmpe	d0, d1
-	bne	L26
-	mov	w0, #0
-	b	L27
-L26:
-	fcmpe	d0, d1
 	cset	w0, ne
-L27:
+	cmp	w0, #0
+	bne	L25
+	mov	w0, #0
+L25:
 	ldp	x29, x30, [sp], 16
 	ret
 /* end function ne3 */

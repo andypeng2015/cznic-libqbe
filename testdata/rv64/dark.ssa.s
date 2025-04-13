@@ -12,8 +12,9 @@ test:
 	sd ra, -8(sp)
 	add fp, sp, -16
 	add sp, sp, -16
-	lw t0, a
-	addw t0, t0, 1
+	lw t1, a
+	li t0, 1
+	addw t0, t0, t1
 	sw t0, a, t6
 	ld t0, ret
 	add t1, a0, -8

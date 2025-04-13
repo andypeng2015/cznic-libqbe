@@ -123,8 +123,9 @@ test:
 	add t1, t1, 0
 	sw t0, 0(t1)
 	lw a1, -16(fp)
-	add t0, fp, -16
-	add t0, t0, 8
+	add t1, fp, -16
+	li t0, 8
+	add t0, t0, t1
 	fld ft0, 0(t0)
 	fmv.x.d a2, ft0
 	la a0, fmt4
@@ -185,12 +186,13 @@ test:
 	add t1, fp, -120
 	add t1, t1, 0
 	sd t0, 0(t1)
-	add t0, fp, -120
-	add t2, t0, 4
-	add t0, fp, -120
-	add t1, t0, 8
-	add t0, fp, -120
-	add t0, t0, 12
+	add t1, fp, -120
+	li t0, 4
+	add t2, t0, t1
+	li t0, 4
+	add t1, t0, t2
+	li t0, 4
+	add t0, t0, t1
 	lw a1, -120(fp)
 	lw a2, 0(t2)
 	lw a3, 0(t1)
@@ -202,8 +204,9 @@ test:
 	add t1, fp, -128
 	add t1, t1, 0
 	sd t0, 0(t1)
-	add t0, fp, -128
-	add t0, t0, 4
+	add t1, fp, -128
+	li t0, 4
+	add t0, t0, t1
 	lw a1, -128(fp)
 	flw ft0, 0(t0)
 	fcvt.d.s ft0, ft0
@@ -219,8 +222,9 @@ test:
 	add t1, fp, -136
 	add t1, t1, 0
 	sw t0, 0(t1)
-	add t0, fp, -136
-	add t0, t0, 4
+	add t1, fp, -136
+	li t0, 4
+	add t0, t0, t1
 	lb a1, -136(fp)
 	flw ft0, 0(t0)
 	fcvt.d.s ft0, ft0
@@ -232,10 +236,12 @@ test:
 	add t1, fp, -144
 	add t1, t1, 0
 	sd t0, 0(t1)
-	add t0, fp, -144
-	add t1, t0, 1
-	add t0, fp, -144
-	add t0, t0, 4
+	add t1, fp, -144
+	li t0, 1
+	add t1, t0, t1
+	add t2, fp, -144
+	li t0, 4
+	add t0, t0, t2
 	lb a1, -144(fp)
 	lb a2, 0(t1)
 	flw ft0, 0(t0)

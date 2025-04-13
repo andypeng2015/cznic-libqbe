@@ -7,8 +7,8 @@ f:
 	add fp, sp, -16
 	add sp, sp, -16
 	li t0, 8
-	mul t0, a0, t0
-	la t1, a
+	mul t1, a0, t0
+	la t0, a
 	add t0, t0, t1
 	li t1, 4
 	mul t1, a1, t1

@@ -89,15 +89,7 @@ _eq3:
 	andl %ecx, %eax
 	jnz Lbb16
 	movl $0, %eax
-	jmp Lbb17
 Lbb16:
-	ucomisd %xmm1, %xmm0
-	setz %al
-	movzbl %al, %eax
-	setnp %cl
-	movzbl %cl, %ecx
-	andl %ecx, %eax
-Lbb17:
 	ret
 /* end function eq3 */
 
@@ -126,12 +118,12 @@ _ne2:
 	setp %cl
 	movzbl %cl, %ecx
 	orl %ecx, %eax
-	jnz Lbb22
+	jnz Lbb21
 	movl $0, %eax
-	jmp Lbb23
-Lbb22:
+	jmp Lbb22
+Lbb21:
 	movl $1, %eax
-Lbb23:
+Lbb22:
 	ret
 /* end function ne2 */
 
@@ -146,17 +138,9 @@ _ne3:
 	setp %cl
 	movzbl %cl, %ecx
 	orl %ecx, %eax
-	jnz Lbb26
+	jnz Lbb25
 	movl $0, %eax
-	jmp Lbb27
-Lbb26:
-	ucomisd %xmm1, %xmm0
-	setnz %al
-	movzbl %al, %eax
-	setp %cl
-	movzbl %cl, %ecx
-	orl %ecx, %eax
-Lbb27:
+Lbb25:
 	ret
 /* end function ne3 */
 

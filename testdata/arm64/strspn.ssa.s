@@ -8,7 +8,10 @@ strspn_:
 	mov	x2, x1
 	mov	w4, #0
 .L2:
-	ldrsb	w3, [x0]
+	mov	x1, x0
+	mov	x0, #1
+	add	x0, x1, x0
+	ldrsb	w3, [x1]
 	cmp	w3, #0
 	beq	.L10
 	mov	x1, x2
@@ -26,8 +29,6 @@ strspn_:
 	beq	.L9
 	mov	w1, #1
 	add	w4, w4, w1
-	mov	x1, #1
-	add	x0, x0, x1
 	b	.L2
 .L9:
 	mov	w0, w4

@@ -24,8 +24,8 @@ qbeprint0:
 	movl $2122789, -216(%rbp)
 	movl $2123557, -220(%rbp)
 	movl $0, -212(%rbp)
-	movq %rdi, %rbx
-	addq $1, %rbx
+	movl $1, %ebx
+	addq %rdi, %rbx
 	movl $8, -208(%rbp)
 	movl $48, -204(%rbp)
 	movq %rbp, %rax
@@ -34,17 +34,13 @@ qbeprint0:
 	movq %rbp, %rax
 	addq $-176, %rax
 	movq %rax, -192(%rbp)
-.p2align 4
 .Lbb1:
 	movsbl (%rbx), %eax
+	addq $3, %rbx
 	cmpl $0, %eax
 	jz .Lbb11
 	cmpl $103, %eax
-	setz %al
-	movzbl %al, %eax
-	addq $3, %rbx
-	cmpl $0, %eax
-	jnz .Lbb7
+	jz .Lbb7
 	movslq -208(%rbp), %rcx
 	cmpl $48, %ecx
 	jb .Lbb5
@@ -158,8 +154,8 @@ qbeprint1:
 	movl $2122789, -216(%rbp)
 	movl $2123557, -220(%rbp)
 	movl $0, -212(%rbp)
-	movq %rsi, %rbx
-	addq $1, %rbx
+	movl $1, %ebx
+	addq %rsi, %rbx
 	movl $16, -208(%rbp)
 	movl $48, -204(%rbp)
 	movq %rbp, %rax
@@ -168,17 +164,13 @@ qbeprint1:
 	movq %rbp, %rax
 	addq $-176, %rax
 	movq %rax, -192(%rbp)
-.p2align 4
 .Lbb16:
 	movsbl (%rbx), %eax
+	addq $3, %rbx
 	cmpl $0, %eax
 	jz .Lbb26
 	cmpl $103, %eax
-	setz %al
-	movzbl %al, %eax
-	addq $3, %rbx
-	cmpl $0, %eax
-	jnz .Lbb22
+	jz .Lbb22
 	movslq -208(%rbp), %rcx
 	cmpl $48, %ecx
 	jb .Lbb20
@@ -293,8 +285,8 @@ qbeprint2:
 	movl $2122789, -216(%rbp)
 	movl $2123557, -220(%rbp)
 	movl $0, -212(%rbp)
-	movq %rdi, %rbx
-	addq $1, %rbx
+	movl $1, %ebx
+	addq %rdi, %rbx
 	movl $8, -208(%rbp)
 	movl $64, -204(%rbp)
 	movq %rbp, %rax
@@ -303,17 +295,13 @@ qbeprint2:
 	movq %rbp, %rax
 	addq $-176, %rax
 	movq %rax, -192(%rbp)
-.p2align 4
 .Lbb31:
 	movsbl (%rbx), %eax
+	addq $3, %rbx
 	cmpl $0, %eax
 	jz .Lbb41
 	cmpl $103, %eax
-	setz %al
-	movzbl %al, %eax
-	addq $3, %rbx
-	cmpl $0, %eax
-	jnz .Lbb37
+	jz .Lbb37
 	movslq -208(%rbp), %rcx
 	cmpl $48, %ecx
 	jb .Lbb35
@@ -427,8 +415,8 @@ qbeprint3:
 	movl $2122789, -216(%rbp)
 	movl $2123557, -220(%rbp)
 	movl $0, -212(%rbp)
-	movq %r8, %rbx
-	addq $1, %rbx
+	movl $1, %ebx
+	addq %r8, %rbx
 	movl $40, -208(%rbp)
 	movl $48, -204(%rbp)
 	movq %rbp, %rax
@@ -437,17 +425,13 @@ qbeprint3:
 	movq %rbp, %rax
 	addq $-176, %rax
 	movq %rax, -192(%rbp)
-.p2align 4
 .Lbb46:
 	movsbl (%rbx), %eax
+	addq $3, %rbx
 	cmpl $0, %eax
 	jz .Lbb56
 	cmpl $103, %eax
-	setz %al
-	movzbl %al, %eax
-	addq $3, %rbx
-	cmpl $0, %eax
-	jnz .Lbb52
+	jz .Lbb52
 	movslq -208(%rbp), %rcx
 	cmpl $48, %ecx
 	jb .Lbb50
@@ -562,8 +546,8 @@ qbeprint4:
 	movl $2122789, -216(%rbp)
 	movl $2123557, -220(%rbp)
 	movl $0, -212(%rbp)
-	movq %rdi, %rbx
-	addq $1, %rbx
+	movl $1, %ebx
+	addq %rdi, %rbx
 	movl $8, -208(%rbp)
 	movl $144, -204(%rbp)
 	movq %rbp, %rax
@@ -572,17 +556,13 @@ qbeprint4:
 	movq %rbp, %rax
 	addq $-176, %rax
 	movq %rax, -192(%rbp)
-.p2align 4
 .Lbb61:
 	movsbl (%rbx), %eax
+	addq $3, %rbx
 	cmpl $0, %eax
 	jz .Lbb71
 	cmpl $103, %eax
-	setz %al
-	movzbl %al, %eax
-	addq $3, %rbx
-	cmpl $0, %eax
-	jnz .Lbb67
+	jz .Lbb67
 	movslq -208(%rbp), %rcx
 	cmpl $48, %ecx
 	jb .Lbb65
@@ -696,8 +676,8 @@ qbeprint5:
 	movl $2122789, -216(%rbp)
 	movl $2123557, -220(%rbp)
 	movl $0, -212(%rbp)
-	movq %r9, %rbx
-	addq $1, %rbx
+	movl $1, %ebx
+	addq %r9, %rbx
 	movl $48, -208(%rbp)
 	movl $160, -204(%rbp)
 	movq %rbp, %rax
@@ -706,17 +686,13 @@ qbeprint5:
 	movq %rbp, %rax
 	addq $-176, %rax
 	movq %rax, -192(%rbp)
-.p2align 4
 .Lbb76:
 	movsbl (%rbx), %eax
+	addq $3, %rbx
 	cmpl $0, %eax
 	jz .Lbb86
 	cmpl $103, %eax
-	setz %al
-	movzbl %al, %eax
-	addq $3, %rbx
-	cmpl $0, %eax
-	jnz .Lbb82
+	jz .Lbb82
 	movslq -208(%rbp), %rcx
 	cmpl $48, %ecx
 	jb .Lbb80
@@ -832,8 +808,8 @@ qbeprint6:
 	movl $2122789, -216(%rbp)
 	movl $2123557, -220(%rbp)
 	movl $0, -212(%rbp)
-	movq %rax, %rbx
-	addq $1, %rbx
+	movl $1, %ebx
+	addq %rax, %rbx
 	movl $48, -208(%rbp)
 	movl $176, -204(%rbp)
 	movq %rbp, %rax
@@ -842,17 +818,13 @@ qbeprint6:
 	movq %rbp, %rax
 	addq $-176, %rax
 	movq %rax, -192(%rbp)
-.p2align 4
 .Lbb91:
 	movsbl (%rbx), %eax
+	addq $3, %rbx
 	cmpl $0, %eax
 	jz .Lbb101
 	cmpl $103, %eax
-	setz %al
-	movzbl %al, %eax
-	addq $3, %rbx
-	cmpl $0, %eax
-	jnz .Lbb97
+	jz .Lbb97
 	movslq -208(%rbp), %rcx
 	cmpl $48, %ecx
 	jb .Lbb95
@@ -969,8 +941,8 @@ qbeprint7:
 	movl $2122789, -216(%rbp)
 	movl $2123557, -220(%rbp)
 	movl $0, -212(%rbp)
-	movq %rax, %rbx
-	addq $1, %rbx
+	movl $1, %ebx
+	addq %rax, %rbx
 	movl $48, -208(%rbp)
 	movl $48, -204(%rbp)
 	movq %rbp, %rax
@@ -979,17 +951,13 @@ qbeprint7:
 	movq %rbp, %rax
 	addq $-176, %rax
 	movq %rax, -192(%rbp)
-.p2align 4
 .Lbb106:
 	movsbl (%rbx), %eax
+	addq $3, %rbx
 	cmpl $0, %eax
 	jz .Lbb116
 	cmpl $103, %eax
-	setz %al
-	movzbl %al, %eax
-	addq $3, %rbx
-	cmpl $0, %eax
-	jnz .Lbb112
+	jz .Lbb112
 	movslq -208(%rbp), %rcx
 	cmpl $48, %ecx
 	jb .Lbb110

@@ -4,11 +4,11 @@
 sum:
 	endbr64
 	movl $0, %eax
-.p2align 4
 .Lbb2:
-	cmpl $0, %esi
-	jle .Lbb4
+	movl %esi, %ecx
 	subl $1, %esi
+	cmpl $0, %ecx
+	jle .Lbb4
 	movslq %esi, %rcx
 	movl (%rdi, %rcx, 4), %ecx
 	addl %ecx, %eax

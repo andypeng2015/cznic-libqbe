@@ -31,7 +31,7 @@ test:
 	j .L4
 .L8:
 	li t4, 3
-	mulw t1, t1, t4
+	mulw t1, t4, t1
 	addw t1, t1, 1
 	j .L4
 .L9:
@@ -40,9 +40,9 @@ test:
 	mv t2, t6
 	sext.w t2, t2
 	li t4, 4
-	mul t4, t2, t4
-	li t2, -4000
-	add t2, fp, t2
+	mul t2, t2, t4
+	li t4, -4000
+	add t4, fp, t4
 	add t2, t2, t4
 	lw t2, 0(t2)
 	addw t0, t0, t2
@@ -52,13 +52,14 @@ test:
 .L12:
 	sext.w t2, t1
 	li t4, 4
-	mul t4, t2, t4
-	li t2, -4000
-	add t2, fp, t2
+	mul t2, t2, t4
+	li t4, -4000
+	add t4, fp, t4
 	add t2, t2, t4
 	sw t0, 0(t2)
 	mv t2, t1
-	addw t1, t1, 1
+	li t1, 1
+	addw t1, t1, t2
 	slt t2, t0, t3
 	xor t2, t2, 1
 	bnez t2, .L2

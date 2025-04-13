@@ -5,7 +5,6 @@ _test:
 	endbr64
 	movl $0, %eax
 	movsd "Lfp0"(%rip), %xmm0
-.p2align 4
 Lbb2:
 	addsd %xmm0, %xmm0
 	addl $1, %eax

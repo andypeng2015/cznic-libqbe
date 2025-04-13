@@ -30,7 +30,8 @@ _f2:
 .globl _f3
 _f3:
 	endbr64
-	movslq 8(%rdi, %rsi, 4), %rax
+	imulq $4, %rsi, %rax
+	movslq 8(%rdi, %rax, 1), %rax
 	ret
 /* end function f3 */
 

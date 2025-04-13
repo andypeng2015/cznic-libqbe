@@ -4,21 +4,18 @@ alpha:
 	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
-	mov	x3, x0
-	add	x4, x3, x2
-	mov	x0, x3
-.L2:
+	add	x2, x0, x2
+.L1:
 	strb	w1, [x0]
-	mov	x5, x0
+	mov	x3, x0
 	mov	x0, #1
-	add	x0, x5, x0
-	mov	w6, #1
-	add	w1, w1, w6
-	cmp	x4, x5
-	bne	.L2
-	add	x1, x3, x2
+	add	x0, x3, x0
+	mov	w4, #1
+	add	w1, w1, w4
+	cmp	x3, x2
+	bne	.L1
 	mov	w0, #0
-	strb	w0, [x1]
+	strb	w0, [x2]
 	ldp	x29, x30, [sp], 16
 	ret
 .type alpha, @function

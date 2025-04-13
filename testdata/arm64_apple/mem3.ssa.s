@@ -12,6 +12,9 @@ _func:
 	add	x1, x0, x1
 	mov	x0, #2
 	str	x0, [x1]
+	mov	x1, #8
+	add	x0, x29, #24
+	add	x1, x0, x1
 	mov	x2, #8
 	add	x0, x29, #24
 	add	x0, x0, x2

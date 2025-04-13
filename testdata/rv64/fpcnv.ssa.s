@@ -6,8 +6,8 @@ fneg:
 	sd ra, -8(sp)
 	add fp, sp, -16
 	add sp, sp, -16
-	fmv.x.w t0, fa0
-	li t1, -2147483648
+	fmv.x.w t1, fa0
+	li t0, -2147483648
 	xor t0, t0, t1
 	fmv.w.x fa0, t0
 	add sp, fp, 16

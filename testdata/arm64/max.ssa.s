@@ -21,10 +21,10 @@ test:
 	mov	w0, #-1
 .L2:
 	ldrb	w2, [x1]
+	mov	x3, #1
+	add	x1, x3, x1
 	cmp	w2, #0
 	beq	.L5
-	mov	x3, #1
-	add	x1, x1, x3
 	cmp	w0, w2
 	bgt	.L2
 	mov	w0, w2

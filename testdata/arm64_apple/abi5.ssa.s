@@ -148,8 +148,8 @@ _test:
 	str	x0, [x1]
 	add	x0, x29, #144
 	ldr	w0, [x0]
-	mov	x2, #8
-	add	x1, x29, #144
+	add	x2, x29, #144
+	mov	x1, #8
 	add	x1, x1, x2
 	ldr	d0, [x1]
 	mov	x1, #16
@@ -252,15 +252,13 @@ _test:
 	add	x1, x29, #44
 	add	x1, x1, x2
 	str	x0, [x1]
-	mov	x1, #4
-	add	x0, x29, #44
+	add	x1, x29, #44
+	mov	x0, #4
 	add	x1, x0, x1
-	mov	x2, #8
-	add	x0, x29, #44
-	add	x2, x0, x2
-	mov	x3, #12
-	add	x0, x29, #44
-	add	x3, x0, x3
+	mov	x0, #4
+	add	x2, x0, x1
+	mov	x0, #4
+	add	x3, x0, x2
 	add	x0, x29, #44
 	ldr	w0, [x0]
 	ldr	w1, [x1]
@@ -290,8 +288,8 @@ _test:
 	add	x1, x29, #36
 	add	x1, x1, x2
 	str	x0, [x1]
-	mov	x1, #4
-	add	x0, x29, #36
+	add	x1, x29, #36
+	mov	x0, #4
 	add	x1, x0, x1
 	add	x0, x29, #36
 	ldr	w0, [x0]
@@ -315,8 +313,8 @@ _test:
 	add	x1, x29, #28
 	add	x1, x1, x2
 	str	x0, [x1]
-	mov	x1, #4
-	add	x0, x29, #28
+	add	x1, x29, #28
+	mov	x0, #4
 	add	x1, x0, x1
 	add	x0, x29, #28
 	ldrsb	w0, [x0]
@@ -340,11 +338,11 @@ _test:
 	add	x1, x29, #20
 	add	x1, x1, x2
 	str	x0, [x1]
-	mov	x1, #1
-	add	x0, x29, #20
+	add	x1, x29, #20
+	mov	x0, #1
 	add	x1, x0, x1
-	mov	x2, #4
-	add	x0, x29, #20
+	add	x2, x29, #20
+	mov	x0, #4
 	add	x2, x0, x2
 	add	x0, x29, #20
 	ldrsb	w0, [x0]

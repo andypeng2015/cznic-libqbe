@@ -5,20 +5,17 @@ alpha:
 	sd ra, -8(sp)
 	add fp, sp, -16
 	add sp, sp, -16
-	mv t0, a0
-	add t1, t0, a2
-	mv a0, t0
-.L2:
+	add t0, a0, a2
+.L1:
 	sb a1, 0(a0)
-	mv t2, a0
+	mv t1, a0
 	add a0, a0, 1
 	addw a1, a1, 1
-	xor t2, t1, t2
-	seqz t2, t2
-	beqz t2, .L2
-	add t1, t0, a2
-	li t0, 0
-	sb t0, 0(t1)
+	xor t1, t1, t0
+	seqz t1, t1
+	beqz t1, .L1
+	li t1, 0
+	sb t1, 0(t0)
 	add sp, fp, 16
 	ld ra, 8(fp)
 	ld fp, 0(fp)

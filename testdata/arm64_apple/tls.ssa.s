@@ -226,7 +226,7 @@ _xaddroff:
 	blr	x1
 	mov	x1, x0
 	mov	x0, x19
-	add	x0, x0, x1
+	add	x0, x1, x0
 	ldr	x19, [x29, 24]
 	ldp	x29, x30, [sp], 32
 	ret
@@ -240,12 +240,12 @@ _xvalcnt:
 	mov	x29, sp
 	str	x19, [x29, 24]
 	mov	x1, #4
-	mul	x19, x0, x1
+	mul	x19, x1, x0
 	adrp	x0, _x@tlvppage
 	ldr	x0, [x0, _x@tlvppageoff]
 	ldr	x1, [x0]
 	blr	x1
-	add	x0, x19, x0
+	add	x0, x0, x19
 	ldr	w0, [x0]
 	ldr	x19, [x29, 24]
 	ldp	x29, x30, [sp], 32

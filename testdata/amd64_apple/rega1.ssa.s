@@ -4,23 +4,20 @@
 _f:
 	endbr64
 	movq %rdi, %rax
-	movq %rax, %rcx
-	movl $42, %edi
-.p2align 4
+	movq %rax, %rdi
+	movl $42, %eax
 Lbb2:
-	movq %rdi, %rax
-	movq %rcx, %rdi
 	subq $1, %rdi
 	cmpl $0, %eax
 	jnz Lbb5
-	subq $1, %rcx
+	cmpl $0, %edi
 	jz Lbb7
-	movq %rdi, %rcx
+	movq %rdi, %rax
 	jmp Lbb2
 Lbb5:
-	subq $1, %rcx
+	cmpl $0, %edi
 	jz Lbb7
-	movq %rdi, %rcx
+	movq %rdi, %rax
 	jmp Lbb2
 Lbb7:
 	ret

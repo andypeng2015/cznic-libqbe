@@ -8,7 +8,6 @@ main:
 	li t6, 4128
 	sub sp, sp, t6
 	sd s1, 0(sp)
-	sd s2, 8(sp)
 	li a2, 4096
 	li a1, 0
 	li a0, -4096
@@ -16,13 +15,11 @@ main:
 	call memset
 	li t0, -4096
 	add t0, fp, t0
-	add t1, t0, 8
-	ld t0, 0(t1)
-	add t0, t0, 7
-	sd t0, 0(t1)
-	li t0, -4096
-	add t0, fp, t0
-	add t0, t0, 16
+	add t0, t0, 8
+	ld t1, 0(t0)
+	add t1, t1, 7
+	sd t1, 0(t0)
+	add t0, t0, 8
 	ld t1, 0(t0)
 	add t1, t1, 10
 	sd t1, 0(t0)
@@ -30,10 +27,11 @@ main:
 	ld t1, 0(t0)
 	sext.w t2, t1
 	beqz t2, .L3
-	add t3, t0, -8
-	ld t2, 0(t3)
+	add t0, t0, -8
+	ld t2, 0(t0)
 	add t2, t2, 5
-	sd t2, 0(t3)
+	sd t2, 0(t0)
+	add t0, t0, 8
 	add t1, t1, -1
 	sd t1, 0(t0)
 	j .L1
@@ -48,21 +46,22 @@ main:
 	ld t1, 0(t0)
 	sext.w t2, t1
 	beqz t2, .L6
-	add t3, t0, -8
-	ld t2, 0(t3)
+	add t0, t0, -8
+	ld t2, 0(t0)
 	add t2, t2, 5
-	sd t2, 0(t3)
+	sd t2, 0(t0)
+	add t0, t0, 8
 	add t1, t1, -1
 	sd t1, 0(t0)
 	j .L4
 .L6:
 	add t1, t1, 10
 	sd t1, 0(t0)
-	add t2, t0, 8
-	ld t1, 0(t2)
+	add t0, t0, 8
+	ld t1, 0(t0)
 	add t1, t1, 9
-	sd t1, 0(t2)
-	add t0, t0, 24
+	sd t1, 0(t0)
+	add t0, t0, 16
 	ld t1, 0(t0)
 	add t1, t1, 8
 	sd t1, 0(t0)
@@ -70,10 +69,11 @@ main:
 	ld t1, 0(t0)
 	sext.w t2, t1
 	beqz t2, .L9
-	add t3, t0, -8
-	ld t2, 0(t3)
+	add t0, t0, -8
+	ld t2, 0(t0)
 	add t2, t2, 4
-	sd t2, 0(t3)
+	sd t2, 0(t0)
+	add t0, t0, 8
 	add t1, t1, -1
 	sd t1, 0(t0)
 	j .L7
@@ -86,10 +86,11 @@ main:
 	ld t1, 0(t0)
 	sext.w t2, t1
 	beqz t2, .L12
-	add t3, t0, -8
-	ld t2, 0(t3)
+	add t0, t0, -8
+	ld t2, 0(t0)
 	add t2, t2, 7
-	sd t2, 0(t3)
+	sd t2, 0(t0)
+	add t0, t0, 8
 	add t1, t1, -1
 	sd t1, 0(t0)
 	j .L10
@@ -104,10 +105,11 @@ main:
 	ld t1, 0(t0)
 	sext.w t2, t1
 	beqz t2, .L15
-	add t3, t0, -8
-	ld t2, 0(t3)
+	add t0, t0, -8
+	ld t2, 0(t0)
 	add t2, t2, 10
-	sd t2, 0(t3)
+	sd t2, 0(t0)
+	add t0, t0, 8
 	add t1, t1, -1
 	sd t1, 0(t0)
 	j .L13
@@ -122,10 +124,11 @@ main:
 	ld t1, 0(t0)
 	sext.w t2, t1
 	beqz t2, .L18
-	add t3, t0, -8
-	ld t2, 0(t3)
+	add t0, t0, -8
+	ld t2, 0(t0)
 	add t2, t2, 6
-	sd t2, 0(t3)
+	sd t2, 0(t0)
+	add t0, t0, 8
 	add t1, t1, -1
 	sd t1, 0(t0)
 	j .L16
@@ -140,10 +143,11 @@ main:
 	ld t1, 0(t0)
 	sext.w t2, t1
 	beqz t2, .L21
-	add t3, t0, -8
-	ld t2, 0(t3)
+	add t0, t0, -8
+	ld t2, 0(t0)
 	add t2, t2, 6
-	sd t2, 0(t3)
+	sd t2, 0(t0)
+	add t0, t0, 8
 	add t1, t1, -1
 	sd t1, 0(t0)
 	j .L19
@@ -156,10 +160,11 @@ main:
 	ld t1, 0(t0)
 	sext.w t2, t1
 	beqz t2, .L24
-	add t3, t0, -8
-	ld t2, 0(t3)
+	add t0, t0, -8
+	ld t2, 0(t0)
 	add t2, t2, 9
-	sd t2, 0(t3)
+	sd t2, 0(t0)
+	add t0, t0, 8
 	add t1, t1, -1
 	sd t1, 0(t0)
 	j .L22
@@ -174,10 +179,11 @@ main:
 	ld t1, 0(t0)
 	sext.w t2, t1
 	beqz t2, .L27
-	add t3, t0, -8
-	ld t2, 0(t3)
+	add t0, t0, -8
+	ld t2, 0(t0)
 	add t2, t2, 10
-	sd t2, 0(t3)
+	sd t2, 0(t0)
+	add t0, t0, 8
 	add t1, t1, -1
 	sd t1, 0(t0)
 	j .L25
@@ -192,10 +198,11 @@ main:
 	ld t1, 0(t0)
 	sext.w t2, t1
 	beqz t2, .L30
-	add t3, t0, -8
-	ld t2, 0(t3)
+	add t0, t0, -8
+	ld t2, 0(t0)
 	add t2, t2, 6
-	sd t2, 0(t3)
+	sd t2, 0(t0)
+	add t0, t0, 8
 	add t1, t1, -1
 	sd t1, 0(t0)
 	j .L28
@@ -208,10 +215,11 @@ main:
 	ld t1, 0(t0)
 	sext.w t2, t1
 	beqz t2, .L33
-	add t3, t0, -8
-	ld t2, 0(t3)
+	add t0, t0, -8
+	ld t2, 0(t0)
 	add t2, t2, 4
-	sd t2, 0(t3)
+	sd t2, 0(t0)
+	add t0, t0, 8
 	add t1, t1, -1
 	sd t1, 0(t0)
 	j .L31
@@ -226,10 +234,11 @@ main:
 	ld t1, 0(t0)
 	sext.w t2, t1
 	beqz t2, .L36
-	add t3, t0, -8
-	ld t2, 0(t3)
+	add t0, t0, -8
+	ld t2, 0(t0)
 	add t2, t2, 10
-	sd t2, 0(t3)
+	sd t2, 0(t0)
+	add t0, t0, 8
 	add t1, t1, -1
 	sd t1, 0(t0)
 	j .L34
@@ -244,10 +253,11 @@ main:
 	ld t1, 0(t0)
 	sext.w t2, t1
 	beqz t2, .L39
-	add t3, t0, -8
-	ld t2, 0(t3)
+	add t0, t0, -8
+	ld t2, 0(t0)
 	add t2, t2, 10
-	sd t2, 0(t3)
+	sd t2, 0(t0)
+	add t0, t0, 8
 	add t1, t1, -1
 	sd t1, 0(t0)
 	j .L37
@@ -260,10 +270,11 @@ main:
 	ld t1, 0(t0)
 	sext.w t2, t1
 	beqz t2, .L42
-	add t3, t0, -8
-	ld t2, 0(t3)
+	add t0, t0, -8
+	ld t2, 0(t0)
 	add t2, t2, 4
-	sd t2, 0(t3)
+	sd t2, 0(t0)
+	add t0, t0, 8
 	add t1, t1, -1
 	sd t1, 0(t0)
 	j .L40
@@ -276,10 +287,11 @@ main:
 	ld t1, 0(t0)
 	sext.w t2, t1
 	beqz t2, .L45
-	add t3, t0, -8
-	ld t2, 0(t3)
+	add t0, t0, -8
+	ld t2, 0(t0)
 	add t2, t2, 7
-	sd t2, 0(t3)
+	sd t2, 0(t0)
+	add t0, t0, 8
 	add t1, t1, -1
 	sd t1, 0(t0)
 	j .L43
@@ -294,10 +306,11 @@ main:
 	ld t1, 0(t0)
 	sext.w t2, t1
 	beqz t2, .L48
-	add t3, t0, -8
-	ld t2, 0(t3)
+	add t0, t0, -8
+	ld t2, 0(t0)
 	add t2, t2, 10
-	sd t2, 0(t3)
+	sd t2, 0(t0)
+	add t0, t0, 8
 	add t1, t1, -1
 	sd t1, 0(t0)
 	j .L46
@@ -312,10 +325,11 @@ main:
 	ld t1, 0(t0)
 	sext.w t2, t1
 	beqz t2, .L51
-	add t3, t0, -8
-	ld t2, 0(t3)
+	add t0, t0, -8
+	ld t2, 0(t0)
 	add t2, t2, 10
-	sd t2, 0(t3)
+	sd t2, 0(t0)
+	add t0, t0, 8
 	add t1, t1, -1
 	sd t1, 0(t0)
 	j .L49
@@ -328,10 +342,11 @@ main:
 	ld t1, 0(t0)
 	sext.w t2, t1
 	beqz t2, .L54
-	add t3, t0, -8
-	ld t2, 0(t3)
+	add t0, t0, -8
+	ld t2, 0(t0)
 	add t2, t2, 6
-	sd t2, 0(t3)
+	sd t2, 0(t0)
+	add t0, t0, 8
 	add t1, t1, -1
 	sd t1, 0(t0)
 	j .L52
@@ -344,10 +359,11 @@ main:
 	ld t1, 0(t0)
 	sext.w t2, t1
 	beqz t2, .L57
-	add t3, t0, -8
-	ld t2, 0(t3)
+	add t0, t0, -8
+	ld t2, 0(t0)
 	add t2, t2, 4
-	sd t2, 0(t3)
+	sd t2, 0(t0)
+	add t0, t0, 8
 	add t1, t1, -1
 	sd t1, 0(t0)
 	j .L55
@@ -362,10 +378,11 @@ main:
 	ld t1, 0(t0)
 	sext.w t2, t1
 	beqz t2, .L60
-	add t3, t0, -8
-	ld t2, 0(t3)
+	add t0, t0, -8
+	ld t2, 0(t0)
 	add t2, t2, 10
-	sd t2, 0(t3)
+	sd t2, 0(t0)
+	add t0, t0, 8
 	add t1, t1, -1
 	sd t1, 0(t0)
 	j .L58
@@ -378,10 +395,11 @@ main:
 	ld t1, 0(t0)
 	sext.w t2, t1
 	beqz t2, .L63
-	add t3, t0, -8
-	ld t2, 0(t3)
+	add t0, t0, -8
+	ld t2, 0(t0)
 	add t2, t2, 10
-	sd t2, 0(t3)
+	sd t2, 0(t0)
+	add t0, t0, 8
 	add t1, t1, -1
 	sd t1, 0(t0)
 	j .L61
@@ -394,10 +412,11 @@ main:
 	ld t1, 0(t0)
 	sext.w t2, t1
 	beqz t2, .L66
-	add t3, t0, -8
-	ld t2, 0(t3)
+	add t0, t0, -8
+	ld t2, 0(t0)
 	add t2, t2, 4
-	sd t2, 0(t3)
+	sd t2, 0(t0)
+	add t0, t0, 8
 	add t1, t1, -1
 	sd t1, 0(t0)
 	j .L64
@@ -412,10 +431,11 @@ main:
 	ld t1, 0(t0)
 	sext.w t2, t1
 	beqz t2, .L69
-	add t3, t0, -8
-	ld t2, 0(t3)
+	add t0, t0, -8
+	ld t2, 0(t0)
 	add t2, t2, 6
-	sd t2, 0(t3)
+	sd t2, 0(t0)
+	add t0, t0, 8
 	add t1, t1, -1
 	sd t1, 0(t0)
 	j .L67
@@ -430,10 +450,11 @@ main:
 	ld t1, 0(t0)
 	sext.w t2, t1
 	beqz t2, .L72
-	add t3, t0, -8
-	ld t2, 0(t3)
+	add t0, t0, -8
+	ld t2, 0(t0)
 	add t2, t2, 10
-	sd t2, 0(t3)
+	sd t2, 0(t0)
+	add t0, t0, 8
 	add t1, t1, -1
 	sd t1, 0(t0)
 	j .L70
@@ -448,10 +469,11 @@ main:
 	ld t1, 0(t0)
 	sext.w t2, t1
 	beqz t2, .L75
-	add t3, t0, -8
-	ld t2, 0(t3)
+	add t0, t0, -8
+	ld t2, 0(t0)
 	add t2, t2, 10
-	sd t2, 0(t3)
+	sd t2, 0(t0)
+	add t0, t0, 8
 	add t1, t1, -1
 	sd t1, 0(t0)
 	j .L73
@@ -464,10 +486,11 @@ main:
 	ld t1, 0(t0)
 	sext.w t2, t1
 	beqz t2, .L78
-	add t3, t0, -8
-	ld t2, 0(t3)
+	add t0, t0, -8
+	ld t2, 0(t0)
 	add t2, t2, 4
-	sd t2, 0(t3)
+	sd t2, 0(t0)
+	add t0, t0, 8
 	add t1, t1, -1
 	sd t1, 0(t0)
 	j .L76
@@ -482,10 +505,11 @@ main:
 	ld t1, 0(t0)
 	sext.w t2, t1
 	beqz t2, .L81
-	add t3, t0, -8
-	ld t2, 0(t3)
+	add t0, t0, -8
+	ld t2, 0(t0)
 	add t2, t2, 9
-	sd t2, 0(t3)
+	sd t2, 0(t0)
+	add t0, t0, 8
 	add t1, t1, -1
 	sd t1, 0(t0)
 	j .L79
@@ -500,10 +524,11 @@ main:
 	ld t1, 0(t0)
 	sext.w t2, t1
 	beqz t2, .L84
-	add t3, t0, -8
-	ld t2, 0(t3)
+	add t0, t0, -8
+	ld t2, 0(t0)
 	add t2, t2, 8
-	sd t2, 0(t3)
+	sd t2, 0(t0)
+	add t0, t0, 8
 	add t1, t1, -1
 	sd t1, 0(t0)
 	j .L82
@@ -516,10 +541,11 @@ main:
 	ld t1, 0(t0)
 	sext.w t2, t1
 	beqz t2, .L87
-	add t3, t0, -8
-	ld t2, 0(t3)
+	add t0, t0, -8
+	ld t2, 0(t0)
 	add t2, t2, 9
-	sd t2, 0(t3)
+	sd t2, 0(t0)
+	add t0, t0, 8
 	add t1, t1, -1
 	sd t1, 0(t0)
 	j .L85
@@ -532,10 +558,11 @@ main:
 	ld t1, 0(t0)
 	sext.w t2, t1
 	beqz t2, .L90
-	add t3, t0, -8
-	ld t2, 0(t3)
+	add t0, t0, -8
+	ld t2, 0(t0)
 	add t2, t2, 9
-	sd t2, 0(t3)
+	sd t2, 0(t0)
+	add t0, t0, 8
 	add t1, t1, -1
 	sd t1, 0(t0)
 	j .L88
@@ -548,10 +575,11 @@ main:
 	ld t1, 0(t0)
 	sext.w t2, t1
 	beqz t2, .L93
-	add t3, t0, -8
-	ld t2, 0(t3)
+	add t0, t0, -8
+	ld t2, 0(t0)
 	add t2, t2, 2
-	sd t2, 0(t3)
+	sd t2, 0(t0)
+	add t0, t0, 8
 	add t1, t1, -1
 	sd t1, 0(t0)
 	j .L91
@@ -566,10 +594,11 @@ main:
 	ld t1, 0(t0)
 	sext.w t2, t1
 	beqz t2, .L96
-	add t3, t0, -8
-	ld t2, 0(t3)
+	add t0, t0, -8
+	ld t2, 0(t0)
 	add t2, t2, 6
-	sd t2, 0(t3)
+	sd t2, 0(t0)
+	add t0, t0, 8
 	add t1, t1, -1
 	sd t1, 0(t0)
 	j .L94
@@ -584,10 +613,11 @@ main:
 	ld t1, 0(t0)
 	sext.w t2, t1
 	beqz t2, .L99
-	add t3, t0, -8
-	ld t2, 0(t3)
+	add t0, t0, -8
+	ld t2, 0(t0)
 	add t2, t2, 8
-	sd t2, 0(t3)
+	sd t2, 0(t0)
+	add t0, t0, 8
 	add t1, t1, -1
 	sd t1, 0(t0)
 	j .L97
@@ -602,10 +632,11 @@ main:
 	ld t1, 0(t0)
 	sext.w t2, t1
 	beqz t2, .L102
-	add t3, t0, -8
-	ld t2, 0(t3)
+	add t0, t0, -8
+	ld t2, 0(t0)
 	add t2, t2, 8
-	sd t2, 0(t3)
+	sd t2, 0(t0)
+	add t0, t0, 8
 	add t1, t1, -1
 	sd t1, 0(t0)
 	j .L100
@@ -620,10 +651,11 @@ main:
 	ld t1, 0(t0)
 	sext.w t2, t1
 	beqz t2, .L105
-	add t3, t0, -8
-	ld t2, 0(t3)
+	add t0, t0, -8
+	ld t2, 0(t0)
 	add t2, t2, 10
-	sd t2, 0(t3)
+	sd t2, 0(t0)
+	add t0, t0, 8
 	add t1, t1, -1
 	sd t1, 0(t0)
 	j .L103
@@ -636,10 +668,11 @@ main:
 	ld t1, 0(t0)
 	sext.w t2, t1
 	beqz t2, .L108
-	add t3, t0, -8
-	ld t2, 0(t3)
+	add t0, t0, -8
+	ld t2, 0(t0)
 	add t2, t2, 4
-	sd t2, 0(t3)
+	sd t2, 0(t0)
+	add t0, t0, 8
 	add t1, t1, -1
 	sd t1, 0(t0)
 	j .L106
@@ -654,10 +687,11 @@ main:
 	ld t1, 0(t0)
 	sext.w t2, t1
 	beqz t2, .L111
-	add t3, t0, -8
-	ld t2, 0(t3)
+	add t0, t0, -8
+	ld t2, 0(t0)
 	add t2, t2, 10
-	sd t2, 0(t3)
+	sd t2, 0(t0)
+	add t0, t0, 8
 	add t1, t1, -1
 	sd t1, 0(t0)
 	j .L109
@@ -670,10 +704,11 @@ main:
 	ld t1, 0(t0)
 	sext.w t2, t1
 	beqz t2, .L114
-	add t3, t0, -8
-	ld t2, 0(t3)
+	add t0, t0, -8
+	ld t2, 0(t0)
 	add t2, t2, 10
-	sd t2, 0(t3)
+	sd t2, 0(t0)
+	add t0, t0, 8
 	add t1, t1, -1
 	sd t1, 0(t0)
 	j .L112
@@ -688,10 +723,11 @@ main:
 	ld t1, 0(t0)
 	sext.w t2, t1
 	beqz t2, .L117
-	add t3, t0, -8
-	ld t2, 0(t3)
+	add t0, t0, -8
+	ld t2, 0(t0)
 	add t2, t2, 10
-	sd t2, 0(t3)
+	sd t2, 0(t0)
+	add t0, t0, 8
 	add t1, t1, -1
 	sd t1, 0(t0)
 	j .L115
@@ -704,10 +740,11 @@ main:
 	ld t1, 0(t0)
 	sext.w t2, t1
 	beqz t2, .L120
-	add t3, t0, -8
-	ld t2, 0(t3)
+	add t0, t0, -8
+	ld t2, 0(t0)
 	add t2, t2, 4
-	sd t2, 0(t3)
+	sd t2, 0(t0)
+	add t0, t0, 8
 	add t1, t1, -1
 	sd t1, 0(t0)
 	j .L118
@@ -720,10 +757,11 @@ main:
 	ld t1, 0(t0)
 	sext.w t2, t1
 	beqz t2, .L123
-	add t3, t0, -8
-	ld t2, 0(t3)
+	add t0, t0, -8
+	ld t2, 0(t0)
 	add t2, t2, 10
-	sd t2, 0(t3)
+	sd t2, 0(t0)
+	add t0, t0, 8
 	add t1, t1, -1
 	sd t1, 0(t0)
 	j .L121
@@ -738,10 +776,11 @@ main:
 	ld t1, 0(t0)
 	sext.w t2, t1
 	beqz t2, .L126
-	add t3, t0, -8
-	ld t2, 0(t3)
+	add t0, t0, -8
+	ld t2, 0(t0)
 	add t2, t2, 10
-	sd t2, 0(t3)
+	sd t2, 0(t0)
+	add t0, t0, 8
 	add t1, t1, -1
 	sd t1, 0(t0)
 	j .L124
@@ -756,10 +795,11 @@ main:
 	ld t1, 0(t0)
 	sext.w t2, t1
 	beqz t2, .L129
-	add t3, t0, -8
-	ld t2, 0(t3)
+	add t0, t0, -8
+	ld t2, 0(t0)
 	add t2, t2, 9
-	sd t2, 0(t3)
+	sd t2, 0(t0)
+	add t0, t0, 8
 	add t1, t1, -1
 	sd t1, 0(t0)
 	j .L127
@@ -772,10 +812,11 @@ main:
 	ld t1, 0(t0)
 	sext.w t2, t1
 	beqz t2, .L132
-	add t3, t0, -8
-	ld t2, 0(t3)
+	add t0, t0, -8
+	ld t2, 0(t0)
 	add t2, t2, 10
-	sd t2, 0(t3)
+	sd t2, 0(t0)
+	add t0, t0, 8
 	add t1, t1, -1
 	sd t1, 0(t0)
 	j .L130
@@ -788,10 +829,11 @@ main:
 	ld t1, 0(t0)
 	sext.w t2, t1
 	beqz t2, .L135
-	add t3, t0, -8
-	ld t2, 0(t3)
+	add t0, t0, -8
+	ld t2, 0(t0)
 	add t2, t2, 4
-	sd t2, 0(t3)
+	sd t2, 0(t0)
+	add t0, t0, 8
 	add t1, t1, -1
 	sd t1, 0(t0)
 	j .L133
@@ -806,10 +848,11 @@ main:
 	ld t1, 0(t0)
 	sext.w t2, t1
 	beqz t2, .L138
-	add t3, t0, -8
-	ld t2, 0(t3)
+	add t0, t0, -8
+	ld t2, 0(t0)
 	add t2, t2, 8
-	sd t2, 0(t3)
+	sd t2, 0(t0)
+	add t0, t0, 8
 	add t1, t1, -1
 	sd t1, 0(t0)
 	j .L136
@@ -822,10 +865,11 @@ main:
 	ld t1, 0(t0)
 	sext.w t2, t1
 	beqz t2, .L141
-	add t3, t0, -8
-	ld t2, 0(t3)
+	add t0, t0, -8
+	ld t2, 0(t0)
 	add t2, t2, 10
-	sd t2, 0(t3)
+	sd t2, 0(t0)
+	add t0, t0, 8
 	add t1, t1, -1
 	sd t1, 0(t0)
 	j .L139
@@ -838,10 +882,11 @@ main:
 	ld t1, 0(t0)
 	sext.w t2, t1
 	beqz t2, .L144
-	add t3, t0, -8
-	ld t2, 0(t3)
+	add t0, t0, -8
+	ld t2, 0(t0)
 	add t2, t2, 10
-	sd t2, 0(t3)
+	sd t2, 0(t0)
+	add t0, t0, 8
 	add t1, t1, -1
 	sd t1, 0(t0)
 	j .L142
@@ -854,10 +899,11 @@ main:
 	ld t1, 0(t0)
 	sext.w t2, t1
 	beqz t2, .L147
-	add t3, t0, -8
-	ld t2, 0(t3)
+	add t0, t0, -8
+	ld t2, 0(t0)
 	add t2, t2, 4
-	sd t2, 0(t3)
+	sd t2, 0(t0)
+	add t0, t0, 8
 	add t1, t1, -1
 	sd t1, 0(t0)
 	j .L145
@@ -872,10 +918,11 @@ main:
 	ld t1, 0(t0)
 	sext.w t2, t1
 	beqz t2, .L150
-	add t3, t0, -8
-	ld t2, 0(t3)
+	add t0, t0, -8
+	ld t2, 0(t0)
 	add t2, t2, 10
-	sd t2, 0(t3)
+	sd t2, 0(t0)
+	add t0, t0, 8
 	add t1, t1, -1
 	sd t1, 0(t0)
 	j .L148
@@ -890,10 +937,11 @@ main:
 	ld t1, 0(t0)
 	sext.w t2, t1
 	beqz t2, .L153
-	add t3, t0, -8
-	ld t2, 0(t3)
+	add t0, t0, -8
+	ld t2, 0(t0)
 	add t2, t2, 8
-	sd t2, 0(t3)
+	sd t2, 0(t0)
+	add t0, t0, 8
 	add t1, t1, -1
 	sd t1, 0(t0)
 	j .L151
@@ -908,10 +956,11 @@ main:
 	ld t1, 0(t0)
 	sext.w t2, t1
 	beqz t2, .L156
-	add t3, t0, -8
-	ld t2, 0(t3)
+	add t0, t0, -8
+	ld t2, 0(t0)
 	add t2, t2, 6
-	sd t2, 0(t3)
+	sd t2, 0(t0)
+	add t0, t0, 8
 	add t1, t1, -1
 	sd t1, 0(t0)
 	j .L154
@@ -926,10 +975,11 @@ main:
 	ld t1, 0(t0)
 	sext.w t2, t1
 	beqz t2, .L159
-	add t3, t0, -8
-	ld t2, 0(t3)
+	add t0, t0, -8
+	ld t2, 0(t0)
 	add t2, t2, 6
-	sd t2, 0(t3)
+	sd t2, 0(t0)
+	add t0, t0, 8
 	add t1, t1, -1
 	sd t1, 0(t0)
 	j .L157
@@ -942,10 +992,11 @@ main:
 	ld t1, 0(t0)
 	sext.w t2, t1
 	beqz t2, .L162
-	add t3, t0, -8
-	ld t2, 0(t3)
+	add t0, t0, -8
+	ld t2, 0(t0)
 	add t2, t2, 4
-	sd t2, 0(t3)
+	sd t2, 0(t0)
+	add t0, t0, 8
 	add t1, t1, -1
 	sd t1, 0(t0)
 	j .L160
@@ -960,10 +1011,11 @@ main:
 	ld t1, 0(t0)
 	sext.w t2, t1
 	beqz t2, .L165
-	add t3, t0, -8
-	ld t2, 0(t3)
+	add t0, t0, -8
+	ld t2, 0(t0)
 	add t2, t2, 8
-	sd t2, 0(t3)
+	sd t2, 0(t0)
+	add t0, t0, 8
 	add t1, t1, -1
 	sd t1, 0(t0)
 	j .L163
@@ -978,10 +1030,11 @@ main:
 	ld t1, 0(t0)
 	sext.w t2, t1
 	beqz t2, .L168
-	add t3, t0, -8
-	ld t2, 0(t3)
+	add t0, t0, -8
+	ld t2, 0(t0)
 	add t2, t2, 6
-	sd t2, 0(t3)
+	sd t2, 0(t0)
+	add t0, t0, 8
 	add t1, t1, -1
 	sd t1, 0(t0)
 	j .L166
@@ -994,10 +1047,11 @@ main:
 	ld t1, 0(t0)
 	sext.w t2, t1
 	beqz t2, .L171
-	add t3, t0, -8
-	ld t2, 0(t3)
+	add t0, t0, -8
+	ld t2, 0(t0)
 	add t2, t2, 4
-	sd t2, 0(t3)
+	sd t2, 0(t0)
+	add t0, t0, 8
 	add t1, t1, -1
 	sd t1, 0(t0)
 	j .L169
@@ -1012,10 +1066,11 @@ main:
 	ld t1, 0(t0)
 	sext.w t2, t1
 	beqz t2, .L174
-	add t3, t0, -8
-	ld t2, 0(t3)
+	add t0, t0, -8
+	ld t2, 0(t0)
 	add t2, t2, 8
-	sd t2, 0(t3)
+	sd t2, 0(t0)
+	add t0, t0, 8
 	add t1, t1, -1
 	sd t1, 0(t0)
 	j .L172
@@ -1028,10 +1083,11 @@ main:
 	ld t1, 0(t0)
 	sext.w t2, t1
 	beqz t2, .L177
-	add t3, t0, -8
-	ld t2, 0(t3)
+	add t0, t0, -8
+	ld t2, 0(t0)
 	add t2, t2, 6
-	sd t2, 0(t3)
+	sd t2, 0(t0)
+	add t0, t0, 8
 	add t1, t1, -1
 	sd t1, 0(t0)
 	j .L175
@@ -1046,10 +1102,11 @@ main:
 	ld t1, 0(t0)
 	sext.w t2, t1
 	beqz t2, .L180
-	add t3, t0, -8
-	ld t2, 0(t3)
+	add t0, t0, -8
+	ld t2, 0(t0)
 	add t2, t2, 10
-	sd t2, 0(t3)
+	sd t2, 0(t0)
+	add t0, t0, 8
 	add t1, t1, -1
 	sd t1, 0(t0)
 	j .L178
@@ -1062,10 +1119,11 @@ main:
 	ld t1, 0(t0)
 	sext.w t2, t1
 	beqz t2, .L183
-	add t3, t0, -8
-	ld t2, 0(t3)
+	add t0, t0, -8
+	ld t2, 0(t0)
 	add t2, t2, 9
-	sd t2, 0(t3)
+	sd t2, 0(t0)
+	add t0, t0, 8
 	add t1, t1, -1
 	sd t1, 0(t0)
 	j .L181
@@ -1078,10 +1136,11 @@ main:
 	ld t1, 0(t0)
 	sext.w t2, t1
 	beqz t2, .L186
-	add t3, t0, -8
-	ld t2, 0(t3)
+	add t0, t0, -8
+	ld t2, 0(t0)
 	add t2, t2, 10
-	sd t2, 0(t3)
+	sd t2, 0(t0)
+	add t0, t0, 8
 	add t1, t1, -1
 	sd t1, 0(t0)
 	j .L184
@@ -1094,10 +1153,11 @@ main:
 	ld t1, 0(t0)
 	sext.w t2, t1
 	beqz t2, .L189
-	add t3, t0, -8
-	ld t2, 0(t3)
+	add t0, t0, -8
+	ld t2, 0(t0)
 	add t2, t2, 10
-	sd t2, 0(t3)
+	sd t2, 0(t0)
+	add t0, t0, 8
 	add t1, t1, -1
 	sd t1, 0(t0)
 	j .L187
@@ -1110,10 +1170,11 @@ main:
 	ld t1, 0(t0)
 	sext.w t2, t1
 	beqz t2, .L192
-	add t3, t0, -8
-	ld t2, 0(t3)
+	add t0, t0, -8
+	ld t2, 0(t0)
 	add t2, t2, 2
-	sd t2, 0(t3)
+	sd t2, 0(t0)
+	add t0, t0, 8
 	add t1, t1, -1
 	sd t1, 0(t0)
 	j .L190
@@ -1127,14 +1188,12 @@ main:
 	add t0, t0, -8
 	j .L193
 .L195:
-	add t2, t0, 32
-	mv t0, t2
-.L197:
-	ld t2, 0(t0)
-	mv t1, t0
+	add t0, t0, 32
+.L196:
+	ld t1, 0(t0)
+	sext.w t2, t1
+	beqz t2, .L224
 	add t0, t0, -8
-	sext.w t3, t2
-	beqz t3, .L224
 .L198:
 	ld t1, 0(t0)
 	sext.w t2, t1
@@ -1158,97 +1217,97 @@ main:
 	add s1, s1, -8
 	j .L202
 .L204:
-	add t0, s1, 8
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 16
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 40
-	ld a0, 0(t0)
+	add s1, s1, 24
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 48
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 56
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 64
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 72
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 80
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 88
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 96
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 104
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 112
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 120
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 128
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 136
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 144
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 152
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 160
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 168
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 176
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 184
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 192
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 200
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 208
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 216
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 224
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 232
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 240
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 248
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 256
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add s1, s1, 264
+	add s1, s1, 8
 	ld a0, 0(s1)
 	call putchar
 .L205:
@@ -1258,160 +1317,160 @@ main:
 	add s1, s1, -8
 	j .L205
 .L207:
-	add t0, s1, 8
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 16
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 40
-	ld a0, 0(t0)
+	add s1, s1, 24
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 48
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 56
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 64
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 72
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 80
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 88
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 96
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 104
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 112
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 120
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 128
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 136
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 144
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 152
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 160
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 264
-	ld a0, 0(t0)
+	add s1, s1, 104
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 272
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 280
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 288
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 296
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 304
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 312
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 320
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 328
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 336
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 344
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 352
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 360
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 368
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 376
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 384
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 392
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 400
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 408
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 416
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 424
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 432
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 440
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 448
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 456
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 464
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 472
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 480
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 488
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 496
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 504
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 512
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 520
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add s1, s1, 528
+	add s1, s1, 8
 	ld a0, 0(s1)
 	call putchar
 .L208:
@@ -1421,97 +1480,98 @@ main:
 	add s1, s1, -8
 	j .L208
 .L210:
-	add s2, s1, 16
-	ld t0, 0(s2)
-	add t0, t0, -1
-	sd t0, 0(s2)
-	add t0, s1, 8
-	ld a0, 0(t0)
+	add t0, s1, 16
+	ld t1, 0(t0)
+	add t1, t1, -1
+	sd t1, 0(t0)
+	add s1, t0, -8
+	ld a0, 0(s1)
 	call putchar
-	ld a0, 0(s2)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 40
-	ld a0, 0(t0)
+	add s1, s1, 24
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 48
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 56
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 64
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 72
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 80
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 88
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 96
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 104
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 112
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 120
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 128
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 136
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 144
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 152
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 160
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 168
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 176
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 184
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 192
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 200
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 208
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 216
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 224
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 232
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 240
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 248
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add s1, s1, 256
+	add s1, s1, 8
 	ld a0, 0(s1)
 	call putchar
 .L211:
@@ -1529,12 +1589,11 @@ main:
 .L214:
 	add t1, t1, 10
 	sd t1, 0(t0)
-	add t2, t0, -8
-	ld t1, 0(t2)
+	add t0, t0, -8
+	ld t1, 0(t0)
 	add t1, t1, 10
-	sd t1, 0(t2)
-	li t1, 16
-	sub t0, t0, t1
+	sd t1, 0(t0)
+	add t0, t0, -8
 	ld t1, 0(t0)
 	add t1, t1, -1
 	sd t1, 0(t0)
@@ -1555,94 +1614,94 @@ main:
 	add s1, s1, -8
 	j .L218
 .L220:
-	add t0, s1, 8
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 16
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 40
-	ld a0, 0(t0)
+	add s1, s1, 24
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 48
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 56
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 64
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 72
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 80
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 88
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 96
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 104
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 112
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 120
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 128
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 136
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 144
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 152
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 160
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 168
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 176
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 184
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 192
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 200
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 208
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 216
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 224
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 232
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 240
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 248
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add s1, s1, 256
+	add s1, s1, 8
 	ld a0, 0(s1)
 	call putchar
 .L221:
@@ -1656,504 +1715,514 @@ main:
 	ld t1, 0(t0)
 	add t1, t1, -1
 	sd t1, 0(t0)
-	j .L197
+	j .L196
 .L224:
-	mv t6, t1
-	mv t1, t2
-	mv t2, t6
 	add t1, t1, 1
-	sd t1, 0(t2)
-	add t1, t2, -8
-	ld t1, 0(t1)
+	sd t1, 0(t0)
+	add t0, t0, -8
+	ld t1, 0(t0)
 	add t1, t1, -2
-	add t2, t2, -8
-	sd t1, 0(t2)
-.L226:
+	sd t1, 0(t0)
+.L225:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L242
-.L227:
+	beqz t2, .L241
+.L226:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	beqz t1, .L229
+	beqz t1, .L228
 	add t0, t0, 8
-	j .L227
-.L229:
+	j .L226
+.L228:
 	add s1, t0, -16
 	ld a0, 0(s1)
 	call putchar
 	ld a0, 0(s1)
 	call putchar
-.L230:
+.L229:
 	ld t0, 0(s1)
 	sext.w t0, t0
-	beqz t0, .L232
+	beqz t0, .L231
 	add s1, s1, -8
-	j .L230
+	j .L229
+.L231:
+	add t0, s1, 8
+	add s1, t0, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 24
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
 .L232:
-	add t0, s1, 16
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 40
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 48
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 56
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 64
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 72
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 80
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 88
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 96
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 104
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 112
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 120
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 128
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 136
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 144
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 152
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 160
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 168
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 176
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 184
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 192
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 200
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 208
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 216
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 224
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 232
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 240
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 248
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 256
-	ld a0, 0(t0)
-	call putchar
-	add s1, s1, 264
-	ld a0, 0(s1)
-	call putchar
-.L233:
 	ld t0, 0(s1)
 	sext.w t0, t0
-	beqz t0, .L235
+	beqz t0, .L234
 	add s1, s1, -8
-	j .L233
+	j .L232
+.L234:
+	add t0, s1, 8
+	add s1, t0, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 24
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 104
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
 .L235:
-	add t0, s1, 16
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 40
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 48
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 56
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 64
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 72
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 80
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 88
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 96
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 104
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 112
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 120
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 128
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 136
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 144
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 152
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 160
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 264
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 272
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 280
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 288
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 296
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 304
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 312
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 320
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 328
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 336
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 344
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 352
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 360
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 368
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 376
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 384
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 392
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 400
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 408
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 416
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 424
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 432
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 440
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 448
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 456
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 464
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 472
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 480
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 488
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 496
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 504
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 512
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 520
-	ld a0, 0(t0)
-	call putchar
-	add s1, s1, 528
-	ld a0, 0(s1)
-	call putchar
-.L236:
 	ld t0, 0(s1)
 	sext.w t0, t0
-	beqz t0, .L238
+	beqz t0, .L237
 	add s1, s1, -8
-	j .L236
+	j .L235
+.L237:
+	add s1, s1, 16
+	ld t0, 0(s1)
+	add a0, t0, -1
+	sd a0, 0(s1)
+	call putchar
+	add s1, s1, 24
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
 .L238:
-	add t0, s1, 16
-	ld t1, 0(t0)
-	add a0, t1, -1
-	sd a0, 0(t0)
-	call putchar
-	add t0, s1, 40
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 48
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 56
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 64
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 72
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 80
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 88
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 96
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 104
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 112
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 120
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 128
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 136
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 144
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 152
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 160
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 168
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 176
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 184
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 192
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 200
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 208
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 216
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 224
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 232
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 240
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 248
-	ld a0, 0(t0)
-	call putchar
-	add s1, s1, 256
-	ld a0, 0(s1)
-	call putchar
-.L239:
 	ld t0, 0(s1)
 	sext.w t0, t0
-	beqz t0, .L241
+	beqz t0, .L240
 	add s1, s1, -8
-	j .L239
-.L241:
+	j .L238
+.L240:
 	add t0, s1, 24
 	ld t1, 0(t0)
 	add t1, t1, -1
 	sd t1, 0(t0)
-	j .L226
-.L242:
+	j .L225
+.L241:
 	add t1, t1, 1
 	sd t1, 0(t0)
-.L243:
+.L242:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	beqz t1, .L245
+	beqz t1, .L244
 	add t0, t0, 8
-	j .L243
-.L245:
-	add s2, t0, -8
-	ld a0, 0(s2)
-	call putchar
-	mv s1, s2
-.L247:
-	ld t0, 0(s1)
-	sext.w t0, t0
-	beqz t0, .L249
-	add s1, s1, -8
-	j .L247
-.L249:
-	mv s2, s1
-	add t0, s2, 16
-	ld a0, 0(t0)
-	call putchar
-	add t0, s2, 40
-	ld a0, 0(t0)
-	call putchar
-	add t0, s2, 48
-	ld a0, 0(t0)
-	call putchar
-	add t0, s2, 56
-	ld a0, 0(t0)
-	call putchar
-	add t0, s2, 64
-	ld a0, 0(t0)
-	call putchar
-	add t0, s2, 72
-	ld a0, 0(t0)
-	call putchar
-	add t0, s2, 80
-	ld a0, 0(t0)
-	call putchar
-	add t0, s2, 88
-	ld a0, 0(t0)
-	call putchar
-	add t0, s2, 104
-	ld a0, 0(t0)
-	call putchar
-	add t0, s2, 112
-	ld a0, 0(t0)
-	call putchar
-	add t0, s2, 120
-	ld a0, 0(t0)
-	call putchar
-	add t0, s2, 128
-	ld a0, 0(t0)
-	call putchar
-	add t0, s2, 136
-	ld a0, 0(t0)
-	call putchar
-	add t0, s2, 144
-	ld a0, 0(t0)
-	call putchar
-	add t0, s2, 152
-	ld a0, 0(t0)
-	call putchar
-	add t0, s2, 160
-	ld a0, 0(t0)
-	call putchar
-	add t0, s2, 168
-	ld a0, 0(t0)
-	call putchar
-	add t0, s2, 176
-	ld a0, 0(t0)
-	call putchar
-	add t0, s2, 184
-	ld a0, 0(t0)
-	call putchar
-	add t0, s2, 192
-	ld a0, 0(t0)
-	call putchar
-	add t0, s2, 200
-	ld a0, 0(t0)
-	call putchar
-	add t0, s2, 208
-	ld a0, 0(t0)
-	call putchar
-	add t0, s2, 216
-	ld a0, 0(t0)
-	call putchar
-	add s1, s2, 224
+	j .L242
+.L244:
+	add s1, t0, -8
 	ld a0, 0(s1)
 	call putchar
-	add t0, s2, 232
-	ld a0, 0(t0)
+.L245:
+	ld t0, 0(s1)
+	sext.w t0, t0
+	beqz t0, .L247
+	add s1, s1, -8
+	j .L245
+.L247:
+	add t0, s1, 8
+	add s1, t0, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s2, 240
-	ld a0, 0(t0)
+	add s1, s1, 24
+	ld a0, 0(s1)
 	call putchar
-	add t0, s2, 248
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s2, 256
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 16
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, -32
+	ld a0, 0(s1)
+	call putchar
+.L248:
+	ld t0, 0(s1)
+	sext.w t0, t0
+	beqz t0, .L250
+	add s1, s1, 8
+	j .L248
+.L250:
+	add s1, s1, -16
+	ld a0, 0(s1)
 	call putchar
 	ld a0, 0(s1)
 	call putchar
@@ -2161,12 +2230,95 @@ main:
 	ld t0, 0(s1)
 	sext.w t0, t0
 	beqz t0, .L253
-	add s1, s1, 8
+	add s1, s1, -8
 	j .L251
 .L253:
-	add s1, s1, -16
+	add t0, s1, 8
+	add s1, t0, 8
 	ld a0, 0(s1)
 	call putchar
+	add s1, s1, 24
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 16
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
 	ld a0, 0(s1)
 	call putchar
 .L254:
@@ -2176,366 +2328,271 @@ main:
 	add s1, s1, -8
 	j .L254
 .L256:
-	add t0, s1, 16
-	ld a0, 0(t0)
+	add t0, s1, 8
+	add s1, t0, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 40
-	ld a0, 0(t0)
+	add s1, s1, 24
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 48
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 56
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 64
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 72
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 80
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 88
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 104
-	ld a0, 0(t0)
+	add s1, s1, 16
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 112
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 120
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 128
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 136
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 144
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 152
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 160
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 168
-	ld a0, 0(t0)
+	add s1, s1, 104
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 176
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 184
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 192
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 200
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 208
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 216
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 224
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 232
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 240
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 248
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 256
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add s1, s1, 264
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
+	ld a0, 0(s1)
+	call putchar
+	add s1, s1, 8
 	ld a0, 0(s1)
 	call putchar
 .L257:
 	ld t0, 0(s1)
 	sext.w t0, t0
 	beqz t0, .L259
-	add s1, s1, -8
+	add s1, s1, 8
 	j .L257
 .L259:
-	add t0, s1, 16
-	ld a0, 0(t0)
+	add t0, s1, -8
+	add s1, t0, -24
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 40
-	ld a0, 0(t0)
+	add s1, s1, -16
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 48
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 56
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 64
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 72
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 80
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 88
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 104
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 112
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 120
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 128
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 136
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 144
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 152
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 160
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 264
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 272
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 280
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 288
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 296
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 304
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 312
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 320
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 328
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 336
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 344
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 352
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 360
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 368
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 376
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 384
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 392
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 400
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 408
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 416
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 424
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 432
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 440
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 448
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 456
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 464
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 472
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 480
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 488
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 496
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 504
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 512
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 520
-	ld a0, 0(t0)
-	call putchar
-	add s1, s1, 528
+	add s1, s1, -24
 	ld a0, 0(s1)
 	call putchar
 .L260:
 	ld t0, 0(s1)
 	sext.w t0, t0
 	beqz t0, .L262
-	add s1, s1, 8
+	add s1, s1, -8
 	j .L260
 .L262:
-	li t0, 32
-	sub t0, s1, t0
-	ld a0, 0(t0)
-	call putchar
-	li t0, 48
-	sub t0, s1, t0
-	ld a0, 0(t0)
-	call putchar
-	li t0, 72
-	sub s1, s1, t0
+	add t0, s1, 32
+	add s1, t0, 8
 	ld a0, 0(s1)
 	call putchar
-.L263:
-	ld t0, 0(s1)
-	sext.w t0, t0
-	beqz t0, .L265
-	add s1, s1, -8
-	j .L263
-.L265:
-	add t0, s1, 40
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 48
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 56
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 64
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 72
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 80
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 88
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 96
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 104
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 112
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 120
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 128
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 136
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 144
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 152
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 160
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 168
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 176
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 184
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 192
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 200
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 208
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 216
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 224
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 232
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 240
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 248
-	ld a0, 0(t0)
+	add s1, s1, 8
+	ld a0, 0(s1)
 	call putchar
-	add t0, s1, 256
-	ld a0, 0(t0)
-	call putchar
-	add t0, s1, 264
+	add t0, s1, 8
 	ld a0, 0(t0)
 	call putchar
 	li a0, 0
 	ld s1, 0(sp)
-	ld s2, 8(sp)
 	add sp, fp, 16
 	ld ra, 8(fp)
 	ld fp, 0(fp)

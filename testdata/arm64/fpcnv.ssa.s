@@ -5,8 +5,8 @@ fneg:
 	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
-	fmov	w0, s0
-	mov	w1, #-2147483648
+	fmov	w1, s0
+	mov	w0, #-2147483648
 	eor	w0, w0, w1
 	fmov	s0, w0
 	ldp	x29, x30, [sp], 16

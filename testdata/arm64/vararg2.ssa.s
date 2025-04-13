@@ -30,7 +30,7 @@ qbeprint0:
 	mov	w1, #0
 	str	w1, [x2]
 	mov	x1, #1
-	add	x19, x0, x1
+	add	x19, x1, x0
 	mov	x1, #28
 	add	x0, x29, #32
 	add	x1, x0, x1
@@ -60,10 +60,10 @@ qbeprint0:
 	str	x0, [x1]
 .L1:
 	ldrsb	w0, [x19]
+	mov	x1, #3
+	add	x19, x1, x19
 	cmp	w0, #0
 	beq	.L11
-	mov	x1, #3
-	add	x19, x19, x1
 	cmp	w0, #103
 	beq	.L7
 	mov	x1, #24
@@ -223,7 +223,7 @@ qbeprint1:
 	mov	w0, #0
 	str	w0, [x2]
 	mov	x0, #1
-	add	x19, x1, x0
+	add	x19, x0, x1
 	mov	x1, #28
 	add	x0, x29, #32
 	add	x1, x0, x1
@@ -253,10 +253,10 @@ qbeprint1:
 	str	x0, [x1]
 .L16:
 	ldrsb	w0, [x19]
+	mov	x1, #3
+	add	x19, x1, x19
 	cmp	w0, #0
 	beq	.L26
-	mov	x1, #3
-	add	x19, x19, x1
 	cmp	w0, #103
 	beq	.L22
 	mov	x1, #24
@@ -417,7 +417,7 @@ qbeprint2:
 	mov	w1, #0
 	str	w1, [x2]
 	mov	x1, #1
-	add	x19, x0, x1
+	add	x19, x1, x0
 	mov	x1, #28
 	add	x0, x29, #32
 	add	x1, x0, x1
@@ -447,10 +447,10 @@ qbeprint2:
 	str	x0, [x1]
 .L31:
 	ldrsb	w0, [x19]
+	mov	x1, #3
+	add	x19, x1, x19
 	cmp	w0, #0
 	beq	.L41
-	mov	x1, #3
-	add	x19, x19, x1
 	cmp	w0, #103
 	beq	.L37
 	mov	x1, #24
@@ -610,7 +610,7 @@ qbeprint3:
 	mov	w0, #0
 	str	w0, [x1]
 	mov	x0, #1
-	add	x19, x4, x0
+	add	x19, x0, x4
 	mov	x1, #28
 	add	x0, x29, #32
 	add	x1, x0, x1
@@ -640,10 +640,10 @@ qbeprint3:
 	str	x0, [x1]
 .L46:
 	ldrsb	w0, [x19]
+	mov	x1, #3
+	add	x19, x1, x19
 	cmp	w0, #0
 	beq	.L56
-	mov	x1, #3
-	add	x19, x19, x1
 	cmp	w0, #103
 	beq	.L52
 	mov	x1, #24
@@ -804,7 +804,7 @@ qbeprint4:
 	mov	w1, #0
 	str	w1, [x2]
 	mov	x1, #1
-	add	x19, x0, x1
+	add	x19, x1, x0
 	mov	x1, #28
 	add	x0, x29, #32
 	add	x1, x0, x1
@@ -834,10 +834,10 @@ qbeprint4:
 	str	x0, [x1]
 .L61:
 	ldrsb	w0, [x19]
+	mov	x1, #3
+	add	x19, x1, x19
 	cmp	w0, #0
 	beq	.L71
-	mov	x1, #3
-	add	x19, x19, x1
 	cmp	w0, #103
 	beq	.L67
 	mov	x1, #24
@@ -997,7 +997,7 @@ qbeprint5:
 	mov	w0, #0
 	str	w0, [x1]
 	mov	x0, #1
-	add	x19, x5, x0
+	add	x19, x0, x5
 	mov	x1, #28
 	add	x0, x29, #32
 	add	x1, x0, x1
@@ -1027,10 +1027,10 @@ qbeprint5:
 	str	x0, [x1]
 .L76:
 	ldrsb	w0, [x19]
+	mov	x1, #3
+	add	x19, x1, x19
 	cmp	w0, #0
 	beq	.L86
-	mov	x1, #3
-	add	x19, x19, x1
 	cmp	w0, #103
 	beq	.L82
 	mov	x1, #24
@@ -1192,7 +1192,7 @@ qbeprint6:
 	mov	w0, #0
 	str	w0, [x1]
 	mov	x0, #1
-	add	x19, x8, x0
+	add	x19, x0, x8
 	mov	x1, #28
 	add	x0, x29, #32
 	add	x1, x0, x1
@@ -1222,10 +1222,10 @@ qbeprint6:
 	str	x0, [x1]
 .L91:
 	ldrsb	w0, [x19]
+	mov	x1, #3
+	add	x19, x1, x19
 	cmp	w0, #0
 	beq	.L101
-	mov	x1, #3
-	add	x19, x19, x1
 	cmp	w0, #103
 	beq	.L97
 	mov	x1, #24
@@ -1388,7 +1388,7 @@ qbeprint7:
 	mov	w0, #0
 	str	w0, [x1]
 	mov	x0, #1
-	add	x19, x8, x0
+	add	x19, x0, x8
 	mov	x1, #28
 	add	x0, x29, #32
 	add	x1, x0, x1
@@ -1418,10 +1418,10 @@ qbeprint7:
 	str	x0, [x1]
 .L106:
 	ldrsb	w0, [x19]
+	mov	x1, #3
+	add	x19, x1, x19
 	cmp	w0, #0
 	beq	.L116
-	mov	x1, #3
-	add	x19, x19, x1
 	cmp	w0, #103
 	beq	.L112
 	mov	x1, #24

@@ -22,12 +22,12 @@ f:
 	mov	w0, w19
 	mov	x1, #16
 	sub	sp, sp, x1
-	mov	x1, sp
-	mov	x2, #42
-	movk	x2, #0x0, lsl #16
-	movk	x2, #0x2a, lsl #32
-	str	x2, [x1]
-	mov	x2, #8
+	mov	x2, sp
+	mov	x1, #42
+	movk	x1, #0x0, lsl #16
+	movk	x1, #0x2a, lsl #32
+	str	x1, [x2]
+	mov	x1, #8
 	add	x2, x1, x2
 	mov	x1, #42
 	movk	x1, #0x0, lsl #16

@@ -16,17 +16,17 @@ _test:
 	add	x0, x0, _z@pageoff
 	ldr	w0, [x0]
 	add	w19, w0, w0
-	sxtw	x0, w19
+	sxtw	x1, w19
 	mov	x2, #12
-	add	x1, x29, #16
-	add	x2, x1, x2
+	add	x0, x29, #16
+	add	x2, x0, x2
 	add	x3, x29, #16
-	mov	x1, #4
-	str	x1, [x3]
-	mov	w1, #5
-	str	w1, [x2]
-	adrp	x1, _F@page
-	add	x1, x1, _F@pageoff
+	mov	x0, #4
+	str	x0, [x3]
+	mov	w0, #5
+	str	w0, [x2]
+	adrp	x0, _F@page
+	add	x0, x0, _F@pageoff
 	add	x7, x0, x1
 	mov	w6, #6
 	mov	x1, #8

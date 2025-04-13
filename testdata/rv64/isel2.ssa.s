@@ -114,13 +114,10 @@ eq3:
 	sd ra, -8(sp)
 	add fp, sp, -16
 	add sp, sp, -16
-	feq.d t0, fa0, fa1
-	bnez t0, .L16
-	li a0, 0
-	j .L17
-.L16:
 	feq.d a0, fa0, fa1
-.L17:
+	bnez a0, .L16
+	li a0, 0
+.L16:
 	add sp, fp, 16
 	ld ra, 8(fp)
 	ld fp, 0(fp)
@@ -157,12 +154,12 @@ ne2:
 	add sp, sp, -16
 	feq.d t0, fa0, fa1
 	xor t0, t0, 1
-	bnez t0, .L22
+	bnez t0, .L21
 	li a0, 0
-	j .L23
-.L22:
+	j .L22
+.L21:
 	li a0, 1
-.L23:
+.L22:
 	add sp, fp, 16
 	ld ra, 8(fp)
 	ld fp, 0(fp)
@@ -180,14 +177,10 @@ ne3:
 	add fp, sp, -16
 	add sp, sp, -16
 	feq.d t0, fa0, fa1
-	xor t0, t0, 1
-	bnez t0, .L26
-	li a0, 0
-	j .L27
-.L26:
-	feq.d t0, fa0, fa1
 	xor a0, t0, 1
-.L27:
+	bnez a0, .L25
+	li a0, 0
+.L25:
 	add sp, fp, 16
 	ld ra, 8(fp)
 	ld fp, 0(fp)

@@ -7,7 +7,7 @@ f0:
 	add fp, sp, -16
 	add sp, sp, -16
 	la t0, a
-	add t0, a0, t0
+	add t0, t0, a0
 	lbu a0, 0(t0)
 	add sp, fp, 16
 	ld ra, 8(fp)
@@ -25,7 +25,8 @@ f1:
 	sd ra, -8(sp)
 	add fp, sp, -16
 	add sp, sp, -16
-	add t0, a0, 10
+	li t0, 10
+	add t0, t0, a0
 	lbu a0, 0(t0)
 	add sp, fp, 16
 	ld ra, 8(fp)
@@ -45,8 +46,8 @@ f2:
 	add sp, sp, -16
 	li t0, 2
 	mul t0, a1, t0
-	add t0, a0, t0
-	la t1, a
+	add t1, a0, t0
+	la t0, a
 	add t0, t0, t1
 	lbu a0, 0(t0)
 	add sp, fp, 16
