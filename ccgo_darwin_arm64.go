@@ -5407,9 +5407,7 @@ func x_coalesce(tls *libc.TLS, qbe *_QBE, fn uintptr) {
  *===-----------------------------------------------------------------------===
  */
 
-/* FIXME: This is using the placeholder dates Clang produces for these macros
-   in C2x mode; switch to the correct values once they've been published. */
-/* Versions before C2x do require the second parameter. */
+/* Versions before C23 do require the second parameter. */
 
 /*===---- __stdarg___va_copy.h - Definition of __va_copy -------------------===
  *
