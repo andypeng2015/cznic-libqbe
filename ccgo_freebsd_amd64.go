@@ -1079,7 +1079,11 @@ func x_emiti(tls *libc.TLS, qbe *_QBE, _i _Ins) {
 }
 
 func x_idup(tls *libc.TLS, qbe *_QBE, pd uintptr, s uintptr, n _ulong) {
-	*(*uintptr)(unsafe.Pointer(pd)) = x_alloc(tls, qbe, n*uint64(16))
+	if *(*uintptr)(unsafe.Pointer(pd)) != 0 {
+		x_vgrow(tls, qbe, pd, n)
+	} else {
+		*(*uintptr)(unsafe.Pointer(pd)) = x_vnew(tls, qbe, n, uint64(16), int32(_PFn))
+	}
 	if n != 0 {
 		libc.Xmemcpy(tls, *(*uintptr)(unsafe.Pointer(pd)), s, n*uint64(16))
 	}
@@ -4111,9 +4115,10 @@ func s_addpred(tls *libc.TLS, qbe *_QBE, bp uintptr, bc uintptr) {
 	var v1 _uint
 	var v2 uintptr
 	_, _ = v1, v2
-	if !((*_Blk)(unsafe.Pointer(bc)).Fpred != 0) {
-		(*_Blk)(unsafe.Pointer(bc)).Fpred = x_alloc(tls, qbe, uint64((*_Blk)(unsafe.Pointer(bc)).Fnpred)*uint64(8))
-		(*_Blk)(unsafe.Pointer(bc)).Fvisit = uint32(0)
+	if (*_Blk)(unsafe.Pointer(bc)).Fpred != 0 {
+		x_vgrow(tls, qbe, bc+104, uint64((*_Blk)(unsafe.Pointer(bc)).Fnpred))
+	} else {
+		(*_Blk)(unsafe.Pointer(bc)).Fpred = x_vnew(tls, qbe, uint64((*_Blk)(unsafe.Pointer(bc)).Fnpred), uint64(8), int32(_PFn))
 	}
 	v2 = bc + 60
 	v1 = *(*_uint)(unsafe.Pointer(v2))
@@ -4133,7 +4138,7 @@ func x_fillpreds(tls *libc.TLS, qbe *_QBE, f uintptr) {
 			break
 		}
 		(*_Blk)(unsafe.Pointer(b)).Fnpred = uint32(0)
-		(*_Blk)(unsafe.Pointer(b)).Fpred = uintptr(0)
+		(*_Blk)(unsafe.Pointer(b)).Fvisit = uint32(0)
 		goto _1
 	_1:
 		;
@@ -4212,7 +4217,11 @@ func x_fillrpo(tls *libc.TLS, qbe *_QBE, f uintptr) {
 	}
 	n = libc.Uint32FromInt32(int32(1) + s_rporec(tls, qbe, (*_Fn)(unsafe.Pointer(f)).Fstart, (*_Fn)(unsafe.Pointer(f)).Fnblk-uint32(1)))
 	*(*_uint)(unsafe.Pointer(f + 44)) -= n
-	(*_Fn)(unsafe.Pointer(f)).Frpo = x_alloc(tls, qbe, uint64((*_Fn)(unsafe.Pointer(f)).Fnblk)*uint64(8))
+	if (*_Fn)(unsafe.Pointer(f)).Frpo != 0 {
+		x_vgrow(tls, qbe, f+56, uint64((*_Fn)(unsafe.Pointer(f)).Fnblk))
+	} else {
+		(*_Fn)(unsafe.Pointer(f)).Frpo = x_vnew(tls, qbe, uint64((*_Fn)(unsafe.Pointer(f)).Fnblk), uint64(8), int32(_PFn))
+	}
 	p = f
 	for {
 		v3 = *(*uintptr)(unsafe.Pointer(p))
@@ -13580,7 +13589,7 @@ func x_amd64_sysv_abi(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 	}
 	fa = s_selpar(tls, qbe, fn, (*_Blk)(unsafe.Pointer(b)).Fins, i)
 	n = int32(libc.Int64FromUint32((*_Blk)(unsafe.Pointer(b)).Fnins) - (int64(i)-int64((*_Blk)(unsafe.Pointer(b)).Fins))/16 + (___predefined_ptrdiff_t(uintptr(unsafe.Pointer(&qbe.x_insb))+uintptr(_NIns)*16)-int64(qbe.x_curi))/16)
-	i0 = x_alloc(tls, qbe, libc.Uint64FromInt32(n)*uint64(16))
+	i0 = x_vnew(tls, qbe, libc.Uint64FromInt32(n), uint64(16), int32(_PFn))
 	v3 = i0
 	ip = v3
 	ip = x_icpy(tls, qbe, v3, qbe.x_curi, libc.Uint64FromInt64((___predefined_ptrdiff_t(uintptr(unsafe.Pointer(&qbe.x_insb))+uintptr(_NIns)*16)-int64(qbe.x_curi))/16))
@@ -17627,7 +17636,7 @@ func x_arm64_abi(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 	}
 	p = s_selpar1(tls, qbe, fn, (*_Blk)(unsafe.Pointer(b)).Fins, i)
 	n = int32(libc.Int64FromUint32((*_Blk)(unsafe.Pointer(b)).Fnins) - (int64(i)-int64((*_Blk)(unsafe.Pointer(b)).Fins))/16 + (___predefined_ptrdiff_t(uintptr(unsafe.Pointer(&qbe.x_insb))+uintptr(_NIns)*16)-int64(qbe.x_curi))/16)
-	i0 = x_alloc(tls, qbe, libc.Uint64FromInt32(n)*uint64(16))
+	i0 = x_vnew(tls, qbe, libc.Uint64FromInt32(n), uint64(16), int32(_PFn))
 	v3 = i0
 	ip = v3
 	ip = x_icpy(tls, qbe, v3, qbe.x_curi, libc.Uint64FromInt64((___predefined_ptrdiff_t(uintptr(unsafe.Pointer(&qbe.x_insb))+uintptr(_NIns)*16)-int64(qbe.x_curi))/16))
@@ -20263,7 +20272,7 @@ func x_rv64_abi(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 	}
 	p = s_selpar2(tls, qbe, fn, (*_Blk)(unsafe.Pointer(b)).Fins, i)
 	n = int32(libc.Int64FromUint32((*_Blk)(unsafe.Pointer(b)).Fnins) - (int64(i)-int64((*_Blk)(unsafe.Pointer(b)).Fins))/16 + (___predefined_ptrdiff_t(uintptr(unsafe.Pointer(&qbe.x_insb))+uintptr(_NIns)*16)-int64(qbe.x_curi))/16)
-	i0 = x_alloc(tls, qbe, libc.Uint64FromInt32(n)*uint64(16))
+	i0 = x_vnew(tls, qbe, libc.Uint64FromInt32(n), uint64(16), int32(_PFn))
 	v3 = i0
 	ip = v3
 	ip = x_icpy(tls, qbe, v3, qbe.x_curi, libc.Uint64FromInt64((___predefined_ptrdiff_t(uintptr(unsafe.Pointer(&qbe.x_insb))+uintptr(_NIns)*16)-int64(qbe.x_curi))/16))
