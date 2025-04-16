@@ -241,7 +241,6 @@ func main() {
 		fail(1, "%s\n", err)
 	}
 
-	util.Shell("sh", "-c", "./unconvert.sh")
 	genTestData(makeRoot)
 	util.Shell("sh", "-c", "rm *.bak")
 	util.MustShell(true, "gofmt", "-l", "-s", "-w", ".")
