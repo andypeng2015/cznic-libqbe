@@ -1,4 +1,5 @@
 .text
+.balign 16
 .globl fneg
 fneg:
 	hint	#34
@@ -15,6 +16,7 @@ fneg:
 /* end function fneg */
 
 .text
+.balign 16
 .globl ftrunc
 ftrunc:
 	hint	#34
@@ -29,6 +31,7 @@ ftrunc:
 /* end function ftrunc */
 
 .text
+.balign 16
 .globl wtos
 wtos:
 	hint	#34
@@ -42,6 +45,7 @@ wtos:
 /* end function wtos */
 
 .text
+.balign 16
 .globl wtod
 wtod:
 	hint	#34
@@ -55,6 +59,7 @@ wtod:
 /* end function wtod */
 
 .text
+.balign 16
 .globl ltos
 ltos:
 	hint	#34
@@ -68,6 +73,7 @@ ltos:
 /* end function ltos */
 
 .text
+.balign 16
 .globl ltod
 ltod:
 	hint	#34
@@ -81,6 +87,7 @@ ltod:
 /* end function ltod */
 
 .text
+.balign 16
 .globl stow
 stow:
 	hint	#34
@@ -94,6 +101,7 @@ stow:
 /* end function stow */
 
 .text
+.balign 16
 .globl dtow
 dtow:
 	hint	#34
@@ -107,6 +115,7 @@ dtow:
 /* end function dtow */
 
 .text
+.balign 16
 .globl stol
 stol:
 	hint	#34
@@ -120,6 +129,7 @@ stol:
 /* end function stol */
 
 .text
+.balign 16
 .globl dtol
 dtol:
 	hint	#34

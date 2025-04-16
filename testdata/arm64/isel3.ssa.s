@@ -1,4 +1,5 @@
 .text
+.balign 16
 .globl slt
 slt:
 	hint	#34
@@ -13,6 +14,7 @@ slt:
 /* end function slt */
 
 .text
+.balign 16
 .globl sle
 sle:
 	hint	#34
@@ -27,6 +29,7 @@ sle:
 /* end function sle */
 
 .text
+.balign 16
 .globl sgt
 sgt:
 	hint	#34
@@ -41,6 +44,7 @@ sgt:
 /* end function sgt */
 
 .text
+.balign 16
 .globl sge
 sge:
 	hint	#34
@@ -55,6 +59,7 @@ sge:
 /* end function sge */
 
 .text
+.balign 16
 .globl ult
 ult:
 	hint	#34
@@ -69,6 +74,7 @@ ult:
 /* end function ult */
 
 .text
+.balign 16
 .globl ule
 ule:
 	hint	#34
@@ -83,6 +89,7 @@ ule:
 /* end function ule */
 
 .text
+.balign 16
 .globl ugt
 ugt:
 	hint	#34
@@ -97,6 +104,7 @@ ugt:
 /* end function ugt */
 
 .text
+.balign 16
 .globl uge
 uge:
 	hint	#34
@@ -111,6 +119,7 @@ uge:
 /* end function uge */
 
 .text
+.balign 16
 .globl eq
 eq:
 	hint	#34
@@ -125,6 +134,7 @@ eq:
 /* end function eq */
 
 .text
+.balign 16
 .globl ne
 ne:
 	hint	#34

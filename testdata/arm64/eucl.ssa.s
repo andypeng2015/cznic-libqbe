@@ -1,4 +1,5 @@
 .text
+.balign 16
 .globl test
 test:
 	hint	#34

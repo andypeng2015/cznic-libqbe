@@ -1,15 +1,14 @@
 .text
+.balign 16
 g:
 	endbr64
-	pushq %rbp
-	movq %rsp, %rbp
-	leave
 	ret
 .type g, @function
 .size g, .-g
 /* end function g */
 
 .text
+.balign 16
 f:
 	endbr64
 	pushq %rbp
@@ -35,6 +34,7 @@ f:
 /* end function f */
 
 .text
+.balign 16
 .globl main
 main:
 	endbr64

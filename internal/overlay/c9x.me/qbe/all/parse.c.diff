@@ -1,0 +1,18 @@
+--- c9x.me/qbe/parse.c	2024-12-20 12:55:20.000000000 +0100
++++ internal/overlay/c9x.me/qbe/all/parse.c	2025-04-13 13:55:05.628483746 +0200
+@@ -168,6 +168,7 @@
+ void
+ err(char *s, ...)
+ {
++#ifndef __CCGO__
+ 	va_list ap;
+ 
+ 	va_start(ap, s);
+@@ -176,6 +177,7 @@
+ 	fprintf(stderr, "\n");
+ 	va_end(ap);
+ 	exit(1);
++#endif
+ }
+ 
+ static void

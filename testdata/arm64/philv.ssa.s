@@ -1,4 +1,5 @@
 .text
+.balign 16
 .globl t0
 t0:
 	hint	#34
@@ -21,6 +22,7 @@ t0:
 /* end function t0 */
 
 .text
+.balign 16
 .globl t1
 t1:
 	hint	#34

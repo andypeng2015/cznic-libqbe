@@ -10,11 +10,10 @@ _arr:
 /* end data */
 
 .text
+.balign 16
 .globl _test
 _test:
 	endbr64
-	pushq %rbp
-	movq %rsp, %rbp
 	leaq _arr(%rip), %rax
 	movq %rax, %rcx
 	movl $-1, %eax
@@ -29,7 +28,6 @@ Lbb2:
 	jmp Lbb2
 Lbb5:
 	movl %eax, _a(%rip)
-	leave
 	ret
 /* end function test */
 

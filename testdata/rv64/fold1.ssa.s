@@ -1,12 +1,12 @@
 .text
+.balign 16
 .globl f1
 f1:
 	sd fp, -16(sp)
 	sd ra, -8(sp)
 	add fp, sp, -16
 	add sp, sp, -16
-	li t0, -2147483648
-	sraw a0, t0, 31
+	li a0, -1
 	add sp, fp, 16
 	ld ra, 8(fp)
 	ld fp, 0(fp)
@@ -16,15 +16,14 @@ f1:
 /* end function f1 */
 
 .text
+.balign 16
 .globl f2
 f2:
 	sd fp, -16(sp)
 	sd ra, -8(sp)
 	add fp, sp, -16
 	add sp, sp, -16
-	li t1, 8
-	li t0, -256
-	divw a0, t0, t1
+	li a0, -32
 	add sp, fp, 16
 	ld ra, 8(fp)
 	ld fp, 0(fp)
@@ -34,15 +33,14 @@ f2:
 /* end function f2 */
 
 .text
+.balign 16
 .globl f3
 f3:
 	sd fp, -16(sp)
 	sd ra, -8(sp)
 	add fp, sp, -16
 	add sp, sp, -16
-	li t1, 7
-	li t0, -12
-	remw a0, t0, t1
+	li a0, -5
 	add sp, fp, 16
 	ld ra, 8(fp)
 	ld fp, 0(fp)
@@ -52,14 +50,14 @@ f3:
 /* end function f3 */
 
 .text
+.balign 16
 .globl f4
 f4:
 	sd fp, -16(sp)
 	sd ra, -8(sp)
 	add fp, sp, -16
 	add sp, sp, -16
-	li t0, 0
-	srlw a0, t0, 1
+	li a0, 0
 	add sp, fp, 16
 	ld ra, 8(fp)
 	ld fp, 0(fp)
@@ -69,15 +67,14 @@ f4:
 /* end function f4 */
 
 .text
+.balign 16
 .globl f5
 f5:
 	sd fp, -16(sp)
 	sd ra, -8(sp)
 	add fp, sp, -16
 	add sp, sp, -16
-	li t1, 1
-	li t0, 1
-	divuw a0, t0, t1
+	li a0, 1
 	add sp, fp, 16
 	ld ra, 8(fp)
 	ld fp, 0(fp)
@@ -87,15 +84,14 @@ f5:
 /* end function f5 */
 
 .text
+.balign 16
 .globl f6
 f6:
 	sd fp, -16(sp)
 	sd ra, -8(sp)
 	add fp, sp, -16
 	add sp, sp, -16
-	li t1, 7
-	li t0, 0
-	remuw a0, t0, t1
+	li a0, 0
 	add sp, fp, 16
 	ld ra, 8(fp)
 	ld fp, 0(fp)

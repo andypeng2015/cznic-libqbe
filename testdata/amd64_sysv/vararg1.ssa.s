@@ -1,4 +1,5 @@
 .text
+.balign 16
 .globl f
 f:
 	endbr64
@@ -63,6 +64,7 @@ f:
 /* end function f */
 
 .text
+.balign 16
 .globl g
 g:
 	endbr64

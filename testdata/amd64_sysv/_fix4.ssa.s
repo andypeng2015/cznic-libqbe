@@ -1,8 +1,7 @@
 .text
+.balign 16
 test:
 	endbr64
-	pushq %rbp
-	movq %rsp, %rbp
 	movl $3, %ecx
 	movl $2, %esi
 .Lbb2:
@@ -28,7 +27,6 @@ test:
 	jmp .Lbb2
 .Lbb9:
 	movl %ecx, a(%rip)
-	leave
 	ret
 .type test, @function
 .size test, .-test

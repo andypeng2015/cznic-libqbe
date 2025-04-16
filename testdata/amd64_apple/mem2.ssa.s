@@ -1,19 +1,19 @@
 .text
+.balign 16
 _func:
 	endbr64
-	pushq %rbp
-	movq %rsp, %rbp
 	subq $16, %rsp
-	movl $1, -8(%rbp)
-	movl -8(%rbp), %eax
-	movl %eax, -4(%rbp)
-	movl $2, -8(%rbp)
-	movq -8(%rbp), %rax
-	leave
+	movl $1, 0(%rsp)
+	movl 0(%rsp), %eax
+	movl %eax, 4(%rsp)
+	movl $2, 0(%rsp)
+	movq 0(%rsp), %rax
+	addq $16, %rsp
 	ret
 /* end function func */
 
 .text
+.balign 16
 .globl _main
 _main:
 	endbr64

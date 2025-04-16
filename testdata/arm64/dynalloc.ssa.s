@@ -1,4 +1,5 @@
 .text
+.balign 16
 g:
 	hint	#34
 	stp	x29, x30, [sp, -16]!
@@ -10,6 +11,7 @@ g:
 /* end function g */
 
 .text
+.balign 16
 f:
 	hint	#34
 	stp	x29, x30, [sp, -32]!
@@ -40,6 +42,7 @@ f:
 /* end function f */
 
 .text
+.balign 16
 .globl main
 main:
 	hint	#34

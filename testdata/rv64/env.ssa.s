@@ -1,4 +1,5 @@
 .text
+.balign 16
 epar:
 	sd fp, -16(sp)
 	sd ra, -8(sp)
@@ -14,6 +15,7 @@ epar:
 /* end function epar */
 
 .text
+.balign 16
 .globl earg
 earg:
 	sd fp, -16(sp)

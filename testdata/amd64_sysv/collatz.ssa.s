@@ -1,9 +1,8 @@
 .text
+.balign 16
 .globl test
 test:
 	endbr64
-	pushq %rbp
-	movq %rsp, %rbp
 	subq $4000, %rsp
 	movl $0, %esi
 	movl $1, %ecx
@@ -29,14 +28,14 @@ test:
 .Lbb9:
 	xchgl %ecx, %edx
 	movslq %edx, %rdx
-	movl -4000(%rbp, %rdx, 4), %edx
+	movl 0(%rsp, %rdx, 4), %edx
 	addl %edx, %eax
 	jmp .Lbb12
 .Lbb11:
 	movl %edx, %ecx
 .Lbb12:
 	movslq %ecx, %rdx
-	movl %eax, -4000(%rbp, %rdx, 4)
+	movl %eax, 0(%rsp, %rdx, 4)
 	movl %ecx, %edx
 	addl $1, %ecx
 	cmpl %eax, %esi
@@ -45,7 +44,7 @@ test:
 	jmp .Lbb2
 .Lbb14:
 	movl %esi, a(%rip)
-	leave
+	addq $4000, %rsp
 	ret
 .type test, @function
 .size test, .-test

@@ -6,6 +6,7 @@ _dfmt:
 /* end data */
 
 .text
+.balign 16
 .globl _f
 _f:
 	endbr64

@@ -1,4 +1,5 @@
 .text
+.balign 16
 mandel:
 	hint	#34
 	stp	x29, x30, [sp, -16]!
@@ -43,6 +44,7 @@ mandel:
 /* end function mandel */
 
 .text
+.balign 16
 .globl main
 main:
 	hint	#34

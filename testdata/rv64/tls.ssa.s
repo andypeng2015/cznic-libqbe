@@ -28,6 +28,7 @@ fmtx:
 /* end data */
 
 .text
+.balign 16
 .globl main
 main:
 	sd fp, -16(sp)
@@ -89,17 +90,17 @@ main:
 /* end function main */
 
 .text
+.balign 16
 thread:
 	sd fp, -16(sp)
 	sd ra, -8(sp)
 	add fp, sp, -16
 	add sp, sp, -16
-	lui t0, %tprel_hi(i)
-	add t0, t0, tp, %tprel_add(i)
-	addi t0, t0, %tprel_lo(i)
-	add t1, t0, 3
 	li t0, 24
-	sb t0, 0(t1)
+	lui t6, %tprel_hi(i)+3
+	add t6, t6, tp, %tprel_add(i)+3
+	addi t6, t6, %tprel_lo(i)+3
+	sb t0, 0(t6)
 	lui t6, %tprel_hi(i)
 	add t6, t6, tp, %tprel_add(i)
 	addi t6, t6, %tprel_lo(i)
@@ -113,6 +114,7 @@ thread:
 /* end function thread */
 
 .text
+.balign 16
 xaddr:
 	sd fp, -16(sp)
 	sd ra, -8(sp)
@@ -130,16 +132,15 @@ xaddr:
 /* end function xaddr */
 
 .text
+.balign 16
 xaddroff4:
 	sd fp, -16(sp)
 	sd ra, -8(sp)
 	add fp, sp, -16
 	add sp, sp, -16
-	lui t1, %tprel_hi(x)
-	add t1, t1, tp, %tprel_add(x)
-	addi t1, t1, %tprel_lo(x)
-	li t0, 4
-	add a0, t0, t1
+	lui a0, %tprel_hi(x)+4
+	add a0, a0, tp, %tprel_add(x)+4
+	addi a0, a0, %tprel_lo(x)+4
 	add sp, fp, 16
 	ld ra, 8(fp)
 	ld fp, 0(fp)
@@ -149,6 +150,7 @@ xaddroff4:
 /* end function xaddroff4 */
 
 .text
+.balign 16
 xaddroff:
 	sd fp, -16(sp)
 	sd ra, -8(sp)
@@ -167,6 +169,7 @@ xaddroff:
 /* end function xaddroff */
 
 .text
+.balign 16
 xvalcnt:
 	sd fp, -16(sp)
 	sd ra, -8(sp)

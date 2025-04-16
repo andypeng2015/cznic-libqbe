@@ -1,16 +1,15 @@
 .text
+.balign 16
 .globl sum
 sum:
 	endbr64
-	pushq %rbp
-	movq %rsp, %rbp
 	subq $16, %rsp
-	movq %rdi, -16(%rbp)
-	movq %xmm0, -8(%rbp)
-	movss -16(%rbp), %xmm0
-	movss -8(%rbp), %xmm1
+	movq %rdi, 0(%rsp)
+	movq %xmm0, 8(%rsp)
+	movss 0(%rsp), %xmm0
+	movss 8(%rsp), %xmm1
 	addss %xmm1, %xmm0
-	leave
+	addq $16, %rsp
 	ret
 .type sum, @function
 .size sum, .-sum

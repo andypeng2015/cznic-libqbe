@@ -28,6 +28,7 @@ fmtx:
 /* end data */
 
 .text
+.balign 16
 .globl main
 main:
 	endbr64
@@ -86,71 +87,57 @@ main:
 /* end function main */
 
 .text
+.balign 16
 thread:
 	endbr64
-	pushq %rbp
-	movq %rsp, %rbp
-	movq %fs:0, %rax
-	leaq i@tpoff(%rax), %rax
-	addq $3, %rax
-	movb $24, (%rax)
+	movb $24, %fs:i@tpoff+3
 	movslq %fs:i@tpoff, %rax
-	leave
 	ret
 .type thread, @function
 .size thread, .-thread
 /* end function thread */
 
 .text
+.balign 16
 xaddr:
 	endbr64
-	pushq %rbp
-	movq %rsp, %rbp
 	movq %fs:0, %rax
 	leaq x@tpoff(%rax), %rax
-	leave
 	ret
 .type xaddr, @function
 .size xaddr, .-xaddr
 /* end function xaddr */
 
 .text
+.balign 16
 xaddroff4:
 	endbr64
-	pushq %rbp
-	movq %rsp, %rbp
 	movq %fs:0, %rax
-	leaq x@tpoff(%rax), %rax
-	addq $4, %rax
-	leave
+	leaq x@tpoff+4(%rax), %rax
 	ret
 .type xaddroff4, @function
 .size xaddroff4, .-xaddroff4
 /* end function xaddroff4 */
 
 .text
+.balign 16
 xaddroff:
 	endbr64
-	pushq %rbp
-	movq %rsp, %rbp
 	movq %fs:0, %rax
 	leaq x@tpoff(%rax), %rax
 	addq %rdi, %rax
-	leave
 	ret
 .type xaddroff, @function
 .size xaddroff, .-xaddroff
 /* end function xaddroff */
 
 .text
+.balign 16
 xvalcnt:
 	endbr64
-	pushq %rbp
-	movq %rsp, %rbp
 	movq %fs:0, %rax
 	leaq x@tpoff(%rax), %rax
 	movl (%rax, %rdi, 4), %eax
-	leave
 	ret
 .type xvalcnt, @function
 .size xvalcnt, .-xvalcnt

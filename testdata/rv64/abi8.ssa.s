@@ -12,6 +12,7 @@ emptystr:
 /* end data */
 
 .text
+.balign 16
 .globl qfn0
 qfn0:
 	sd fp, -16(sp)
@@ -37,6 +38,7 @@ qfn0:
 /* end function qfn0 */
 
 .text
+.balign 16
 .globl qfn1
 qfn1:
 	sd fp, -16(sp)
@@ -75,6 +77,7 @@ qfn1:
 /* end function qfn1 */
 
 .text
+.balign 16
 .globl qfn2
 qfn2:
 	sd fp, -16(sp)
@@ -113,6 +116,7 @@ qfn2:
 /* end function qfn2 */
 
 .text
+.balign 16
 .globl qfn3
 qfn3:
 	sd fp, -16(sp)
@@ -148,6 +152,7 @@ qfn3:
 /* end function qfn3 */
 
 .text
+.balign 16
 .globl qfn4
 qfn4:
 	sd fp, -16(sp)
@@ -176,6 +181,7 @@ qfn4:
 /* end function qfn4 */
 
 .text
+.balign 16
 .globl qfn5
 qfn5:
 	sd fp, -16(sp)
@@ -215,6 +221,7 @@ qfn5:
 /* end function qfn5 */
 
 .text
+.balign 16
 .globl qfn6
 qfn6:
 	sd fp, -16(sp)
@@ -243,6 +250,7 @@ qfn6:
 /* end function qfn6 */
 
 .text
+.balign 16
 .globl qfn7
 qfn7:
 	sd fp, -16(sp)
@@ -273,6 +281,7 @@ qfn7:
 /* end function qfn7 */
 
 .text
+.balign 16
 .globl qfn8
 qfn8:
 	sd fp, -16(sp)
@@ -295,6 +304,7 @@ qfn8:
 /* end function qfn8 */
 
 .text
+.balign 16
 .globl qfn9
 qfn9:
 	sd fp, -16(sp)
@@ -320,6 +330,7 @@ qfn9:
 /* end function qfn9 */
 
 .text
+.balign 16
 .globl qfn10
 qfn10:
 	sd fp, -16(sp)
@@ -357,12 +368,39 @@ qfn10:
 /* end function qfn10 */
 
 .text
+.balign 16
+.globl qfn11
+qfn11:
+	sd fp, -16(sp)
+	sd ra, -8(sp)
+	add fp, sp, -16
+	add sp, sp, -32
+	sd s1, 0(sp)
+	li a1, 11
+	mv s1, a0
+	la a0, ctoqbestr
+	call printf
+	mv a0, s1
+	call pddd
+	la a0, emptystr
+	call puts
+	ld s1, 0(sp)
+	add sp, fp, 16
+	ld ra, 8(fp)
+	ld fp, 0(fp)
+	ret
+.type qfn11, @function
+.size qfn11, .-qfn11
+/* end function qfn11 */
+
+.text
+.balign 16
 .globl main
 main:
 	sd fp, -16(sp)
 	sd ra, -8(sp)
 	add fp, sp, -16
-	add sp, sp, -64
+	add sp, sp, -96
 	flw ft0, ".Lfp2", t6
 	fmv.x.w a0, ft0
 	flw fa7, ".Lfp1", t6
@@ -471,22 +509,22 @@ main:
 	la t0, big
 	add t0, t0, 0
 	lbu t0, 0(t0)
-	add t1, fp, -24
+	add t1, fp, -48
 	add t1, t1, 0
 	sb t0, 0(t1)
 	la t0, big
 	add t0, t0, 1
 	ld t0, 0(t0)
-	add t1, fp, -24
+	add t1, fp, -48
 	add t1, t1, 1
 	sd t0, 0(t1)
 	la t0, big
 	add t0, t0, 9
 	ld t0, 0(t0)
-	add t1, fp, -24
+	add t1, fp, -48
 	add t1, t1, 9
 	sd t0, 0(t1)
-	add a0, fp, -24
+	add a0, fp, -48
 	call cfn9
 	li t0, 16
 	sub sp, sp, t0
@@ -495,24 +533,24 @@ main:
 	li t1, 11
 	sd t1, 0(t2)
 	add t1, t0, 0
-	add t0, fp, -48
+	add t0, fp, -72
 	sd t0, 0(t1)
 	la t0, big
 	add t0, t0, 0
 	lbu t0, 0(t0)
-	add t1, fp, -48
+	add t1, fp, -72
 	add t1, t1, 0
 	sb t0, 0(t1)
 	la t0, big
 	add t0, t0, 1
 	ld t0, 0(t0)
-	add t1, fp, -48
+	add t1, fp, -72
 	add t1, t1, 1
 	sd t0, 0(t1)
 	la t0, big
 	add t0, t0, 9
 	ld t0, 0(t0)
-	add t1, fp, -48
+	add t1, fp, -72
 	add t1, t1, 9
 	sd t0, 0(t1)
 	flw fa0, ".Lfp0", t6
@@ -527,6 +565,26 @@ main:
 	call cfn10
 	li t0, -16
 	sub sp, sp, t0
+	la t0, ddd
+	add t0, t0, 0
+	ld t0, 0(t0)
+	add t1, fp, -24
+	add t1, t1, 0
+	sd t0, 0(t1)
+	la t0, ddd
+	add t0, t0, 8
+	ld t0, 0(t0)
+	add t1, fp, -24
+	add t1, t1, 8
+	sd t0, 0(t1)
+	la t0, ddd
+	add t0, t0, 16
+	ld t0, 0(t0)
+	add t1, fp, -24
+	add t1, t1, 16
+	sd t0, 0(t1)
+	add a0, fp, -24
+	call cfn11
 	li a0, 0
 	add sp, fp, 16
 	ld ra, 8(fp)

@@ -1,8 +1,7 @@
 .text
+.balign 16
 _mandel:
 	endbr64
-	pushq %rbp
-	movq %rsp, %rbp
 	movsd %xmm1, %xmm3
 	subsd "Lfp1"(%rip), %xmm3
 	movsd "Lfp0"(%rip), %xmm2
@@ -29,11 +28,11 @@ Lbb2:
 	jle Lbb2
 	movl $0, %eax
 Lbb5:
-	leave
 	ret
 /* end function mandel */
 
 .text
+.balign 16
 .globl _main
 _main:
 	endbr64

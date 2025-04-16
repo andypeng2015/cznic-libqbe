@@ -1,4 +1,5 @@
 .text
+.balign 16
 g:
 	sd fp, -16(sp)
 	sd ra, -8(sp)
@@ -13,6 +14,7 @@ g:
 /* end function g */
 
 .text
+.balign 16
 f:
 	sd fp, -16(sp)
 	sd ra, -8(sp)
@@ -42,6 +44,7 @@ f:
 /* end function f */
 
 .text
+.balign 16
 .globl main
 main:
 	sd fp, -16(sp)

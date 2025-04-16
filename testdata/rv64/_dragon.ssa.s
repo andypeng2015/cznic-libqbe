@@ -1,4 +1,5 @@
 .text
+.balign 16
 dragon:
 	sd fp, -16(sp)
 	sd ra, -8(sp)

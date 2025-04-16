@@ -1,4 +1,5 @@
 .text
+.balign 16
 .globl blit
 blit:
 	sd fp, -16(sp)

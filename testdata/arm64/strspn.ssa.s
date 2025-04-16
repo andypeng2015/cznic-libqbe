@@ -1,4 +1,5 @@
 .text
+.balign 16
 .globl strspn_
 strspn_:
 	hint	#34

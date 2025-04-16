@@ -1,4 +1,5 @@
 .text
+.balign 16
 alpha:
 	hint	#34
 	stp	x29, x30, [sp, -16]!
@@ -22,6 +23,7 @@ alpha:
 /* end function alpha */
 
 .text
+.balign 16
 .globl test
 test:
 	hint	#34

@@ -1,4 +1,5 @@
 .text
+.balign 16
 test:
 	hint	#34
 	stp	x29, x30, [sp, -16]!

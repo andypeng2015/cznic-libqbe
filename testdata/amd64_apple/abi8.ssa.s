@@ -12,6 +12,7 @@ _emptystr:
 /* end data */
 
 .text
+.balign 16
 .globl _qfn0
 _qfn0:
 	endbr64
@@ -33,6 +34,7 @@ _qfn0:
 /* end function qfn0 */
 
 .text
+.balign 16
 .globl _qfn1
 _qfn1:
 	endbr64
@@ -61,6 +63,7 @@ _qfn1:
 /* end function qfn1 */
 
 .text
+.balign 16
 .globl _qfn2
 _qfn2:
 	endbr64
@@ -89,6 +92,7 @@ _qfn2:
 /* end function qfn2 */
 
 .text
+.balign 16
 .globl _qfn3
 _qfn3:
 	endbr64
@@ -117,6 +121,7 @@ _qfn3:
 /* end function qfn3 */
 
 .text
+.balign 16
 .globl _qfn4
 _qfn4:
 	endbr64
@@ -137,6 +142,7 @@ _qfn4:
 /* end function qfn4 */
 
 .text
+.balign 16
 .globl _qfn5
 _qfn5:
 	endbr64
@@ -169,6 +175,7 @@ _qfn5:
 /* end function qfn5 */
 
 .text
+.balign 16
 .globl _qfn6
 _qfn6:
 	endbr64
@@ -190,6 +197,7 @@ _qfn6:
 /* end function qfn6 */
 
 .text
+.balign 16
 .globl _qfn7
 _qfn7:
 	endbr64
@@ -208,6 +216,7 @@ _qfn7:
 /* end function qfn7 */
 
 .text
+.balign 16
 .globl _qfn8
 _qfn8:
 	endbr64
@@ -226,6 +235,7 @@ _qfn8:
 /* end function qfn8 */
 
 .text
+.balign 16
 .globl _qfn9
 _qfn9:
 	endbr64
@@ -244,6 +254,7 @@ _qfn9:
 /* end function qfn9 */
 
 .text
+.balign 16
 .globl _qfn10
 _qfn10:
 	endbr64
@@ -275,6 +286,26 @@ _qfn10:
 /* end function qfn10 */
 
 .text
+.balign 16
+.globl _qfn11
+_qfn11:
+	endbr64
+	pushq %rbp
+	movq %rsp, %rbp
+	movl $11, %esi
+	leaq _ctoqbestr(%rip), %rdi
+	movl $0, %eax
+	callq _printf
+	leaq 16(%rbp), %rdi
+	callq _pddd
+	leaq _emptystr(%rip), %rdi
+	callq _puts
+	leave
+	ret
+/* end function qfn11 */
+
+.text
+.balign 16
 .globl _main
 _main:
 	endbr64
@@ -407,6 +438,22 @@ _main:
 	movl $0, %edi
 	callq _cfn10
 	subq $-48, %rsp
+	subq $32, %rsp
+	movq %rsp, %rcx
+	leaq _ddd(%rip), %rax
+	addq $0, %rax
+	movq (%rax), %rax
+	movq %rax, 0(%rcx)
+	leaq _ddd(%rip), %rax
+	addq $8, %rax
+	movq (%rax), %rax
+	movq %rax, 8(%rcx)
+	leaq _ddd(%rip), %rax
+	addq $16, %rax
+	movq (%rax), %rax
+	movq %rax, 16(%rcx)
+	callq _cfn11
+	subq $-32, %rsp
 	movl $0, %eax
 	leave
 	ret

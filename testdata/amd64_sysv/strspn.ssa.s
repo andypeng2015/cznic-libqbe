@@ -1,9 +1,8 @@
 .text
+.balign 16
 .globl strspn_
 strspn_:
 	endbr64
-	pushq %rbp
-	movq %rsp, %rbp
 	movq %rsi, %rax
 	movl $0, %edx
 .Lbb2:
@@ -32,7 +31,6 @@ strspn_:
 .Lbb10:
 	movl %edx, %eax
 .Lbb11:
-	leave
 	ret
 .type strspn_, @function
 .size strspn_, .-strspn_

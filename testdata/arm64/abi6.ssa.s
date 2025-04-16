@@ -6,6 +6,7 @@ dfmt:
 /* end data */
 
 .text
+.balign 16
 .globl f
 f:
 	hint	#34

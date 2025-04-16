@@ -1,4 +1,5 @@
 .text
+.balign 16
 .globl f
 f:
 	hint	#34
@@ -103,6 +104,7 @@ f:
 /* end function f */
 
 .text
+.balign 16
 .globl g
 g:
 	hint	#34

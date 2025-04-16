@@ -1,4 +1,5 @@
 .text
+.balign 16
 .globl _main
 _main:
 	endbr64

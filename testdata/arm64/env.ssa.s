@@ -1,4 +1,5 @@
 .text
+.balign 16
 epar:
 	hint	#34
 	stp	x29, x30, [sp, -16]!
@@ -11,6 +12,7 @@ epar:
 /* end function epar */
 
 .text
+.balign 16
 .globl earg
 earg:
 	hint	#34

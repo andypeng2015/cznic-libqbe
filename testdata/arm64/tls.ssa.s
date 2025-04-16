@@ -28,6 +28,7 @@ fmtx:
 /* end data */
 
 .text
+.balign 16
 .globl main
 main:
 	hint	#34
@@ -91,15 +92,14 @@ main:
 /* end function main */
 
 .text
+.balign 16
 thread:
 	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
-	mov	x1, #3
-	mrs	x0, tpidr_el0
-	add	x0, x0, #:tprel_hi12:i, lsl #12
-	add	x0, x0, #:tprel_lo12_nc:i
-	add	x1, x0, x1
+	mrs	x1, tpidr_el0
+	add	x1, x1, #:tprel_hi12:i+3, lsl #12
+	add	x1, x1, #:tprel_lo12_nc:i+3
 	mov	w0, #24
 	strb	w0, [x1]
 	mrs	x0, tpidr_el0
@@ -113,6 +113,7 @@ thread:
 /* end function thread */
 
 .text
+.balign 16
 xaddr:
 	hint	#34
 	stp	x29, x30, [sp, -16]!
@@ -127,15 +128,14 @@ xaddr:
 /* end function xaddr */
 
 .text
+.balign 16
 xaddroff4:
 	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
-	mrs	x1, tpidr_el0
-	add	x1, x1, #:tprel_hi12:x, lsl #12
-	add	x1, x1, #:tprel_lo12_nc:x
-	mov	x0, #4
-	add	x0, x0, x1
+	mrs	x0, tpidr_el0
+	add	x0, x0, #:tprel_hi12:x+4, lsl #12
+	add	x0, x0, #:tprel_lo12_nc:x+4
 	ldp	x29, x30, [sp], 16
 	ret
 .type xaddroff4, @function
@@ -143,6 +143,7 @@ xaddroff4:
 /* end function xaddroff4 */
 
 .text
+.balign 16
 xaddroff:
 	hint	#34
 	stp	x29, x30, [sp, -16]!
@@ -158,6 +159,7 @@ xaddroff:
 /* end function xaddroff */
 
 .text
+.balign 16
 xvalcnt:
 	hint	#34
 	stp	x29, x30, [sp, -16]!

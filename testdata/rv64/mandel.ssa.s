@@ -1,4 +1,5 @@
 .text
+.balign 16
 mandel:
 	sd fp, -16(sp)
 	sd ra, -8(sp)
@@ -42,6 +43,7 @@ mandel:
 /* end function mandel */
 
 .text
+.balign 16
 .globl main
 main:
 	sd fp, -16(sp)

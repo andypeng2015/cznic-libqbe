@@ -1,4 +1,5 @@
 .text
+.balign 16
 .globl f0
 f0:
 	hint	#34
@@ -17,6 +18,7 @@ f0:
 /* end function f0 */
 
 .text
+.balign 16
 .globl f1
 f1:
 	hint	#34
@@ -37,6 +39,7 @@ f1:
 /* end function f1 */
 
 .text
+.balign 16
 .globl f2
 f2:
 	hint	#34
@@ -55,6 +58,7 @@ f2:
 /* end function f2 */
 
 .text
+.balign 16
 .globl f3
 f3:
 	hint	#34
@@ -75,6 +79,7 @@ f3:
 /* end function f3 */
 
 .text
+.balign 16
 .globl f4
 f4:
 	hint	#34

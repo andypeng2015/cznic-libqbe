@@ -1,9 +1,8 @@
 .text
+.balign 16
 .globl _f
 _f:
 	endbr64
-	pushq %rbp
-	movq %rsp, %rbp
 	movq %rdi, %rax
 	movq %rax, %rdi
 	movl $42, %eax
@@ -21,7 +20,6 @@ Lbb5:
 	movq %rdi, %rax
 	jmp Lbb2
 Lbb7:
-	leave
 	ret
 /* end function f */
 

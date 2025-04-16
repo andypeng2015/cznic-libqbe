@@ -1,4 +1,5 @@
 .text
+.balign 16
 .globl _qbeprint0
 _qbeprint0:
 	endbr64
@@ -88,6 +89,7 @@ Lbb11:
 /* end function qbeprint0 */
 
 .text
+.balign 16
 .globl _qbecall0
 _qbecall0:
 	endbr64
@@ -123,6 +125,7 @@ _qbecall0:
 /* end function qbecall0 */
 
 .text
+.balign 16
 .globl _qbeprint1
 _qbeprint1:
 	endbr64
@@ -212,6 +215,7 @@ Lbb26:
 /* end function qbeprint1 */
 
 .text
+.balign 16
 .globl _qbecall1
 _qbecall1:
 	endbr64
@@ -248,6 +252,7 @@ _qbecall1:
 /* end function qbecall1 */
 
 .text
+.balign 16
 .globl _qbeprint2
 _qbeprint2:
 	endbr64
@@ -337,6 +342,7 @@ Lbb41:
 /* end function qbeprint2 */
 
 .text
+.balign 16
 .globl _qbecall2
 _qbecall2:
 	endbr64
@@ -372,6 +378,7 @@ _qbecall2:
 /* end function qbecall2 */
 
 .text
+.balign 16
 .globl _qbeprint3
 _qbeprint3:
 	endbr64
@@ -461,6 +468,7 @@ Lbb56:
 /* end function qbeprint3 */
 
 .text
+.balign 16
 .globl _qbecall3
 _qbecall3:
 	endbr64
@@ -497,6 +505,7 @@ _qbecall3:
 /* end function qbecall3 */
 
 .text
+.balign 16
 .globl _qbeprint4
 _qbeprint4:
 	endbr64
@@ -586,6 +595,7 @@ Lbb71:
 /* end function qbeprint4 */
 
 .text
+.balign 16
 .globl _qbecall4
 _qbecall4:
 	endbr64
@@ -621,6 +631,7 @@ _qbecall4:
 /* end function qbecall4 */
 
 .text
+.balign 16
 .globl _qbeprint5
 _qbeprint5:
 	endbr64
@@ -710,6 +721,7 @@ Lbb86:
 /* end function qbeprint5 */
 
 .text
+.balign 16
 .globl _qbecall5
 _qbecall5:
 	endbr64
@@ -746,6 +758,7 @@ _qbecall5:
 /* end function qbecall5 */
 
 .text
+.balign 16
 .globl _qbeprint6
 _qbeprint6:
 	endbr64
@@ -836,6 +849,7 @@ Lbb101:
 /* end function qbeprint6 */
 
 .text
+.balign 16
 .globl _qbecall6
 _qbecall6:
 	endbr64
@@ -873,6 +887,7 @@ _qbecall6:
 /* end function qbecall6 */
 
 .text
+.balign 16
 .globl _qbeprint7
 _qbeprint7:
 	endbr64
@@ -963,6 +978,7 @@ Lbb116:
 /* end function qbeprint7 */
 
 .text
+.balign 16
 .globl _qbecall7
 _qbecall7:
 	endbr64

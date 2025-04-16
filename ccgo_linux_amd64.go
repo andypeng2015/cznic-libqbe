@@ -14,1317 +14,25 @@ import (
 	"runtime"
 )
 
-var (
-	_ reflect.Type
-	_ unsafe.Pointer
-)
+var _ reflect.Type
 
-const m_ARG_MAX = 131072
-
-const m_BC_BASE_MAX = 99
-
-const m_BC_DIM_MAX = 2048
-
-const m_BC_SCALE_MAX = 99
-
-const m_BC_STRING_MAX = 1000
-
-const m_BUFSIZ = 1024
-
-const m_CHARCLASS_NAME_MAX = 14
-
-const m_CHAR_BIT = 8
+var _ unsafe.Pointer
 
 const m_CHAR_MAX = 255
 
-const m_CHAR_MIN = 0
-
-const m_COLL_WEIGHTS_MAX = 2
-
-const m_DELAYTIMER_MAX = 0x7fffffff
-
-const m_Deftgt = "T_amd64_sysv"
-
-const m_EXIT_FAILURE = 1
-
-const m_EXIT_SUCCESS = 0
-
-const m_EXPR_NEST_MAX = 32
-
-const m_FILENAME_MAX = 4096
-
-const m_FILESIZEBITS = 64
-
-const m_FOPEN_MAX = 1000
-
-const m_HOST_NAME_MAX = 255
-
-const m_INT16_MAX = 0x7fff
-
-const m_INT32_MAX = 0x7fffffff
-
-const m_INT64_MAX = 0x7fffffffffffffff
-
-const m_INT8_MAX = 0x7f
-
-const m_INTMAX_MAX = "INT64_MAX"
-
-const m_INTMAX_MIN = "INT64_MIN"
-
-const m_INTPTR_MAX = "INT64_MAX"
-
-const m_INTPTR_MIN = "INT64_MIN"
-
-const m_INT_FAST16_MAX = "INT32_MAX"
-
-const m_INT_FAST16_MIN = "INT32_MIN"
-
-const m_INT_FAST32_MAX = "INT32_MAX"
-
-const m_INT_FAST32_MIN = "INT32_MIN"
-
-const m_INT_FAST64_MAX = "INT64_MAX"
-
-const m_INT_FAST64_MIN = "INT64_MIN"
-
-const m_INT_FAST8_MAX = "INT8_MAX"
-
-const m_INT_FAST8_MIN = "INT8_MIN"
-
-const m_INT_LEAST16_MAX = "INT16_MAX"
-
-const m_INT_LEAST16_MIN = "INT16_MIN"
-
-const m_INT_LEAST32_MAX = "INT32_MAX"
-
-const m_INT_LEAST32_MIN = "INT32_MIN"
-
-const m_INT_LEAST64_MAX = "INT64_MAX"
-
-const m_INT_LEAST64_MIN = "INT64_MIN"
-
-const m_INT_LEAST8_MAX = "INT8_MAX"
-
-const m_INT_LEAST8_MIN = "INT8_MIN"
-
-const m_INT_MAX = 0x7fffffff
-
-const m_IOV_MAX = 1024
-
-const m_LINE_MAX = 4096
-
-const m_LLONG_MAX = 0x7fffffffffffffff
-
-const m_LOGIN_NAME_MAX = 256
-
-const m_LONG_BIT = 64
-
-const m_LONG_MAX = "__LONG_MAX"
-
-const m_L_ctermid = 20
-
-const m_L_cuserid = 20
-
-const m_L_tmpnam = 20
-
-const m_MB_LEN_MAX = 4
-
-const m_MQ_PRIO_MAX = 32768
-
-const m_NAME_MAX = 255
-
-const m_NDEBUG = 1
-
-const m_NGROUPS_MAX = 32
-
-const m_NL_ARGMAX = 9
-
-const m_NL_LANGMAX = 32
-
-const m_NL_MSGMAX = 32767
-
-const m_NL_NMAX = 16
-
-const m_NL_SETMAX = 255
-
-const m_NL_TEXTMAX = 2048
-
-const m_NZERO = 20
-
-const m_PAGESIZE = 4096
-
-const m_PAGE_SIZE = "PAGESIZE"
-
-const m_PATH_MAX = 4096
-
-const m_PIPE_BUF = 4096
-
-const m_PRIX16 = "X"
-
-const m_PRIX32 = "X"
-
-const m_PRIX8 = "X"
-
-const m_PRIXFAST16 = "X"
-
-const m_PRIXFAST32 = "X"
-
-const m_PRIXFAST8 = "X"
-
-const m_PRIXLEAST16 = "X"
-
-const m_PRIXLEAST32 = "X"
-
-const m_PRIXLEAST8 = "X"
-
-const m_PRId16 = "d"
-
-const m_PRId32 = "d"
-
-const m_PRId8 = "d"
-
-const m_PRIdFAST16 = "d"
-
-const m_PRIdFAST32 = "d"
-
-const m_PRIdFAST8 = "d"
-
-const m_PRIdLEAST16 = "d"
-
-const m_PRIdLEAST32 = "d"
-
-const m_PRIdLEAST8 = "d"
-
-const m_PRIi16 = "i"
-
-const m_PRIi32 = "i"
-
-const m_PRIi8 = "i"
-
-const m_PRIiFAST16 = "i"
-
-const m_PRIiFAST32 = "i"
-
-const m_PRIiFAST8 = "i"
-
-const m_PRIiLEAST16 = "i"
-
-const m_PRIiLEAST32 = "i"
-
-const m_PRIiLEAST8 = "i"
-
-const m_PRIo16 = "o"
-
-const m_PRIo32 = "o"
-
-const m_PRIo8 = "o"
-
-const m_PRIoFAST16 = "o"
-
-const m_PRIoFAST32 = "o"
-
-const m_PRIoFAST8 = "o"
-
-const m_PRIoLEAST16 = "o"
-
-const m_PRIoLEAST32 = "o"
-
-const m_PRIoLEAST8 = "o"
-
-const m_PRIu16 = "u"
-
-const m_PRIu32 = "u"
-
-const m_PRIu8 = "u"
-
-const m_PRIuFAST16 = "u"
-
-const m_PRIuFAST32 = "u"
-
-const m_PRIuFAST8 = "u"
-
-const m_PRIuLEAST16 = "u"
-
-const m_PRIuLEAST32 = "u"
-
-const m_PRIuLEAST8 = "u"
-
-const m_PRIx16 = "x"
-
-const m_PRIx32 = "x"
-
-const m_PRIx8 = "x"
-
-const m_PRIxFAST16 = "x"
-
-const m_PRIxFAST32 = "x"
-
-const m_PRIxFAST8 = "x"
-
-const m_PRIxLEAST16 = "x"
-
-const m_PRIxLEAST32 = "x"
-
-const m_PRIxLEAST8 = "x"
-
-const m_PTHREAD_DESTRUCTOR_ITERATIONS = 4
-
-const m_PTHREAD_KEYS_MAX = 128
-
-const m_PTHREAD_STACK_MIN = 2048
-
-const m_PTRDIFF_MAX = "INT64_MAX"
-
-const m_PTRDIFF_MIN = "INT64_MIN"
-
-const m_P_tmpdir = "/tmp"
-
-const m_RAND_MAX = 0x7fffffff
-
-const m_RE_DUP_MAX = 255
-
-const m_SCHAR_MAX = 127
-
-const m_SCNd16 = "hd"
-
-const m_SCNd32 = "d"
-
-const m_SCNd8 = "hhd"
-
-const m_SCNdFAST16 = "d"
-
-const m_SCNdFAST32 = "d"
-
-const m_SCNdFAST8 = "hhd"
-
-const m_SCNdLEAST16 = "hd"
-
-const m_SCNdLEAST32 = "d"
-
-const m_SCNdLEAST8 = "hhd"
-
-const m_SCNi16 = "hi"
-
-const m_SCNi32 = "i"
-
-const m_SCNi8 = "hhi"
-
-const m_SCNiFAST16 = "i"
-
-const m_SCNiFAST32 = "i"
-
-const m_SCNiFAST8 = "hhi"
-
-const m_SCNiLEAST16 = "hi"
-
-const m_SCNiLEAST32 = "i"
-
-const m_SCNiLEAST8 = "hhi"
-
-const m_SCNo16 = "ho"
-
-const m_SCNo32 = "o"
-
-const m_SCNo8 = "hho"
-
-const m_SCNoFAST16 = "o"
-
-const m_SCNoFAST32 = "o"
-
-const m_SCNoFAST8 = "hho"
-
-const m_SCNoLEAST16 = "ho"
-
-const m_SCNoLEAST32 = "o"
-
-const m_SCNoLEAST8 = "hho"
-
-const m_SCNu16 = "hu"
-
-const m_SCNu32 = "u"
-
-const m_SCNu8 = "hhu"
-
-const m_SCNuFAST16 = "u"
-
-const m_SCNuFAST32 = "u"
-
-const m_SCNuFAST8 = "hhu"
-
-const m_SCNuLEAST16 = "hu"
-
-const m_SCNuLEAST32 = "u"
-
-const m_SCNuLEAST8 = "hhu"
-
-const m_SCNx16 = "hx"
-
-const m_SCNx32 = "x"
-
-const m_SCNx8 = "hhx"
-
-const m_SCNxFAST16 = "x"
-
-const m_SCNxFAST32 = "x"
-
-const m_SCNxFAST8 = "hhx"
-
-const m_SCNxLEAST16 = "hx"
-
-const m_SCNxLEAST32 = "x"
-
-const m_SCNxLEAST8 = "hhx"
-
-const m_SEM_NSEMS_MAX = 256
-
-const m_SEM_VALUE_MAX = 0x7fffffff
-
-const m_SHRT_MAX = 0x7fff
-
-const m_SIG_ATOMIC_MAX = "INT32_MAX"
-
-const m_SIG_ATOMIC_MIN = "INT32_MIN"
-
-const m_SIZE_MAX = "UINT64_MAX"
-
-const m_SSIZE_MAX = "LONG_MAX"
-
-const m_SYMLOOP_MAX = 40
-
-const m_TMP_MAX = 10000
-
-const m_TTY_NAME_MAX = 32
-
-const m_TZNAME_MAX = 6
-
-const m_UCHAR_MAX = 255
-
-const m_UINT16_MAX = 0xffff
-
-const m_UINT32_MAX = "0xffffffffu"
-
-const m_UINT64_MAX = "0xffffffffffffffffu"
-
-const m_UINT8_MAX = 0xff
-
-const m_UINTMAX_MAX = "UINT64_MAX"
-
-const m_UINTPTR_MAX = "UINT64_MAX"
-
-const m_UINT_FAST16_MAX = "UINT32_MAX"
-
-const m_UINT_FAST32_MAX = "UINT32_MAX"
-
-const m_UINT_FAST64_MAX = "UINT64_MAX"
-
-const m_UINT_FAST8_MAX = "UINT8_MAX"
-
-const m_UINT_LEAST16_MAX = "UINT16_MAX"
-
-const m_UINT_LEAST32_MAX = "UINT32_MAX"
-
-const m_UINT_LEAST64_MAX = "UINT64_MAX"
-
-const m_UINT_LEAST8_MAX = "UINT8_MAX"
-
-const m_UINT_MAX = 0xffffffff
-
-const m_USHRT_MAX = 0xffff
-
-const m_WINT_MAX = "UINT32_MAX"
-
-const m_WINT_MIN = 0
-
-const m_WNOHANG = 1
-
-const m_WORD_BIT = 32
-
-const m_WUNTRACED = 2
-
-const m__GNU_SOURCE = 1
-
-const m__IOFBF = 0
-
-const m__IOLBF = 1
-
-const m__IONBF = 2
-
-const m__LP64 = 1
-
-const m__POSIX2_BC_BASE_MAX = 99
-
-const m__POSIX2_BC_DIM_MAX = 2048
-
-const m__POSIX2_BC_SCALE_MAX = 99
-
-const m__POSIX2_BC_STRING_MAX = 1000
-
-const m__POSIX2_CHARCLASS_NAME_MAX = 14
-
-const m__POSIX2_COLL_WEIGHTS_MAX = 2
-
-const m__POSIX2_EXPR_NEST_MAX = 32
-
-const m__POSIX2_LINE_MAX = 2048
-
-const m__POSIX2_RE_DUP_MAX = 255
-
-const m__POSIX_AIO_LISTIO_MAX = 2
-
-const m__POSIX_AIO_MAX = 1
-
-const m__POSIX_ARG_MAX = 4096
-
-const m__POSIX_CHILD_MAX = 25
-
-const m__POSIX_CLOCKRES_MIN = 20000000
-
-const m__POSIX_DELAYTIMER_MAX = 32
-
-const m__POSIX_HOST_NAME_MAX = 255
-
-const m__POSIX_LINK_MAX = 8
-
-const m__POSIX_LOGIN_NAME_MAX = 9
-
-const m__POSIX_MAX_CANON = 255
-
-const m__POSIX_MAX_INPUT = 255
-
-const m__POSIX_MQ_OPEN_MAX = 8
-
-const m__POSIX_MQ_PRIO_MAX = 32
-
-const m__POSIX_NAME_MAX = 14
-
-const m__POSIX_NGROUPS_MAX = 8
-
-const m__POSIX_OPEN_MAX = 20
-
-const m__POSIX_PATH_MAX = 256
-
-const m__POSIX_PIPE_BUF = 512
-
-const m__POSIX_RE_DUP_MAX = 255
-
-const m__POSIX_RTSIG_MAX = 8
-
-const m__POSIX_SEM_NSEMS_MAX = 256
-
-const m__POSIX_SEM_VALUE_MAX = 32767
-
-const m__POSIX_SIGQUEUE_MAX = 32
-
-const m__POSIX_SSIZE_MAX = 32767
-
-const m__POSIX_SS_REPL_MAX = 4
-
-const m__POSIX_STREAM_MAX = 8
-
-const m__POSIX_SYMLINK_MAX = 255
-
-const m__POSIX_SYMLOOP_MAX = 8
-
-const m__POSIX_THREAD_DESTRUCTOR_ITERATIONS = 4
-
-const m__POSIX_THREAD_KEYS_MAX = 128
-
-const m__POSIX_THREAD_THREADS_MAX = 64
-
-const m__POSIX_TIMER_MAX = 32
-
-const m__POSIX_TRACE_EVENT_NAME_MAX = 30
-
-const m__POSIX_TRACE_NAME_MAX = 8
-
-const m__POSIX_TRACE_SYS_MAX = 8
-
-const m__POSIX_TRACE_USER_EVENT_MAX = 32
-
-const m__POSIX_TTY_NAME_MAX = 9
-
-const m__POSIX_TZNAME_MAX = 6
-
-const m__STDC_PREDEF_H = 1
-
-const m__XOPEN_IOV_MAX = 16
-
-const m__XOPEN_NAME_MAX = 255
-
-const m__XOPEN_PATH_MAX = 1024
-
-const m___ATOMIC_ACQUIRE = 2
-
-const m___ATOMIC_ACQ_REL = 4
-
-const m___ATOMIC_CONSUME = 1
-
-const m___ATOMIC_HLE_ACQUIRE = 65536
-
-const m___ATOMIC_HLE_RELEASE = 131072
-
-const m___ATOMIC_RELAXED = 0
-
-const m___ATOMIC_RELEASE = 3
-
-const m___ATOMIC_SEQ_CST = 5
-
-const m___BIGGEST_ALIGNMENT__ = 16
-
-const m___BIG_ENDIAN = 4321
-
-const m___BYTE_ORDER = 1234
-
-const m___BYTE_ORDER__ = "__ORDER_LITTLE_ENDIAN__"
-
-const m___CCGO__ = 1
-
-const m___CHAR_BIT__ = 8
-
-const m___DBL_DECIMAL_DIG__ = 17
-
-const m___DBL_DIG__ = 15
-
-const m___DBL_HAS_DENORM__ = 1
-
-const m___DBL_HAS_INFINITY__ = 1
-
-const m___DBL_HAS_QUIET_NAN__ = 1
-
-const m___DBL_IS_IEC_60559__ = 2
-
-const m___DBL_MANT_DIG__ = 53
-
-const m___DBL_MAX_10_EXP__ = 308
-
-const m___DBL_MAX_EXP__ = 1024
-
-const m___DEC128_EPSILON__ = 1e-33
-
-const m___DEC128_MANT_DIG__ = 34
-
-const m___DEC128_MAX_EXP__ = 6145
-
-const m___DEC128_MAX__ = "9.999999999999999999999999999999999E6144"
-
-const m___DEC128_MIN__ = 1e-6143
-
-const m___DEC128_SUBNORMAL_MIN__ = 0.000000000000000000000000000000001e-6143
-
-const m___DEC32_EPSILON__ = 1e-6
-
-const m___DEC32_MANT_DIG__ = 7
-
-const m___DEC32_MAX_EXP__ = 97
-
-const m___DEC32_MAX__ = 9.999999e96
-
-const m___DEC32_MIN__ = 1e-95
-
-const m___DEC32_SUBNORMAL_MIN__ = 0.000001e-95
-
-const m___DEC64_EPSILON__ = 1e-15
-
-const m___DEC64_MANT_DIG__ = 16
-
-const m___DEC64_MAX_EXP__ = 385
-
-const m___DEC64_MAX__ = "9.999999999999999E384"
-
-const m___DEC64_MIN__ = 1e-383
-
-const m___DEC64_SUBNORMAL_MIN__ = 0.000000000000001e-383
-
-const m___DECIMAL_BID_FORMAT__ = 1
-
-const m___DECIMAL_DIG__ = 17
-
-const m___DEC_EVAL_METHOD__ = 2
-
-const m___ELF__ = 1
-
-const m___FINITE_MATH_ONLY__ = 0
-
-const m___FLOAT_WORD_ORDER__ = "__ORDER_LITTLE_ENDIAN__"
-
-const m___FLT128_DECIMAL_DIG__ = 36
-
-const m___FLT128_DENORM_MIN__ = 6.47517511943802511092443895822764655e-4966
-
-const m___FLT128_DIG__ = 33
-
-const m___FLT128_EPSILON__ = 1.92592994438723585305597794258492732e-34
-
-const m___FLT128_HAS_DENORM__ = 1
-
-const m___FLT128_HAS_INFINITY__ = 1
-
-const m___FLT128_HAS_QUIET_NAN__ = 1
-
-const m___FLT128_IS_IEC_60559__ = 2
-
-const m___FLT128_MANT_DIG__ = 113
-
-const m___FLT128_MAX_10_EXP__ = 4932
-
-const m___FLT128_MAX_EXP__ = 16384
-
-const m___FLT128_MAX__ = "1.18973149535723176508575932662800702e+4932"
-
-const m___FLT128_MIN__ = 3.36210314311209350626267781732175260e-4932
-
-const m___FLT128_NORM_MAX__ = "1.18973149535723176508575932662800702e+4932"
-
-const m___FLT16_DECIMAL_DIG__ = 5
-
-const m___FLT16_DENORM_MIN__ = 5.96046447753906250000000000000000000e-8
-
-const m___FLT16_DIG__ = 3
-
-const m___FLT16_EPSILON__ = 9.76562500000000000000000000000000000e-4
-
-const m___FLT16_HAS_DENORM__ = 1
-
-const m___FLT16_HAS_INFINITY__ = 1
-
-const m___FLT16_HAS_QUIET_NAN__ = 1
-
-const m___FLT16_IS_IEC_60559__ = 2
-
-const m___FLT16_MANT_DIG__ = 11
-
-const m___FLT16_MAX_10_EXP__ = 4
-
-const m___FLT16_MAX_EXP__ = 16
-
-const m___FLT16_MAX__ = 6.55040000000000000000000000000000000e+4
-
-const m___FLT16_MIN__ = 6.10351562500000000000000000000000000e-5
-
-const m___FLT16_NORM_MAX__ = 6.55040000000000000000000000000000000e+4
-
-const m___FLT32X_DECIMAL_DIG__ = 17
-
-const m___FLT32X_DENORM_MIN__ = 4.94065645841246544176568792868221372e-324
-
-const m___FLT32X_DIG__ = 15
-
-const m___FLT32X_EPSILON__ = 2.22044604925031308084726333618164062e-16
-
-const m___FLT32X_HAS_DENORM__ = 1
-
-const m___FLT32X_HAS_INFINITY__ = 1
-
-const m___FLT32X_HAS_QUIET_NAN__ = 1
-
-const m___FLT32X_IS_IEC_60559__ = 2
-
-const m___FLT32X_MANT_DIG__ = 53
-
-const m___FLT32X_MAX_10_EXP__ = 308
-
-const m___FLT32X_MAX_EXP__ = 1024
-
-const m___FLT32X_MAX__ = 1.79769313486231570814527423731704357e+308
-
-const m___FLT32X_MIN__ = 2.22507385850720138309023271733240406e-308
-
-const m___FLT32X_NORM_MAX__ = 1.79769313486231570814527423731704357e+308
-
-const m___FLT32_DECIMAL_DIG__ = 9
-
-const m___FLT32_DENORM_MIN__ = 1.40129846432481707092372958328991613e-45
-
-const m___FLT32_DIG__ = 6
-
-const m___FLT32_EPSILON__ = 1.19209289550781250000000000000000000e-7
-
-const m___FLT32_HAS_DENORM__ = 1
-
-const m___FLT32_HAS_INFINITY__ = 1
-
-const m___FLT32_HAS_QUIET_NAN__ = 1
-
-const m___FLT32_IS_IEC_60559__ = 2
-
-const m___FLT32_MANT_DIG__ = 24
-
-const m___FLT32_MAX_10_EXP__ = 38
-
-const m___FLT32_MAX_EXP__ = 128
-
-const m___FLT32_MAX__ = 3.40282346638528859811704183484516925e+38
-
-const m___FLT32_MIN__ = 1.17549435082228750796873653722224568e-38
-
-const m___FLT32_NORM_MAX__ = 3.40282346638528859811704183484516925e+38
-
-const m___FLT64X_DECIMAL_DIG__ = 36
-
-const m___FLT64X_DENORM_MIN__ = 6.47517511943802511092443895822764655e-4966
-
-const m___FLT64X_DIG__ = 33
-
-const m___FLT64X_EPSILON__ = 1.92592994438723585305597794258492732e-34
-
-const m___FLT64X_HAS_DENORM__ = 1
-
-const m___FLT64X_HAS_INFINITY__ = 1
-
-const m___FLT64X_HAS_QUIET_NAN__ = 1
-
-const m___FLT64X_IS_IEC_60559__ = 2
-
-const m___FLT64X_MANT_DIG__ = 113
-
-const m___FLT64X_MAX_10_EXP__ = 4932
-
-const m___FLT64X_MAX_EXP__ = 16384
-
-const m___FLT64X_MAX__ = "1.18973149535723176508575932662800702e+4932"
-
-const m___FLT64X_MIN__ = 3.36210314311209350626267781732175260e-4932
-
-const m___FLT64X_NORM_MAX__ = "1.18973149535723176508575932662800702e+4932"
-
-const m___FLT64_DECIMAL_DIG__ = 17
-
-const m___FLT64_DENORM_MIN__ = 4.94065645841246544176568792868221372e-324
-
-const m___FLT64_DIG__ = 15
-
-const m___FLT64_EPSILON__ = 2.22044604925031308084726333618164062e-16
-
-const m___FLT64_HAS_DENORM__ = 1
-
-const m___FLT64_HAS_INFINITY__ = 1
-
-const m___FLT64_HAS_QUIET_NAN__ = 1
-
-const m___FLT64_IS_IEC_60559__ = 2
-
-const m___FLT64_MANT_DIG__ = 53
-
-const m___FLT64_MAX_10_EXP__ = 308
-
-const m___FLT64_MAX_EXP__ = 1024
-
-const m___FLT64_MAX__ = 1.79769313486231570814527423731704357e+308
-
-const m___FLT64_MIN__ = 2.22507385850720138309023271733240406e-308
-
-const m___FLT64_NORM_MAX__ = 1.79769313486231570814527423731704357e+308
-
-const m___FLT_DECIMAL_DIG__ = 9
-
-const m___FLT_DENORM_MIN__ = 1.40129846432481707092372958328991613e-45
-
-const m___FLT_DIG__ = 6
-
-const m___FLT_EPSILON__ = 1.19209289550781250000000000000000000e-7
-
-const m___FLT_EVAL_METHOD_TS_18661_3__ = 0
-
-const m___FLT_EVAL_METHOD__ = 0
-
-const m___FLT_HAS_DENORM__ = 1
-
-const m___FLT_HAS_INFINITY__ = 1
-
-const m___FLT_HAS_QUIET_NAN__ = 1
-
-const m___FLT_IS_IEC_60559__ = 2
-
-const m___FLT_MANT_DIG__ = 24
-
-const m___FLT_MAX_10_EXP__ = 38
-
-const m___FLT_MAX_EXP__ = 128
-
-const m___FLT_MAX__ = 3.40282346638528859811704183484516925e+38
-
-const m___FLT_MIN__ = 1.17549435082228750796873653722224568e-38
-
-const m___FLT_NORM_MAX__ = 3.40282346638528859811704183484516925e+38
-
-const m___FLT_RADIX__ = 2
-
-const m___FUNCTION__ = "__func__"
-
-const m___FXSR__ = 1
-
-const m___GCC_ASM_FLAG_OUTPUTS__ = 1
-
-const m___GCC_ATOMIC_BOOL_LOCK_FREE = 2
-
-const m___GCC_ATOMIC_CHAR16_T_LOCK_FREE = 2
-
-const m___GCC_ATOMIC_CHAR32_T_LOCK_FREE = 2
-
-const m___GCC_ATOMIC_CHAR_LOCK_FREE = 2
-
-const m___GCC_ATOMIC_INT_LOCK_FREE = 2
-
-const m___GCC_ATOMIC_LLONG_LOCK_FREE = 2
-
-const m___GCC_ATOMIC_LONG_LOCK_FREE = 2
-
-const m___GCC_ATOMIC_POINTER_LOCK_FREE = 2
-
-const m___GCC_ATOMIC_SHORT_LOCK_FREE = 2
-
-const m___GCC_ATOMIC_TEST_AND_SET_TRUEVAL = 1
-
-const m___GCC_ATOMIC_WCHAR_T_LOCK_FREE = 2
-
-const m___GCC_CONSTRUCTIVE_SIZE = 64
-
-const m___GCC_DESTRUCTIVE_SIZE = 64
-
-const m___GCC_HAVE_DWARF2_CFI_ASM = 1
-
-const m___GCC_HAVE_SYNC_COMPARE_AND_SWAP_1 = 1
-
-const m___GCC_HAVE_SYNC_COMPARE_AND_SWAP_2 = 1
-
-const m___GCC_HAVE_SYNC_COMPARE_AND_SWAP_4 = 1
-
-const m___GCC_HAVE_SYNC_COMPARE_AND_SWAP_8 = 1
-
-const m___GCC_IEC_559 = 2
-
-const m___GCC_IEC_559_COMPLEX = 2
-
-const m___GNUC_EXECUTION_CHARSET_NAME = "UTF-8"
-
-const m___GNUC_MINOR__ = 2
-
-const m___GNUC_PATCHLEVEL__ = 0
-
-const m___GNUC_STDC_INLINE__ = 1
-
-const m___GNUC_WIDE_EXECUTION_CHARSET_NAME = "UTF-32LE"
-
-const m___GNUC__ = 12
-
-const m___GXX_ABI_VERSION = 1017
-
-const m___HAVE_SPECULATION_SAFE_VALUE = 1
-
-const m___INT16_MAX__ = 0x7fff
-
-const m___INT32_MAX__ = 0x7fffffff
-
-const m___INT32_TYPE__ = "int"
-
-const m___INT64_MAX__ = 0x7fffffffffffffff
-
-const m___INT8_MAX__ = 0x7f
-
-const m___INTMAX_MAX__ = 0x7fffffffffffffff
-
-const m___INTMAX_WIDTH__ = 64
-
-const m___INTPTR_MAX__ = 0x7fffffffffffffff
-
-const m___INTPTR_WIDTH__ = 64
-
-const m___INT_FAST16_MAX__ = 0x7fffffffffffffff
-
-const m___INT_FAST16_WIDTH__ = 64
-
-const m___INT_FAST32_MAX__ = 0x7fffffffffffffff
-
-const m___INT_FAST32_WIDTH__ = 64
-
-const m___INT_FAST64_MAX__ = 0x7fffffffffffffff
-
-const m___INT_FAST64_WIDTH__ = 64
-
-const m___INT_FAST8_MAX__ = 0x7f
-
-const m___INT_FAST8_WIDTH__ = 8
-
-const m___INT_LEAST16_MAX__ = 0x7fff
-
-const m___INT_LEAST16_WIDTH__ = 16
-
-const m___INT_LEAST32_MAX__ = 0x7fffffff
-
-const m___INT_LEAST32_TYPE__ = "int"
-
-const m___INT_LEAST32_WIDTH__ = 32
-
-const m___INT_LEAST64_MAX__ = 0x7fffffffffffffff
-
-const m___INT_LEAST64_WIDTH__ = 64
-
-const m___INT_LEAST8_MAX__ = 0x7f
-
-const m___INT_LEAST8_WIDTH__ = 8
-
-const m___INT_MAX__ = 0x7fffffff
-
-const m___INT_WIDTH__ = 32
-
-const m___LDBL_DECIMAL_DIG__ = 17
-
-const m___LDBL_DENORM_MIN__ = 4.94065645841246544176568792868221372e-324
-
-const m___LDBL_DIG__ = 15
-
-const m___LDBL_EPSILON__ = 2.22044604925031308084726333618164062e-16
-
-const m___LDBL_HAS_DENORM__ = 1
-
-const m___LDBL_HAS_INFINITY__ = 1
-
-const m___LDBL_HAS_QUIET_NAN__ = 1
-
-const m___LDBL_IS_IEC_60559__ = 2
-
-const m___LDBL_MANT_DIG__ = 53
-
-const m___LDBL_MAX_10_EXP__ = 308
-
-const m___LDBL_MAX_EXP__ = 1024
-
-const m___LDBL_MAX__ = 1.79769313486231570814527423731704357e+308
-
-const m___LDBL_MIN__ = 2.22507385850720138309023271733240406e-308
-
-const m___LDBL_NORM_MAX__ = 1.79769313486231570814527423731704357e+308
-
-const m___LITTLE_ENDIAN = 1234
-
-const m___LONG_DOUBLE_64__ = 1
-
-const m___LONG_LONG_MAX__ = 0x7fffffffffffffff
-
-const m___LONG_LONG_WIDTH__ = 64
-
-const m___LONG_MAX = 0x7fffffffffffffff
-
-const m___LONG_MAX__ = 0x7fffffffffffffff
-
-const m___LONG_WIDTH__ = 64
-
-const m___LP64__ = 1
-
-const m___MMX_WITH_SSE__ = 1
-
-const m___MMX__ = 1
-
-const m___NO_INLINE__ = 1
-
-const m___ORDER_BIG_ENDIAN__ = 4321
-
-const m___ORDER_LITTLE_ENDIAN__ = 1234
-
-const m___ORDER_PDP_ENDIAN__ = 3412
-
-const m___PIC__ = 2
-
-const m___PIE__ = 2
-
-const m___PRAGMA_REDEFINE_EXTNAME = 1
-
-const m___PRETTY_FUNCTION__ = "__func__"
-
-const m___PRI64 = "l"
-
-const m___PRIPTR = "l"
-
-const m___PTRDIFF_MAX__ = 0x7fffffffffffffff
-
-const m___PTRDIFF_WIDTH__ = 64
-
-const m___SCHAR_MAX__ = 0x7f
-
-const m___SCHAR_WIDTH__ = 8
-
-const m___SEG_FS = 1
-
-const m___SEG_GS = 1
-
-const m___SHRT_MAX__ = 0x7fff
-
-const m___SHRT_WIDTH__ = 16
-
-const m___SIG_ATOMIC_MAX__ = 0x7fffffff
-
-const m___SIG_ATOMIC_TYPE__ = "int"
-
-const m___SIG_ATOMIC_WIDTH__ = 32
-
-const m___SIZEOF_DOUBLE__ = 8
-
-const m___SIZEOF_FLOAT128__ = 16
-
-const m___SIZEOF_FLOAT80__ = 16
-
-const m___SIZEOF_FLOAT__ = 4
-
-const m___SIZEOF_INT128__ = 16
-
-const m___SIZEOF_INT__ = 4
-
-const m___SIZEOF_LONG_DOUBLE__ = 8
-
-const m___SIZEOF_LONG_LONG__ = 8
-
-const m___SIZEOF_LONG__ = 8
-
-const m___SIZEOF_POINTER__ = 8
-
-const m___SIZEOF_PTRDIFF_T__ = 8
-
-const m___SIZEOF_SHORT__ = 2
-
-const m___SIZEOF_SIZE_T__ = 8
-
-const m___SIZEOF_WCHAR_T__ = 4
-
-const m___SIZEOF_WINT_T__ = 4
-
-const m___SIZE_MAX__ = 0xffffffffffffffff
-
-const m___SIZE_WIDTH__ = 64
-
-const m___SSE2_MATH__ = 1
-
-const m___SSE2__ = 1
-
-const m___SSE_MATH__ = 1
-
-const m___SSE__ = 1
-
-const m___STDC_HOSTED__ = 1
-
-const m___STDC_IEC_559_COMPLEX__ = 1
-
-const m___STDC_IEC_559__ = 1
-
-const m___STDC_IEC_60559_BFP__ = 201404
-
-const m___STDC_IEC_60559_COMPLEX__ = 201404
-
-const m___STDC_ISO_10646__ = 201706
-
-const m___STDC_VERSION__ = 199901
-
-const m___STDC__ = 1
-
-const m___STRICT_ANSI__ = 1
-
-const m___UINT16_MAX__ = 0xffff
-
-const m___UINT32_MAX__ = 0xffffffff
-
-const m___UINT64_MAX__ = 0xffffffffffffffff
-
-const m___UINT8_MAX__ = 0xff
-
-const m___UINTMAX_MAX__ = 0xffffffffffffffff
-
-const m___UINTPTR_MAX__ = 0xffffffffffffffff
-
-const m___UINT_FAST16_MAX__ = 0xffffffffffffffff
-
-const m___UINT_FAST32_MAX__ = 0xffffffffffffffff
-
-const m___UINT_FAST64_MAX__ = 0xffffffffffffffff
-
-const m___UINT_FAST8_MAX__ = 0xff
-
-const m___UINT_LEAST16_MAX__ = 0xffff
-
-const m___UINT_LEAST32_MAX__ = 0xffffffff
-
-const m___UINT_LEAST64_MAX__ = 0xffffffffffffffff
-
-const m___UINT_LEAST8_MAX__ = 0xff
-
-const m___USE_TIME_BITS64 = 1
-
-const m___VERSION__ = "12.2.0"
-
-const m___WCHAR_MAX__ = 0x7fffffff
-
-const m___WCHAR_TYPE__ = "int"
-
-const m___WCHAR_WIDTH__ = 32
-
-const m___WINT_MAX__ = 0xffffffff
-
-const m___WINT_MIN__ = 0
-
-const m___WINT_WIDTH__ = 32
-
-const m___amd64 = 1
-
-const m___amd64__ = 1
-
-const m___code_model_small__ = 1
-
-const m___gnu_linux__ = 1
-
-const m___inline = "inline"
-
-const m___k8 = 1
-
-const m___k8__ = 1
-
-const m___linux = 1
-
-const m___linux__ = 1
-
-const m___pic__ = 2
-
-const m___pie__ = 2
-
-const m___restrict = "restrict"
-
-const m___restrict_arr = "restrict"
-
-const m___unix = 1
-
-const m___unix__ = 1
-
-const m___x86_64 = 1
-
-const m___x86_64__ = 1
-
-const m_alloca = "__builtin_alloca"
-
-const m_no_argument = 0
-
-const m_optional_argument = 2
-
-const m_required_argument = 1
-
-type ___builtin_va_list = uintptr
-
-type ___predefined_size_t = uint64
-
-type ___predefined_wchar_t = int32
-
 type ___predefined_ptrdiff_t = int64
-
-type _uintptr_t = uint64
-
-type _intptr_t = int64
-
-type _int8_t = int8
-
-type _int16_t = int16
 
 type _int32_t = int32
 
 type _int64_t = int64
 
-type _intmax_t = int64
-
-type _uint8_t = uint8
-
-type _uint16_t = uint16
-
 type _uint32_t = uint32
 
 type _uint64_t = uint64
 
-type _uintmax_t = uint64
-
-type _int_fast8_t = int8
-
-type _int_fast64_t = int64
-
-type _int_least8_t = int8
-
-type _int_least16_t = int16
-
-type _int_least32_t = int32
-
-type _int_least64_t = int64
-
-type _uint_fast8_t = uint8
-
-type _uint_fast64_t = uint64
-
-type _uint_least8_t = uint8
-
-type _uint_least16_t = uint16
-
-type _uint_least32_t = uint32
-
-type _uint_least64_t = uint64
-
-type _int_fast16_t = int32
-
-type _int_fast32_t = int32
-
-type _uint_fast16_t = uint32
-
-type _uint_fast32_t = uint32
-
-type _wchar_t = int32
-
-type _imaxdiv_t = struct {
-	Fquot _intmax_t
-	Frem  _intmax_t
-}
-
 type _size_t = uint64
 
-type _ssize_t = int64
-
-type _off_t = int64
-
-type __IO_FILE = struct {
-	F__x int8
-}
-
-type _FILE = struct {
-	F__x int8
-}
-
 type _va_list = uintptr
-
-type ___isoc_va_list = uintptr
-
-type _fpos_t = struct {
-	F__lldata [0]int64
-	F__align  [0]float64
-	F__opaque [16]int8
-}
-
-type __G_fpos64_t = _fpos_t
-
-type _cookie_io_functions_t = struct {
-	Fread   uintptr
-	Fwrite  uintptr
-	Fseek   uintptr
-	Fclose1 uintptr
-}
-
-type __IO_cookie_io_functions_t = _cookie_io_functions_t
-
-type _div_t = struct {
-	Fquot int32
-	Frem  int32
-}
-
-type _ldiv_t = struct {
-	Fquot int64
-	Frem  int64
-}
-
-type _lldiv_t = struct {
-	Fquot int64
-	Frem  int64
-}
-
-type _locale_t = uintptr
 
 type _uchar = uint8
 
@@ -1400,8 +108,6 @@ type _Use = struct {
 		Fins uintptr
 	}
 }
-
-const _UXXX = 0
 
 const _UPhi = 1
 
@@ -1511,8 +217,6 @@ type _Mem = struct {
 	Findex  _Ref
 	Fscale  int32
 }
-
-type _Addr1 = _Mem
 
 type _Fn = struct {
 	Fstart    uintptr
@@ -1638,47 +342,11 @@ const _NString = 80
 
 const _NIns = 1048576
 
-const _NAlign = 3
-
 const _NField = 32
 
 const _NBit = 64
 
-type _Target1 = struct {
-	Fname    [16]int8
-	Fapple   int8
-	Fgpr0    int32
-	Fngpr    int32
-	Ffpr0    int32
-	Fnfpr    int32
-	Frglob   _bits
-	Fnrglob  int32
-	Frsave   uintptr
-	Fnrsave  [2]int32
-	Fretregs uintptr
-	Fargregs uintptr
-	Fmemargs uintptr
-	Fabi0    uintptr
-	Fabi1    uintptr
-	Fisel    uintptr
-	Femitfn  uintptr
-	Femitfin uintptr
-	Fasloc   [4]int8
-	Fassym   [4]int8
-}
-
-const _RXX = 0
-
 const _Tmp0 = 64
-
-type _BSet1 = struct {
-	Fnt _uint
-	Ft  uintptr
-}
-
-type _Ref1 = struct {
-	F__ccgo0 uint32
-}
 
 const _RTmp = 0
 
@@ -1693,8 +361,6 @@ const _RSlot = 4
 const _RCall = 5
 
 const _RMem = 6
-
-type _CmpI = int32
 
 const _Cieq = 0
 
@@ -1718,8 +384,6 @@ const _Ciult = 9
 
 const _NCmpI = 10
 
-type _CmpF = int32
-
 const _Cfeq = 0
 
 const _Cfge = 1
@@ -1736,13 +400,7 @@ const _Cfo = 6
 
 const _Cfuo = 7
 
-const _NCmpF = 8
-
 const _NCmp = 18
-
-type _O = int32
-
-const _Oxxx = 0
 
 const _Oadd = 1
 
@@ -1772,43 +430,7 @@ const _Oshr = 13
 
 const _Oshl = 14
 
-const _Oceqw = 15
-
-const _Ocnew = 16
-
-const _Ocsgew = 17
-
-const _Ocsgtw = 18
-
-const _Ocslew = 19
-
-const _Ocsltw = 20
-
-const _Ocugew = 21
-
-const _Ocugtw = 22
-
-const _Oculew = 23
-
-const _Ocultw = 24
-
-const _Oceql = 25
-
-const _Ocnel = 26
-
-const _Ocsgel = 27
-
-const _Ocsgtl = 28
-
-const _Ocslel = 29
-
 const _Ocsltl = 30
-
-const _Ocugel = 31
-
-const _Ocugtl = 32
-
-const _Oculel = 33
 
 const _Ocultl = 34
 
@@ -1822,12 +444,6 @@ const _Ocles = 38
 
 const _Oclts = 39
 
-const _Ocnes = 40
-
-const _Ocos = 41
-
-const _Ocuos = 42
-
 const _Oceqd = 43
 
 const _Ocged = 44
@@ -1837,12 +453,6 @@ const _Ocgtd = 45
 const _Ocled = 46
 
 const _Ocltd = 47
-
-const _Ocned = 48
-
-const _Ocod = 49
-
-const _Ocuod = 50
 
 const _Ostoreb = 51
 
@@ -1982,45 +592,11 @@ const _Oargv = 118
 
 const _Ocall = 119
 
-const _Oflagieq = 120
-
-const _Oflagine = 121
-
-const _Oflagisge = 122
-
-const _Oflagisgt = 123
-
-const _Oflagisle = 124
-
-const _Oflagislt = 125
-
-const _Oflagiuge = 126
-
-const _Oflagiugt = 127
-
-const _Oflagiule = 128
-
-const _Oflagiult = 129
-
-const _Oflagfeq = 130
-
-const _Oflagfge = 131
-
-const _Oflagfgt = 132
-
-const _Oflagfle = 133
-
-const _Oflagflt = 134
-
-const _Oflagfne = 135
-
 const _Oflagfo = 136
 
 const _Oflagfuo = 137
 
 const _NOp = 138
-
-type _J = int32
 
 const _Jxxx = 0
 
@@ -2048,45 +624,9 @@ const _Jjmp = 11
 
 const _Jjnz = 12
 
-const _Jjfieq = 13
-
 const _Jjfine = 14
 
-const _Jjfisge = 15
-
-const _Jjfisgt = 16
-
-const _Jjfisle = 17
-
-const _Jjfislt = 18
-
-const _Jjfiuge = 19
-
-const _Jjfiugt = 20
-
-const _Jjfiule = 21
-
-const _Jjfiult = 22
-
-const _Jjffeq = 23
-
-const _Jjffge = 24
-
-const _Jjffgt = 25
-
-const _Jjffle = 26
-
-const _Jjfflt = 27
-
-const _Jjffne = 28
-
-const _Jjffo = 29
-
-const _Jjffuo = 30
-
 const _Jhlt = 31
-
-const _NJmp = 32
 
 const _Ocmpw = 15
 
@@ -2110,13 +650,9 @@ const _Oalloc1 = 83
 
 const _Oflag = 120
 
-const _Oflag1 = 137
-
 const _NPubOp = 88
 
 const _Jjf = 13
-
-const _Jjf1 = 30
 
 const _Kx = -1
 
@@ -2128,129 +664,11 @@ const _Ks = 2
 
 const _Kd = 3
 
-type _Op1 = struct {
-	Fname     uintptr
-	Fargcls   [2][4]int16
-	F__ccgo24 uint8
-}
-
-type _Ins1 = struct {
-	F__ccgo0 uint32
-	Fto      _Ref
-	Farg     [2]_Ref
-}
-
-type _Phi1 = struct {
-	Fto   _Ref
-	Farg  uintptr
-	Fblk  uintptr
-	Fnarg _uint
-	Fcls  int32
-	Flink uintptr
-}
-
-type _Blk1 = struct {
-	Fphi  uintptr
-	Fins  uintptr
-	Fnins _uint
-	Fjmp  struct {
-		Ftype1 int16
-		Farg   _Ref
-	}
-	Fs1    uintptr
-	Fs2    uintptr
-	Flink  uintptr
-	Fid    _uint
-	Fvisit _uint
-	Fidom  uintptr
-	Fdom   uintptr
-	Fdlink uintptr
-	Ffron  uintptr
-	Fnfron _uint
-	Fpred  uintptr
-	Fnpred _uint
-	Fin    [1]_BSet
-	Fout   [1]_BSet
-	Fgen   [1]_BSet
-	Fnlive [2]int32
-	Floop  int32
-	Fname  [80]int8
-}
-
-type _Use1 = struct {
-	Ftype1 int32
-	Fbid   _uint
-	Fu     struct {
-		Fphi [0]uintptr
-		Fins uintptr
-	}
-}
-
-type _Sym1 = struct {
-	Ftype1 int32
-	Fid    _uint32_t
-}
-
-type _Num1 = struct {
-	Fn  _uchar
-	Fnl _uchar
-	Fnr _uchar
-	Fl  _Ref
-	Fr  _Ref
-}
-
 const _NoAlias = 0
 
 const _MayAlias = 1
 
 const _MustAlias = 2
-
-type _Alias1 = struct {
-	Ftype1  int32
-	Fbase   int32
-	Foffset _int64_t
-	Fu      struct {
-		Floc [0]struct {
-			Fsz int32
-			Fm  _bits
-		}
-		Fsym         _Sym
-		F__ccgo_pad2 [8]byte
-	}
-	Fslot uintptr
-}
-
-type _Tmp1 = struct {
-	Fname [80]int8
-	Fdef  uintptr
-	Fuse  uintptr
-	Fndef _uint
-	Fnuse _uint
-	Fbid  _uint
-	Fcost _uint
-	Fslot int32
-	Fcls  int16
-	Fhint struct {
-		Fr int32
-		Fw int32
-		Fm _bits
-	}
-	Fphi   int32
-	Falias _Alias
-	Fwidth int32
-	Fvisit int32
-}
-
-type _Con1 = struct {
-	Ftype1 int32
-	Fsym   _Sym
-	Fbits  struct {
-		Fd [0]float64
-		Fs [0]float32
-		Fi _int64_t
-	}
-	Fflt int8
-}
 
 type _Addr = struct {
 	Foffset _Con
@@ -2259,78 +677,11 @@ type _Addr = struct {
 	Fscale  int32
 }
 
-type _Lnk1 = struct {
-	Fexport int8
-	Fthread int8
-	Fcommon int8
-	Falign  int8
-	Fsec    uintptr
-	Fsecf   uintptr
-}
-
-type _Fn1 = struct {
-	Fstart    uintptr
-	Ftmp      uintptr
-	Fcon      uintptr
-	Fmem      uintptr
-	Fntmp     int32
-	Fncon     int32
-	Fnmem     int32
-	Fnblk     _uint
-	Fretty    int32
-	Fretr     _Ref
-	Frpo      uintptr
-	Freg      _bits
-	Fslot     int32
-	Fsalign   int32
-	Fvararg   int8
-	Fdynalloc int8
-	Fleaf     int8
-	Fname     [80]int8
-	Flnk      _Lnk
-}
-
-type _Typ1 = struct {
-	Fname    [80]int8
-	Fisdark  int8
-	Fisunion int8
-	Falign   int32
-	Fsize    _uint64_t
-	Fnunion  _uint
-	Ffields  uintptr
-}
-
-type _Dat1 = struct {
-	Ftype1 int32
-	Fname  uintptr
-	Flnk   uintptr
-	Fu     struct {
-		Ffltd [0]float64
-		Fflts [0]float32
-		Fstr  [0]uintptr
-		Fref  [0]struct {
-			Fname uintptr
-			Foff  _int64_t
-		}
-		Fnum         _int64_t
-		F__ccgo_pad5 [8]byte
-	}
-	Fisref int8
-	Fisstr int8
-}
-
 type _Pool = int32
 
 const _PHeap = 0
 
 const _PFn = 1
-
-type _option = struct {
-	Fname    uintptr
-	Fhas_arg int32
-	Fflag    uintptr
-	Fval     int32
-}
 
 func s_data(tls *libc.TLS, qbe *_QBE, d uintptr) {
 	if qbe.s_dbg != 0 {
@@ -2458,18 +809,6 @@ type _Bucket = struct {
 	Fstr  uintptr
 }
 
-type _Vec1 = struct {
-	Fmag  _ulong
-	Fpool _Pool
-	Fesz  _size_t
-	Fcap1 _ulong
-}
-
-type _Bucket1 = struct {
-	Fnstr _uint
-	Fstr  uintptr
-}
-
 const _VMin = 2
 
 const _VMag = 212581022
@@ -2488,7 +827,7 @@ func x_hash(tls *libc.TLS, qbe *_QBE, s uintptr) (r _uint32_t) {
 		if !(*(*int8)(unsafe.Pointer(s)) != 0) {
 			break
 		}
-		h = uint32(*(*int8)(unsafe.Pointer(s))) + uint32(17)*h
+		h = libc.Uint32FromInt8(*(*int8)(unsafe.Pointer(s))) + uint32(17)*h
 		goto _1
 	_1:
 		;
@@ -2638,7 +977,7 @@ func x_intern(tls *libc.TLS, qbe *_QBE, s uintptr) (r _uint32_t) {
 		;
 		i++
 	}
-	if n == uint32(libc.Int32FromInt32(1)<<(libc.Int32FromInt32(32)-int32(_IBits))) {
+	if n == libc.Uint32FromInt32(libc.Int32FromInt32(1)<<(libc.Int32FromInt32(32)-int32(_IBits))) {
 		_die_(tls, qbe, __ccgo_ts+105, __ccgo_ts+135, 0)
 	}
 	if n == uint32(0) {
@@ -2723,7 +1062,7 @@ func x_emit(tls *libc.TLS, qbe *_QBE, op int32, k int32, to _Ref, arg0 _Ref, arg
 	qbe.x_curi -= 16
 	v1 = qbe.x_curi
 	*(*_Ins)(unsafe.Pointer(v1)) = _Ins{
-		F__ccgo0: uint32(op)&0x3fffffff<<0 | uint32(k)&0x3<<30,
+		F__ccgo0: libc.Uint32FromInt32(op)&0x3fffffff<<0 | libc.Uint32FromInt32(k)&0x3<<30,
 		Fto:      to,
 		Farg: [2]_Ref{
 			0: arg0,
@@ -2798,7 +1137,7 @@ func x_newtmp(tls *libc.TLS, qbe *_QBE, prfx uintptr, k int32, fn uintptr) (r _R
 	v1 = *(*int32)(unsafe.Pointer(v2))
 	*(*int32)(unsafe.Pointer(v2))++
 	t = v1
-	x_vgrow(tls, qbe, fn+8, uint64((*_Fn)(unsafe.Pointer(fn)).Fntmp))
+	x_vgrow(tls, qbe, fn+8, libc.Uint64FromInt32((*_Fn)(unsafe.Pointer(fn)).Fntmp))
 	libc.Xmemset(tls, (*_Fn)(unsafe.Pointer(fn)).Ftmp+uintptr(t)*192, 0, uint64(192))
 	if prfx != 0 {
 		qbe.s_n++
@@ -2807,10 +1146,10 @@ func x_newtmp(tls *libc.TLS, qbe *_QBE, prfx uintptr, k int32, fn uintptr) (r _R
 	}
 	(*(*_Tmp)(unsafe.Pointer((*_Fn)(unsafe.Pointer(fn)).Ftmp + uintptr(t)*192))).Fcls = int16(k)
 	(*(*_Tmp)(unsafe.Pointer((*_Fn)(unsafe.Pointer(fn)).Ftmp + uintptr(t)*192))).Fslot = -int32(1)
-	(*(*_Tmp)(unsafe.Pointer((*_Fn)(unsafe.Pointer(fn)).Ftmp + uintptr(t)*192))).Fnuse = uint32(+libc.Int32FromInt32(1))
-	(*(*_Tmp)(unsafe.Pointer((*_Fn)(unsafe.Pointer(fn)).Ftmp + uintptr(t)*192))).Fndef = uint32(+libc.Int32FromInt32(1))
+	(*(*_Tmp)(unsafe.Pointer((*_Fn)(unsafe.Pointer(fn)).Ftmp + uintptr(t)*192))).Fnuse = libc.Uint32FromInt32(+libc.Int32FromInt32(1))
+	(*(*_Tmp)(unsafe.Pointer((*_Fn)(unsafe.Pointer(fn)).Ftmp + uintptr(t)*192))).Fndef = libc.Uint32FromInt32(+libc.Int32FromInt32(1))
 	return _Ref{
-		F__ccgo0: uint32(_RTmp)&0x7<<0 | uint32(t)&0x1fffffff<<3,
+		F__ccgo0: uint32(_RTmp)&0x7<<0 | libc.Uint32FromInt32(t)&0x1fffffff<<3,
 	}
 }
 
@@ -2838,7 +1177,7 @@ _5:
 	goto _7
 _7:
 	if v6 == int32(_RTmp) {
-		(*(*_Tmp)(unsafe.Pointer((*_Fn)(unsafe.Pointer(fn)).Ftmp + uintptr(int32(*(*uint32)(unsafe.Pointer(bp + 12 + 0))&0xfffffff8>>3))*192))).Fnuse += uint32(du)
+		(*(*_Tmp)(unsafe.Pointer((*_Fn)(unsafe.Pointer(fn)).Ftmp + uintptr(int32(*(*uint32)(unsafe.Pointer(bp + 12 + 0))&0xfffffff8>>3))*192))).Fnuse += libc.Uint32FromInt32(du)
 	}
 }
 
@@ -2858,7 +1197,7 @@ func x_newcon(tls *libc.TLS, qbe *_QBE, c0 uintptr, fn uintptr) (r _Ref) {
 		c1 = (*_Fn)(unsafe.Pointer(fn)).Fcon + uintptr(i)*32
 		if (*_Con)(unsafe.Pointer(c0)).Ftype1 == (*_Con)(unsafe.Pointer(c1)).Ftype1 && x_symeq(tls, qbe, (*_Con)(unsafe.Pointer(c0)).Fsym, (*_Con)(unsafe.Pointer(c1)).Fsym) != 0 && *(*_int64_t)(unsafe.Pointer(c0 + 16)) == *(*_int64_t)(unsafe.Pointer(c1 + 16)) {
 			return _Ref{
-				F__ccgo0: uint32(_RCon)&0x7<<0 | uint32(i)&0x1fffffff<<3,
+				F__ccgo0: uint32(_RCon)&0x7<<0 | libc.Uint32FromInt32(i)&0x1fffffff<<3,
 			}
 		}
 		goto _1
@@ -2869,10 +1208,10 @@ func x_newcon(tls *libc.TLS, qbe *_QBE, c0 uintptr, fn uintptr) (r _Ref) {
 	v3 = fn + 36
 	*(*int32)(unsafe.Pointer(v3))++
 	v2 = *(*int32)(unsafe.Pointer(v3))
-	x_vgrow(tls, qbe, fn+16, uint64(v2))
+	x_vgrow(tls, qbe, fn+16, libc.Uint64FromInt32(v2))
 	*(*_Con)(unsafe.Pointer((*_Fn)(unsafe.Pointer(fn)).Fcon + uintptr(i)*32)) = *(*_Con)(unsafe.Pointer(c0))
 	return _Ref{
-		F__ccgo0: uint32(_RCon)&0x7<<0 | uint32(i)&0x1fffffff<<3,
+		F__ccgo0: uint32(_RCon)&0x7<<0 | libc.Uint32FromInt32(i)&0x1fffffff<<3,
 	}
 }
 
@@ -2887,7 +1226,7 @@ func x_getcon(tls *libc.TLS, qbe *_QBE, val _int64_t, fn uintptr) (r _Ref) {
 		}
 		if (*(*_Con)(unsafe.Pointer((*_Fn)(unsafe.Pointer(fn)).Fcon + uintptr(c)*32))).Ftype1 == int32(_CBits) && *(*_int64_t)(unsafe.Pointer((*_Fn)(unsafe.Pointer(fn)).Fcon + uintptr(c)*32 + 16)) == val {
 			return _Ref{
-				F__ccgo0: uint32(_RCon)&0x7<<0 | uint32(c)&0x1fffffff<<3,
+				F__ccgo0: uint32(_RCon)&0x7<<0 | libc.Uint32FromInt32(c)&0x1fffffff<<3,
 			}
 		}
 		goto _1
@@ -2898,7 +1237,7 @@ func x_getcon(tls *libc.TLS, qbe *_QBE, val _int64_t, fn uintptr) (r _Ref) {
 	v3 = fn + 36
 	*(*int32)(unsafe.Pointer(v3))++
 	v2 = *(*int32)(unsafe.Pointer(v3))
-	x_vgrow(tls, qbe, fn+16, uint64(v2))
+	x_vgrow(tls, qbe, fn+16, libc.Uint64FromInt32(v2))
 	*(*_Con)(unsafe.Pointer((*_Fn)(unsafe.Pointer(fn)).Fcon + uintptr(c)*32)) = _Con{
 		Ftype1: int32(_CBits),
 		Fbits: *(*struct {
@@ -2908,7 +1247,7 @@ func x_getcon(tls *libc.TLS, qbe *_QBE, val _int64_t, fn uintptr) (r _Ref) {
 		})(unsafe.Pointer(&struct{ f _int64_t }{f: val})),
 	}
 	return _Ref{
-		F__ccgo0: uint32(_RCon)&0x7<<0 | uint32(c)&0x1fffffff<<3,
+		F__ccgo0: uint32(_RCon)&0x7<<0 | libc.Uint32FromInt32(c)&0x1fffffff<<3,
 	}
 }
 
@@ -2988,8 +1327,6 @@ func x_bsinit(tls *libc.TLS, qbe *_QBE, bs uintptr, n _uint) {
 	(*_BSet)(unsafe.Pointer(bs)).Ft = x_alloc(tls, qbe, uint64(n)*uint64(8))
 }
 
-type _make_sure_NBit_is_64 = [1]int8
-
 func s_popcnt(tls *libc.TLS, qbe *_QBE, b _bits) (r _uint) {
 	b = b&uint64(0x5555555555555555) + b>>libc.Int32FromInt32(1)&uint64(0x5555555555555555)
 	b = b&uint64(0x3333333333333333) + b>>libc.Int32FromInt32(2)&uint64(0x3333333333333333)
@@ -3052,10 +1389,6 @@ func x_bscount(tls *libc.TLS, qbe *_QBE, bs uintptr) (r _uint) {
 		i++
 	}
 	return n
-}
-
-func s_bsmax(tls *libc.TLS, qbe *_QBE, bs uintptr) (r _uint) {
-	return (*_BSet)(unsafe.Pointer(bs)).Fnt * uint32(_NBit)
 }
 
 func x_bsset(tls *libc.TLS, qbe *_QBE, bs uintptr, elt _uint) {
@@ -3165,7 +1498,7 @@ func x_bsiter(tls *libc.TLS, qbe *_QBE, bs uintptr, elt uintptr) (r int32) {
 	var b _bits
 	var i, t _uint
 	_, _, _ = b, i, t
-	i = uint32(*(*int32)(unsafe.Pointer(elt)))
+	i = libc.Uint32FromInt32(*(*int32)(unsafe.Pointer(elt)))
 	t = i / uint32(_NBit)
 	if t >= (*_BSet)(unsafe.Pointer(bs)).Fnt {
 		return 0
@@ -3179,7 +1512,7 @@ func x_bsiter(tls *libc.TLS, qbe *_QBE, bs uintptr, elt uintptr) (r int32) {
 		}
 		b = *(*_bits)(unsafe.Pointer((*_BSet)(unsafe.Pointer(bs)).Ft + uintptr(t)*8))
 	}
-	*(*int32)(unsafe.Pointer(elt)) = int32(uint32(_NBit)*t + uint32(s_firstbit(tls, qbe, b)))
+	*(*int32)(unsafe.Pointer(elt)) = libc.Int32FromUint32(uint32(_NBit)*t + libc.Uint32FromInt32(s_firstbit(tls, qbe, b)))
 	return int32(1)
 }
 
@@ -3213,7 +1546,7 @@ func x_runmatch(tls *libc.TLS, qbe *_QBE, code uintptr, tn uintptr, _ref _Ref, v
 	stk = bp + 4
 	pc = code
 	for {
-		v1 = int32(*(*_uchar)(unsafe.Pointer(pc)))
+		v1 = libc.Int32FromUint8(*(*_uchar)(unsafe.Pointer(pc)))
 		bc = v1
 		if !(v1 != 0) {
 			break
@@ -3222,8 +1555,8 @@ func x_runmatch(tls *libc.TLS, qbe *_QBE, code uintptr, tn uintptr, _ref _Ref, v
 		case int32(1): /* pushsym */
 			fallthrough
 		case int32(2): /* push */
-			nl = int32((*(*_Num)(unsafe.Pointer(tn + uintptr(int32(*(*uint32)(unsafe.Pointer(bp + 0))&0xfffffff8>>3))*12))).Fnl)
-			nr = int32((*(*_Num)(unsafe.Pointer(tn + uintptr(int32(*(*uint32)(unsafe.Pointer(bp + 0))&0xfffffff8>>3))*12))).Fnr)
+			nl = libc.Int32FromUint8((*(*_Num)(unsafe.Pointer(tn + uintptr(int32(*(*uint32)(unsafe.Pointer(bp + 0))&0xfffffff8>>3))*12))).Fnl)
+			nr = libc.Int32FromUint8((*(*_Num)(unsafe.Pointer(tn + uintptr(int32(*(*uint32)(unsafe.Pointer(bp + 0))&0xfffffff8>>3))*12))).Fnr)
 			if bc == int32(1) && nl > nr {
 				v2 = stk
 				stk += 4
@@ -3240,7 +1573,7 @@ func x_runmatch(tls *libc.TLS, qbe *_QBE, code uintptr, tn uintptr, _ref _Ref, v
 			pc++
 			v4 = pc
 			*(*_Ref)(unsafe.Pointer(var1 + uintptr(*(*_uchar)(unsafe.Pointer(v4)))*4)) = *(*_Ref)(unsafe.Pointer(bp))
-			if int32(*(*_uchar)(unsafe.Pointer(pc + libc.UintptrFromInt32(1)))) == 0 {
+			if libc.Int32FromUint8(*(*_uchar)(unsafe.Pointer(pc + libc.UintptrFromInt32(1)))) == 0 {
 				return
 			}
 			/* fall through */
@@ -3251,18 +1584,18 @@ func x_runmatch(tls *libc.TLS, qbe *_QBE, code uintptr, tn uintptr, _ref _Ref, v
 			*(*_Ref)(unsafe.Pointer(bp)) = *(*_Ref)(unsafe.Pointer(v5))
 			pc++
 		case int32(5): /* switch */
-			n = int32((*(*_Num)(unsafe.Pointer(tn + uintptr(int32(*(*uint32)(unsafe.Pointer(bp + 0))&0xfffffff8>>3))*12))).Fn)
+			n = libc.Int32FromUint8((*(*_Num)(unsafe.Pointer(tn + uintptr(int32(*(*uint32)(unsafe.Pointer(bp + 0))&0xfffffff8>>3))*12))).Fn)
 			s = pc + uintptr(1)
 			v7 = s
 			s++
-			i = int32(*(*_uchar)(unsafe.Pointer(v7)))
+			i = libc.Int32FromUint8(*(*_uchar)(unsafe.Pointer(v7)))
 			for {
 				if !(i > 0) {
 					break
 				}
 				v8 = s
 				s++
-				if n == int32(*(*_uchar)(unsafe.Pointer(v8))) {
+				if n == libc.Int32FromUint8(*(*_uchar)(unsafe.Pointer(v8))) {
 					break
 				}
 				goto _6
@@ -3278,8 +1611,6 @@ func x_runmatch(tls *libc.TLS, qbe *_QBE, code uintptr, tn uintptr, _ref _Ref, v
 		}
 	}
 }
-
-const m_INT_MAX2 = 0x7fffffff
 
 const _Ksb = 4
 
@@ -3301,8 +1632,6 @@ _Km = 1
 
 type _PState = int32
 
-const _PXXX = 0
-
 const _PLbl = 1
 
 const _PPhi = 2
@@ -3310,8 +1639,6 @@ const _PPhi = 2
 const _PIns = 3
 
 const _PEnd = 4
-
-type _Token = int32
 
 const _Txxx = 0
 
@@ -3321,8 +1648,6 @@ const
 _Tloadw = 88
 
 const _Tloadl = 89
-
-const _Tloads = 90
 
 const _Tloadd = 91
 
@@ -3350,77 +1675,79 @@ const _Texport = 102
 
 const _Tthread = 103
 
-const _Tfunc = 104
+const _Tcommon = 104
 
-const _Ttype = 105
+const _Tfunc = 105
 
-const _Tdata = 106
+const _Ttype = 106
 
-const _Tsection = 107
+const _Tdata = 107
 
-const _Talign = 108
+const _Tsection = 108
 
-const _Tdbgfile = 109
+const _Talign = 109
 
-const _Tl = 110
+const _Tdbgfile = 110
 
-const _Tw = 111
+const _Tl = 111
 
-const _Tsh = 112
+const _Tw = 112
 
-const _Tuh = 113
+const _Tsh = 113
 
-const _Th = 114
+const _Tuh = 114
 
-const _Tsb = 115
+const _Th = 115
 
-const _Tub = 116
+const _Tsb = 116
 
-const _Tb = 117
+const _Tub = 117
 
-const _Td = 118
+const _Tb = 118
 
-const _Ts = 119
+const _Td = 119
 
-const _Tz = 120
+const _Ts = 120
 
-const _Tint = 121
+const _Tz = 121
 
-const _Tflts = 122
+const _Tint = 122
 
-const _Tfltd = 123
+const _Tflts = 123
 
-const _Ttmp = 124
+const _Tfltd = 124
 
-const _Tlbl = 125
+const _Ttmp = 125
 
-const _Tglo = 126
+const _Tlbl = 126
 
-const _Ttyp = 127
+const _Tglo = 127
 
-const _Tstr = 128
+const _Ttyp = 128
 
-const _Tplus = 129
+const _Tstr = 129
 
-const _Teq = 130
+const _Tplus = 130
 
-const _Tcomma = 131
+const _Teq = 131
 
-const _Tlparen = 132
+const _Tcomma = 132
 
-const _Trparen = 133
+const _Tlparen = 133
 
-const _Tlbrace = 134
+const _Trparen = 134
 
-const _Trbrace = 135
+const _Tlbrace = 135
 
-const _Tnl = 136
+const _Trbrace = 136
 
-const _Tdots = 137
+const _Tnl = 137
 
-const _Teof = 138
+const _Tdots = 138
 
-const _Ntok = 139
+const _Teof = 139
+
+const _Ntok = 140
 
 const _NPred = 63
 
@@ -3431,7 +1758,7 @@ _BMask = 8191
 
 const /* for blocks hash */
 
-_K = 9583425
+_K = 11183273
 
 const /* found using tools/lexh.c */
 _M = 23
@@ -3465,8 +1792,8 @@ func s_lexinit(tls *libc.TLS, qbe *_QBE) {
 			break
 		}
 		if qbe.s_kwmap[i] != 0 {
-			h = int64(x_hash(tls, qbe, qbe.s_kwmap[i]) * uint32(_K) >> int32(_M))
-			qbe.s_lexh[h] = uint8(i)
+			h = libc.Int64FromUint32(x_hash(tls, qbe, qbe.s_kwmap[i]) * uint32(_K) >> int32(_M))
+			qbe.s_lexh[h] = libc.Uint8FromInt32(i)
 		}
 		goto _2
 	_2:
@@ -3485,11 +1812,11 @@ func s_getint(tls *libc.TLS, qbe *_QBE) (r _int64_t) {
 	*(*_uint64_t)(unsafe.Pointer(bp)) = uint64(0)
 	c = fgetc(tls, qbe, qbe.s_inf)
 	m = libc.BoolInt32(c == int32('-'))
-	if m != 0 || c == int32('+') {
+	if m != 0 {
 		c = fgetc(tls, qbe, qbe.s_inf)
 	}
 	for cond := true; cond; cond = int32('0') <= c && c <= int32('9') {
-		*(*_uint64_t)(unsafe.Pointer(bp)) = uint64(10)**(*_uint64_t)(unsafe.Pointer(bp)) + uint64(c-libc.Int32FromUint8('0'))
+		*(*_uint64_t)(unsafe.Pointer(bp)) = uint64(10)**(*_uint64_t)(unsafe.Pointer(bp)) + libc.Uint64FromInt32(c-libc.Int32FromUint8('0'))
 		c = fgetc(tls, qbe, qbe.s_inf)
 	}
 	ungetc(tls, qbe, c, qbe.s_inf)
@@ -3570,13 +1897,13 @@ _8:
 	return int32(_Tplus)
 _9:
 	;
-	if fscanf(tls, qbe, qbe.s_inf, __ccgo_ts+1234, libc.VaList(bp+8, uintptr(unsafe.Pointer(&qbe.s_tokval))+16)) != int32(1) {
+	if fscanf(tls, qbe, qbe.s_inf, __ccgo_ts+1241, libc.VaList(bp+8, uintptr(unsafe.Pointer(&qbe.s_tokval))+16)) != int32(1) {
 		goto _17
 	}
 	return int32(_Tflts)
 _10:
 	;
-	if fscanf(tls, qbe, qbe.s_inf, __ccgo_ts+1238, libc.VaList(bp+8, uintptr(unsafe.Pointer(&qbe.s_tokval))+8)) != int32(1) {
+	if fscanf(tls, qbe, qbe.s_inf, __ccgo_ts+1245, libc.VaList(bp+8, uintptr(unsafe.Pointer(&qbe.s_tokval))+8)) != int32(1) {
 		goto _17
 	}
 	return int32(_Tfltd)
@@ -3623,7 +1950,7 @@ _16:
 	return int32(_Tnl)
 _17:
 	;
-	if libc.BoolInt32(uint32(c)-uint32('0') < uint32(10)) != 0 || c == int32('-') || c == int32('+') {
+	if libc.BoolInt32(libc.Uint32FromInt32(c)-uint32('0') < uint32(10)) != 0 || c == int32('-') {
 		ungetc(tls, qbe, c, qbe.s_inf)
 		qbe.s_tokval.Fnum = s_getint(tls, qbe)
 		return int32(_Tint)
@@ -3642,9 +1969,9 @@ Quoted:
 	for {
 		c = fgetc(tls, qbe, qbe.s_inf)
 		if c == -int32(1) {
-			_err(tls, qbe, __ccgo_ts+1243, 0)
+			_err(tls, qbe, __ccgo_ts+1250, 0)
 		}
-		x_vgrow(tls, qbe, uintptr(unsafe.Pointer(&qbe.s_tokval))+32, uint64(i+int32(2)))
+		x_vgrow(tls, qbe, uintptr(unsafe.Pointer(&qbe.s_tokval))+32, libc.Uint64FromInt32(i+int32(2)))
 		*(*int8)(unsafe.Pointer(qbe.s_tokval.Fstr + uintptr(i))) = int8(c)
 		if c == int32('"') && !(esc != 0) {
 			*(*int8)(unsafe.Pointer(qbe.s_tokval.Fstr + uintptr(i+int32(1)))) = 0
@@ -3661,13 +1988,13 @@ _22:
 	goto Alpha
 Alpha:
 	;
-	if !(libc.BoolInt32(uint32(c)|libc.Uint32FromInt32(32)-libc.Uint32FromUint8('a') < libc.Uint32FromInt32(26)) != 0) && c != int32('.') && c != int32('_') {
-		_err(tls, qbe, __ccgo_ts+1263, libc.VaList(bp+8, c, c))
+	if !(libc.BoolInt32(libc.Uint32FromInt32(c)|libc.Uint32FromInt32(32)-libc.Uint32FromUint8('a') < libc.Uint32FromInt32(26)) != 0) && c != int32('.') && c != int32('_') {
+		_err(tls, qbe, __ccgo_ts+1270, libc.VaList(bp+8, c, c))
 	}
 	i = 0
-	for cond := true; cond; cond = libc.BoolInt32(uint32(c)|uint32(32)-uint32('a') < uint32(26)) != 0 || c == int32('$') || c == int32('.') || c == int32('_') || libc.BoolInt32(uint32(c)-uint32('0') < uint32(10)) != 0 {
+	for cond := true; cond; cond = libc.BoolInt32(libc.Uint32FromInt32(c)|uint32(32)-uint32('a') < uint32(26)) != 0 || c == int32('$') || c == int32('.') || c == int32('_') || libc.BoolInt32(libc.Uint32FromInt32(c)-uint32('0') < uint32(10)) != 0 {
 		if i >= int32(_NString)-libc.Int32FromInt32(1) {
-			_err(tls, qbe, __ccgo_ts+1289, 0)
+			_err(tls, qbe, __ccgo_ts+1296, 0)
 		}
 		v24 = i
 		i++
@@ -3680,9 +2007,9 @@ Alpha:
 	if t != int32(_Txxx) {
 		return t
 	}
-	t = int32(qbe.s_lexh[x_hash(tls, qbe, uintptr(unsafe.Pointer(&qbe.s_tok)))*uint32(_K)>>int32(_M)])
+	t = libc.Int32FromUint8(qbe.s_lexh[x_hash(tls, qbe, uintptr(unsafe.Pointer(&qbe.s_tok)))*uint32(_K)>>int32(_M)])
 	if t == int32(_Txxx) || libc.Xstrcmp(tls, qbe.s_kwmap[t], uintptr(unsafe.Pointer(&qbe.s_tok))) != 0 {
-		_err(tls, qbe, __ccgo_ts+1309, libc.VaList(bp+8, uintptr(unsafe.Pointer(&qbe.s_tok))))
+		_err(tls, qbe, __ccgo_ts+1316, libc.VaList(bp+8, uintptr(unsafe.Pointer(&qbe.s_tok))))
 		return int32(_Txxx)
 	}
 	return t
@@ -3730,53 +2057,75 @@ func s_expect(tls *libc.TLS, qbe *_QBE, t int32) {
 	if qbe.s_ttoa[t] != 0 {
 		v1 = qbe.s_ttoa[t]
 	} else {
-		v1 = __ccgo_ts + 1354
+		v1 = __ccgo_ts + 1361
 	}
 	s1 = v1
 	if qbe.s_ttoa[t1] != 0 {
 		v2 = qbe.s_ttoa[t1]
 	} else {
-		v2 = __ccgo_ts + 1354
+		v2 = __ccgo_ts + 1361
 	}
 	s2 = v2
-	libc.Xsprintf(tls, bp, __ccgo_ts+1357, libc.VaList(bp+136, s1, s2))
+	libc.Xsprintf(tls, bp, __ccgo_ts+1364, libc.VaList(bp+136, s1, s2))
 	_err(tls, qbe, bp, 0)
 }
 
 func s_tmpref(tls *libc.TLS, qbe *_QBE, v uintptr) (r _Ref) {
-	var h uintptr
-	var t int32
-	_, _ = h, t
-	h = uintptr(unsafe.Pointer(&qbe.s_tmph)) + uintptr(x_hash(tls, qbe, v)&uint32(_TMask))*4
-	t = *(*int32)(unsafe.Pointer(h))
-	if t != 0 {
-		if libc.Xstrcmp(tls, (*_Fn)(unsafe.Pointer(qbe.s_curf)).Ftmp+uintptr(t)*192, v) == 0 {
-			return _Ref{
-				F__ccgo0: uint32(_RTmp)&0x7<<0 | uint32(t)&0x1fffffff<<3,
-			}
+	var i, t, v1 int32
+	_, _, _ = i, t, v1
+	if qbe.s_tmphcap/int32(2) <= (*_Fn)(unsafe.Pointer(qbe.s_curf)).Fntmp-int32(_Tmp0) {
+		free(tls, qbe, qbe.s_tmph)
+		if qbe.s_tmphcap != 0 {
+			v1 = qbe.s_tmphcap * int32(2)
+		} else {
+			v1 = int32(_TMask) + libc.Int32FromInt32(1)
 		}
-		t = (*_Fn)(unsafe.Pointer(qbe.s_curf)).Fntmp - int32(1)
+		qbe.s_tmphcap = v1
+		qbe.s_tmph = x_emalloc(tls, qbe, libc.Uint64FromInt32(qbe.s_tmphcap)*uint64(4))
+		t = int32(_Tmp0)
 		for {
-			if !(t >= int32(_Tmp0)) {
+			if !(t < (*_Fn)(unsafe.Pointer(qbe.s_curf)).Fntmp) {
 				break
 			}
-			if libc.Xstrcmp(tls, (*_Fn)(unsafe.Pointer(qbe.s_curf)).Ftmp+uintptr(t)*192, v) == 0 {
-				return _Ref{
-					F__ccgo0: uint32(_RTmp)&0x7<<0 | uint32(t)&0x1fffffff<<3,
+			i = libc.Int32FromUint32(x_hash(tls, qbe, (*_Fn)(unsafe.Pointer(qbe.s_curf)).Ftmp+uintptr(t)*192) & libc.Uint32FromInt32(qbe.s_tmphcap-libc.Int32FromInt32(1)))
+			for {
+				if !(*(*int32)(unsafe.Pointer(qbe.s_tmph + uintptr(i)*4)) != 0) {
+					break
 				}
+				goto _3
+			_3:
+				;
+				i = (i + int32(1)) & (qbe.s_tmphcap - int32(1))
 			}
-			goto _1
-		_1:
+			*(*int32)(unsafe.Pointer(qbe.s_tmph + uintptr(i)*4)) = t
+			goto _2
+		_2:
 			;
-			t--
+			t++
 		}
 	}
+	i = libc.Int32FromUint32(x_hash(tls, qbe, v) & libc.Uint32FromInt32(qbe.s_tmphcap-libc.Int32FromInt32(1)))
+	for {
+		if !(*(*int32)(unsafe.Pointer(qbe.s_tmph + uintptr(i)*4)) != 0) {
+			break
+		}
+		t = *(*int32)(unsafe.Pointer(qbe.s_tmph + uintptr(i)*4))
+		if libc.Xstrcmp(tls, (*_Fn)(unsafe.Pointer(qbe.s_curf)).Ftmp+uintptr(t)*192, v) == 0 {
+			return _Ref{
+				F__ccgo0: uint32(_RTmp)&0x7<<0 | libc.Uint32FromInt32(t)&0x1fffffff<<3,
+			}
+		}
+		goto _4
+	_4:
+		;
+		i = (i + int32(1)) & (qbe.s_tmphcap - int32(1))
+	}
 	t = (*_Fn)(unsafe.Pointer(qbe.s_curf)).Fntmp
-	*(*int32)(unsafe.Pointer(h)) = t
+	*(*int32)(unsafe.Pointer(qbe.s_tmph + uintptr(i)*4)) = t
 	x_newtmp(tls, qbe, uintptr(0), int32(_Kx), qbe.s_curf)
 	libc.Xstrcpy(tls, (*_Fn)(unsafe.Pointer(qbe.s_curf)).Ftmp+uintptr(t)*192, v)
 	return _Ref{
-		F__ccgo0: uint32(_RTmp)&0x7<<0 | uint32(t)&0x1fffffff<<3,
+		F__ccgo0: uint32(_RTmp)&0x7<<0 | libc.Uint32FromInt32(t)&0x1fffffff<<3,
 	}
 }
 
@@ -3829,17 +2178,17 @@ func s_findtyp(tls *libc.TLS, qbe *_QBE, i int32) (r int32) {
 			return i
 		}
 	}
-	_err(tls, qbe, __ccgo_ts+1385, libc.VaList(bp+8, qbe.s_tokval.Fstr))
+	_err(tls, qbe, __ccgo_ts+1392, libc.VaList(bp+8, qbe.s_tokval.Fstr))
 	return r
 }
 
 func s_parsecls(tls *libc.TLS, qbe *_QBE, tyn uintptr) (r int32) {
 	switch s_next(tls, qbe) {
 	default:
-		_err(tls, qbe, __ccgo_ts+1404, 0)
+		_err(tls, qbe, __ccgo_ts+1411, 0)
 		fallthrough
 	case int32(_Ttyp):
-		*(*int32)(unsafe.Pointer(tyn)) = s_findtyp(tls, qbe, int32(qbe.s_ntyp))
+		*(*int32)(unsafe.Pointer(tyn)) = s_findtyp(tls, qbe, libc.Int32FromUint32(qbe.s_ntyp))
 		return int32(_Kc)
 	case int32(_Tsb):
 		return int32(_Ksb)
@@ -3874,15 +2223,15 @@ func s_parserefl(tls *libc.TLS, qbe *_QBE, arg int32) (r int32) {
 	s_expect(tls, qbe, int32(_Tlparen))
 	for s_peek(tls, qbe) != int32(_Trparen) {
 		if (int64(qbe.x_curi)-___predefined_ptrdiff_t(uintptr(unsafe.Pointer(&qbe.x_insb))))/16 >= int64(_NIns) {
-			_err(tls, qbe, __ccgo_ts+1428, 0)
+			_err(tls, qbe, __ccgo_ts+1435, 0)
 		}
 		if !(arg != 0) && vararg != 0 {
-			_err(tls, qbe, __ccgo_ts+1450, 0)
+			_err(tls, qbe, __ccgo_ts+1457, 0)
 		}
 		switch s_peek(tls, qbe) {
 		case int32(_Tdots):
 			if vararg != 0 {
-				_err(tls, qbe, __ccgo_ts+1484, 0)
+				_err(tls, qbe, __ccgo_ts+1491, 0)
 			}
 			vararg = int32(1)
 			if arg != 0 {
@@ -3895,7 +2244,7 @@ func s_parserefl(tls *libc.TLS, qbe *_QBE, arg int32) (r int32) {
 			goto Next
 		case int32(_Tenv):
 			if hasenv != 0 {
-				_err(tls, qbe, __ccgo_ts+1507, 0)
+				_err(tls, qbe, __ccgo_ts+1514, 0)
 			}
 			hasenv = int32(1)
 			env = int32(1)
@@ -3915,7 +2264,7 @@ func s_parserefl(tls *libc.TLS, qbe *_QBE, arg int32) (r int32) {
 		goto _4
 	_4:
 		if v3 != 0 {
-			_err(tls, qbe, __ccgo_ts+1536, 0)
+			_err(tls, qbe, __ccgo_ts+1543, 0)
 		}
 		if v12 = !(arg != 0); v12 {
 			v5 = r1
@@ -3936,12 +2285,12 @@ func s_parserefl(tls *libc.TLS, qbe *_QBE, arg int32) (r int32) {
 		_11:
 		}
 		if v12 && v10 != int32(_RTmp) {
-			_err(tls, qbe, __ccgo_ts+1553, 0)
+			_err(tls, qbe, __ccgo_ts+1560, 0)
 		}
 		if env != 0 {
 			if arg != 0 {
 				*(*_Ins)(unsafe.Pointer(qbe.x_curi)) = _Ins{
-					F__ccgo0: uint32(_Oarge)&0x3fffffff<<0 | uint32(k)&0x3<<30,
+					F__ccgo0: uint32(_Oarge)&0x3fffffff<<0 | libc.Uint32FromInt32(k)&0x3<<30,
 					Fto:      _Ref{},
 					Farg: [2]_Ref{
 						0: r1,
@@ -3949,7 +2298,7 @@ func s_parserefl(tls *libc.TLS, qbe *_QBE, arg int32) (r int32) {
 				}
 			} else {
 				*(*_Ins)(unsafe.Pointer(qbe.x_curi)) = _Ins{
-					F__ccgo0: uint32(_Opare)&0x3fffffff<<0 | uint32(k)&0x3<<30,
+					F__ccgo0: uint32(_Opare)&0x3fffffff<<0 | libc.Uint32FromInt32(k)&0x3<<30,
 					Fto:      r1,
 					Farg: [2]_Ref{
 						0: {},
@@ -3964,7 +2313,7 @@ func s_parserefl(tls *libc.TLS, qbe *_QBE, arg int32) (r int32) {
 						Fto:      _Ref{},
 						Farg: [2]_Ref{
 							0: {
-								F__ccgo0: uint32(_RType)&0x7<<0 | uint32(*(*int32)(unsafe.Pointer(bp + 12)))&0x1fffffff<<3,
+								F__ccgo0: uint32(_RType)&0x7<<0 | libc.Uint32FromInt32(*(*int32)(unsafe.Pointer(bp + 12)))&0x1fffffff<<3,
 							},
 							1: r1,
 						},
@@ -3975,7 +2324,7 @@ func s_parserefl(tls *libc.TLS, qbe *_QBE, arg int32) (r int32) {
 						Fto:      r1,
 						Farg: [2]_Ref{
 							0: {
-								F__ccgo0: uint32(_RType)&0x7<<0 | uint32(*(*int32)(unsafe.Pointer(bp + 12)))&0x1fffffff<<3,
+								F__ccgo0: uint32(_RType)&0x7<<0 | libc.Uint32FromInt32(*(*int32)(unsafe.Pointer(bp + 12)))&0x1fffffff<<3,
 							},
 						},
 					}
@@ -3984,7 +2333,7 @@ func s_parserefl(tls *libc.TLS, qbe *_QBE, arg int32) (r int32) {
 				if k >= int32(_Ksb) {
 					if arg != 0 {
 						*(*_Ins)(unsafe.Pointer(qbe.x_curi)) = _Ins{
-							F__ccgo0: uint32(int32(_Oargsb)+(k-int32(_Ksb)))&0x3fffffff<<0 | uint32(_Kw)&0x3<<30,
+							F__ccgo0: libc.Uint32FromInt32(int32(_Oargsb)+(k-int32(_Ksb)))&0x3fffffff<<0 | uint32(_Kw)&0x3<<30,
 							Fto:      _Ref{},
 							Farg: [2]_Ref{
 								0: r1,
@@ -3992,7 +2341,7 @@ func s_parserefl(tls *libc.TLS, qbe *_QBE, arg int32) (r int32) {
 						}
 					} else {
 						*(*_Ins)(unsafe.Pointer(qbe.x_curi)) = _Ins{
-							F__ccgo0: uint32(int32(_Oparsb)+(k-int32(_Ksb)))&0x3fffffff<<0 | uint32(_Kw)&0x3<<30,
+							F__ccgo0: libc.Uint32FromInt32(int32(_Oparsb)+(k-int32(_Ksb)))&0x3fffffff<<0 | uint32(_Kw)&0x3<<30,
 							Fto:      r1,
 							Farg: [2]_Ref{
 								0: {},
@@ -4002,7 +2351,7 @@ func s_parserefl(tls *libc.TLS, qbe *_QBE, arg int32) (r int32) {
 				} else {
 					if arg != 0 {
 						*(*_Ins)(unsafe.Pointer(qbe.x_curi)) = _Ins{
-							F__ccgo0: uint32(_Oarg)&0x3fffffff<<0 | uint32(k)&0x3<<30,
+							F__ccgo0: uint32(_Oarg)&0x3fffffff<<0 | libc.Uint32FromInt32(k)&0x3<<30,
 							Fto:      _Ref{},
 							Farg: [2]_Ref{
 								0: r1,
@@ -4010,7 +2359,7 @@ func s_parserefl(tls *libc.TLS, qbe *_QBE, arg int32) (r int32) {
 						}
 					} else {
 						*(*_Ins)(unsafe.Pointer(qbe.x_curi)) = _Ins{
-							F__ccgo0: uint32(_Opar)&0x3fffffff<<0 | uint32(k)&0x3<<30,
+							F__ccgo0: uint32(_Opar)&0x3fffffff<<0 | libc.Uint32FromInt32(k)&0x3<<30,
 							Fto:      r1,
 							Farg: [2]_Ref{
 								0: {},
@@ -4055,7 +2404,7 @@ func s_findblk(tls *libc.TLS, qbe *_QBE, name uintptr) (r uintptr) {
 	b = x_newblk(tls, qbe)
 	v2 = qbe.s_nblk
 	qbe.s_nblk++
-	(*_Blk)(unsafe.Pointer(b)).Fid = uint32(v2)
+	(*_Blk)(unsafe.Pointer(b)).Fid = libc.Uint32FromInt32(v2)
 	libc.Xstrcpy(tls, b+180, name)
 	(*_Blk)(unsafe.Pointer(b)).Fdlink = qbe.s_blkh[h]
 	qbe.s_blkh[h] = b
@@ -4063,7 +2412,7 @@ func s_findblk(tls *libc.TLS, qbe *_QBE, name uintptr) (r uintptr) {
 }
 
 func s_closeblk(tls *libc.TLS, qbe *_QBE) {
-	(*_Blk)(unsafe.Pointer(qbe.s_curb)).Fnins = uint32((int64(qbe.x_curi) - ___predefined_ptrdiff_t(uintptr(unsafe.Pointer(&qbe.x_insb)))) / 16)
+	(*_Blk)(unsafe.Pointer(qbe.s_curb)).Fnins = libc.Uint32FromInt64((int64(qbe.x_curi) - ___predefined_ptrdiff_t(uintptr(unsafe.Pointer(&qbe.x_insb)))) / 16)
 	x_idup(tls, qbe, qbe.s_curb+8, uintptr(unsafe.Pointer(&qbe.x_insb)), uint64((*_Blk)(unsafe.Pointer(qbe.s_curb)).Fnins))
 	qbe.s_blink = qbe.s_curb + 48
 	qbe.x_curi = uintptr(unsafe.Pointer(&qbe.x_insb))
@@ -4085,7 +2434,7 @@ func s_parseline(tls *libc.TLS, qbe *_QBE, ps _PState) (r _PState) {
 	}
 	t = s_nextnl(tls, qbe)
 	if ps == int32(_PLbl) && t != int32(_Tlbl) && t != int32(_Trbrace) {
-		_err(tls, qbe, __ccgo_ts+1580, 0)
+		_err(tls, qbe, __ccgo_ts+1587, 0)
 	}
 	switch t {
 	case int32(_Ttmp):
@@ -4123,7 +2472,7 @@ _1:
 	goto _13
 _5:
 	;
-	if !(uint32(t)-uint32(_Ostoreb) <= uint32(int32(_Ostored)-int32(_Ostoreb))) {
+	if !(libc.Uint32FromInt32(t)-uint32(_Ostoreb) <= libc.Uint32FromInt32(int32(_Ostored)-int32(_Ostoreb))) {
 		goto _14
 	}
 _4:
@@ -4139,7 +2488,7 @@ _2:
 	goto _13
 _14:
 	;
-	_err(tls, qbe, __ccgo_ts+1600, 0)
+	_err(tls, qbe, __ccgo_ts+1607, 0)
 _6:
 	;
 	return int32(_PEnd)
@@ -4152,7 +2501,7 @@ _7:
 		(*_Blk)(unsafe.Pointer(qbe.s_curb)).Fs1 = b1
 	}
 	if int32((*_Blk)(unsafe.Pointer(b1)).Fjmp.Ftype1) != int32(_Jxxx) {
-		_err(tls, qbe, __ccgo_ts+1636, libc.VaList(bp+792, b1+180))
+		_err(tls, qbe, __ccgo_ts+1643, libc.VaList(bp+792, b1+180))
 	}
 	*(*uintptr)(unsafe.Pointer(qbe.s_blink)) = b1
 	qbe.s_curb = b1
@@ -4175,7 +2524,7 @@ _8:
 			goto _18
 		_18:
 			if v17 != 0 {
-				_err(tls, qbe, __ccgo_ts+1670, 0)
+				_err(tls, qbe, __ccgo_ts+1677, 0)
 			}
 			(*_Blk)(unsafe.Pointer(qbe.s_curb)).Fjmp.Farg = r2
 		}
@@ -4197,7 +2546,7 @@ _10:
 	goto _22
 _22:
 	if v21 != 0 {
-		_err(tls, qbe, __ccgo_ts+1691, 0)
+		_err(tls, qbe, __ccgo_ts+1698, 0)
 	}
 	(*_Blk)(unsafe.Pointer(qbe.s_curb)).Fjmp.Farg = r2
 	s_expect(tls, qbe, int32(_Tcomma))
@@ -4212,7 +2561,7 @@ Jump:
 		(*_Blk)(unsafe.Pointer(qbe.s_curb)).Fs2 = s_findblk(tls, qbe, qbe.s_tokval.Fstr)
 	}
 	if (*_Blk)(unsafe.Pointer(qbe.s_curb)).Fs1 == (*_Fn)(unsafe.Pointer(qbe.s_curf)).Fstart || (*_Blk)(unsafe.Pointer(qbe.s_curb)).Fs2 == (*_Fn)(unsafe.Pointer(qbe.s_curf)).Fstart {
-		_err(tls, qbe, __ccgo_ts+1721, 0)
+		_err(tls, qbe, __ccgo_ts+1728, 0)
 	}
 	goto Close
 _11:
@@ -4231,15 +2580,30 @@ _12:
 	r2 = _Ref{}
 	s_expect(tls, qbe, int32(_Tint))
 	(*(*[63]_Ref)(unsafe.Pointer(bp + 16)))[0] = _Ref{
-		F__ccgo0: uint32(_RInt)&0x7<<0 | uint32(qbe.s_tokval.Fnum&libc.Int64FromInt32(0x1fffffff))&0x1fffffff<<3,
+		F__ccgo0: uint32(_RInt)&0x7<<0 | libc.Uint32FromInt64(qbe.s_tokval.Fnum&libc.Int64FromInt32(0x1fffffff))&0x1fffffff<<3,
 	}
 	if int64(int32(*(*uint32)(unsafe.Pointer(bp + 16 + 0))&0xfffffff8>>3)) != qbe.s_tokval.Fnum {
-		_err(tls, qbe, __ccgo_ts+1753, 0)
+		_err(tls, qbe, __ccgo_ts+1760, 0)
+	}
+	if s_peek(tls, qbe) == int32(_Tcomma) {
+		s_next(tls, qbe)
+		s_expect(tls, qbe, int32(_Tint))
+		(*(*[63]_Ref)(unsafe.Pointer(bp + 16)))[int32(1)] = _Ref{
+			F__ccgo0: uint32(_RInt)&0x7<<0 | libc.Uint32FromInt64(qbe.s_tokval.Fnum&libc.Int64FromInt32(0x1fffffff))&0x1fffffff<<3,
+		}
+		if int64(int32(*(*uint32)(unsafe.Pointer(bp + 16 + 1*4 + 0))&0xfffffff8>>3)) != qbe.s_tokval.Fnum {
+			_err(tls, qbe, __ccgo_ts+1780, 0)
+		}
+	} else {
+		(*(*[63]_Ref)(unsafe.Pointer(bp + 16)))[int32(1)] = _Ref{
+			F__ccgo0: uint32(_RInt)&0x7<<0 | libc.Uint32FromInt32(libc.Int32FromInt32(0)&libc.Int32FromInt32(0x1fffffff))&0x1fffffff<<3,
+		}
 	}
 	goto Ins
 _13:
 	;
 	if op == int32(_Tcall) {
+		(*_Fn)(unsafe.Pointer(qbe.s_curf)).Fleaf = 0
 		(*(*[63]_Ref)(unsafe.Pointer(bp + 16)))[0] = s_parseref(tls, qbe)
 		s_parserefl(tls, qbe, int32(1))
 		op = int32(_Ocall)
@@ -4247,7 +2611,7 @@ _13:
 		if k == int32(_Kc) {
 			k = int32(_Kl)
 			(*(*[63]_Ref)(unsafe.Pointer(bp + 16)))[int32(1)] = _Ref{
-				F__ccgo0: uint32(_RType)&0x7<<0 | uint32(*(*int32)(unsafe.Pointer(bp + 776)))&0x1fffffff<<3,
+				F__ccgo0: uint32(_RType)&0x7<<0 | libc.Uint32FromInt32(*(*int32)(unsafe.Pointer(bp + 776)))&0x1fffffff<<3,
 			}
 		}
 		if k >= int32(_Ksb) {
@@ -4265,16 +2629,16 @@ _13:
 		op = int32(_Oalloc)
 	}
 	if op == int32(_Ovastart) && !((*_Fn)(unsafe.Pointer(qbe.s_curf)).Fvararg != 0) {
-		_err(tls, qbe, __ccgo_ts+1773, 0)
+		_err(tls, qbe, __ccgo_ts+1802, 0)
 	}
 	if k >= int32(_Ksb) {
-		_err(tls, qbe, __ccgo_ts+1817, 0)
+		_err(tls, qbe, __ccgo_ts+1846, 0)
 	}
 	i = 0
 	if s_peek(tls, qbe) != int32(_Tnl) {
 		for {
 			if i == int32(_NPred) {
-				_err(tls, qbe, __ccgo_ts+1850, 0)
+				_err(tls, qbe, __ccgo_ts+1879, 0)
 			}
 			if op == int32(_Tphi) {
 				s_expect(tls, qbe, int32(_Tlbl))
@@ -4289,7 +2653,7 @@ _13:
 			goto _27
 		_27:
 			if v26 != 0 {
-				_err(tls, qbe, __ccgo_ts+1869, 0)
+				_err(tls, qbe, __ccgo_ts+1898, 0)
 			}
 			i++
 			t = s_peek(tls, qbe)
@@ -4297,7 +2661,7 @@ _13:
 				break
 			}
 			if t != int32(_Tcomma) {
-				_err(tls, qbe, __ccgo_ts+1898, 0)
+				_err(tls, qbe, __ccgo_ts+1927, 0)
 			}
 			s_next(tls, qbe)
 			goto _23
@@ -4317,23 +2681,23 @@ _13:
 _28:
 	;
 	if ps != int32(_PPhi) || qbe.s_curb == (*_Fn)(unsafe.Pointer(qbe.s_curf)).Fstart {
-		_err(tls, qbe, __ccgo_ts+1924, 0)
+		_err(tls, qbe, __ccgo_ts+1953, 0)
 	}
 	phi = x_alloc(tls, qbe, uint64(40))
 	(*_Phi)(unsafe.Pointer(phi)).Fto = r2
 	(*_Phi)(unsafe.Pointer(phi)).Fcls = k
-	(*_Phi)(unsafe.Pointer(phi)).Farg = x_vnew(tls, qbe, uint64(i), uint64(4), int32(_PFn))
-	libc.Xmemcpy(tls, (*_Phi)(unsafe.Pointer(phi)).Farg, bp+16, uint64(i)*uint64(4))
-	(*_Phi)(unsafe.Pointer(phi)).Fblk = x_vnew(tls, qbe, uint64(i), uint64(8), int32(_PFn))
-	libc.Xmemcpy(tls, (*_Phi)(unsafe.Pointer(phi)).Fblk, bp+272, uint64(i)*uint64(8))
-	(*_Phi)(unsafe.Pointer(phi)).Fnarg = uint32(i)
+	(*_Phi)(unsafe.Pointer(phi)).Farg = x_vnew(tls, qbe, libc.Uint64FromInt32(i), uint64(4), int32(_PFn))
+	libc.Xmemcpy(tls, (*_Phi)(unsafe.Pointer(phi)).Farg, bp+16, libc.Uint64FromInt32(i)*uint64(4))
+	(*_Phi)(unsafe.Pointer(phi)).Fblk = x_vnew(tls, qbe, libc.Uint64FromInt32(i), uint64(8), int32(_PFn))
+	libc.Xmemcpy(tls, (*_Phi)(unsafe.Pointer(phi)).Fblk, bp+272, libc.Uint64FromInt32(i)*uint64(8))
+	(*_Phi)(unsafe.Pointer(phi)).Fnarg = libc.Uint32FromInt32(i)
 	*(*uintptr)(unsafe.Pointer(qbe.s_plink)) = phi
 	qbe.s_plink = phi + 32
 	return int32(_PPhi)
 _29:
 	;
 	if (int64(qbe.x_curi)-___predefined_ptrdiff_t(uintptr(unsafe.Pointer(&qbe.x_insb))))/16 >= int64(int32(_NIns)-libc.Int32FromInt32(1)) {
-		_err(tls, qbe, __ccgo_ts+1428, 0)
+		_err(tls, qbe, __ccgo_ts+1435, 0)
 	}
 	libc.Xmemset(tls, qbe.x_curi, 0, libc.Uint64FromInt32(2)*libc.Uint64FromInt64(16))
 	libc.SetBitFieldPtr32Uint32(qbe.x_curi+0, uint32(_Oblit0), 0, 0x3fffffff)
@@ -4357,11 +2721,11 @@ _36:
 	goto _38
 _38:
 	if v37 != int32(_RCon) {
-		_err(tls, qbe, __ccgo_ts+1951, 0)
+		_err(tls, qbe, __ccgo_ts+1980, 0)
 	}
 	c = (*_Fn)(unsafe.Pointer(qbe.s_curf)).Fcon + uintptr(int32(*(*uint32)(unsafe.Pointer(bp + 16 + 2*4 + 0))&0xfffffff8>>3))*32
 	r2 = _Ref{
-		F__ccgo0: uint32(_RInt)&0x7<<0 | uint32(*(*_int64_t)(unsafe.Pointer(c + 16))&libc.Int64FromInt32(0x1fffffff))&0x1fffffff<<3,
+		F__ccgo0: uint32(_RInt)&0x7<<0 | libc.Uint32FromInt64(*(*_int64_t)(unsafe.Pointer(c + 16))&libc.Int64FromInt32(0x1fffffff))&0x1fffffff<<3,
 	}
 	if v41 = (*_Con)(unsafe.Pointer(c)).Ftype1 != int32(_CBits); !v41 {
 		*(*_Ref)(unsafe.Pointer(bp + 12)) = r2
@@ -4376,7 +2740,7 @@ _38:
 	_43:
 	}
 	if v44 || int64(v42) != *(*_int64_t)(unsafe.Pointer(c + 16)) {
-		_err(tls, qbe, __ccgo_ts+1978, 0)
+		_err(tls, qbe, __ccgo_ts+2007, 0)
 	}
 	libc.SetBitFieldPtr32Uint32(qbe.x_curi+0, uint32(_Oblit1), 0, 0x3fffffff)
 	*(*_Ref)(unsafe.Pointer(qbe.x_curi + 8)) = r2
@@ -4385,16 +2749,16 @@ _38:
 _30:
 	;
 	if op >= int32(_NPubOp) {
-		_err(tls, qbe, __ccgo_ts+1996, 0)
+		_err(tls, qbe, __ccgo_ts+2025, 0)
 	}
 	goto Ins
 Ins:
 	;
 	if (int64(qbe.x_curi)-___predefined_ptrdiff_t(uintptr(unsafe.Pointer(&qbe.x_insb))))/16 >= int64(_NIns) {
-		_err(tls, qbe, __ccgo_ts+1428, 0)
+		_err(tls, qbe, __ccgo_ts+1435, 0)
 	}
-	libc.SetBitFieldPtr32Uint32(qbe.x_curi+0, uint32(op), 0, 0x3fffffff)
-	libc.SetBitFieldPtr32Uint32(qbe.x_curi+0, uint32(k), 30, 0xc0000000)
+	libc.SetBitFieldPtr32Uint32(qbe.x_curi+0, libc.Uint32FromInt32(op), 0, 0x3fffffff)
+	libc.SetBitFieldPtr32Uint32(qbe.x_curi+0, libc.Uint32FromInt32(k), 30, 0xc0000000)
 	(*_Ins)(unsafe.Pointer(qbe.x_curi)).Fto = r2
 	*(*_Ref)(unsafe.Pointer(qbe.x_curi + 8)) = (*(*[63]_Ref)(unsafe.Pointer(bp + 16)))[0]
 	*(*_Ref)(unsafe.Pointer(qbe.x_curi + 8 + 1*4)) = (*(*[63]_Ref)(unsafe.Pointer(bp + 16)))[int32(1)]
@@ -4486,7 +2850,7 @@ func s_typecheck(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 			if v9 == int32(_RTmp) {
 				t = (*_Fn)(unsafe.Pointer(fn)).Ftmp + uintptr(int32(*(*uint32)(unsafe.Pointer(i + 4 + 0))&0xfffffff8>>3))*192
 				if x_clsmerge(tls, qbe, t+116, int16(int32(*(*uint32)(unsafe.Pointer(i + 0))&0xc0000000>>30))) != 0 {
-					_err(tls, qbe, __ccgo_ts+2016, libc.VaList(bp+56, t))
+					_err(tls, qbe, __ccgo_ts+2045, libc.VaList(bp+56, t))
 				}
 			}
 			goto _3
@@ -4535,10 +2899,10 @@ _13:
 			goto _19
 		_19:
 			if v18 != 0 {
-				_err(tls, qbe, __ccgo_ts+2063, libc.VaList(bp+56, *(*uintptr)(unsafe.Pointer((*_Phi)(unsafe.Pointer(p)).Fblk + uintptr(n)*8))+180, t))
+				_err(tls, qbe, __ccgo_ts+2092, libc.VaList(bp+56, *(*uintptr)(unsafe.Pointer((*_Phi)(unsafe.Pointer(p)).Fblk + uintptr(n)*8))+180, t))
 			}
 			if !(s_usecheck(tls, qbe, *(*_Ref)(unsafe.Pointer((*_Phi)(unsafe.Pointer(p)).Farg + uintptr(n)*4)), k, fn) != 0) {
-				_err(tls, qbe, __ccgo_ts+2100, libc.VaList(bp+56, (*_Fn)(unsafe.Pointer(fn)).Ftmp+uintptr(int32(*(*uint32)(unsafe.Pointer((*_Phi)(unsafe.Pointer(p)).Farg + uintptr(n)*4 + 0))&0xfffffff8>>3))*192, t))
+				_err(tls, qbe, __ccgo_ts+2129, libc.VaList(bp+56, (*_Fn)(unsafe.Pointer(fn)).Ftmp+uintptr(int32(*(*uint32)(unsafe.Pointer((*_Phi)(unsafe.Pointer(p)).Farg + uintptr(n)*4 + 0))&0xfffffff8>>3))*192, t))
 			}
 			x_bsset(tls, qbe, bp+32, (*_Blk)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer((*_Phi)(unsafe.Pointer(p)).Fblk + uintptr(n)*8)))).Fid)
 			goto _16
@@ -4547,7 +2911,7 @@ _13:
 			n++
 		}
 		if !(x_bsequal(tls, qbe, bp+16, bp+32) != 0) {
-			_err(tls, qbe, __ccgo_ts+2142, libc.VaList(bp+56, t))
+			_err(tls, qbe, __ccgo_ts+2171, libc.VaList(bp+56, t))
 		}
 		goto _15
 	_15:
@@ -4568,7 +2932,7 @@ _13:
 			*(*_Ref)(unsafe.Pointer(bp + 12)) = *(*_Ref)(unsafe.Pointer(i + 8 + uintptr(n)*4))
 			t = (*_Fn)(unsafe.Pointer(fn)).Ftmp + uintptr(int32(*(*uint32)(unsafe.Pointer(bp + 12 + 0))&0xfffffff8>>3))*192
 			if k == int32(_Ke) {
-				_err(tls, qbe, __ccgo_ts+2179, libc.VaList(bp+56, qbe.x_optab[int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0)].Fname))
+				_err(tls, qbe, __ccgo_ts+2208, libc.VaList(bp+56, qbe.x_optab[int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0)].Fname))
 			}
 			v22 = *(*_Ref)(unsafe.Pointer(bp + 12))
 			*(*_Ref)(unsafe.Pointer(bp + 8)) = v22
@@ -4608,11 +2972,11 @@ _13:
 			;
 			if v34 != -int32(1) && k == int32(_Kx) {
 				if n == uint32(1) {
-					v36 = __ccgo_ts + 2210
+					v36 = __ccgo_ts + 2239
 				} else {
-					v36 = __ccgo_ts + 2217
+					v36 = __ccgo_ts + 2246
 				}
-				_err(tls, qbe, __ccgo_ts+2223, libc.VaList(bp+56, v36, qbe.x_optab[int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0)].Fname))
+				_err(tls, qbe, __ccgo_ts+2252, libc.VaList(bp+56, v36, qbe.x_optab[int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0)].Fname))
 			}
 			v37 = *(*_Ref)(unsafe.Pointer(bp + 12))
 			*(*_Ref)(unsafe.Pointer(bp + 8)) = v37
@@ -4633,19 +2997,19 @@ _13:
 			;
 			if v42 == -int32(1) && k != int32(_Kx) {
 				if n == uint32(1) {
-					v44 = __ccgo_ts + 2210
+					v44 = __ccgo_ts + 2239
 				} else {
-					v44 = __ccgo_ts + 2217
+					v44 = __ccgo_ts + 2246
 				}
-				_err(tls, qbe, __ccgo_ts+2252, libc.VaList(bp+56, v44, qbe.x_optab[int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0)].Fname))
+				_err(tls, qbe, __ccgo_ts+2281, libc.VaList(bp+56, v44, qbe.x_optab[int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0)].Fname))
 			}
 			if !(s_usecheck(tls, qbe, *(*_Ref)(unsafe.Pointer(bp + 12)), k, fn) != 0) {
 				if n == uint32(1) {
-					v45 = __ccgo_ts + 2210
+					v45 = __ccgo_ts + 2239
 				} else {
-					v45 = __ccgo_ts + 2217
+					v45 = __ccgo_ts + 2246
 				}
-				_err(tls, qbe, __ccgo_ts+2277, libc.VaList(bp+56, v45, t, qbe.x_optab[int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0)].Fname))
+				_err(tls, qbe, __ccgo_ts+2306, libc.VaList(bp+56, v45, t, qbe.x_optab[int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0)].Fname))
 			}
 			goto _21
 		_21:
@@ -4658,7 +3022,7 @@ _13:
 		i += 16
 	}
 	*(*_Ref)(unsafe.Pointer(bp + 12)) = (*_Blk)(unsafe.Pointer(b1)).Fjmp.Farg
-	if uint32((*_Blk)(unsafe.Pointer(b1)).Fjmp.Ftype1)-uint32(_Jretw) <= uint32(int32(_Jret0)-int32(_Jretw)) {
+	if libc.Uint32FromInt16((*_Blk)(unsafe.Pointer(b1)).Fjmp.Ftype1)-uint32(_Jretw) <= libc.Uint32FromInt32(int32(_Jret0)-int32(_Jretw)) {
 		if int32((*_Blk)(unsafe.Pointer(b1)).Fjmp.Ftype1) == int32(_Jretc) {
 			k = int32(_Kl)
 		} else {
@@ -4678,14 +3042,14 @@ _13:
 	goto JErr
 JErr:
 	;
-	_err(tls, qbe, __ccgo_ts+2316, libc.VaList(bp+56, (*_Fn)(unsafe.Pointer(fn)).Ftmp+uintptr(int32(*(*uint32)(unsafe.Pointer(bp + 12 + 0))&0xfffffff8>>3))*192, b1+180))
+	_err(tls, qbe, __ccgo_ts+2345, libc.VaList(bp+56, (*_Fn)(unsafe.Pointer(fn)).Ftmp+uintptr(int32(*(*uint32)(unsafe.Pointer(bp + 12 + 0))&0xfffffff8>>3))*192, b1+180))
 _46:
 	;
 	if (*_Blk)(unsafe.Pointer(b1)).Fs1 != 0 && int32((*_Blk)(unsafe.Pointer((*_Blk)(unsafe.Pointer(b1)).Fs1)).Fjmp.Ftype1) == int32(_Jxxx) {
-		_err(tls, qbe, __ccgo_ts+2365, libc.VaList(bp+56, (*_Blk)(unsafe.Pointer(b1)).Fs1+180))
+		_err(tls, qbe, __ccgo_ts+2394, libc.VaList(bp+56, (*_Blk)(unsafe.Pointer(b1)).Fs1+180))
 	}
 	if (*_Blk)(unsafe.Pointer(b1)).Fs2 != 0 && int32((*_Blk)(unsafe.Pointer((*_Blk)(unsafe.Pointer(b1)).Fs2)).Fjmp.Ftype1) == int32(_Jxxx) {
-		_err(tls, qbe, __ccgo_ts+2365, libc.VaList(bp+56, (*_Blk)(unsafe.Pointer(b1)).Fs2+180))
+		_err(tls, qbe, __ccgo_ts+2394, libc.VaList(bp+56, (*_Blk)(unsafe.Pointer(b1)).Fs2+180))
 	}
 	goto _12
 _12:
@@ -4707,8 +3071,8 @@ func s_parsefn(tls *libc.TLS, qbe *_QBE, lnk uintptr) (r uintptr) {
 	qbe.s_curf = x_alloc(tls, qbe, uint64(192))
 	(*_Fn)(unsafe.Pointer(qbe.s_curf)).Fntmp = 0
 	(*_Fn)(unsafe.Pointer(qbe.s_curf)).Fncon = int32(2)
-	(*_Fn)(unsafe.Pointer(qbe.s_curf)).Ftmp = x_vnew(tls, qbe, uint64((*_Fn)(unsafe.Pointer(qbe.s_curf)).Fntmp), uint64(192), int32(_PFn))
-	(*_Fn)(unsafe.Pointer(qbe.s_curf)).Fcon = x_vnew(tls, qbe, uint64((*_Fn)(unsafe.Pointer(qbe.s_curf)).Fncon), uint64(32), int32(_PFn))
+	(*_Fn)(unsafe.Pointer(qbe.s_curf)).Ftmp = x_vnew(tls, qbe, libc.Uint64FromInt32((*_Fn)(unsafe.Pointer(qbe.s_curf)).Fntmp), uint64(192), int32(_PFn))
+	(*_Fn)(unsafe.Pointer(qbe.s_curf)).Fcon = x_vnew(tls, qbe, libc.Uint64FromInt32((*_Fn)(unsafe.Pointer(qbe.s_curf)).Fncon), uint64(32), int32(_PFn))
 	i = 0
 	for {
 		if !(i < int32(_Tmp0)) {
@@ -4728,6 +3092,7 @@ func s_parsefn(tls *libc.TLS, qbe *_QBE, lnk uintptr) (r uintptr) {
 	*(*_int64_t)(unsafe.Pointer((*_Fn)(unsafe.Pointer(qbe.s_curf)).Fcon + 16)) = libc.Int64FromUint32(0xdeaddead) /* UNDEF */
 	(*(*_Con)(unsafe.Pointer((*_Fn)(unsafe.Pointer(qbe.s_curf)).Fcon + 1*32))).Ftype1 = int32(_CBits)
 	(*_Fn)(unsafe.Pointer(qbe.s_curf)).Flnk = *(*_Lnk)(unsafe.Pointer(lnk))
+	(*_Fn)(unsafe.Pointer(qbe.s_curf)).Fleaf = int8(1)
 	qbe.s_blink = qbe.s_curf
 	(*_Fn)(unsafe.Pointer(qbe.s_curf)).Fretty = int32(_Kx)
 	if s_peek(tls, qbe) != int32(_Tglo) {
@@ -4736,28 +3101,28 @@ func s_parsefn(tls *libc.TLS, qbe *_QBE, lnk uintptr) (r uintptr) {
 		qbe.s_rcls = int32(_K0)
 	}
 	if s_next(tls, qbe) != int32(_Tglo) {
-		_err(tls, qbe, __ccgo_ts+2393, 0)
+		_err(tls, qbe, __ccgo_ts+2422, 0)
 	}
-	libc.Xstrncpy(tls, qbe.s_curf+83, qbe.s_tokval.Fstr, uint64(int32(_NString)-libc.Int32FromInt32(1)))
+	libc.Xstrncpy(tls, qbe.s_curf+83, qbe.s_tokval.Fstr, libc.Uint64FromInt32(int32(_NString)-libc.Int32FromInt32(1)))
 	(*_Fn)(unsafe.Pointer(qbe.s_curf)).Fvararg = int8(s_parserefl(tls, qbe, 0))
 	if s_nextnl(tls, qbe) != int32(_Tlbrace) {
-		_err(tls, qbe, __ccgo_ts+2416, 0)
+		_err(tls, qbe, __ccgo_ts+2445, 0)
 	}
 	ps = int32(_PLbl)
 	for cond := true; cond; cond = ps != int32(_PEnd) {
 		ps = s_parseline(tls, qbe, ps)
 	}
 	if !(qbe.s_curb != 0) {
-		_err(tls, qbe, __ccgo_ts+2448, 0)
+		_err(tls, qbe, __ccgo_ts+2477, 0)
 	}
 	if int32((*_Blk)(unsafe.Pointer(qbe.s_curb)).Fjmp.Ftype1) == int32(_Jxxx) {
-		_err(tls, qbe, __ccgo_ts+2463, 0)
+		_err(tls, qbe, __ccgo_ts+2492, 0)
 	}
 	(*_Fn)(unsafe.Pointer(qbe.s_curf)).Fmem = x_vnew(tls, qbe, uint64(0), uint64(48), int32(_PFn))
 	(*_Fn)(unsafe.Pointer(qbe.s_curf)).Fnmem = 0
-	(*_Fn)(unsafe.Pointer(qbe.s_curf)).Fnblk = uint32(qbe.s_nblk)
+	(*_Fn)(unsafe.Pointer(qbe.s_curf)).Fnblk = libc.Uint32FromInt32(qbe.s_nblk)
 	(*_Fn)(unsafe.Pointer(qbe.s_curf)).Frpo = uintptr(0)
-	b = uintptr(0)
+	b = (*_Fn)(unsafe.Pointer(qbe.s_curf)).Fstart
 	for {
 		if !(b != 0) {
 			break
@@ -4779,7 +3144,7 @@ func s_parsefn(tls *libc.TLS, qbe *_QBE, lnk uintptr) (r uintptr) {
 		;
 		i++
 	}
-	libc.Xmemset(tls, uintptr(unsafe.Pointer(&qbe.s_tmph)), 0, uint64(65536))
+	libc.Xmemset(tls, qbe.s_tmph, 0, libc.Uint64FromInt32(qbe.s_tmphcap)*uint64(4))
 	s_typecheck(tls, qbe, qbe.s_curf)
 	return qbe.s_curf
 }
@@ -4796,7 +3161,7 @@ func s_parsefields(tls *libc.TLS, qbe *_QBE, fld uintptr, ty uintptr, t int32) {
 		ty1 = uintptr(0)
 		switch t {
 		default:
-			_err(tls, qbe, __ccgo_ts+2486, 0)
+			_err(tls, qbe, __ccgo_ts+2515, 0)
 			fallthrough
 		case int32(_Td):
 			type1 = int32(_Fd)
@@ -4824,7 +3189,7 @@ func s_parsefields(tls *libc.TLS, qbe *_QBE, fld uintptr, ty uintptr, t int32) {
 			a = 0
 		case int32(_Ttyp):
 			type1 = int32(_FTyp)
-			ty1 = qbe.x_typ + uintptr(s_findtyp(tls, qbe, int32(qbe.s_ntyp-uint32(1))))*112
+			ty1 = qbe.x_typ + uintptr(s_findtyp(tls, qbe, libc.Int32FromUint32(qbe.s_ntyp-uint32(1))))*112
 			s = (*_Typ)(unsafe.Pointer(ty1)).Fsize
 			a = (*_Typ)(unsafe.Pointer(ty1)).Falign
 			break
@@ -4833,12 +3198,12 @@ func s_parsefields(tls *libc.TLS, qbe *_QBE, fld uintptr, ty uintptr, t int32) {
 			al = a
 		}
 		a = int32(1)<<a - int32(1)
-		a = int32((sz+uint64(a))&uint64(^a) - sz)
+		a = libc.Int32FromUint64((sz+libc.Uint64FromInt32(a))&libc.Uint64FromInt32(^a) - sz)
 		if a != 0 {
 			if n < int32(_NField) {
 				/* padding */
 				(*(*_Field)(unsafe.Pointer(fld + uintptr(n)*8))).Ftype1 = int32(_FPad)
-				(*(*_Field)(unsafe.Pointer(fld + uintptr(n)*8))).Flen1 = uint32(a)
+				(*(*_Field)(unsafe.Pointer(fld + uintptr(n)*8))).Flen1 = libc.Uint32FromInt32(a)
 				n++
 			}
 		}
@@ -4849,9 +3214,9 @@ func s_parsefields(tls *libc.TLS, qbe *_QBE, fld uintptr, ty uintptr, t int32) {
 		} else {
 			c = int32(1)
 		}
-		sz += uint64(a) + uint64(c)*s
+		sz += libc.Uint64FromInt32(a) + libc.Uint64FromInt32(c)*s
 		if type1 == int32(_FTyp) {
-			s = uint64((int64(ty1) - int64(qbe.x_typ)) / 112)
+			s = libc.Uint64FromInt64((int64(ty1) - int64(qbe.x_typ)) / 112)
 		}
 		for {
 			if !(c > 0 && n < int32(_NField)) {
@@ -4871,14 +3236,14 @@ func s_parsefields(tls *libc.TLS, qbe *_QBE, fld uintptr, ty uintptr, t int32) {
 		t = s_nextnl(tls, qbe)
 	}
 	if t != int32(_Trbrace) {
-		_err(tls, qbe, __ccgo_ts+2516, 0)
+		_err(tls, qbe, __ccgo_ts+2545, 0)
 	}
 	(*(*_Field)(unsafe.Pointer(fld + uintptr(n)*8))).Ftype1 = int32(_FEnd)
 	a = int32(1) << al
 	if sz < (*_Typ)(unsafe.Pointer(ty)).Fsize {
 		sz = (*_Typ)(unsafe.Pointer(ty)).Fsize
 	}
-	(*_Typ)(unsafe.Pointer(ty)).Fsize = (sz + uint64(a) - uint64(1)) & uint64(-a)
+	(*_Typ)(unsafe.Pointer(ty)).Fsize = (sz + libc.Uint64FromInt32(a) - uint64(1)) & libc.Uint64FromInt32(-a)
 	(*_Typ)(unsafe.Pointer(ty)).Falign = al
 }
 
@@ -4900,13 +3265,13 @@ func s_parsetyp(tls *libc.TLS, qbe *_QBE) {
 	(*_Typ)(unsafe.Pointer(ty)).Falign = -int32(1)
 	(*_Typ)(unsafe.Pointer(ty)).Fsize = uint64(0)
 	if s_nextnl(tls, qbe) != int32(_Ttyp) || s_nextnl(tls, qbe) != int32(_Teq) {
-		_err(tls, qbe, __ccgo_ts+2532, 0)
+		_err(tls, qbe, __ccgo_ts+2561, 0)
 	}
 	libc.Xstrcpy(tls, ty, qbe.s_tokval.Fstr)
 	t = s_nextnl(tls, qbe)
 	if t == int32(_Talign) {
 		if s_nextnl(tls, qbe) != int32(_Tint) {
-			_err(tls, qbe, __ccgo_ts+2562, 0)
+			_err(tls, qbe, __ccgo_ts+2591, 0)
 		}
 		al = 0
 		for {
@@ -4924,17 +3289,17 @@ func s_parsetyp(tls *libc.TLS, qbe *_QBE) {
 		t = s_nextnl(tls, qbe)
 	}
 	if t != int32(_Tlbrace) {
-		_err(tls, qbe, __ccgo_ts+2581, 0)
+		_err(tls, qbe, __ccgo_ts+2610, 0)
 	}
 	t = s_nextnl(tls, qbe)
 	if t == int32(_Tint) {
 		(*_Typ)(unsafe.Pointer(ty)).Fisdark = int8(1)
-		(*_Typ)(unsafe.Pointer(ty)).Fsize = uint64(qbe.s_tokval.Fnum)
+		(*_Typ)(unsafe.Pointer(ty)).Fsize = libc.Uint64FromInt64(qbe.s_tokval.Fnum)
 		if (*_Typ)(unsafe.Pointer(ty)).Falign == -int32(1) {
-			_err(tls, qbe, __ccgo_ts+2609, 0)
+			_err(tls, qbe, __ccgo_ts+2638, 0)
 		}
 		if s_nextnl(tls, qbe) != int32(_Trbrace) {
-			_err(tls, qbe, __ccgo_ts+2635, 0)
+			_err(tls, qbe, __ccgo_ts+2664, 0)
 		}
 		return
 	}
@@ -4944,7 +3309,7 @@ func s_parsetyp(tls *libc.TLS, qbe *_QBE) {
 		(*_Typ)(unsafe.Pointer(ty)).Fisunion = int8(1)
 		for cond := true; cond; cond = t != int32(_Trbrace) {
 			if t != int32(_Tlbrace) {
-				_err(tls, qbe, __ccgo_ts+2646, 0)
+				_err(tls, qbe, __ccgo_ts+2675, 0)
 			}
 			x_vgrow(tls, qbe, ty+104, uint64(n+uint32(1)))
 			v4 = n
@@ -4976,7 +3341,7 @@ func s_parsedatref(tls *libc.TLS, qbe *_QBE, d uintptr) {
 	if t == int32(_Tplus) {
 		s_next(tls, qbe)
 		if s_next(tls, qbe) != int32(_Tint) {
-			_err(tls, qbe, __ccgo_ts+2667, 0)
+			_err(tls, qbe, __ccgo_ts+2696, 0)
 		}
 		(*(*struct {
 			Fname uintptr
@@ -4999,14 +3364,17 @@ func s_parsedat(tls *libc.TLS, qbe *_QBE, cb uintptr, lnk uintptr) {
 	_ = t
 	*(*[80]int8)(unsafe.Pointer(bp)) = [80]int8{}
 	if s_nextnl(tls, qbe) != int32(_Tglo) || s_nextnl(tls, qbe) != int32(_Teq) {
-		_err(tls, qbe, __ccgo_ts+2701, 0)
+		_err(tls, qbe, __ccgo_ts+2730, 0)
 	}
-	libc.Xstrncpy(tls, bp, qbe.s_tokval.Fstr, uint64(int32(_NString)-libc.Int32FromInt32(1)))
+	libc.Xstrncpy(tls, bp, qbe.s_tokval.Fstr, libc.Uint64FromInt32(int32(_NString)-libc.Int32FromInt32(1)))
 	t = s_nextnl(tls, qbe)
 	(*_Lnk)(unsafe.Pointer(lnk)).Falign = int8(8)
 	if t == int32(_Talign) {
 		if s_nextnl(tls, qbe) != int32(_Tint) {
-			_err(tls, qbe, __ccgo_ts+2562, 0)
+			_err(tls, qbe, __ccgo_ts+2591, 0)
+		}
+		if qbe.s_tokval.Fnum <= 0 || qbe.s_tokval.Fnum > int64(m_CHAR_MAX) || qbe.s_tokval.Fnum&(qbe.s_tokval.Fnum-int64(1)) != 0 {
+			_err(tls, qbe, __ccgo_ts+2757, 0)
 		}
 		(*_Lnk)(unsafe.Pointer(lnk)).Falign = int8(qbe.s_tokval.Fnum)
 		t = s_nextnl(tls, qbe)
@@ -5016,12 +3384,12 @@ func s_parsedat(tls *libc.TLS, qbe *_QBE, cb uintptr, lnk uintptr) {
 	(*(*_Dat)(unsafe.Pointer(bp + 80))).Flnk = lnk
 	(*(*func(*libc.TLS, *_QBE, uintptr))(unsafe.Pointer(&struct{ uintptr }{cb})))(tls, qbe, bp+80)
 	if t != int32(_Tlbrace) {
-		_err(tls, qbe, __ccgo_ts+2728, 0)
+		_err(tls, qbe, __ccgo_ts+2775, 0)
 	}
 	for {
 		switch s_nextnl(tls, qbe) {
 		default:
-			_err(tls, qbe, __ccgo_ts+2761, libc.VaList(bp+136, int32(qbe.s_tokval.Fchr)))
+			_err(tls, qbe, __ccgo_ts+2808, libc.VaList(bp+136, int32(qbe.s_tokval.Fchr)))
 			fallthrough
 		case int32(_Trbrace):
 			goto Done
@@ -5061,7 +3429,7 @@ func s_parsedat(tls *libc.TLS, qbe *_QBE, cb uintptr, lnk uintptr) {
 							if t == int32(_Tstr) {
 								s_parsedatstr(tls, qbe, bp+80)
 							} else {
-								_err(tls, qbe, __ccgo_ts+2795, 0)
+								_err(tls, qbe, __ccgo_ts+2842, 0)
 							}
 						}
 					}
@@ -5074,7 +3442,7 @@ func s_parsedat(tls *libc.TLS, qbe *_QBE, cb uintptr, lnk uintptr) {
 			break
 		}
 		if t != int32(_Tcomma) {
-			_err(tls, qbe, __ccgo_ts+2516, 0)
+			_err(tls, qbe, __ccgo_ts+2545, 0)
 		}
 		goto _1
 	_1:
@@ -5098,12 +3466,14 @@ func s_parselnk(tls *libc.TLS, qbe *_QBE, lnk uintptr) (r int32) {
 			(*_Lnk)(unsafe.Pointer(lnk)).Fexport = int8(1)
 		case int32(_Tthread):
 			(*_Lnk)(unsafe.Pointer(lnk)).Fthread = int8(1)
+		case int32(_Tcommon):
+			(*_Lnk)(unsafe.Pointer(lnk)).Fcommon = int8(1)
 		case int32(_Tsection):
 			if (*_Lnk)(unsafe.Pointer(lnk)).Fsec != 0 {
-				_err(tls, qbe, __ccgo_ts+2821, 0)
+				_err(tls, qbe, __ccgo_ts+2868, 0)
 			}
 			if s_next(tls, qbe) != int32(_Tstr) {
-				_err(tls, qbe, __ccgo_ts+2846, 0)
+				_err(tls, qbe, __ccgo_ts+2893, 0)
 			}
 			(*_Lnk)(unsafe.Pointer(lnk)).Fsec = qbe.s_tokval.Fstr
 			if s_peek(tls, qbe) == int32(_Tstr) {
@@ -5112,10 +3482,10 @@ func s_parselnk(tls *libc.TLS, qbe *_QBE, lnk uintptr) (r int32) {
 			}
 		default:
 			if t == int32(_Tfunc) && (*_Lnk)(unsafe.Pointer(lnk)).Fthread != 0 {
-				_err(tls, qbe, __ccgo_ts+2870, 0)
+				_err(tls, qbe, __ccgo_ts+2917, 0)
 			}
 			if haslnk != 0 && t != int32(_Tdata) && t != int32(_Tfunc) {
-				_err(tls, qbe, __ccgo_ts+2904, 0)
+				_err(tls, qbe, __ccgo_ts+2951, 0)
 			}
 			return t
 		}
@@ -5159,7 +3529,7 @@ func x_parse(tls *libc.TLS, qbe *_QBE, f uintptr, path uintptr, dbgfile uintptr,
 		goto _8
 	_2:
 		;
-		_err(tls, qbe, __ccgo_ts+2940, 0)
+		_err(tls, qbe, __ccgo_ts+2987, 0)
 	_3:
 		;
 		s_expect(tls, qbe, int32(_Tstr))
@@ -5167,6 +3537,7 @@ func x_parse(tls *libc.TLS, qbe *_QBE, f uintptr, path uintptr, dbgfile uintptr,
 		goto _8
 	_4:
 		;
+		(*(*_Lnk)(unsafe.Pointer(bp))).Falign = int8(16)
 		(*(*func(*libc.TLS, *_QBE, uintptr))(unsafe.Pointer(&struct{ uintptr }{func1})))(tls, qbe, s_parsefn(tls, qbe, bp))
 		goto _8
 	_5:
@@ -5212,20 +3583,20 @@ func s_printcon(tls *libc.TLS, qbe *_QBE, c uintptr, f uintptr) {
 	case int32(_CUndef):
 	case int32(_CAddr):
 		if (*_Con)(unsafe.Pointer(c)).Fsym.Ftype1 == int32(_SThr) {
-			fprintf(tls, qbe, f, __ccgo_ts+2970, 0)
+			fprintf(tls, qbe, f, __ccgo_ts+3017, 0)
 		}
-		fprintf(tls, qbe, f, __ccgo_ts+2978, libc.VaList(bp+8, x_str(tls, qbe, (*_Con)(unsafe.Pointer(c)).Fsym.Fid)))
+		fprintf(tls, qbe, f, __ccgo_ts+3025, libc.VaList(bp+8, x_str(tls, qbe, (*_Con)(unsafe.Pointer(c)).Fsym.Fid)))
 		if *(*_int64_t)(unsafe.Pointer(c + 16)) != 0 {
-			fprintf(tls, qbe, f, __ccgo_ts+2982, libc.VaList(bp+8, *(*_int64_t)(unsafe.Pointer(c + 16))))
+			fprintf(tls, qbe, f, __ccgo_ts+3029, libc.VaList(bp+8, *(*_int64_t)(unsafe.Pointer(c + 16))))
 		}
 	case int32(_CBits):
 		if int32((*_Con)(unsafe.Pointer(c)).Fflt) == int32(1) {
-			fprintf(tls, qbe, f, __ccgo_ts+2987, libc.VaList(bp+8, float64(*(*float32)(unsafe.Pointer(&(*_Con)(unsafe.Pointer(c)).Fbits)))))
+			fprintf(tls, qbe, f, __ccgo_ts+3034, libc.VaList(bp+8, float64(*(*float32)(unsafe.Pointer(&(*_Con)(unsafe.Pointer(c)).Fbits)))))
 		} else {
 			if int32((*_Con)(unsafe.Pointer(c)).Fflt) == int32(2) {
-				fprintf(tls, qbe, f, __ccgo_ts+2992, libc.VaList(bp+8, *(*float64)(unsafe.Pointer(c + 16))))
+				fprintf(tls, qbe, f, __ccgo_ts+3039, libc.VaList(bp+8, *(*float64)(unsafe.Pointer(c + 16))))
 			} else {
-				fprintf(tls, qbe, f, __ccgo_ts+2998, libc.VaList(bp+8, *(*_int64_t)(unsafe.Pointer(c + 16))))
+				fprintf(tls, qbe, f, __ccgo_ts+3045, libc.VaList(bp+8, *(*_int64_t)(unsafe.Pointer(c + 16))))
 			}
 		}
 		break
@@ -5259,9 +3630,9 @@ _7:
 	switch v6 {
 	case int32(_RTmp):
 		if int32(*(*uint32)(unsafe.Pointer(bp + 16 + 0))&0xfffffff8>>3) < int32(_Tmp0) {
-			fprintf(tls, qbe, f, __ccgo_ts+3002, libc.VaList(bp+32, int32(*(*uint32)(unsafe.Pointer(bp + 16 + 0))&0xfffffff8>>3)))
+			fprintf(tls, qbe, f, __ccgo_ts+3049, libc.VaList(bp+32, int32(*(*uint32)(unsafe.Pointer(bp + 16 + 0))&0xfffffff8>>3)))
 		} else {
-			fprintf(tls, qbe, f, __ccgo_ts+3006, libc.VaList(bp+32, (*_Fn)(unsafe.Pointer(fn)).Ftmp+uintptr(int32(*(*uint32)(unsafe.Pointer(bp + 16 + 0))&0xfffffff8>>3))*192))
+			fprintf(tls, qbe, f, __ccgo_ts+3053, libc.VaList(bp+32, (*_Fn)(unsafe.Pointer(fn)).Ftmp+uintptr(int32(*(*uint32)(unsafe.Pointer(bp + 16 + 0))&0xfffffff8>>3))*192))
 		}
 	case int32(_RCon):
 		v8 = *(*_Ref)(unsafe.Pointer(bp + 16))
@@ -5274,7 +3645,7 @@ _7:
 		goto _11
 	_11:
 		if v10 != 0 {
-			fprintf(tls, qbe, f, __ccgo_ts+3011, 0)
+			fprintf(tls, qbe, f, __ccgo_ts+3058, 0)
 		} else {
 			s_printcon(tls, qbe, (*_Fn)(unsafe.Pointer(fn)).Fcon+uintptr(int32(*(*uint32)(unsafe.Pointer(bp + 16 + 0))&0xfffffff8>>3))*32, f)
 		}
@@ -5283,11 +3654,11 @@ _7:
 		v12 = int32(*(*uint32)(unsafe.Pointer(bp + 12 + 0))&0xfffffff8>>3) ^ int32(0x10000000) - int32(0x10000000)
 		goto _13
 	_13:
-		fprintf(tls, qbe, f, __ccgo_ts+3017, libc.VaList(bp+32, v12))
+		fprintf(tls, qbe, f, __ccgo_ts+3064, libc.VaList(bp+32, v12))
 	case int32(_RCall):
-		fprintf(tls, qbe, f, __ccgo_ts+3021, libc.VaList(bp+32, int32(*(*uint32)(unsafe.Pointer(bp + 16 + 0))&0xfffffff8>>3)))
+		fprintf(tls, qbe, f, __ccgo_ts+3068, libc.VaList(bp+32, int32(*(*uint32)(unsafe.Pointer(bp + 16 + 0))&0xfffffff8>>3)))
 	case int32(_RType):
-		fprintf(tls, qbe, f, __ccgo_ts+3026, libc.VaList(bp+32, qbe.x_typ+uintptr(int32(*(*uint32)(unsafe.Pointer(bp + 16 + 0))&0xfffffff8>>3))*112))
+		fprintf(tls, qbe, f, __ccgo_ts+3073, libc.VaList(bp+32, qbe.x_typ+uintptr(int32(*(*uint32)(unsafe.Pointer(bp + 16 + 0))&0xfffffff8>>3))*112))
 	case int32(_RMem):
 		i = 0
 		m = (*_Fn)(unsafe.Pointer(fn)).Fmem + uintptr(int32(*(*uint32)(unsafe.Pointer(bp + 16 + 0))&0xfffffff8>>3))*48
@@ -5305,7 +3676,7 @@ _7:
 	_17:
 		if !(v16 != 0) {
 			if i != 0 {
-				fprintf(tls, qbe, f, __ccgo_ts+3030, 0)
+				fprintf(tls, qbe, f, __ccgo_ts+3077, 0)
 			}
 			x_printref(tls, qbe, (*_Mem)(unsafe.Pointer(m)).Fbase, fn, f)
 			i = int32(1)
@@ -5319,9 +3690,9 @@ _7:
 	_21:
 		if !(v20 != 0) {
 			if i != 0 {
-				fprintf(tls, qbe, f, __ccgo_ts+3030, 0)
+				fprintf(tls, qbe, f, __ccgo_ts+3077, 0)
 			}
-			fprintf(tls, qbe, f, __ccgo_ts+3034, libc.VaList(bp+32, (*_Mem)(unsafe.Pointer(m)).Fscale))
+			fprintf(tls, qbe, f, __ccgo_ts+3081, libc.VaList(bp+32, (*_Mem)(unsafe.Pointer(m)).Fscale))
 			x_printref(tls, qbe, (*_Mem)(unsafe.Pointer(m)).Findex, fn, f)
 		}
 		fputc(tls, qbe, int32(']'), f)
@@ -5330,7 +3701,9 @@ _7:
 		v22 = int32(*(*uint32)(unsafe.Pointer(bp + 12 + 0))&0xfffffff8>>3) ^ int32(0x10000000) - int32(0x10000000)
 		goto _23
 	_23:
-		fprintf(tls, qbe, f, __ccgo_ts+3040, libc.VaList(bp+32, v22))
+		fprintf(tls, qbe, f, __ccgo_ts+3087, libc.VaList(bp+32, v22))
+	case -int32(1):
+		fprintf(tls, qbe, f, __ccgo_ts+3090, 0)
 		break
 	}
 }
@@ -5344,30 +3717,30 @@ func x_printfn(tls *libc.TLS, qbe *_QBE, fn uintptr, f uintptr) {
 	var v11, v15, v19, v23, v7 int32
 	var v25 bool
 	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = b1, i, n, p, v10, v11, v13, v14, v15, v17, v18, v19, v21, v22, v23, v25, v5, v6, v7, v9
-	fprintf(tls, qbe, f, __ccgo_ts+3212, libc.VaList(bp+16, fn+83))
+	fprintf(tls, qbe, f, __ccgo_ts+3261, libc.VaList(bp+16, fn+83))
 	b1 = (*_Fn)(unsafe.Pointer(fn)).Fstart
 	for {
 		if !(b1 != 0) {
 			break
 		}
-		fprintf(tls, qbe, f, __ccgo_ts+3230, libc.VaList(bp+16, b1+180))
+		fprintf(tls, qbe, f, __ccgo_ts+3279, libc.VaList(bp+16, b1+180))
 		p = (*_Blk)(unsafe.Pointer(b1)).Fphi
 		for {
 			if !(p != 0) {
 				break
 			}
-			fprintf(tls, qbe, f, __ccgo_ts+3235, 0)
+			fprintf(tls, qbe, f, __ccgo_ts+3284, 0)
 			x_printref(tls, qbe, (*_Phi)(unsafe.Pointer(p)).Fto, fn, f)
-			fprintf(tls, qbe, f, __ccgo_ts+3237, libc.VaList(bp+16, int32(qbe.s_ktoc[(*_Phi)(unsafe.Pointer(p)).Fcls])))
+			fprintf(tls, qbe, f, __ccgo_ts+3286, libc.VaList(bp+16, int32(qbe.s_ktoc[(*_Phi)(unsafe.Pointer(p)).Fcls])))
 			n = uint32(0)
 			for {
-				fprintf(tls, qbe, f, __ccgo_ts+3247, libc.VaList(bp+16, *(*uintptr)(unsafe.Pointer((*_Phi)(unsafe.Pointer(p)).Fblk + uintptr(n)*8))+180))
+				fprintf(tls, qbe, f, __ccgo_ts+3296, libc.VaList(bp+16, *(*uintptr)(unsafe.Pointer((*_Phi)(unsafe.Pointer(p)).Fblk + uintptr(n)*8))+180))
 				x_printref(tls, qbe, *(*_Ref)(unsafe.Pointer((*_Phi)(unsafe.Pointer(p)).Farg + uintptr(n)*4)), fn, f)
 				if n == (*_Phi)(unsafe.Pointer(p)).Fnarg-uint32(1) {
 					fprintf(tls, qbe, f, __ccgo_ts+82, 0)
 					break
 				} else {
-					fprintf(tls, qbe, f, __ccgo_ts+3252, 0)
+					fprintf(tls, qbe, f, __ccgo_ts+3301, 0)
 				}
 				goto _3
 			_3:
@@ -5384,7 +3757,7 @@ func x_printfn(tls *libc.TLS, qbe *_QBE, fn uintptr, f uintptr) {
 			if !(i < (*_Blk)(unsafe.Pointer(b1)).Fins+uintptr((*_Blk)(unsafe.Pointer(b1)).Fnins)*16) {
 				break
 			}
-			fprintf(tls, qbe, f, __ccgo_ts+3235, 0)
+			fprintf(tls, qbe, f, __ccgo_ts+3284, 0)
 			v5 = (*_Ins)(unsafe.Pointer(i)).Fto
 			v6 = _Ref{}
 			*(*_Ref)(unsafe.Pointer(bp)) = v5
@@ -5394,9 +3767,9 @@ func x_printfn(tls *libc.TLS, qbe *_QBE, fn uintptr, f uintptr) {
 		_8:
 			if !(v7 != 0) {
 				x_printref(tls, qbe, (*_Ins)(unsafe.Pointer(i)).Fto, fn, f)
-				fprintf(tls, qbe, f, __ccgo_ts+3255, libc.VaList(bp+16, int32(qbe.s_ktoc[int32(*(*uint32)(unsafe.Pointer(i + 0))&0xc0000000>>30)])))
+				fprintf(tls, qbe, f, __ccgo_ts+3304, libc.VaList(bp+16, int32(qbe.s_ktoc[int32(*(*uint32)(unsafe.Pointer(i + 0))&0xc0000000>>30)])))
 			}
-			fprintf(tls, qbe, f, __ccgo_ts+3261, libc.VaList(bp+16, qbe.x_optab[int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0)].Fname))
+			fprintf(tls, qbe, f, __ccgo_ts+3310, libc.VaList(bp+16, qbe.x_optab[int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0)].Fname))
 			v9 = (*_Ins)(unsafe.Pointer(i)).Fto
 			v10 = _Ref{}
 			*(*_Ref)(unsafe.Pointer(bp)) = v9
@@ -5434,7 +3807,7 @@ func x_printfn(tls *libc.TLS, qbe *_QBE, fn uintptr, f uintptr) {
 			goto _16
 		_16:
 			if !(v15 != 0) {
-				fprintf(tls, qbe, f, __ccgo_ts+3264, 0)
+				fprintf(tls, qbe, f, __ccgo_ts+3313, 0)
 				x_printref(tls, qbe, *(*_Ref)(unsafe.Pointer(i + 8)), fn, f)
 			}
 			v17 = *(*_Ref)(unsafe.Pointer(i + 8 + 1*4))
@@ -5445,7 +3818,7 @@ func x_printfn(tls *libc.TLS, qbe *_QBE, fn uintptr, f uintptr) {
 			goto _20
 		_20:
 			if !(v19 != 0) {
-				fprintf(tls, qbe, f, __ccgo_ts+3252, 0)
+				fprintf(tls, qbe, f, __ccgo_ts+3301, 0)
 				x_printref(tls, qbe, *(*_Ref)(unsafe.Pointer(i + 8 + 1*4)), fn, f)
 			}
 			fprintf(tls, qbe, f, __ccgo_ts+82, 0)
@@ -5474,7 +3847,7 @@ func x_printfn(tls *libc.TLS, qbe *_QBE, fn uintptr, f uintptr) {
 		case int32(_Jretd):
 			fallthrough
 		case int32(_Jretc):
-			fprintf(tls, qbe, f, __ccgo_ts+3266, libc.VaList(bp+16, qbe.s_jtoa[(*_Blk)(unsafe.Pointer(b1)).Fjmp.Ftype1]))
+			fprintf(tls, qbe, f, __ccgo_ts+3315, libc.VaList(bp+16, qbe.s_jtoa[(*_Blk)(unsafe.Pointer(b1)).Fjmp.Ftype1]))
 			if v25 = int32((*_Blk)(unsafe.Pointer(b1)).Fjmp.Ftype1) != int32(_Jret0); !v25 {
 				v21 = (*_Blk)(unsafe.Pointer(b1)).Fjmp.Farg
 				v22 = _Ref{}
@@ -5485,26 +3858,26 @@ func x_printfn(tls *libc.TLS, qbe *_QBE, fn uintptr, f uintptr) {
 			_24:
 			}
 			if v25 || !(v23 != 0) {
-				fprintf(tls, qbe, f, __ccgo_ts+3264, 0)
+				fprintf(tls, qbe, f, __ccgo_ts+3313, 0)
 				x_printref(tls, qbe, (*_Blk)(unsafe.Pointer(b1)).Fjmp.Farg, fn, f)
 			}
 			if int32((*_Blk)(unsafe.Pointer(b1)).Fjmp.Ftype1) == int32(_Jretc) {
-				fprintf(tls, qbe, f, __ccgo_ts+3270, libc.VaList(bp+16, qbe.x_typ+uintptr((*_Fn)(unsafe.Pointer(fn)).Fretty)*112))
+				fprintf(tls, qbe, f, __ccgo_ts+3319, libc.VaList(bp+16, qbe.x_typ+uintptr((*_Fn)(unsafe.Pointer(fn)).Fretty)*112))
 			}
 			fprintf(tls, qbe, f, __ccgo_ts+82, 0)
 		case int32(_Jhlt):
-			fprintf(tls, qbe, f, __ccgo_ts+3276, 0)
+			fprintf(tls, qbe, f, __ccgo_ts+3325, 0)
 		case int32(_Jjmp):
 			if (*_Blk)(unsafe.Pointer(b1)).Fs1 != (*_Blk)(unsafe.Pointer(b1)).Flink {
-				fprintf(tls, qbe, f, __ccgo_ts+3282, libc.VaList(bp+16, (*_Blk)(unsafe.Pointer(b1)).Fs1+180))
+				fprintf(tls, qbe, f, __ccgo_ts+3331, libc.VaList(bp+16, (*_Blk)(unsafe.Pointer(b1)).Fs1+180))
 			}
 		default:
-			fprintf(tls, qbe, f, __ccgo_ts+3292, libc.VaList(bp+16, qbe.s_jtoa[(*_Blk)(unsafe.Pointer(b1)).Fjmp.Ftype1]))
+			fprintf(tls, qbe, f, __ccgo_ts+3341, libc.VaList(bp+16, qbe.s_jtoa[(*_Blk)(unsafe.Pointer(b1)).Fjmp.Ftype1]))
 			if int32((*_Blk)(unsafe.Pointer(b1)).Fjmp.Ftype1) == int32(_Jjnz) {
 				x_printref(tls, qbe, (*_Blk)(unsafe.Pointer(b1)).Fjmp.Farg, fn, f)
-				fprintf(tls, qbe, f, __ccgo_ts+3252, 0)
+				fprintf(tls, qbe, f, __ccgo_ts+3301, 0)
 			}
-			fprintf(tls, qbe, f, __ccgo_ts+3297, libc.VaList(bp+16, (*_Blk)(unsafe.Pointer(b1)).Fs1+180, (*_Blk)(unsafe.Pointer(b1)).Fs2+180))
+			fprintf(tls, qbe, f, __ccgo_ts+3346, libc.VaList(bp+16, (*_Blk)(unsafe.Pointer(b1)).Fs1+180, (*_Blk)(unsafe.Pointer(b1)).Fs2+180))
 			break
 		}
 		goto _1
@@ -5512,7 +3885,7 @@ func x_printfn(tls *libc.TLS, qbe *_QBE, fn uintptr, f uintptr) {
 		;
 		b1 = (*_Blk)(unsafe.Pointer(b1)).Flink
 	}
-	fprintf(tls, qbe, f, __ccgo_ts+3307, 0)
+	fprintf(tls, qbe, f, __ccgo_ts+3356, 0)
 }
 
 // C documentation
@@ -5536,10 +3909,10 @@ func x_elimsb(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 			if !(i < (*_Blk)(unsafe.Pointer(b)).Fins+uintptr((*_Blk)(unsafe.Pointer(b)).Fnins)*16) {
 				break
 			}
-			if uint32(int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0))-uint32(_Oargsb) <= uint32(int32(_Oarguh)-int32(_Oargsb)) {
+			if libc.Uint32FromInt32(int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0))-uint32(_Oargsb) <= libc.Uint32FromInt32(int32(_Oarguh)-int32(_Oargsb)) {
 				libc.SetBitFieldPtr32Uint32(i+0, uint32(_Oarg), 0, 0x3fffffff)
 			}
-			if uint32(int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0))-uint32(_Oparsb) <= uint32(int32(_Oparuh)-int32(_Oparsb)) {
+			if libc.Uint32FromInt32(int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0))-uint32(_Oparsb) <= libc.Uint32FromInt32(int32(_Oparuh)-int32(_Oparsb)) {
 				libc.SetBitFieldPtr32Uint32(i+0, uint32(_Opar), 0, 0x3fffffff)
 			}
 			goto _2
@@ -5547,7 +3920,7 @@ func x_elimsb(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 			;
 			i += 16
 		}
-		if uint32((*_Blk)(unsafe.Pointer(b)).Fjmp.Ftype1)-uint32(_Jretsb) <= uint32(int32(_Jretuh)-int32(_Jretsb)) {
+		if libc.Uint32FromInt16((*_Blk)(unsafe.Pointer(b)).Fjmp.Ftype1)-uint32(_Jretsb) <= libc.Uint32FromInt32(int32(_Jretuh)-int32(_Jretsb)) {
 			(*_Blk)(unsafe.Pointer(b)).Fjmp.Ftype1 = int16(_Jretw)
 		}
 		goto _1
@@ -5685,7 +4058,7 @@ func s_rporec(tls *libc.TLS, qbe *_QBE, b uintptr, x _uint) (r int32) {
 	var s1, s2 uintptr
 	_, _ = s1, s2
 	if !(b != 0) || (*_Blk)(unsafe.Pointer(b)).Fid != -libc.Uint32FromUint32(1) {
-		return int32(x)
+		return libc.Int32FromUint32(x)
 	}
 	(*_Blk)(unsafe.Pointer(b)).Fid = uint32(1)
 	s1 = (*_Blk)(unsafe.Pointer(b)).Fs1
@@ -5694,10 +4067,10 @@ func s_rporec(tls *libc.TLS, qbe *_QBE, b uintptr, x _uint) (r int32) {
 		s1 = (*_Blk)(unsafe.Pointer(b)).Fs2
 		s2 = (*_Blk)(unsafe.Pointer(b)).Fs1
 	}
-	x = uint32(s_rporec(tls, qbe, s1, x))
-	x = uint32(s_rporec(tls, qbe, s2, x))
+	x = libc.Uint32FromInt32(s_rporec(tls, qbe, s1, x))
+	x = libc.Uint32FromInt32(s_rporec(tls, qbe, s2, x))
 	(*_Blk)(unsafe.Pointer(b)).Fid = x
-	return int32(x - uint32(1))
+	return libc.Int32FromUint32(x - uint32(1))
 }
 
 // C documentation
@@ -5718,7 +4091,7 @@ func x_fillrpo(tls *libc.TLS, qbe *_QBE, f uintptr) {
 		;
 		b = (*_Blk)(unsafe.Pointer(b)).Flink
 	}
-	n = uint32(int32(1) + s_rporec(tls, qbe, (*_Fn)(unsafe.Pointer(f)).Fstart, (*_Fn)(unsafe.Pointer(f)).Fnblk-uint32(1)))
+	n = libc.Uint32FromInt32(int32(1) + s_rporec(tls, qbe, (*_Fn)(unsafe.Pointer(f)).Fstart, (*_Fn)(unsafe.Pointer(f)).Fnblk-uint32(1)))
 	*(*_uint)(unsafe.Pointer(f + 44)) -= n
 	(*_Fn)(unsafe.Pointer(f)).Frpo = x_alloc(tls, qbe, uint64((*_Fn)(unsafe.Pointer(f)).Fnblk)*uint64(8))
 	p = f
@@ -6150,13 +4523,13 @@ func x_promote(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 				goto Skip
 			}
 			l = *(*uintptr)(unsafe.Pointer(u + 8))
-			if uint32(int32(*(*uint32)(unsafe.Pointer(l + 0))&0x3fffffff>>0))-uint32(_Oloadsb) <= uint32(int32(_Oload)-int32(_Oloadsb)) {
+			if libc.Uint32FromInt32(int32(*(*uint32)(unsafe.Pointer(l + 0))&0x3fffffff>>0))-uint32(_Oloadsb) <= libc.Uint32FromInt32(int32(_Oload)-int32(_Oloadsb)) {
 				if s == -int32(1) || s == x_loadsz(tls, qbe, l) {
 					s = x_loadsz(tls, qbe, l)
 					goto _2
 				}
 			}
-			if uint32(int32(*(*uint32)(unsafe.Pointer(l + 0))&0x3fffffff>>0))-uint32(_Ostoreb) <= uint32(int32(_Ostored)-int32(_Ostoreb)) {
+			if libc.Uint32FromInt32(int32(*(*uint32)(unsafe.Pointer(l + 0))&0x3fffffff>>0))-uint32(_Ostoreb) <= libc.Uint32FromInt32(int32(_Ostored)-int32(_Ostoreb)) {
 				v3 = (*_Ins)(unsafe.Pointer(i)).Fto
 				v4 = *(*_Ref)(unsafe.Pointer(l + 8 + 1*4))
 				*(*_Ref)(unsafe.Pointer(bp)) = v3
@@ -6202,8 +4575,8 @@ func x_promote(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 				break
 			}
 			l = *(*uintptr)(unsafe.Pointer(u + 8))
-			if uint32(int32(*(*uint32)(unsafe.Pointer(l + 0))&0x3fffffff>>0))-uint32(_Ostoreb) <= uint32(int32(_Ostored)-int32(_Ostoreb)) {
-				libc.SetBitFieldPtr32Uint32(l+0, uint32(k), 30, 0xc0000000)
+			if libc.Uint32FromInt32(int32(*(*uint32)(unsafe.Pointer(l + 0))&0x3fffffff>>0))-uint32(_Ostoreb) <= libc.Uint32FromInt32(int32(_Ostored)-int32(_Ostoreb)) {
+				libc.SetBitFieldPtr32Uint32(l+0, libc.Uint32FromInt32(k), 30, 0xc0000000)
 				libc.SetBitFieldPtr32Uint32(l+0, uint32(_Ocopy), 0, 0x3fffffff)
 				(*_Ins)(unsafe.Pointer(l)).Fto = *(*_Ref)(unsafe.Pointer(l + 8 + 1*4))
 				*(*_Ref)(unsafe.Pointer(l + 8 + 1*4)) = _Ref{}
@@ -6211,7 +4584,7 @@ func x_promote(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 				(*_Tmp)(unsafe.Pointer(t)).Fndef++
 			} else {
 				if k == -int32(1) {
-					_err(tls, qbe, __ccgo_ts+3310, libc.VaList(bp+16, (*_Fn)(unsafe.Pointer(fn)).Ftmp+uintptr(int32(*(*uint32)(unsafe.Pointer(l + 8 + 0))&0xfffffff8>>3))*192))
+					_err(tls, qbe, __ccgo_ts+3359, libc.VaList(bp+16, (*_Fn)(unsafe.Pointer(fn)).Ftmp+uintptr(int32(*(*uint32)(unsafe.Pointer(l + 8 + 0))&0xfffffff8>>3))*192))
 				}
 				/* try to turn loads into copies so we
 				 * can eliminate them later */
@@ -6247,7 +4620,7 @@ func x_promote(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 				goto Extend
 			Extend:
 				;
-				libc.SetBitFieldPtr32Uint32(l+0, uint32(int32(_Oextsb)+(int32(*(*uint32)(unsafe.Pointer(l + 0))&0x3fffffff>>0)-int32(_Oloadsb))), 0, 0x3fffffff)
+				libc.SetBitFieldPtr32Uint32(l+0, libc.Uint32FromInt32(int32(_Oextsb)+(int32(*(*uint32)(unsafe.Pointer(l + 0))&0x3fffffff>>0)-int32(_Oloadsb))), 0, 0x3fffffff)
 				goto _17
 			_17:
 			}
@@ -6265,31 +4638,9 @@ func x_promote(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 		i += 16
 	}
 	if qbe.x_debug[int32('M')] != 0 {
-		fprintf(tls, qbe, libc.Xstderr, __ccgo_ts+3348, 0)
+		fprintf(tls, qbe, libc.Xstderr, __ccgo_ts+3397, 0)
 		x_printfn(tls, qbe, fn, libc.Xstderr)
 	}
-}
-
-/* [a, b) with 0 <= a */
-type _Range1 = struct {
-	Fa int32
-	Fb int32
-}
-
-type _Store1 = struct {
-	Fip int32
-	Fi  uintptr
-}
-
-type _Slot1 = struct {
-	Ft   int32
-	Fsz  int32
-	Fm   _bits
-	Fl   _bits
-	Fr   _Range
-	Fs   uintptr
-	Fst  uintptr
-	Fnst int32
 }
 
 func s_rin(tls *libc.TLS, qbe *_QBE, r _Range, n int32) (r1 int32) {
@@ -6366,7 +4717,7 @@ func s_store(tls *libc.TLS, qbe *_QBE, r _Ref, x _bits, ip int32, i uintptr, fn 
 			v2 = *(*uintptr)(unsafe.Pointer(bp + 8)) + 48
 			*(*int32)(unsafe.Pointer(v2))++
 			v1 = *(*int32)(unsafe.Pointer(v2))
-			x_vgrow(tls, qbe, *(*uintptr)(unsafe.Pointer(bp + 8))+40, uint64(v1))
+			x_vgrow(tls, qbe, *(*uintptr)(unsafe.Pointer(bp + 8))+40, libc.Uint64FromInt32(v1))
 			(*(*_Store)(unsafe.Pointer((*_Slot)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(bp + 8)))).Fst + uintptr((*_Slot)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(bp + 8)))).Fnst-int32(1))*16))).Fip = ip
 			(*(*_Store)(unsafe.Pointer((*_Slot)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(bp + 8)))).Fst + uintptr((*_Slot)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(bp + 8)))).Fnst-int32(1))*16))).Fi = i
 		}
@@ -6385,8 +4736,8 @@ func s_scmp(tls *libc.TLS, qbe *_QBE, pa uintptr, pb uintptr) (r int32) {
 }
 
 func s_maxrpo(tls *libc.TLS, qbe *_QBE, hd uintptr, b uintptr) {
-	if (*_Blk)(unsafe.Pointer(hd)).Floop < int32((*_Blk)(unsafe.Pointer(b)).Fid) {
-		(*_Blk)(unsafe.Pointer(hd)).Floop = int32((*_Blk)(unsafe.Pointer(b)).Fid)
+	if (*_Blk)(unsafe.Pointer(hd)).Floop < libc.Int32FromUint32((*_Blk)(unsafe.Pointer(b)).Fid) {
+		(*_Blk)(unsafe.Pointer(hd)).Floop = libc.Int32FromUint32((*_Blk)(unsafe.Pointer(b)).Fid)
 	}
 }
 
@@ -6428,7 +4779,7 @@ func x_coalesce(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 						(*_Tmp)(unsafe.Pointer(t)).Fvisit = nsl
 						nsl++
 						v2 = nsl
-						x_vgrow(tls, qbe, bp+40, uint64(v2))
+						x_vgrow(tls, qbe, bp+40, libc.Uint64FromInt32(v2))
 						*(*uintptr)(unsafe.Pointer(bp + 24)) = *(*uintptr)(unsafe.Pointer(bp + 40)) + uintptr(nsl-int32(1))*56
 						(*_Slot)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(bp + 24)))).Ft = n
 						(*_Slot)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(bp + 24)))).Fsz = *(*int32)(unsafe.Pointer(t + 144 + 16))
@@ -6462,7 +4813,7 @@ func x_coalesce(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 	*(*uintptr)(unsafe.Pointer(bp + 72)) = x_vnew(tls, qbe, uint64(0), uint64(8), int32(_PHeap))
 	br = x_emalloc(tls, qbe, uint64((*_Fn)(unsafe.Pointer(fn)).Fnblk)*uint64(8))
 	ip = libc.Int32FromInt32(m_INT_MAX3) - libc.Int32FromInt32(1)
-	n = int32((*_Fn)(unsafe.Pointer(fn)).Fnblk - uint32(1))
+	n = libc.Int32FromUint32((*_Fn)(unsafe.Pointer(fn)).Fnblk - uint32(1))
 	for {
 		if !(n >= 0) {
 			break
@@ -6485,7 +4836,7 @@ func x_coalesce(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 				if !(*(*uintptr)(unsafe.Pointer(ps)) != 0) {
 					break
 				}
-				m = int32((*_Blk)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(ps)))).Fid)
+				m = libc.Int32FromUint32((*_Blk)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(ps)))).Fid)
 				if m > n && s_rin(tls, qbe, (*_Slot)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(bp + 24)))).Fr, (*(*_Range)(unsafe.Pointer(br + uintptr(m)*8))).Fa) != 0 {
 					(*_Slot)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(bp + 24)))).Fl = (*_Slot)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(bp + 24)))).Fm
 					s_radd(tls, qbe, *(*uintptr)(unsafe.Pointer(bp + 24))+24, ip)
@@ -6503,7 +4854,7 @@ func x_coalesce(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 		if int32((*_Blk)(unsafe.Pointer(b1)).Fjmp.Ftype1) == int32(_Jretc) {
 			ip--
 			v8 = ip
-			s_load(tls, qbe, (*_Blk)(unsafe.Pointer(b1)).Fjmp.Farg, uint64(-libc.Int32FromInt32(1)), v8, fn, *(*uintptr)(unsafe.Pointer(bp + 40)))
+			s_load(tls, qbe, (*_Blk)(unsafe.Pointer(b1)).Fjmp.Farg, libc.Uint64FromInt32(-libc.Int32FromInt32(1)), v8, fn, *(*uintptr)(unsafe.Pointer(bp + 40)))
 		}
 		i = (*_Blk)(unsafe.Pointer(b1)).Fins + uintptr((*_Blk)(unsafe.Pointer(b1)).Fnins)*16
 		for {
@@ -6515,15 +4866,15 @@ func x_coalesce(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 			if int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0) == int32(_Oargc) {
 				ip--
 				v10 = ip
-				s_load(tls, qbe, *(*_Ref)(unsafe.Pointer(arg + 1*4)), uint64(-libc.Int32FromInt32(1)), v10, fn, *(*uintptr)(unsafe.Pointer(bp + 40)))
+				s_load(tls, qbe, *(*_Ref)(unsafe.Pointer(arg + 1*4)), libc.Uint64FromInt32(-libc.Int32FromInt32(1)), v10, fn, *(*uintptr)(unsafe.Pointer(bp + 40)))
 			}
-			if uint32(int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0))-uint32(_Oloadsb) <= uint32(int32(_Oload)-int32(_Oloadsb)) {
+			if libc.Uint32FromInt32(int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0))-uint32(_Oloadsb) <= libc.Uint32FromInt32(int32(_Oload)-int32(_Oloadsb)) {
 				x = libc.Uint64FromInt32(1)<<x_loadsz(tls, qbe, i) - uint64(1)
 				ip--
 				v11 = ip
 				s_load(tls, qbe, *(*_Ref)(unsafe.Pointer(arg)), x, v11, fn, *(*uintptr)(unsafe.Pointer(bp + 40)))
 			}
-			if uint32(int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0))-uint32(_Ostoreb) <= uint32(int32(_Ostored)-int32(_Ostoreb)) {
+			if libc.Uint32FromInt32(int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0))-uint32(_Ostoreb) <= libc.Uint32FromInt32(int32(_Ostored)-int32(_Ostoreb)) {
 				x = libc.Uint64FromInt32(1)<<x_storesz(tls, qbe, i) - uint64(1)
 				v12 = ip
 				ip--
@@ -6536,7 +4887,7 @@ func x_coalesce(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 			_14:
 				sz = libc.Xabs(tls, v13)
 				if sz >= int32(_NBit) {
-					v15 = uint64(-libc.Int32FromInt32(1))
+					v15 = libc.Uint64FromInt32(-libc.Int32FromInt32(1))
 				} else {
 					v15 = libc.Uint64FromInt32(1)<<sz - uint64(1)
 				}
@@ -6547,7 +4898,7 @@ func x_coalesce(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 				s_load(tls, qbe, *(*_Ref)(unsafe.Pointer(arg)), x, ip, fn, *(*uintptr)(unsafe.Pointer(bp + 40)))
 				nbl++
 				v17 = nbl
-				x_vgrow(tls, qbe, bp+72, uint64(v17))
+				x_vgrow(tls, qbe, bp+72, libc.Uint64FromInt32(v17))
 				*(*uintptr)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(bp + 72)) + uintptr(nbl-int32(1))*8)) = i
 			}
 			goto _9
@@ -6620,14 +4971,14 @@ func x_coalesce(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 		if !(*(*uintptr)(unsafe.Pointer(bp + 24)) < *(*uintptr)(unsafe.Pointer(bp + 40))+uintptr(nsl)*56) {
 			break
 		}
-		total += uint32((*_Slot)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(bp + 24)))).Fsz)
+		total += libc.Uint32FromInt32((*_Slot)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(bp + 24)))).Fsz)
 		if !((*_Slot)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(bp + 24)))).Fr.Fb != 0) {
 			x_vfree(tls, qbe, (*_Slot)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(bp + 24)))).Fst)
 			n++
 			v23 = n
-			x_vgrow(tls, qbe, bp+96, uint64(v23))
+			x_vgrow(tls, qbe, bp+96, libc.Uint64FromInt32(v23))
 			*(*int32)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(bp + 96)) + uintptr(n-int32(1))*4)) = (*_Slot)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(bp + 24)))).Ft
-			freed += uint32((*_Slot)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(bp + 24)))).Fsz)
+			freed += libc.Uint32FromInt32((*_Slot)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(bp + 24)))).Fsz)
 		} else {
 			v24 = *(*uintptr)(unsafe.Pointer(bp + 32))
 			*(*uintptr)(unsafe.Pointer(bp + 32)) += 56
@@ -6640,15 +4991,15 @@ func x_coalesce(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 	}
 	nsl = int32((int64(*(*uintptr)(unsafe.Pointer(bp + 32))) - int64(*(*uintptr)(unsafe.Pointer(bp + 40)))) / 56)
 	if qbe.x_debug[int32('M')] != 0 {
-		fputs(tls, qbe, __ccgo_ts+3374, libc.Xstderr)
+		fputs(tls, qbe, __ccgo_ts+3423, libc.Xstderr)
 		if n != 0 {
-			fputs(tls, qbe, __ccgo_ts+3395, libc.Xstderr)
+			fputs(tls, qbe, __ccgo_ts+3444, libc.Xstderr)
 			m = 0
 			for {
 				if !(m < n) {
 					break
 				}
-				fprintf(tls, qbe, libc.Xstderr, __ccgo_ts+3403, libc.VaList(bp+112, (*_Fn)(unsafe.Pointer(fn)).Ftmp+uintptr(*(*int32)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(bp + 96)) + uintptr(m)*4)))*192))
+				fprintf(tls, qbe, libc.Xstderr, __ccgo_ts+3452, libc.VaList(bp+112, (*_Fn)(unsafe.Pointer(fn)).Ftmp+uintptr(*(*int32)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(bp + 96)) + uintptr(m)*4)))*192))
 				goto _25
 			_25:
 				;
@@ -6665,7 +5016,7 @@ func x_coalesce(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 		}
 		t = (*_Fn)(unsafe.Pointer(fn)).Ftmp + uintptr(*(*int32)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(bp + 96)) + uintptr(n)*4)))*192
 		i = (*_Tmp)(unsafe.Pointer(t)).Fdef
-		if uint32(int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0))-uint32(_Oloadsb) <= uint32(int32(_Oload)-int32(_Oloadsb)) {
+		if libc.Uint32FromInt32(int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0))-uint32(_Oloadsb) <= libc.Uint32FromInt32(int32(_Oload)-int32(_Oloadsb)) {
 			libc.SetBitFieldPtr32Uint32(i+0, uint32(_Ocopy), 0, 0x3fffffff)
 			*(*_Ref)(unsafe.Pointer(i + 8)) = _Ref{
 				F__ccgo0: uint32(_RCon)&0x7<<0 | libc.Uint32FromInt32(0)&0x1fffffff<<3,
@@ -6697,10 +5048,10 @@ func x_coalesce(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 			if !(v30 != 0) {
 				n++
 				v32 = n
-				x_vgrow(tls, qbe, bp+96, uint64(v32))
+				x_vgrow(tls, qbe, bp+96, libc.Uint64FromInt32(v32))
 				*(*int32)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(bp + 96)) + uintptr(n-int32(1))*4)) = int32(*(*uint32)(unsafe.Pointer(i + 4 + 0)) & 0xfffffff8 >> 3)
 			} else {
-				if uint32(int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0))-uint32(_Oarg) <= uint32(int32(_Oargv)-int32(_Oarg)) {
+				if libc.Uint32FromInt32(int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0))-uint32(_Oarg) <= libc.Uint32FromInt32(int32(_Oargv)-int32(_Oarg)) {
 					*(*_Ref)(unsafe.Pointer(i + 8 + 1*4)) = _Ref{
 						F__ccgo0: uint32(_RCon)&0x7<<0 | libc.Uint32FromInt32(1)&0x1fffffff<<3,
 					} /* crash */
@@ -6723,7 +5074,7 @@ func x_coalesce(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 	}
 	x_vfree(tls, qbe, *(*uintptr)(unsafe.Pointer(bp + 96)))
 	/* fuse slots by decreasing size */
-	qsort(tls, qbe, *(*uintptr)(unsafe.Pointer(bp + 40)), uint64(nsl), uint64(56), __ccgo_fp(s_scmp))
+	qsort(tls, qbe, *(*uintptr)(unsafe.Pointer(bp + 40)), libc.Uint64FromInt32(nsl), uint64(56), __ccgo_fp(s_scmp))
 	fused = uint32(0)
 	n = 0
 	for {
@@ -6767,7 +5118,7 @@ func x_coalesce(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 			s_radd(tls, qbe, bp+16, (*_Slot)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(bp + 24)))).Fr.Fa)
 			s_radd(tls, qbe, bp+16, (*_Slot)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(bp + 24)))).Fr.Fb-int32(1))
 			(*_Slot)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(bp + 24)))).Fs = *(*uintptr)(unsafe.Pointer(bp + 32))
-			fused += uint32((*_Slot)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(bp + 24)))).Fsz)
+			fused += libc.Uint32FromInt32((*_Slot)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(bp + 24)))).Fsz)
 			goto Skip
 		Skip:
 			;
@@ -6819,7 +5170,7 @@ func x_coalesce(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 			if (*_Use)(unsafe.Pointer(u)).Ftype1 == int32(_UJmp) {
 				b1 = *(*uintptr)(unsafe.Pointer((*_Fn)(unsafe.Pointer(fn)).Frpo + uintptr((*_Use)(unsafe.Pointer(u)).Fbid)*8))
 				(*_Blk)(unsafe.Pointer(b1)).Fjmp.Farg = _Ref{
-					F__ccgo0: uint32(_RTmp)&0x7<<0 | uint32((*_Slot)(unsafe.Pointer((*_Slot)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(bp + 24)))).Fs)).Ft)&0x1fffffff<<3,
+					F__ccgo0: uint32(_RTmp)&0x7<<0 | libc.Uint32FromInt32((*_Slot)(unsafe.Pointer((*_Slot)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(bp + 24)))).Fs)).Ft)&0x1fffffff<<3,
 				}
 				goto _37
 			}
@@ -6831,7 +5182,7 @@ func x_coalesce(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 				}
 				v39 = *(*_Ref)(unsafe.Pointer(arg + uintptr(n)*4))
 				v40 = _Ref{
-					F__ccgo0: uint32(_RTmp)&0x7<<0 | uint32((*_Slot)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(bp + 24)))).Ft)&0x1fffffff<<3,
+					F__ccgo0: uint32(_RTmp)&0x7<<0 | libc.Uint32FromInt32((*_Slot)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(bp + 24)))).Ft)&0x1fffffff<<3,
 				}
 				*(*_Ref)(unsafe.Pointer(bp)) = v39
 				*(*_Ref)(unsafe.Pointer(bp + 4)) = v40
@@ -6840,7 +5191,7 @@ func x_coalesce(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 			_42:
 				if v41 != 0 {
 					*(*_Ref)(unsafe.Pointer(arg + uintptr(n)*4)) = _Ref{
-						F__ccgo0: uint32(_RTmp)&0x7<<0 | uint32((*_Slot)(unsafe.Pointer((*_Slot)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(bp + 24)))).Fs)).Ft)&0x1fffffff<<3,
+						F__ccgo0: uint32(_RTmp)&0x7<<0 | libc.Uint32FromInt32((*_Slot)(unsafe.Pointer((*_Slot)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(bp + 24)))).Fs)).Ft)&0x1fffffff<<3,
 					}
 				}
 				goto _38
@@ -6876,7 +5227,7 @@ func x_coalesce(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 						_45:
 							sz = v44
 							*(*_Ref)(unsafe.Pointer(i + libc.UintptrFromInt32(1)*16 + 8)) = _Ref{
-								F__ccgo0: uint32(_RInt)&0x7<<0 | uint32(-sz&libc.Int32FromInt32(0x1fffffff))&0x1fffffff<<3,
+								F__ccgo0: uint32(_RInt)&0x7<<0 | libc.Uint32FromInt32(-sz&libc.Int32FromInt32(0x1fffffff))&0x1fffffff<<3,
 							}
 						} else {
 							if *(*_int64_t)(unsafe.Pointer(bp + 80)) == *(*_int64_t)(unsafe.Pointer(bp + 88)) {
@@ -6907,7 +5258,7 @@ func x_coalesce(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 			if (*_Slot)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(bp + 32)))).Fs != *(*uintptr)(unsafe.Pointer(bp + 32)) {
 				goto _46
 			}
-			fprintf(tls, qbe, libc.Xstderr, __ccgo_ts+3409, libc.VaList(bp+112, (*_Slot)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(bp + 32)))).Fsz))
+			fprintf(tls, qbe, libc.Xstderr, __ccgo_ts+3458, libc.VaList(bp+112, (*_Slot)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(bp + 32)))).Fsz))
 			*(*uintptr)(unsafe.Pointer(bp + 24)) = *(*uintptr)(unsafe.Pointer(bp + 32))
 			for {
 				if !(*(*uintptr)(unsafe.Pointer(bp + 24)) < *(*uintptr)(unsafe.Pointer(bp + 40))+uintptr(nsl)*56) {
@@ -6916,11 +5267,11 @@ func x_coalesce(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 				if (*_Slot)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(bp + 24)))).Fs != *(*uintptr)(unsafe.Pointer(bp + 32)) {
 					goto _47
 				}
-				fprintf(tls, qbe, libc.Xstderr, __ccgo_ts+3403, libc.VaList(bp+112, (*_Fn)(unsafe.Pointer(fn)).Ftmp+uintptr((*_Slot)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(bp + 24)))).Ft)*192))
+				fprintf(tls, qbe, libc.Xstderr, __ccgo_ts+3452, libc.VaList(bp+112, (*_Fn)(unsafe.Pointer(fn)).Ftmp+uintptr((*_Slot)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(bp + 24)))).Ft)*192))
 				if (*_Slot)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(bp + 24)))).Fr.Fb != 0 {
-					fprintf(tls, qbe, libc.Xstderr, __ccgo_ts+3425, libc.VaList(bp+112, (*_Slot)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(bp + 24)))).Fr.Fa-ip, (*_Slot)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(bp + 24)))).Fr.Fb-ip))
+					fprintf(tls, qbe, libc.Xstderr, __ccgo_ts+3474, libc.VaList(bp+112, (*_Slot)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(bp + 24)))).Fr.Fa-ip, (*_Slot)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(bp + 24)))).Fr.Fb-ip))
 				} else {
-					fputs(tls, qbe, __ccgo_ts+3433, libc.Xstderr)
+					fputs(tls, qbe, __ccgo_ts+3482, libc.Xstderr)
 				}
 				goto _47
 			_47:
@@ -6933,7 +5284,7 @@ func x_coalesce(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 			;
 			*(*uintptr)(unsafe.Pointer(bp + 32)) += 56
 		}
-		fprintf(tls, qbe, libc.Xstderr, __ccgo_ts+3436, libc.VaList(bp+112, freed, fused, total))
+		fprintf(tls, qbe, libc.Xstderr, __ccgo_ts+3485, libc.VaList(bp+112, freed, fused, total))
 		x_printfn(tls, qbe, fn, libc.Xstderr)
 	}
 	*(*uintptr)(unsafe.Pointer(bp + 24)) = *(*uintptr)(unsafe.Pointer(bp + 40))
@@ -6950,8 +5301,6 @@ func x_coalesce(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 	x_vfree(tls, qbe, *(*uintptr)(unsafe.Pointer(bp + 40)))
 }
 
-const m_INT_MAX4 = 0x7fffffff
-
 func s_adduse(tls *libc.TLS, qbe *_QBE, tmp uintptr, ty int32, b uintptr, va uintptr) {
 	var ap _va_list
 	var n int32
@@ -6962,7 +5311,7 @@ func s_adduse(tls *libc.TLS, qbe *_QBE, tmp uintptr, ty int32, b uintptr, va uin
 		return
 	}
 	ap = va
-	n = int32((*_Tmp)(unsafe.Pointer(tmp)).Fnuse)
+	n = libc.Int32FromUint32((*_Tmp)(unsafe.Pointer(tmp)).Fnuse)
 	v2 = tmp + 100
 	*(*_uint)(unsafe.Pointer(v2))++
 	v1 = *(*_uint)(unsafe.Pointer(v2))
@@ -6977,7 +5326,7 @@ func s_adduse(tls *libc.TLS, qbe *_QBE, tmp uintptr, ty int32, b uintptr, va uin
 		*(*uintptr)(unsafe.Pointer(u + 8)) = libc.VaUintptr(&ap)
 	case int32(_UJmp):
 	default:
-		_die_(tls, qbe, __ccgo_ts+3474, __ccgo_ts+3480, 0)
+		_die_(tls, qbe, __ccgo_ts+3523, __ccgo_ts+3529, 0)
 	}
 	_ = ap
 }
@@ -7086,13 +5435,13 @@ func x_filluse(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 		_16:
 			if !(v15 != 0) {
 				w = int32(_WFull)
-				if uint32(int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0))-uint32(_Oparsb) <= uint32(int32(_Oparuh)-int32(_Oparsb)) {
+				if libc.Uint32FromInt32(int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0))-uint32(_Oparsb) <= libc.Uint32FromInt32(int32(_Oparuh)-int32(_Oparsb)) {
 					w = int32(_Wsb) + (int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0) - int32(_Oparsb))
 				}
-				if uint32(int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0))-uint32(_Oloadsb) <= uint32(int32(_Oload)-int32(_Oloadsb)) && int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0) != int32(_Oload) {
+				if libc.Uint32FromInt32(int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0))-uint32(_Oloadsb) <= libc.Uint32FromInt32(int32(_Oload)-int32(_Oloadsb)) && int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0) != int32(_Oload) {
 					w = int32(_Wsb) + (int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0) - int32(_Oloadsb))
 				}
-				if uint32(int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0))-uint32(_Oextsb) <= uint32(int32(_Oextuw)-int32(_Oextsb)) {
+				if libc.Uint32FromInt32(int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0))-uint32(_Oextsb) <= libc.Uint32FromInt32(int32(_Oextuw)-int32(_Oextsb)) {
 					w = int32(_Wsb) + (int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0) - int32(_Oextsb))
 				}
 				if x_iscmp(tls, qbe, int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0), bp+12, bp+12) != 0 {
@@ -7247,7 +5596,7 @@ func s_phiins(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 				if !(v8 != 0) {
 					v10 = *(*_Ref)(unsafe.Pointer(i + 8))
 					v11 = _Ref{
-						F__ccgo0: uint32(_RTmp)&0x7<<0 | uint32(t)&0x1fffffff<<3,
+						F__ccgo0: uint32(_RTmp)&0x7<<0 | libc.Uint32FromInt32(t)&0x1fffffff<<3,
 					}
 					*(*_Ref)(unsafe.Pointer(bp1)) = v10
 					*(*_Ref)(unsafe.Pointer(bp1 + 4)) = v11
@@ -7259,7 +5608,7 @@ func s_phiins(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 					}
 					v14 = *(*_Ref)(unsafe.Pointer(i + 8 + 1*4))
 					v15 = _Ref{
-						F__ccgo0: uint32(_RTmp)&0x7<<0 | uint32(t)&0x1fffffff<<3,
+						F__ccgo0: uint32(_RTmp)&0x7<<0 | libc.Uint32FromInt32(t)&0x1fffffff<<3,
 					}
 					*(*_Ref)(unsafe.Pointer(bp1)) = v14
 					*(*_Ref)(unsafe.Pointer(bp1 + 4)) = v15
@@ -7272,7 +5621,7 @@ func s_phiins(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 				}
 				v18 = (*_Ins)(unsafe.Pointer(i)).Fto
 				v19 = _Ref{
-					F__ccgo0: uint32(_RTmp)&0x7<<0 | uint32(t)&0x1fffffff<<3,
+					F__ccgo0: uint32(_RTmp)&0x7<<0 | libc.Uint32FromInt32(t)&0x1fffffff<<3,
 				}
 				*(*_Ref)(unsafe.Pointer(bp1)) = v18
 				*(*_Ref)(unsafe.Pointer(bp1 + 4)) = v19
@@ -7280,7 +5629,7 @@ func s_phiins(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 				goto _21
 			_21:
 				if v20 != 0 {
-					v22 = uint32(t)
+					v22 = libc.Uint32FromInt32(t)
 					v23 = libc.BoolInt32(*(*_bits)(unsafe.Pointer((*_BSet)(unsafe.Pointer(b1+136)).Ft + uintptr(v22/uint32(_NBit))*8))&(libc.Uint64FromInt32(1)<<(v22%uint32(_NBit))) != uint64(0))
 					goto _24
 				_24:
@@ -7299,7 +5648,7 @@ func s_phiins(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 							*(*uintptr)(unsafe.Pointer(v28)) = b1
 						}
 						if x_clsmerge(tls, qbe, bp1+40, int16(int32(*(*uint32)(unsafe.Pointer(i + 0))&0xc0000000>>30))) != 0 {
-							_die_(tls, qbe, __ccgo_ts+3474, __ccgo_ts+3492, 0)
+							_die_(tls, qbe, __ccgo_ts+3523, __ccgo_ts+3541, 0)
 						}
 					}
 				}
@@ -7319,7 +5668,7 @@ func s_phiins(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 			if v37 = !(v31 != 0); v37 {
 				v33 = (*_Blk)(unsafe.Pointer(b1)).Fjmp.Farg
 				v34 = _Ref{
-					F__ccgo0: uint32(_RTmp)&0x7<<0 | uint32(t)&0x1fffffff<<3,
+					F__ccgo0: uint32(_RTmp)&0x7<<0 | libc.Uint32FromInt32(t)&0x1fffffff<<3,
 				}
 				*(*_Ref)(unsafe.Pointer(bp1)) = v33
 				*(*_Ref)(unsafe.Pointer(bp1 + 4)) = v34
@@ -7352,7 +5701,7 @@ func s_phiins(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 				v40 = *(*_uint)(unsafe.Pointer(v41))
 				*(*_uint)(unsafe.Pointer(v41))++
 				if v40 == uint32(0) {
-					v42 = uint32(t)
+					v42 = libc.Uint32FromInt32(t)
 					v43 = libc.BoolInt32(*(*_bits)(unsafe.Pointer((*_BSet)(unsafe.Pointer(a1+120)).Ft + uintptr(v42/uint32(_NBit))*8))&(libc.Uint64FromInt32(1)<<(v42%uint32(_NBit))) != uint64(0))
 					goto _44
 				_44:
@@ -7360,7 +5709,7 @@ func s_phiins(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 						p = x_alloc(tls, qbe, uint64(40))
 						(*_Phi)(unsafe.Pointer(p)).Fcls = int32(*(*int16)(unsafe.Pointer(bp1 + 40)))
 						(*_Phi)(unsafe.Pointer(p)).Fto = _Ref{
-							F__ccgo0: uint32(_RTmp)&0x7<<0 | uint32(t)&0x1fffffff<<3,
+							F__ccgo0: uint32(_RTmp)&0x7<<0 | libc.Uint32FromInt32(t)&0x1fffffff<<3,
 						}
 						(*_Phi)(unsafe.Pointer(p)).Flink = (*_Blk)(unsafe.Pointer(a1)).Fphi
 						(*_Phi)(unsafe.Pointer(p)).Farg = x_vnew(tls, qbe, uint64(0), uint64(4), int32(_PFn))
@@ -7399,12 +5748,6 @@ func s_phiins(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 }
 
 type _Name = struct {
-	Fr  _Ref
-	Fb  uintptr
-	Fup uintptr
-}
-
-type _Name1 = struct {
 	Fr  _Ref
 	Fb  uintptr
 	Fup uintptr
@@ -7591,7 +5934,7 @@ _17:
 				v24 = p + 24
 				v23 = *(*_uint)(unsafe.Pointer(v24))
 				*(*_uint)(unsafe.Pointer(v24))++
-				m = int32(v23)
+				m = libc.Int32FromUint32(v23)
 				x_vgrow(tls, qbe, p+8, uint64((*_Phi)(unsafe.Pointer(p)).Fnarg))
 				x_vgrow(tls, qbe, p+16, uint64((*_Phi)(unsafe.Pointer(p)).Fnarg))
 				*(*_Ref)(unsafe.Pointer((*_Phi)(unsafe.Pointer(p)).Farg + uintptr(m)*4)) = s_getstk(tls, qbe, t, b1, stk)
@@ -7630,12 +5973,12 @@ func x_ssa(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 	var d, nt, v3 int32
 	_, _, _, _, _, _, _, _ = b, b1, d, n, nt, stk, v3, v4
 	nt = (*_Fn)(unsafe.Pointer(fn)).Fntmp
-	stk = x_emalloc(tls, qbe, uint64(nt)*uint64(8))
+	stk = x_emalloc(tls, qbe, libc.Uint64FromInt32(nt)*uint64(8))
 	d = int32(qbe.x_debug[int32('L')])
 	qbe.x_debug[int32('L')] = 0
 	x_filldom(tls, qbe, fn)
 	if qbe.x_debug[int32('N')] != 0 {
-		fprintf(tls, qbe, libc.Xstderr, __ccgo_ts+3506, 0)
+		fprintf(tls, qbe, libc.Xstderr, __ccgo_ts+3555, 0)
 		b1 = (*_Fn)(unsafe.Pointer(fn)).Fstart
 		for {
 			if !(b1 != 0) {
@@ -7644,7 +5987,7 @@ func x_ssa(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 			if !((*_Blk)(unsafe.Pointer(b1)).Fdom != 0) {
 				goto _1
 			}
-			fprintf(tls, qbe, libc.Xstderr, __ccgo_ts+3522, libc.VaList(bp+8, b1+180))
+			fprintf(tls, qbe, libc.Xstderr, __ccgo_ts+3571, libc.VaList(bp+8, b1+180))
 			b = (*_Blk)(unsafe.Pointer(b1)).Fdom
 			for {
 				if !(b != 0) {
@@ -7686,7 +6029,7 @@ func x_ssa(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 	qbe.x_debug[int32('L')] = int8(d)
 	free(tls, qbe, stk)
 	if qbe.x_debug[int32('N')] != 0 {
-		fprintf(tls, qbe, libc.Xstderr, __ccgo_ts+3528, 0)
+		fprintf(tls, qbe, libc.Xstderr, __ccgo_ts+3577, 0)
 		x_printfn(tls, qbe, fn, libc.Xstderr)
 	}
 }
@@ -7742,7 +6085,7 @@ func x_ssacheck(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 			break
 		}
 		if (*_Tmp)(unsafe.Pointer(t)).Fndef > uint32(1) {
-			_err(tls, qbe, __ccgo_ts+3556, libc.VaList(bp+24, t))
+			_err(tls, qbe, __ccgo_ts+3605, libc.VaList(bp+24, t))
 		}
 		if (*_Tmp)(unsafe.Pointer(t)).Fnuse > uint32(0) && (*_Tmp)(unsafe.Pointer(t)).Fndef == uint32(0) {
 			bu = *(*uintptr)(unsafe.Pointer((*_Fn)(unsafe.Pointer(fn)).Frpo + uintptr((*(*_Use)(unsafe.Pointer((*_Tmp)(unsafe.Pointer(t)).Fuse))).Fbid)*8))
@@ -7859,9 +6202,9 @@ func x_ssacheck(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 Err:
 	;
 	if (*_Tmp)(unsafe.Pointer(t)).Fvisit != 0 {
-		_die_(tls, qbe, __ccgo_ts+3474, __ccgo_ts+3598, libc.VaList(bp+24, t))
+		_die_(tls, qbe, __ccgo_ts+3523, __ccgo_ts+3647, libc.VaList(bp+24, t))
 	} else {
-		_err(tls, qbe, __ccgo_ts+3626, libc.VaList(bp+24, t, bu+180))
+		_err(tls, qbe, __ccgo_ts+3675, libc.VaList(bp+24, t, bu+180))
 	}
 }
 
@@ -7891,7 +6234,7 @@ _5:
 _7:
 	switch v6 {
 	default:
-		_die_(tls, qbe, __ccgo_ts+3670, __ccgo_ts+3480, 0)
+		_die_(tls, qbe, __ccgo_ts+3719, __ccgo_ts+3529, 0)
 		fallthrough
 	case int32(_RTmp):
 		*(*_Alias)(unsafe.Pointer(a1)) = (*(*_Tmp)(unsafe.Pointer((*_Fn)(unsafe.Pointer(fn)).Ftmp + uintptr(int32(*(*uint32)(unsafe.Pointer(bp + 12 + 0))&0xfffffff8>>3))*192))).Falias
@@ -8062,7 +6405,7 @@ _7:
 		if (*_Alias)(unsafe.Pointer(a1)).Fslot != 0 {
 			off = (*_Alias)(unsafe.Pointer(a1)).Foffset
 			if sz >= int32(_NBit) || (off < 0 || off >= int64(_NBit)) {
-				m = uint64(-libc.Int32FromInt32(1))
+				m = libc.Uint64FromInt32(-libc.Int32FromInt32(1))
 			} else {
 				m = (libc.Uint64FromInt32(1)<<sz - uint64(1)) << off
 			}
@@ -8200,10 +6543,10 @@ func x_fillalias(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 			;
 			if v18 != 0 || (*_Alias)(unsafe.Pointer(a1)).Ftype1 == int32(_AUnk) {
 				if int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0) != int32(_Oblit0) {
-					if !(uint32(int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0))-uint32(_Oloadsb) <= uint32(int32(_Oload)-int32(_Oloadsb))) {
+					if !(libc.Uint32FromInt32(int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0))-uint32(_Oloadsb) <= libc.Uint32FromInt32(int32(_Oload)-int32(_Oloadsb))) {
 						s_esc(tls, qbe, *(*_Ref)(unsafe.Pointer(i + 8)), fn)
 					}
-					if !(uint32(int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0))-uint32(_Ostoreb) <= uint32(int32(_Ostored)-int32(_Ostoreb))) {
+					if !(libc.Uint32FromInt32(int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0))-uint32(_Ostoreb) <= libc.Uint32FromInt32(int32(_Ostored)-int32(_Ostoreb))) {
 						if int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0) != int32(_Oargc) {
 							s_esc(tls, qbe, *(*_Ref)(unsafe.Pointer(i + 8 + 1*4)), fn)
 						}
@@ -8219,7 +6562,7 @@ func x_fillalias(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 				sz = libc.Xabs(tls, v20)
 				s_store1(tls, qbe, *(*_Ref)(unsafe.Pointer(i - libc.UintptrFromInt32(1)*16 + 8 + 1*4)), sz, fn)
 			}
-			if uint32(int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0))-uint32(_Ostoreb) <= uint32(int32(_Ostored)-int32(_Ostoreb)) {
+			if libc.Uint32FromInt32(int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0))-uint32(_Ostoreb) <= libc.Uint32FromInt32(int32(_Ostored)-int32(_Ostoreb)) {
 				s_store1(tls, qbe, *(*_Ref)(unsafe.Pointer(i + 8 + 1*4)), x_storesz(tls, qbe, i), fn)
 			}
 			goto _4
@@ -8274,8 +6617,6 @@ type _Loc = struct {
 	Fblk   uintptr
 }
 
-const _LRoot = 0
-
 const /* right above the original load */
 _LLoad = 1
 
@@ -8290,33 +6631,6 @@ type _Slice = struct {
 }
 
 type _Insert = struct {
-	F__ccgo0 uint32
-	Fbid     _uint
-	Foff     _uint
-	Fnew1    struct {
-		Fphi [0]struct {
-			Fm _Slice
-			Fp uintptr
-		}
-		Fins         _Ins
-		F__ccgo_pad2 [8]byte
-	}
-}
-
-type _Loc1 = struct {
-	Ftype1 int32
-	Foff   _uint
-	Fblk   uintptr
-}
-
-type _Slice1 = struct {
-	Fref _Ref
-	Foff int32
-	Fsz  int16
-	Fcls int16
-}
-
-type _Insert1 = struct {
 	F__ccgo0 uint32
 	Fbid     _uint
 	Foff     _uint
@@ -8354,7 +6668,7 @@ func x_loadsz(tls *libc.TLS, qbe *_QBE, l uintptr) (r int32) {
 		}
 		return v1
 	}
-	_die_(tls, qbe, __ccgo_ts+3678, __ccgo_ts+3480, 0)
+	_die_(tls, qbe, __ccgo_ts+3727, __ccgo_ts+3529, 0)
 	return r
 }
 
@@ -8373,7 +6687,7 @@ func x_storesz(tls *libc.TLS, qbe *_QBE, s uintptr) (r int32) {
 	case int32(_Ostored):
 		return int32(8)
 	}
-	_die_(tls, qbe, __ccgo_ts+3678, __ccgo_ts+3480, 0)
+	_die_(tls, qbe, __ccgo_ts+3727, __ccgo_ts+3529, 0)
 	return r
 }
 
@@ -8393,14 +6707,14 @@ func s_iins(tls *libc.TLS, qbe *_QBE, cls int32, op int32, a0 _Ref, a1 _Ref, l u
 	(*_Insert)(unsafe.Pointer(ist)).Fbid = (*_Blk)(unsafe.Pointer((*_Loc)(unsafe.Pointer(l)).Fblk)).Fid
 	(*_Insert)(unsafe.Pointer(ist)).Foff = (*_Loc)(unsafe.Pointer(l)).Foff
 	(*_Insert)(unsafe.Pointer(ist)).Fnew1.Fins = _Ins{
-		F__ccgo0: uint32(op)&0x3fffffff<<0 | uint32(cls)&0x3<<30,
+		F__ccgo0: libc.Uint32FromInt32(op)&0x3fffffff<<0 | libc.Uint32FromInt32(cls)&0x3<<30,
 		Fto:      _Ref{},
 		Farg: [2]_Ref{
 			0: a0,
 			1: a1,
 		},
 	}
-	v3 = x_newtmp(tls, qbe, __ccgo_ts+3685, cls, qbe.s_curf1)
+	v3 = x_newtmp(tls, qbe, __ccgo_ts+3734, cls, qbe.s_curf1)
 	(*_Insert)(unsafe.Pointer(ist)).Fnew1.Fins.Fto = v3
 	return v3
 }
@@ -8454,7 +6768,7 @@ _7:
 
 func s_mask(tls *libc.TLS, qbe *_QBE, cls int32, r uintptr, msk _bits, l uintptr) {
 	s_cast(tls, qbe, r, cls, l)
-	*(*_Ref)(unsafe.Pointer(r)) = s_iins(tls, qbe, cls, int32(_Oand), *(*_Ref)(unsafe.Pointer(r)), x_getcon(tls, qbe, int64(msk), qbe.s_curf1), l)
+	*(*_Ref)(unsafe.Pointer(r)) = s_iins(tls, qbe, cls, int32(_Oand), *(*_Ref)(unsafe.Pointer(r)), x_getcon(tls, qbe, libc.Int64FromUint64(msk), qbe.s_curf1), l)
 }
 
 func s_load1(tls *libc.TLS, qbe *_QBE, sl _Slice, msk _bits, l uintptr) (r _Ref) {
@@ -8508,7 +6822,7 @@ _8:
 		a1 = (*_Fn)(unsafe.Pointer(qbe.s_curf1)).Ftmp + uintptr(int32(*(*uint32)(unsafe.Pointer(bp + 48 + 0))&0xfffffff8>>3))*192 + 144
 		switch (*_Alias)(unsafe.Pointer(a1)).Ftype1 {
 		default:
-			_die_(tls, qbe, __ccgo_ts+3678, __ccgo_ts+3480, 0)
+			_die_(tls, qbe, __ccgo_ts+3727, __ccgo_ts+3529, 0)
 			fallthrough
 		case int32(_ALoc):
 			fallthrough
@@ -8516,7 +6830,7 @@ _8:
 			fallthrough
 		case int32(_AUnk):
 			*(*_Ref)(unsafe.Pointer(bp + 48)) = _Ref{
-				F__ccgo0: uint32(_RTmp)&0x7<<0 | uint32((*_Alias)(unsafe.Pointer(a1)).Fbase)&0x1fffffff<<3,
+				F__ccgo0: uint32(_RTmp)&0x7<<0 | libc.Uint32FromInt32((*_Alias)(unsafe.Pointer(a1)).Fbase)&0x1fffffff<<3,
 			}
 			if !((*_Alias)(unsafe.Pointer(a1)).Foffset != 0) {
 				break
@@ -8571,7 +6885,7 @@ _7:
 	a1 = (*_Fn)(unsafe.Pointer(qbe.s_curf1)).Ftmp + uintptr(int32(*(*uint32)(unsafe.Pointer(bp + 12 + 0))&0xfffffff8>>3))*192 + 144
 	switch (*_Alias)(unsafe.Pointer(a1)).Ftype1 {
 	default:
-		_die_(tls, qbe, __ccgo_ts+3678, __ccgo_ts+3480, 0)
+		_die_(tls, qbe, __ccgo_ts+3727, __ccgo_ts+3529, 0)
 		fallthrough
 	case int32(_ALoc):
 		fallthrough
@@ -8579,7 +6893,7 @@ _7:
 		fallthrough
 	case int32(_AUnk):
 		v8 = _Ref{
-			F__ccgo0: uint32(_RTmp)&0x7<<0 | uint32((*_Alias)(unsafe.Pointer(a1)).Fbase)&0x1fffffff<<3,
+			F__ccgo0: uint32(_RTmp)&0x7<<0 | libc.Uint32FromInt32((*_Alias)(unsafe.Pointer(a1)).Fbase)&0x1fffffff<<3,
 		}
 		v9 = r1
 		*(*_Ref)(unsafe.Pointer(bp)) = v8
@@ -8629,14 +6943,14 @@ func s_def(tls *libc.TLS, qbe *_QBE, sl _Slice, msk _bits, b1 uintptr, i uintptr
 	 *     original load)
 	 */
 	oldl = qbe.s_nlog
-	oldt = uint32((*_Fn)(unsafe.Pointer(qbe.s_curf1)).Fntmp)
+	oldt = libc.Uint32FromInt32((*_Fn)(unsafe.Pointer(qbe.s_curf1)).Fntmp)
 	if !(0 != 0) {
 		goto _1
 	}
 	goto Load
 Load:
 	;
-	(*_Fn)(unsafe.Pointer(qbe.s_curf1)).Fntmp = int32(oldt)
+	(*_Fn)(unsafe.Pointer(qbe.s_curf1)).Fntmp = libc.Int32FromUint32(oldt)
 	qbe.s_nlog = oldl
 	if (*_Loc)(unsafe.Pointer(il)).Ftype1 != int32(_LLoad) {
 		return _Ref{}
@@ -8659,13 +6973,13 @@ _1:
 		if s_killsl(tls, qbe, (*_Ins)(unsafe.Pointer(i)).Fto, sl) != 0 || int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0) == int32(_Ocall) && x_escapes(tls, qbe, sl.Fref, qbe.s_curf1) != 0 {
 			goto Load
 		}
-		ld = libc.BoolInt32(uint32(int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0))-uint32(_Oloadsb) <= uint32(int32(_Oload)-int32(_Oloadsb)))
+		ld = libc.BoolInt32(libc.Uint32FromInt32(int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0))-uint32(_Oloadsb) <= libc.Uint32FromInt32(int32(_Oload)-int32(_Oloadsb)))
 		if ld != 0 {
 			sz = x_loadsz(tls, qbe, i)
 			r11 = *(*_Ref)(unsafe.Pointer(i + 8))
 			*(*_Ref)(unsafe.Pointer(bp1 + 28)) = (*_Ins)(unsafe.Pointer(i)).Fto
 		} else {
-			if uint32(int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0))-uint32(_Ostoreb) <= uint32(int32(_Ostored)-int32(_Ostoreb)) {
+			if libc.Uint32FromInt32(int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0))-uint32(_Ostoreb) <= libc.Uint32FromInt32(int32(_Ostored)-int32(_Ostoreb)) {
 				sz = x_storesz(tls, qbe, i)
 				r11 = *(*_Ref)(unsafe.Pointer(i + 8 + 1*4))
 				*(*_Ref)(unsafe.Pointer(bp1 + 28)) = *(*_Ref)(unsafe.Pointer(i + 8))
@@ -8766,7 +7080,7 @@ _1:
 		case int32(_NoAlias):
 			continue
 		default:
-			_die_(tls, qbe, __ccgo_ts+3678, __ccgo_ts+3480, 0)
+			_die_(tls, qbe, __ccgo_ts+3727, __ccgo_ts+3529, 0)
 		}
 	}
 	ist = qbe.s_ilog
@@ -8850,7 +7164,7 @@ _1:
 		}
 		return r11
 	}
-	*(*_Ref)(unsafe.Pointer(bp1 + 28)) = x_newtmp(tls, qbe, __ccgo_ts+3685, int32(sl.Fcls), qbe.s_curf1)
+	*(*_Ref)(unsafe.Pointer(bp1 + 28)) = x_newtmp(tls, qbe, __ccgo_ts+3734, int32(sl.Fcls), qbe.s_curf1)
 	p = x_alloc(tls, qbe, uint64(40))
 	qbe.s_nlog++
 	v24 = qbe.s_nlog
@@ -8914,7 +7228,7 @@ func s_icmp(tls *libc.TLS, qbe *_QBE, pa uintptr, pb uintptr) (r int32) {
 	_, _, _, _, _ = a, b, c, v1, v2
 	a = pa
 	b = pb
-	v1 = int32((*_Insert)(unsafe.Pointer(a)).Fbid - (*_Insert)(unsafe.Pointer(b)).Fbid)
+	v1 = libc.Int32FromUint32((*_Insert)(unsafe.Pointer(a)).Fbid - (*_Insert)(unsafe.Pointer(b)).Fbid)
 	c = v1
 	if v1 != 0 {
 		return c
@@ -8928,7 +7242,7 @@ func s_icmp(tls *libc.TLS, qbe *_QBE, pa uintptr, pb uintptr) (r int32) {
 	if int32(*(*uint32)(unsafe.Pointer(b + 0))&0x1>>0) != 0 {
 		return +libc.Int32FromInt32(1)
 	}
-	v2 = int32((*_Insert)(unsafe.Pointer(a)).Foff - (*_Insert)(unsafe.Pointer(b)).Foff)
+	v2 = libc.Int32FromUint32((*_Insert)(unsafe.Pointer(a)).Foff - (*_Insert)(unsafe.Pointer(b)).Foff)
 	c = v2
 	if v2 != 0 {
 		return c
@@ -8965,7 +7279,7 @@ func x_loadopt(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 			if !(i < (*_Blk)(unsafe.Pointer(b1)).Fins+uintptr((*_Blk)(unsafe.Pointer(b1)).Fnins)*16) {
 				break
 			}
-			if !(uint32(int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0))-uint32(_Oloadsb) <= uint32(int32(_Oload)-int32(_Oloadsb))) {
+			if !(libc.Uint32FromInt32(int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0))-uint32(_Oloadsb) <= libc.Uint32FromInt32(int32(_Oload)-int32(_Oloadsb))) {
 				goto _2
 			}
 			sz = x_loadsz(tls, qbe, i)
@@ -8975,7 +7289,7 @@ func x_loadopt(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 				Fcls: int16(int32(*(*uint32)(unsafe.Pointer(i + 0)) & 0xc0000000 >> 30)),
 			}
 			*(*_Loc)(unsafe.Pointer(bp + 16)) = _Loc{
-				Foff: uint32((int64(i) - int64((*_Blk)(unsafe.Pointer(b1)).Fins)) / 16),
+				Foff: libc.Uint32FromInt64((int64(i) - int64((*_Blk)(unsafe.Pointer(b1)).Fins)) / 16),
 				Fblk: b1,
 			}
 			*(*_Ref)(unsafe.Pointer(i + 8 + 1*4)) = s_def(tls, qbe, sl, libc.Uint64FromInt32(1)<<(libc.Int32FromInt32(8)*sz-libc.Int32FromInt32(1))*libc.Uint64FromInt32(2)-libc.Uint64FromInt32(1), b1, i, bp+16)
@@ -9031,7 +7345,7 @@ func x_loadopt(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 				v7 = ni
 				ni++
 				i = (*_Blk)(unsafe.Pointer(b1)).Fins + uintptr(v7)*16
-				if v12 = uint32(int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0))-uint32(_Oloadsb) <= uint32(int32(_Oload)-int32(_Oloadsb)); v12 {
+				if v12 = libc.Uint32FromInt32(int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0))-uint32(_Oloadsb) <= libc.Uint32FromInt32(int32(_Oload)-int32(_Oloadsb)); v12 {
 					v8 = *(*_Ref)(unsafe.Pointer(i + 8 + 1*4))
 					v9 = _Ref{}
 					*(*_Ref)(unsafe.Pointer(bp)) = v8
@@ -9041,10 +7355,10 @@ func x_loadopt(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 				_11:
 				}
 				if v12 && !(v10 != 0) {
-					ext = uint32(int32(_Oextsb) + int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0) - int32(_Oloadsb))
+					ext = libc.Uint32FromInt32(int32(_Oextsb) + int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0) - int32(_Oloadsb))
 					switch int32(*(*uint32)(unsafe.Pointer(i + 0)) & 0x3fffffff >> 0) {
 					default:
-						_die_(tls, qbe, __ccgo_ts+3678, __ccgo_ts+3480, 0)
+						_die_(tls, qbe, __ccgo_ts+3727, __ccgo_ts+3529, 0)
 						fallthrough
 					case int32(_Oloadsb):
 						fallthrough
@@ -9088,7 +7402,7 @@ func x_loadopt(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 	x_vfree(tls, qbe, *(*uintptr)(unsafe.Pointer(bp + 8)))
 	x_vfree(tls, qbe, qbe.s_ilog)
 	if qbe.x_debug[int32('M')] != 0 {
-		fprintf(tls, qbe, libc.Xstderr, __ccgo_ts+3688, 0)
+		fprintf(tls, qbe, libc.Xstderr, __ccgo_ts+3737, 0)
 		x_printfn(tls, qbe, fn, libc.Xstderr)
 	}
 }
@@ -9137,7 +7451,7 @@ func s_iscopy(tls *libc.TLS, qbe *_QBE, i uintptr, _r _Ref, fn uintptr) (r int32
 	if int32(_uint(*(*uint8)(unsafe.Pointer(op + 24))&0x2>>1)) != 0 && int32(*(*uint32)(unsafe.Pointer(i + 0))&0xc0000000>>30)>>libc.Int32FromInt32(1) == 0 {
 		return s_iscon(tls, qbe, *(*_Ref)(unsafe.Pointer(i + 8 + 1*4)), int64(int32(_uint(*(*uint8)(unsafe.Pointer(op + 24))&0x4>>2))), fn)
 	}
-	if v8 = !(uint32(int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0))-uint32(_Oextsb) <= uint32(int32(_Oextuw)-int32(_Oextsb))); !v8 {
+	if v8 = !(libc.Uint32FromInt32(int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0))-uint32(_Oextsb) <= libc.Uint32FromInt32(int32(_Oextuw)-int32(_Oextsb))); !v8 {
 		v1 = *(*_Ref)(unsafe.Pointer(bp + 12))
 		*(*_Ref)(unsafe.Pointer(bp + 8)) = v1
 		v2 = v1
@@ -9256,14 +7570,14 @@ func s_phisimpl(tls *libc.TLS, qbe *_QBE, p uintptr, r1 _Ref, cpy uintptr, pstk 
 				continue
 			}
 		}
-		v2 = uint32(*(*int32)(unsafe.Pointer(bp + 68)))
+		v2 = libc.Uint32FromInt32(*(*int32)(unsafe.Pointer(bp + 68)))
 		v3 = libc.BoolInt32(*(*_bits)(unsafe.Pointer((*_BSet)(unsafe.Pointer(ts)).Ft + uintptr(v2/uint32(_NBit))*8))&(libc.Uint64FromInt32(1)<<(v2%uint32(_NBit))) != uint64(0))
 		goto _4
 	_4:
 		if v3 != 0 {
 			continue
 		}
-		x_bsset(tls, qbe, ts, uint32(*(*int32)(unsafe.Pointer(bp + 68))))
+		x_bsset(tls, qbe, ts, libc.Uint32FromInt32(*(*int32)(unsafe.Pointer(bp + 68))))
 		a1 = uint32(0)
 		for {
 			if !(a1 < (*_Phi)(unsafe.Pointer(p)).Fnarg) {
@@ -9299,7 +7613,7 @@ func s_phisimpl(tls *libc.TLS, qbe *_QBE, p uintptr, r1 _Ref, cpy uintptr, pstk 
 			if v15 != int32(_RTmp) {
 				return
 			}
-			x_bsset(tls, qbe, as, uint32(int32(*(*uint32)(unsafe.Pointer(bp + 72 + 0))&0xfffffff8>>3)))
+			x_bsset(tls, qbe, as, libc.Uint32FromInt32(int32(*(*uint32)(unsafe.Pointer(bp + 72 + 0))&0xfffffff8>>3)))
 			goto _5
 		_5:
 			;
@@ -9307,7 +7621,7 @@ func s_phisimpl(tls *libc.TLS, qbe *_QBE, p uintptr, r1 _Ref, cpy uintptr, pstk 
 		}
 		u = (*(*_Tmp)(unsafe.Pointer((*_Fn)(unsafe.Pointer(fn)).Ftmp + uintptr(*(*int32)(unsafe.Pointer(bp + 68)))*192))).Fuse
 		u1 = u + uintptr((*(*_Tmp)(unsafe.Pointer((*_Fn)(unsafe.Pointer(fn)).Ftmp + uintptr(*(*int32)(unsafe.Pointer(bp + 68)))*192))).Fnuse)*16
-		x_vgrow(tls, qbe, pstk, uint64(int64(nstk)+(int64(u1)-int64(u))/16))
+		x_vgrow(tls, qbe, pstk, libc.Uint64FromInt64(libc.Int64FromUint32(nstk)+(int64(u1)-int64(u))/16))
 		stk = *(*uintptr)(unsafe.Pointer(pstk))
 		for {
 			if !(u < u1) {
@@ -9358,9 +7672,9 @@ func x_copy(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 	var _ /* stk at bp+48 */ uintptr
 	var _ /* ts at bp+16 */ [1]_BSet
 	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = a1, b1, cpy, eq, i, n, p, pp, r11, t, v10, v12, v13, v14, v16, v17, v18, v19, v21, v22, v23, v25, v26, v27, v28, v29, v3, v31, v34, v35, v36, v4, v40, v41, v42, v43, v47, v48, v49, v5, v52, v53, v54, v56, v57, v58, v8, v9
-	x_bsinit(tls, qbe, bp+16, uint32((*_Fn)(unsafe.Pointer(fn)).Fntmp))
-	x_bsinit(tls, qbe, bp+32, uint32((*_Fn)(unsafe.Pointer(fn)).Fntmp))
-	cpy = x_emalloc(tls, qbe, uint64((*_Fn)(unsafe.Pointer(fn)).Fntmp)*uint64(4))
+	x_bsinit(tls, qbe, bp+16, libc.Uint32FromInt32((*_Fn)(unsafe.Pointer(fn)).Fntmp))
+	x_bsinit(tls, qbe, bp+32, libc.Uint32FromInt32((*_Fn)(unsafe.Pointer(fn)).Fntmp))
+	cpy = x_emalloc(tls, qbe, libc.Uint64FromInt32((*_Fn)(unsafe.Pointer(fn)).Fntmp)*uint64(4))
 	*(*uintptr)(unsafe.Pointer(bp + 48)) = x_vnew(tls, qbe, uint64(10), uint64(8), int32(_PHeap))
 	/* 1. build the copy-of map */
 	n = uint32(0)
@@ -9580,7 +7894,7 @@ func x_copy(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 		b1 = (*_Blk)(unsafe.Pointer(b1)).Flink
 	}
 	if qbe.x_debug[int32('C')] != 0 {
-		fprintf(tls, qbe, libc.Xstderr, __ccgo_ts+3716, 0)
+		fprintf(tls, qbe, libc.Xstderr, __ccgo_ts+3765, 0)
 		t = int32(_Tmp0)
 		for {
 			if !(t < (*_Fn)(unsafe.Pointer(fn)).Fntmp) {
@@ -9594,11 +7908,11 @@ func x_copy(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 			goto _55
 		_55:
 			if v54 != 0 {
-				fprintf(tls, qbe, libc.Xstderr, __ccgo_ts+3737, libc.VaList(bp+72, (*_Fn)(unsafe.Pointer(fn)).Ftmp+uintptr(t)*192))
+				fprintf(tls, qbe, libc.Xstderr, __ccgo_ts+3786, libc.VaList(bp+72, (*_Fn)(unsafe.Pointer(fn)).Ftmp+uintptr(t)*192))
 			} else {
 				v56 = *(*_Ref)(unsafe.Pointer(cpy + uintptr(t)*4))
 				v57 = _Ref{
-					F__ccgo0: uint32(_RTmp)&0x7<<0 | uint32(t)&0x1fffffff<<3,
+					F__ccgo0: uint32(_RTmp)&0x7<<0 | libc.Uint32FromInt32(t)&0x1fffffff<<3,
 				}
 				*(*_Ref)(unsafe.Pointer(bp)) = v56
 				*(*_Ref)(unsafe.Pointer(bp + 4)) = v57
@@ -9606,7 +7920,7 @@ func x_copy(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 				goto _59
 			_59:
 				if !(v58 != 0) {
-					fprintf(tls, qbe, libc.Xstderr, __ccgo_ts+3753, libc.VaList(bp+72, (*_Fn)(unsafe.Pointer(fn)).Ftmp+uintptr(t)*192))
+					fprintf(tls, qbe, libc.Xstderr, __ccgo_ts+3802, libc.VaList(bp+72, (*_Fn)(unsafe.Pointer(fn)).Ftmp+uintptr(t)*192))
 					x_printref(tls, qbe, *(*_Ref)(unsafe.Pointer(cpy + uintptr(t)*4)), fn, libc.Xstderr)
 				}
 			}
@@ -9615,7 +7929,7 @@ func x_copy(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 			;
 			t++
 		}
-		fprintf(tls, qbe, libc.Xstderr, __ccgo_ts+3768, 0)
+		fprintf(tls, qbe, libc.Xstderr, __ccgo_ts+3817, 0)
 		x_printfn(tls, qbe, fn, libc.Xstderr)
 	}
 	x_vfree(tls, qbe, *(*uintptr)(unsafe.Pointer(bp + 48)))
@@ -9633,20 +7947,14 @@ type _Edge = struct {
 	Fwork uintptr
 }
 
-type _Edge1 = struct {
-	Fdest int32
-	Fdead int32
-	Fwork uintptr
-}
-
 func s_iscon1(tls *libc.TLS, qbe *_QBE, c uintptr, w int32, k _uint64_t) (r int32) {
 	if (*_Con)(unsafe.Pointer(c)).Ftype1 != int32(_CBits) {
 		return 0
 	}
 	if w != 0 {
-		return libc.BoolInt32(uint64(*(*_int64_t)(unsafe.Pointer(c + 16))) == k)
+		return libc.BoolInt32(libc.Uint64FromInt64(*(*_int64_t)(unsafe.Pointer(c + 16))) == k)
 	} else {
-		return libc.BoolInt32(uint32(*(*_int64_t)(unsafe.Pointer(c + 16))) == uint32(k))
+		return libc.BoolInt32(libc.Uint32FromInt64(*(*_int64_t)(unsafe.Pointer(c + 16))) == uint32(k))
 	}
 	return r
 }
@@ -9680,7 +7988,7 @@ _7:
 	case int32(_RCon):
 		return int32(*(*uint32)(unsafe.Pointer(bp + 12 + 0)) & 0xfffffff8 >> 3)
 	default:
-		_die_(tls, qbe, __ccgo_ts+3797, __ccgo_ts+3480, 0)
+		_die_(tls, qbe, __ccgo_ts+3846, __ccgo_ts+3529, 0)
 	}
 	return r
 }
@@ -9749,7 +8057,7 @@ func s_visitphi(tls *libc.TLS, qbe *_QBE, p uintptr, n int32, fn uintptr) {
 		if !(a < (*_Phi)(unsafe.Pointer(p)).Fnarg) {
 			break
 		}
-		if !(s_deadedge(tls, qbe, int32((*_Blk)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer((*_Phi)(unsafe.Pointer(p)).Fblk + uintptr(a)*8)))).Fid), n) != 0) {
+		if !(s_deadedge(tls, qbe, libc.Int32FromUint32((*_Blk)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer((*_Phi)(unsafe.Pointer(p)).Fblk + uintptr(a)*8)))).Fid), n) != 0) {
 			v = s_latmerge(tls, qbe, v, s_latval(tls, qbe, *(*_Ref)(unsafe.Pointer((*_Phi)(unsafe.Pointer(p)).Farg + uintptr(a)*4))))
 		}
 		goto _1
@@ -9842,16 +8150,16 @@ func s_visitjmp(tls *libc.TLS, qbe *_QBE, b uintptr, n int32, fn uintptr) {
 		qbe.s_flowrk = qbe.s_edge + uintptr(n)*32
 	case int32(_Jhlt):
 	default:
-		if uint32((*_Blk)(unsafe.Pointer(b)).Fjmp.Ftype1)-uint32(_Jretw) <= uint32(int32(_Jret0)-int32(_Jretw)) {
+		if libc.Uint32FromInt16((*_Blk)(unsafe.Pointer(b)).Fjmp.Ftype1)-uint32(_Jretw) <= libc.Uint32FromInt32(int32(_Jret0)-int32(_Jretw)) {
 			break
 		}
-		_die_(tls, qbe, __ccgo_ts+3797, __ccgo_ts+3480, 0)
+		_die_(tls, qbe, __ccgo_ts+3846, __ccgo_ts+3529, 0)
 	}
 }
 
 func s_initedge(tls *libc.TLS, qbe *_QBE, e uintptr, s uintptr) {
 	if s != 0 {
-		(*_Edge)(unsafe.Pointer(e)).Fdest = int32((*_Blk)(unsafe.Pointer(s)).Fid)
+		(*_Edge)(unsafe.Pointer(e)).Fdest = libc.Int32FromUint32((*_Blk)(unsafe.Pointer(s)).Fid)
 	} else {
 		(*_Edge)(unsafe.Pointer(e)).Fdest = -int32(1)
 	}
@@ -9886,7 +8194,7 @@ _7:
 		l = v8
 		if v8 != int32(_Bot) {
 			*(*_Ref)(unsafe.Pointer(r1)) = _Ref{
-				F__ccgo0: uint32(_RCon)&0x7<<0 | uint32(l)&0x1fffffff<<3,
+				F__ccgo0: uint32(_RCon)&0x7<<0 | libc.Uint32FromInt32(l)&0x1fffffff<<3,
 			}
 			return int32(1)
 		}
@@ -9907,7 +8215,7 @@ func x_fold(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 	var v26 bool
 	var _ /* start at bp+16 */ _Edge
 	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = a1, b1, d, e, i, n, p, pb, pp, t, u, v11, v15, v16, v17, v19, v20, v21, v22, v24, v26, v6, v9
-	qbe.s_val = x_emalloc(tls, qbe, uint64((*_Fn)(unsafe.Pointer(fn)).Fntmp)*uint64(4))
+	qbe.s_val = x_emalloc(tls, qbe, libc.Uint64FromInt32((*_Fn)(unsafe.Pointer(fn)).Fntmp)*uint64(4))
 	qbe.s_edge = x_emalloc(tls, qbe, uint64((*_Fn)(unsafe.Pointer(fn)).Fnblk)*uint64(32))
 	qbe.s_usewrk = x_vnew(tls, qbe, uint64(0), uint64(8), int32(_PHeap))
 	t = 0
@@ -9948,14 +8256,14 @@ func x_fold(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 				goto _3
 			}
 			(*_Edge)(unsafe.Pointer(e)).Fdead = 0
-			n = uint32((*_Edge)(unsafe.Pointer(e)).Fdest)
+			n = libc.Uint32FromInt32((*_Edge)(unsafe.Pointer(e)).Fdest)
 			b1 = *(*uintptr)(unsafe.Pointer((*_Fn)(unsafe.Pointer(fn)).Frpo + uintptr(n)*8))
 			p = (*_Blk)(unsafe.Pointer(b1)).Fphi
 			for {
 				if !(p != 0) {
 					break
 				}
-				s_visitphi(tls, qbe, p, int32(n), fn)
+				s_visitphi(tls, qbe, p, libc.Int32FromUint32(n), fn)
 				goto _4
 			_4:
 				;
@@ -9973,7 +8281,7 @@ func x_fold(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 					;
 					i += 16
 				}
-				s_visitjmp(tls, qbe, b1, int32(n), fn)
+				s_visitjmp(tls, qbe, b1, libc.Int32FromUint32(n), fn)
 			}
 			(*_Blk)(unsafe.Pointer(b1)).Fvisit++
 		} else {
@@ -9988,13 +8296,13 @@ func x_fold(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 				}
 				switch (*_Use)(unsafe.Pointer(u)).Ftype1 {
 				case int32(_UPhi):
-					s_visitphi(tls, qbe, *(*uintptr)(unsafe.Pointer(u + 8)), int32((*_Use)(unsafe.Pointer(u)).Fbid), fn)
+					s_visitphi(tls, qbe, *(*uintptr)(unsafe.Pointer(u + 8)), libc.Int32FromUint32((*_Use)(unsafe.Pointer(u)).Fbid), fn)
 				case int32(_UIns):
 					s_visitins(tls, qbe, *(*uintptr)(unsafe.Pointer(u + 8)), fn)
 				case int32(_UJmp):
-					s_visitjmp(tls, qbe, b1, int32(n), fn)
+					s_visitjmp(tls, qbe, b1, libc.Int32FromUint32(n), fn)
 				default:
-					_die_(tls, qbe, __ccgo_ts+3797, __ccgo_ts+3480, 0)
+					_die_(tls, qbe, __ccgo_ts+3846, __ccgo_ts+3529, 0)
 				}
 			} else {
 				break
@@ -10004,7 +8312,7 @@ func x_fold(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 	_3:
 	}
 	if qbe.x_debug[int32('F')] != 0 {
-		fprintf(tls, qbe, libc.Xstderr, __ccgo_ts+3804, 0)
+		fprintf(tls, qbe, libc.Xstderr, __ccgo_ts+3853, 0)
 		t = int32(_Tmp0)
 		for {
 			if !(t < (*_Fn)(unsafe.Pointer(fn)).Fntmp) {
@@ -10013,12 +8321,12 @@ func x_fold(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 			if *(*int32)(unsafe.Pointer(qbe.s_val + uintptr(t)*4)) == int32(_Bot) {
 				goto _7
 			}
-			fprintf(tls, qbe, libc.Xstderr, __ccgo_ts+3822, libc.VaList(bp+40, (*_Fn)(unsafe.Pointer(fn)).Ftmp+uintptr(t)*192))
+			fprintf(tls, qbe, libc.Xstderr, __ccgo_ts+3871, libc.VaList(bp+40, (*_Fn)(unsafe.Pointer(fn)).Ftmp+uintptr(t)*192))
 			if *(*int32)(unsafe.Pointer(qbe.s_val + uintptr(t)*4)) == int32(_Top) {
-				fprintf(tls, qbe, libc.Xstderr, __ccgo_ts+3830, 0)
+				fprintf(tls, qbe, libc.Xstderr, __ccgo_ts+3879, 0)
 			} else {
 				x_printref(tls, qbe, _Ref{
-					F__ccgo0: uint32(_RCon)&0x7<<0 | uint32(*(*int32)(unsafe.Pointer(qbe.s_val + uintptr(t)*4)))&0x1fffffff<<3,
+					F__ccgo0: uint32(_RCon)&0x7<<0 | libc.Uint32FromInt32(*(*int32)(unsafe.Pointer(qbe.s_val + uintptr(t)*4)))&0x1fffffff<<3,
 				}, fn, libc.Xstderr)
 			}
 			goto _7
@@ -10026,7 +8334,7 @@ func x_fold(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 			;
 			t++
 		}
-		fprintf(tls, qbe, libc.Xstderr, __ccgo_ts+3834, 0)
+		fprintf(tls, qbe, libc.Xstderr, __ccgo_ts+3883, 0)
 	}
 	/* 2. trim dead code, replace constants */
 	d = 0
@@ -10040,7 +8348,7 @@ func x_fold(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 		if (*_Blk)(unsafe.Pointer(b1)).Fvisit == uint32(0) {
 			d = int32(1)
 			if qbe.x_debug[int32('F')] != 0 {
-				fprintf(tls, qbe, libc.Xstderr, __ccgo_ts+3848, libc.VaList(bp+40, b1+180))
+				fprintf(tls, qbe, libc.Xstderr, __ccgo_ts+3897, libc.VaList(bp+40, b1+180))
 			}
 			x_edgedel(tls, qbe, b1, b1+32)
 			x_edgedel(tls, qbe, b1, b1+40)
@@ -10062,7 +8370,7 @@ func x_fold(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 					if !(a1 < (*_Phi)(unsafe.Pointer(p)).Fnarg) {
 						break
 					}
-					if !(s_deadedge(tls, qbe, int32((*_Blk)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer((*_Phi)(unsafe.Pointer(p)).Fblk + uintptr(a1)*8)))).Fid), int32((*_Blk)(unsafe.Pointer(b1)).Fid)) != 0) {
+					if !(s_deadedge(tls, qbe, libc.Int32FromUint32((*_Blk)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer((*_Phi)(unsafe.Pointer(p)).Fblk + uintptr(a1)*8)))).Fid), libc.Int32FromUint32((*_Blk)(unsafe.Pointer(b1)).Fid)) != 0) {
 						s_renref(tls, qbe, (*_Phi)(unsafe.Pointer(p)).Farg+uintptr(a1)*4)
 					}
 					goto _12
@@ -10096,7 +8404,7 @@ func x_fold(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 					;
 					n++
 				}
-				if uint32(int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0))-uint32(_Ostoreb) <= uint32(int32(_Ostored)-int32(_Ostoreb)) {
+				if libc.Uint32FromInt32(int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0))-uint32(_Ostoreb) <= libc.Uint32FromInt32(int32(_Ostored)-int32(_Ostoreb)) {
 					v15 = *(*_Ref)(unsafe.Pointer(i + 8))
 					v16 = _Ref{
 						F__ccgo0: uint32(_RCon)&0x7<<0 | libc.Uint32FromInt32(0)&0x1fffffff<<3,
@@ -10154,9 +8462,9 @@ func x_fold(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 	}
 	if qbe.x_debug[int32('F')] != 0 {
 		if !(d != 0) {
-			fprintf(tls, qbe, libc.Xstderr, __ccgo_ts+3852, 0)
+			fprintf(tls, qbe, libc.Xstderr, __ccgo_ts+3901, 0)
 		}
-		fprintf(tls, qbe, libc.Xstderr, __ccgo_ts+3859, 0)
+		fprintf(tls, qbe, libc.Xstderr, __ccgo_ts+3908, 0)
 		x_printfn(tls, qbe, fn, libc.Xstderr)
 	}
 	free(tls, qbe, qbe.s_val)
@@ -10236,8 +8544,8 @@ func s_foldint(tls *libc.TLS, qbe *_QBE, res uintptr, op int32, w int32, cl uint
 			} else {
 				v1 = int64(-libc.Int32FromInt32(1) - libc.Int32FromInt32(0x7fffffff))
 			}
-			x = uint64(v1)
-			if s_iscon1(tls, qbe, cr, w, uint64(-libc.Int32FromInt32(1))) != 0 {
+			x = libc.Uint64FromInt64(v1)
+			if s_iscon1(tls, qbe, cr, w, libc.Uint64FromInt32(-libc.Int32FromInt32(1))) != 0 {
 				if s_iscon1(tls, qbe, cl, w, x) != 0 {
 					return int32(1)
 				}
@@ -10257,14 +8565,14 @@ func s_foldint(tls *libc.TLS, qbe *_QBE, res uintptr, op int32, w int32, cl uint
 		} else {
 			v2 = int64(int32(*(*_int64_t)(unsafe.Pointer(bp))) / int32(*(*_int64_t)(unsafe.Pointer(bp + 8))))
 		}
-		x = uint64(v2)
+		x = libc.Uint64FromInt64(v2)
 	case int32(_Orem):
 		if w != 0 {
 			v3 = *(*_int64_t)(unsafe.Pointer(bp)) % *(*_int64_t)(unsafe.Pointer(bp + 8))
 		} else {
 			v3 = int64(int32(*(*_int64_t)(unsafe.Pointer(bp))) % int32(*(*_int64_t)(unsafe.Pointer(bp + 8))))
 		}
-		x = uint64(v3)
+		x = libc.Uint64FromInt64(v3)
 	case int32(_Oudiv):
 		if w != 0 {
 			v4 = *(*_uint64_t)(unsafe.Pointer(bp)) / *(*_uint64_t)(unsafe.Pointer(bp + 8))
@@ -10293,26 +8601,26 @@ func s_foldint(tls *libc.TLS, qbe *_QBE, res uintptr, op int32, w int32, cl uint
 		} else {
 			v6 = int64(int32(*(*_int64_t)(unsafe.Pointer(bp))))
 		}
-		x = uint64(v6 >> (*(*_uint64_t)(unsafe.Pointer(bp + 8)) & uint64(libc.Int32FromInt32(31)|w<<libc.Int32FromInt32(5))))
+		x = libc.Uint64FromInt64(v6 >> (*(*_uint64_t)(unsafe.Pointer(bp + 8)) & libc.Uint64FromInt32(libc.Int32FromInt32(31)|w<<libc.Int32FromInt32(5))))
 	case int32(_Oshr):
 		if w != 0 {
 			v7 = *(*_uint64_t)(unsafe.Pointer(bp))
 		} else {
 			v7 = uint64(uint32(*(*_uint64_t)(unsafe.Pointer(bp))))
 		}
-		x = v7 >> (*(*_uint64_t)(unsafe.Pointer(bp + 8)) & uint64(libc.Int32FromInt32(31)|w<<libc.Int32FromInt32(5)))
+		x = v7 >> (*(*_uint64_t)(unsafe.Pointer(bp + 8)) & libc.Uint64FromInt32(libc.Int32FromInt32(31)|w<<libc.Int32FromInt32(5)))
 	case int32(_Oshl):
-		x = *(*_uint64_t)(unsafe.Pointer(bp)) << (*(*_uint64_t)(unsafe.Pointer(bp + 8)) & uint64(libc.Int32FromInt32(31)|w<<libc.Int32FromInt32(5)))
+		x = *(*_uint64_t)(unsafe.Pointer(bp)) << (*(*_uint64_t)(unsafe.Pointer(bp + 8)) & libc.Uint64FromInt32(libc.Int32FromInt32(31)|w<<libc.Int32FromInt32(5)))
 	case int32(_Oextsb):
-		x = uint64(int8(*(*_uint64_t)(unsafe.Pointer(bp))))
+		x = libc.Uint64FromInt8(libc.Int8FromUint64(*(*_uint64_t)(unsafe.Pointer(bp))))
 	case int32(_Oextub):
 		x = uint64(uint8(*(*_uint64_t)(unsafe.Pointer(bp))))
 	case int32(_Oextsh):
-		x = uint64(int16(*(*_uint64_t)(unsafe.Pointer(bp))))
+		x = libc.Uint64FromInt16(libc.Int16FromUint64(*(*_uint64_t)(unsafe.Pointer(bp))))
 	case int32(_Oextuh):
 		x = uint64(uint16(*(*_uint64_t)(unsafe.Pointer(bp))))
 	case int32(_Oextsw):
-		x = uint64(int32(*(*_uint64_t)(unsafe.Pointer(bp))))
+		x = libc.Uint64FromInt32(libc.Int32FromUint64(*(*_uint64_t)(unsafe.Pointer(bp))))
 	case int32(_Oextuw):
 		x = uint64(uint32(*(*_uint64_t)(unsafe.Pointer(bp))))
 	case int32(_Ostosi):
@@ -10321,7 +8629,7 @@ func s_foldint(tls *libc.TLS, qbe *_QBE, res uintptr, op int32, w int32, cl uint
 		} else {
 			v8 = int64(int32(*(*float32)(unsafe.Pointer(&(*_Con)(unsafe.Pointer(cl)).Fbits))))
 		}
-		x = uint64(v8)
+		x = libc.Uint64FromInt64(v8)
 	case int32(_Ostoui):
 		if w != 0 {
 			v9 = uint64(*(*float32)(unsafe.Pointer(&(*_Con)(unsafe.Pointer(cl)).Fbits)))
@@ -10335,7 +8643,7 @@ func s_foldint(tls *libc.TLS, qbe *_QBE, res uintptr, op int32, w int32, cl uint
 		} else {
 			v10 = int64(int32(*(*float64)(unsafe.Pointer(cl + 16))))
 		}
-		x = uint64(v10)
+		x = libc.Uint64FromInt64(v10)
 	case int32(_Odtoui):
 		if w != 0 {
 			v11 = uint64(*(*float64)(unsafe.Pointer(cl + 16)))
@@ -10352,8 +8660,8 @@ func s_foldint(tls *libc.TLS, qbe *_QBE, res uintptr, op int32, w int32, cl uint
 	default:
 		if int32(_Ocmpw) <= op && op <= int32(_Ocmpl1) {
 			if op <= int32(_Ocmpw1) {
-				*(*_uint64_t)(unsafe.Pointer(bp)) = uint64(int32(*(*_uint64_t)(unsafe.Pointer(bp))))
-				*(*_uint64_t)(unsafe.Pointer(bp + 8)) = uint64(int32(*(*_uint64_t)(unsafe.Pointer(bp + 8))))
+				*(*_uint64_t)(unsafe.Pointer(bp)) = libc.Uint64FromInt32(libc.Int32FromUint64(*(*_uint64_t)(unsafe.Pointer(bp))))
+				*(*_uint64_t)(unsafe.Pointer(bp + 8)) = libc.Uint64FromInt32(libc.Int32FromUint64(*(*_uint64_t)(unsafe.Pointer(bp + 8))))
 			} else {
 				op -= int32(_Ocmpl) - int32(_Ocmpw)
 			}
@@ -10379,7 +8687,7 @@ func s_foldint(tls *libc.TLS, qbe *_QBE, res uintptr, op int32, w int32, cl uint
 			case int32(_Cine):
 				x = libc.BoolUint64(*(*_uint64_t)(unsafe.Pointer(bp)) != *(*_uint64_t)(unsafe.Pointer(bp + 8)))
 			default:
-				_die_(tls, qbe, __ccgo_ts+3797, __ccgo_ts+3480, 0)
+				_die_(tls, qbe, __ccgo_ts+3846, __ccgo_ts+3529, 0)
 			}
 		} else {
 			if int32(_Ocmps) <= op && op <= int32(_Ocmps1) {
@@ -10501,7 +8809,7 @@ func s_foldint(tls *libc.TLS, qbe *_QBE, res uintptr, op int32, w int32, cl uint
 						Fs  _int64_t
 					})(unsafe.Pointer(bp + 8))))))
 				default:
-					_die_(tls, qbe, __ccgo_ts+3797, __ccgo_ts+3480, 0)
+					_die_(tls, qbe, __ccgo_ts+3846, __ccgo_ts+3529, 0)
 				}
 			} else {
 				if int32(_Ocmpd) <= op && op <= int32(_Ocmpd1) {
@@ -10523,10 +8831,10 @@ func s_foldint(tls *libc.TLS, qbe *_QBE, res uintptr, op int32, w int32, cl uint
 					case int32(_Cfuo):
 						x = libc.BoolUint64(!(*(*float64)(unsafe.Pointer(bp)) < *(*float64)(unsafe.Pointer(bp + 8)) || *(*float64)(unsafe.Pointer(bp)) >= *(*float64)(unsafe.Pointer(bp + 8))))
 					default:
-						_die_(tls, qbe, __ccgo_ts+3797, __ccgo_ts+3480, 0)
+						_die_(tls, qbe, __ccgo_ts+3846, __ccgo_ts+3529, 0)
 					}
 				} else {
-					_die_(tls, qbe, __ccgo_ts+3797, __ccgo_ts+3480, 0)
+					_die_(tls, qbe, __ccgo_ts+3846, __ccgo_ts+3529, 0)
 				}
 			}
 		}
@@ -10538,7 +8846,7 @@ func s_foldint(tls *libc.TLS, qbe *_QBE, res uintptr, op int32, w int32, cl uint
 			Fd [0]float64
 			Fs [0]float32
 			Fi _int64_t
-		})(unsafe.Pointer(&struct{ f _int64_t }{f: int64(x)})),
+		})(unsafe.Pointer(&struct{ f _int64_t }{f: libc.Int64FromUint64(x)})),
 	}
 	return 0
 }
@@ -10550,7 +8858,7 @@ func s_foldflt(tls *libc.TLS, qbe *_QBE, res uintptr, op int32, w int32, cl uint
 	var ls, rs, xs float32
 	_, _, _, _, _, _ = ld, ls, rd, rs, xd, xs
 	if (*_Con)(unsafe.Pointer(cl)).Ftype1 != int32(_CBits) || (*_Con)(unsafe.Pointer(cr)).Ftype1 != int32(_CBits) {
-		_err(tls, qbe, __ccgo_ts+3888, libc.VaList(bp+8, qbe.x_optab[op].Fname))
+		_err(tls, qbe, __ccgo_ts+3937, libc.VaList(bp+8, qbe.x_optab[op].Fname))
 	}
 	*(*_Con)(unsafe.Pointer(res)) = _Con{
 		Ftype1: int32(_CBits),
@@ -10573,17 +8881,17 @@ func s_foldflt(tls *libc.TLS, qbe *_QBE, res uintptr, op int32, w int32, cl uint
 		case int32(_Oswtof):
 			xd = float64(int32(*(*_int64_t)(unsafe.Pointer(cl + 16))))
 		case int32(_Ouwtof):
-			xd = float64(uint32(*(*_int64_t)(unsafe.Pointer(cl + 16))))
+			xd = float64(libc.Uint32FromInt64(*(*_int64_t)(unsafe.Pointer(cl + 16))))
 		case int32(_Osltof):
 			xd = float64(*(*_int64_t)(unsafe.Pointer(cl + 16)))
 		case int32(_Oultof):
-			xd = float64(uint64(*(*_int64_t)(unsafe.Pointer(cl + 16))))
+			xd = float64(libc.Uint64FromInt64(*(*_int64_t)(unsafe.Pointer(cl + 16))))
 		case int32(_Oexts):
 			xd = float64(*(*float32)(unsafe.Pointer(&(*_Con)(unsafe.Pointer(cl)).Fbits)))
 		case int32(_Ocast):
 			xd = ld
 		default:
-			_die_(tls, qbe, __ccgo_ts+3797, __ccgo_ts+3480, 0)
+			_die_(tls, qbe, __ccgo_ts+3846, __ccgo_ts+3529, 0)
 		}
 		*(*float64)(unsafe.Pointer(res + 16)) = xd
 		(*_Con)(unsafe.Pointer(res)).Fflt = int8(2)
@@ -10604,17 +8912,17 @@ func s_foldflt(tls *libc.TLS, qbe *_QBE, res uintptr, op int32, w int32, cl uint
 		case int32(_Oswtof):
 			xs = float32(int32(*(*_int64_t)(unsafe.Pointer(cl + 16))))
 		case int32(_Ouwtof):
-			xs = float32(uint32(*(*_int64_t)(unsafe.Pointer(cl + 16))))
+			xs = float32(libc.Uint32FromInt64(*(*_int64_t)(unsafe.Pointer(cl + 16))))
 		case int32(_Osltof):
 			xs = float32(*(*_int64_t)(unsafe.Pointer(cl + 16)))
 		case int32(_Oultof):
-			xs = float32(uint64(*(*_int64_t)(unsafe.Pointer(cl + 16))))
+			xs = float32(libc.Uint64FromInt64(*(*_int64_t)(unsafe.Pointer(cl + 16))))
 		case int32(_Otruncd):
 			xs = float32(*(*float64)(unsafe.Pointer(cl + 16)))
 		case int32(_Ocast):
 			xs = ls
 		default:
-			_die_(tls, qbe, __ccgo_ts+3797, __ccgo_ts+3480, 0)
+			_die_(tls, qbe, __ccgo_ts+3846, __ccgo_ts+3529, 0)
 		}
 		*(*float32)(unsafe.Pointer(&(*_Con)(unsafe.Pointer(res)).Fbits)) = xs
 		(*_Con)(unsafe.Pointer(res)).Fflt = int8(1)
@@ -10715,8 +9023,8 @@ func s_blit(tls *libc.TLS, qbe *_QBE, sd uintptr, sz int32, fn uintptr) {
 				v4 = 0
 			}
 			off -= v4
-			r = x_newtmp(tls, qbe, __ccgo_ts+3921, int32(_Kl), fn)
-			r1 = x_newtmp(tls, qbe, __ccgo_ts+3921, int32(_Kl), fn)
+			r = x_newtmp(tls, qbe, __ccgo_ts+3970, int32(_Kl), fn)
+			r1 = x_newtmp(tls, qbe, __ccgo_ts+3970, int32(_Kl), fn)
 			ro = x_getcon(tls, qbe, int64(off), fn)
 			x_emit(tls, qbe, (*struct {
 				Fst   int32
@@ -10725,7 +9033,7 @@ func s_blit(tls *libc.TLS, qbe *_QBE, sd uintptr, sz int32, fn uintptr) {
 				Fsize int32
 			})(unsafe.Pointer(p)).Fst, 0, _Ref{}, r, r1)
 			x_emit(tls, qbe, int32(_Oadd), int32(_Kl), r1, *(*_Ref)(unsafe.Pointer(sd + 1*4)), ro)
-			r1 = x_newtmp(tls, qbe, __ccgo_ts+3921, int32(_Kl), fn)
+			r1 = x_newtmp(tls, qbe, __ccgo_ts+3970, int32(_Kl), fn)
 			x_emit(tls, qbe, (*struct {
 				Fst   int32
 				Fld   int32
@@ -10781,7 +9089,7 @@ func s_ins(tls *libc.TLS, qbe *_QBE, pi uintptr, new1 uintptr, b1 uintptr, fn ui
 	case int32(_Oblit1):
 		if !(*(*int32)(unsafe.Pointer(new1)) != 0) {
 			qbe.x_curi = uintptr(unsafe.Pointer(&qbe.x_insb)) + uintptr(_NIns)*16
-			ni = uint64((___predefined_ptrdiff_t((*_Blk)(unsafe.Pointer(b1)).Fins+uintptr((*_Blk)(unsafe.Pointer(b1)).Fnins)*16) - int64(i+libc.UintptrFromInt32(1)*16)) / 16)
+			ni = libc.Uint64FromInt64((___predefined_ptrdiff_t((*_Blk)(unsafe.Pointer(b1)).Fins+uintptr((*_Blk)(unsafe.Pointer(b1)).Fnins)*16) - int64(i+libc.UintptrFromInt32(1)*16)) / 16)
 			qbe.x_curi -= uintptr(ni) * 16
 			x_icpy(tls, qbe, qbe.x_curi, i+uintptr(1)*16, ni)
 			*(*int32)(unsafe.Pointer(new1)) = int32(1)
@@ -10817,11 +9125,11 @@ func s_ins(tls *libc.TLS, qbe *_QBE, pi uintptr, new1 uintptr, b1 uintptr, fn ui
 			if v8 == int32(_RCon) {
 				c = (*_Fn)(unsafe.Pointer(fn)).Fcon + uintptr(int32(*(*uint32)(unsafe.Pointer(bp + 16 + 0))&0xfffffff8>>3))*32
 				if (*_Con)(unsafe.Pointer(c)).Ftype1 == int32(_CBits) {
-					if s_ispow2(tls, qbe, uint64(*(*_int64_t)(unsafe.Pointer(c + 16)))) != 0 {
-						n = s_ulog2(tls, qbe, uint64(*(*_int64_t)(unsafe.Pointer(c + 16))))
+					if s_ispow2(tls, qbe, libc.Uint64FromInt64(*(*_int64_t)(unsafe.Pointer(c + 16)))) != 0 {
+						n = s_ulog2(tls, qbe, libc.Uint64FromInt64(*(*_int64_t)(unsafe.Pointer(c + 16))))
 						if int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0) == int32(_Ourem) {
 							libc.SetBitFieldPtr32Uint32(i+0, uint32(_Oand), 0, 0x3fffffff)
-							*(*_Ref)(unsafe.Pointer(i + 8 + 1*4)) = x_getcon(tls, qbe, int64(uint64(1)<<n-uint64(1)), fn)
+							*(*_Ref)(unsafe.Pointer(i + 8 + 1*4)) = x_getcon(tls, qbe, libc.Int64FromUint64(uint64(1)<<n-uint64(1)), fn)
 						} else {
 							libc.SetBitFieldPtr32Uint32(i+0, uint32(_Oshr), 0, 0x3fffffff)
 							*(*_Ref)(unsafe.Pointer(i + 8 + 1*4)) = x_getcon(tls, qbe, int64(n), fn)
@@ -10861,7 +9169,7 @@ func x_simpl(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 		_2:
 		}
 		if *(*int32)(unsafe.Pointer(bp + 8)) != 0 {
-			(*_Blk)(unsafe.Pointer(b)).Fnins = uint32((___predefined_ptrdiff_t(uintptr(unsafe.Pointer(&qbe.x_insb))+uintptr(_NIns)*16) - int64(qbe.x_curi)) / 16)
+			(*_Blk)(unsafe.Pointer(b)).Fnins = libc.Uint32FromInt64((___predefined_ptrdiff_t(uintptr(unsafe.Pointer(&qbe.x_insb))+uintptr(_NIns)*16) - int64(qbe.x_curi)) / 16)
 			x_idup(tls, qbe, b+8, qbe.x_curi, uint64((*_Blk)(unsafe.Pointer(b)).Fnins))
 		}
 		goto _1
@@ -10902,7 +9210,7 @@ func x_liveon(tls *libc.TLS, qbe *_QBE, v uintptr, b1 uintptr, s uintptr) {
 		goto _8
 	_8:
 		if v7 == int32(_RTmp) {
-			x_bsclr(tls, qbe, v, uint32(int32(*(*uint32)(unsafe.Pointer(p + 0))&0xfffffff8>>3)))
+			x_bsclr(tls, qbe, v, libc.Uint32FromInt32(int32(*(*uint32)(unsafe.Pointer(p + 0))&0xfffffff8>>3)))
 		}
 		goto _1
 	_1:
@@ -10937,8 +9245,8 @@ func x_liveon(tls *libc.TLS, qbe *_QBE, v uintptr, b1 uintptr, s uintptr) {
 				goto _17
 			_17:
 				if v16 == int32(_RTmp) {
-					x_bsset(tls, qbe, v, uint32(int32(*(*uint32)(unsafe.Pointer((*_Phi)(unsafe.Pointer(p)).Farg + uintptr(a1)*4 + 0))&0xfffffff8>>3)))
-					x_bsset(tls, qbe, b1+152, uint32(int32(*(*uint32)(unsafe.Pointer((*_Phi)(unsafe.Pointer(p)).Farg + uintptr(a1)*4 + 0))&0xfffffff8>>3)))
+					x_bsset(tls, qbe, v, libc.Uint32FromInt32(int32(*(*uint32)(unsafe.Pointer((*_Phi)(unsafe.Pointer(p)).Farg + uintptr(a1)*4 + 0))&0xfffffff8>>3)))
+					x_bsset(tls, qbe, b1+152, libc.Uint32FromInt32(int32(*(*uint32)(unsafe.Pointer((*_Phi)(unsafe.Pointer(p)).Farg + uintptr(a1)*4 + 0))&0xfffffff8>>3)))
 				}
 			}
 			goto _10
@@ -10980,14 +9288,14 @@ _7:
 	if v6 != int32(_RTmp) {
 		return
 	}
-	x_bsset(tls, qbe, b1+152, uint32(int32(*(*uint32)(unsafe.Pointer(bp + 12 + 0))&0xfffffff8>>3)))
-	v8 = uint32(int32(*(*uint32)(unsafe.Pointer(bp + 12 + 0)) & 0xfffffff8 >> 3))
+	x_bsset(tls, qbe, b1+152, libc.Uint32FromInt32(int32(*(*uint32)(unsafe.Pointer(bp + 12 + 0))&0xfffffff8>>3)))
+	v8 = libc.Uint32FromInt32(int32(*(*uint32)(unsafe.Pointer(bp + 12 + 0)) & 0xfffffff8 >> 3))
 	v9 = libc.BoolInt32(*(*_bits)(unsafe.Pointer((*_BSet)(unsafe.Pointer(b1+120)).Ft + uintptr(v8/uint32(_NBit))*8))&(libc.Uint64FromInt32(1)<<(v8%uint32(_NBit))) != uint64(0))
 	goto _10
 _10:
 	if !(v9 != 0) {
 		*(*int32)(unsafe.Pointer(nlv + uintptr(int32((*(*_Tmp)(unsafe.Pointer(tmp + uintptr(int32(*(*uint32)(unsafe.Pointer(bp + 12 + 0))&0xfffffff8>>3))*192))).Fcls)>>libc.Int32FromInt32(1))*4))++
-		x_bsset(tls, qbe, b1+120, uint32(int32(*(*uint32)(unsafe.Pointer(bp + 12 + 0))&0xfffffff8>>3)))
+		x_bsset(tls, qbe, b1+120, libc.Uint32FromInt32(int32(*(*uint32)(unsafe.Pointer(bp + 12 + 0))&0xfffffff8>>3)))
 	}
 }
 
@@ -11010,16 +9318,16 @@ func x_filllive(tls *libc.TLS, qbe *_QBE, f uintptr) {
 	var _ /* u at bp+32 */ [1]_BSet
 	var _ /* v at bp+48 */ [1]_BSet
 	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = b1, chg, i, k, ma, n, v13, v14, v15, v16, v17, v19, v21, v24, v25, v26, v28, v29, v32, v33, v34, v35, v37, v4, v5, v6, v7, v9
-	x_bsinit(tls, qbe, bp+32, uint32((*_Fn)(unsafe.Pointer(f)).Fntmp))
-	x_bsinit(tls, qbe, bp+48, uint32((*_Fn)(unsafe.Pointer(f)).Fntmp))
+	x_bsinit(tls, qbe, bp+32, libc.Uint32FromInt32((*_Fn)(unsafe.Pointer(f)).Fntmp))
+	x_bsinit(tls, qbe, bp+48, libc.Uint32FromInt32((*_Fn)(unsafe.Pointer(f)).Fntmp))
 	b1 = (*_Fn)(unsafe.Pointer(f)).Fstart
 	for {
 		if !(b1 != 0) {
 			break
 		}
-		x_bsinit(tls, qbe, b1+120, uint32((*_Fn)(unsafe.Pointer(f)).Fntmp))
-		x_bsinit(tls, qbe, b1+136, uint32((*_Fn)(unsafe.Pointer(f)).Fntmp))
-		x_bsinit(tls, qbe, b1+152, uint32((*_Fn)(unsafe.Pointer(f)).Fntmp))
+		x_bsinit(tls, qbe, b1+120, libc.Uint32FromInt32((*_Fn)(unsafe.Pointer(f)).Fntmp))
+		x_bsinit(tls, qbe, b1+136, libc.Uint32FromInt32((*_Fn)(unsafe.Pointer(f)).Fntmp))
+		x_bsinit(tls, qbe, b1+152, libc.Uint32FromInt32((*_Fn)(unsafe.Pointer(f)).Fntmp))
 		goto _1
 	_1:
 		;
@@ -11029,7 +9337,7 @@ func x_filllive(tls *libc.TLS, qbe *_QBE, f uintptr) {
 	goto Again
 Again:
 	;
-	n = int32((*_Fn)(unsafe.Pointer(f)).Fnblk - uint32(1))
+	n = libc.Int32FromUint32((*_Fn)(unsafe.Pointer(f)).Fnblk - uint32(1))
 	for {
 		if !(n >= 0) {
 			break
@@ -11160,15 +9468,15 @@ Again:
 		_27:
 			if !(v26 != 0) {
 				*(*int32)(unsafe.Pointer(bp + 12)) = int32(*(*uint32)(unsafe.Pointer(i + 4 + 0)) & 0xfffffff8 >> 3)
-				v28 = uint32(*(*int32)(unsafe.Pointer(bp + 12)))
+				v28 = libc.Uint32FromInt32(*(*int32)(unsafe.Pointer(bp + 12)))
 				v29 = libc.BoolInt32(*(*_bits)(unsafe.Pointer((*_BSet)(unsafe.Pointer(b1+120)).Ft + uintptr(v28/uint32(_NBit))*8))&(libc.Uint64FromInt32(1)<<(v28%uint32(_NBit))) != uint64(0))
 				goto _30
 			_30:
 				if v29 != 0 {
 					(*(*[2]int32)(unsafe.Pointer(bp + 24)))[int32((*(*_Tmp)(unsafe.Pointer((*_Fn)(unsafe.Pointer(f)).Ftmp + uintptr(*(*int32)(unsafe.Pointer(bp + 12)))*192))).Fcls)>>int32(1)]--
 				}
-				x_bsset(tls, qbe, b1+152, uint32(*(*int32)(unsafe.Pointer(bp + 12))))
-				x_bsclr(tls, qbe, b1+120, uint32(*(*int32)(unsafe.Pointer(bp + 12))))
+				x_bsset(tls, qbe, b1+152, libc.Uint32FromInt32(*(*int32)(unsafe.Pointer(bp + 12))))
+				x_bsclr(tls, qbe, b1+120, libc.Uint32FromInt32(*(*int32)(unsafe.Pointer(bp + 12))))
 			}
 			k = 0
 			for {
@@ -11231,20 +9539,20 @@ Again:
 		goto Again
 	}
 	if qbe.x_debug[int32('L')] != 0 {
-		fprintf(tls, qbe, libc.Xstderr, __ccgo_ts+3925, 0)
+		fprintf(tls, qbe, libc.Xstderr, __ccgo_ts+3974, 0)
 		b1 = (*_Fn)(unsafe.Pointer(f)).Fstart
 		for {
 			if !(b1 != 0) {
 				break
 			}
-			fprintf(tls, qbe, libc.Xstderr, __ccgo_ts+3948, libc.VaList(bp+72, b1+180))
+			fprintf(tls, qbe, libc.Xstderr, __ccgo_ts+3997, libc.VaList(bp+72, b1+180))
 			x_dumpts(tls, qbe, b1+120, (*_Fn)(unsafe.Pointer(f)).Ftmp, libc.Xstderr)
-			fprintf(tls, qbe, libc.Xstderr, __ccgo_ts+3961, 0)
+			fprintf(tls, qbe, libc.Xstderr, __ccgo_ts+4010, 0)
 			x_dumpts(tls, qbe, b1+136, (*_Fn)(unsafe.Pointer(f)).Ftmp, libc.Xstderr)
-			fprintf(tls, qbe, libc.Xstderr, __ccgo_ts+3979, 0)
+			fprintf(tls, qbe, libc.Xstderr, __ccgo_ts+4028, 0)
 			x_dumpts(tls, qbe, b1+152, (*_Fn)(unsafe.Pointer(f)).Ftmp, libc.Xstderr)
-			fprintf(tls, qbe, libc.Xstderr, __ccgo_ts+3997, 0)
-			fprintf(tls, qbe, libc.Xstderr, __ccgo_ts+4015, libc.VaList(bp+72, *(*int32)(unsafe.Pointer(b1 + 168)), *(*int32)(unsafe.Pointer(b1 + 168 + 1*4))))
+			fprintf(tls, qbe, libc.Xstderr, __ccgo_ts+4046, 0)
+			fprintf(tls, qbe, libc.Xstderr, __ccgo_ts+4064, libc.VaList(bp+72, *(*int32)(unsafe.Pointer(b1 + 168)), *(*int32)(unsafe.Pointer(b1 + 168 + 1*4))))
 			goto _40
 		_40:
 			;
@@ -11252,8 +9560,6 @@ Again:
 		}
 	}
 }
-
-const m_UINT_MAX1 = 4294967295
 
 func s_aggreg(tls *libc.TLS, qbe *_QBE, hd uintptr, b uintptr) {
 	var k int32
@@ -11324,9 +9630,9 @@ _7:
 		;
 		if v13 == int32(_RTmp) && int32(*(*uint32)(unsafe.Pointer(bp + 12 + 0))&0xfffffff8>>3) >= int32(_Tmp0) {
 			t = (*_Fn)(unsafe.Pointer(fn)).Ftmp + uintptr(int32(*(*uint32)(unsafe.Pointer(bp + 12 + 0))&0xfffffff8>>3))*192
-			*(*_uint)(unsafe.Pointer(t + 100)) += uint32(use)
+			*(*_uint)(unsafe.Pointer(t + 100)) += libc.Uint32FromInt32(use)
 			*(*_uint)(unsafe.Pointer(t + 96)) += libc.BoolUint32(!(use != 0))
-			*(*_uint)(unsafe.Pointer(t + 108)) += uint32(loop)
+			*(*_uint)(unsafe.Pointer(t + 108)) += libc.Uint32FromInt32(loop)
 		}
 	}
 }
@@ -11347,7 +9653,7 @@ func x_fillcost(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 	_, _, _, _, _, _, _ = a, b, i, n, p, t, v4
 	x_loopiter(tls, qbe, fn, __ccgo_fp(s_aggreg))
 	if qbe.x_debug[int32('S')] != 0 {
-		fprintf(tls, qbe, libc.Xstderr, __ccgo_ts+4022, 0)
+		fprintf(tls, qbe, libc.Xstderr, __ccgo_ts+4071, 0)
 		b = (*_Fn)(unsafe.Pointer(fn)).Fstart
 		for {
 			if !(b != 0) {
@@ -11367,9 +9673,9 @@ func x_fillcost(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 				a++
 			}
 			if a != (*_Blk)(unsafe.Pointer(b)).Fnpred {
-				fprintf(tls, qbe, libc.Xstderr, __ccgo_ts+4044, libc.VaList(bp+8, b+180))
-				fprintf(tls, qbe, libc.Xstderr, __ccgo_ts+4051, libc.VaList(bp+8, *(*int32)(unsafe.Pointer(b + 168))))
-				fprintf(tls, qbe, libc.Xstderr, __ccgo_ts+4059, libc.VaList(bp+8, *(*int32)(unsafe.Pointer(b + 168 + 1*4))))
+				fprintf(tls, qbe, libc.Xstderr, __ccgo_ts+4093, libc.VaList(bp+8, b+180))
+				fprintf(tls, qbe, libc.Xstderr, __ccgo_ts+4100, libc.VaList(bp+8, *(*int32)(unsafe.Pointer(b + 168))))
+				fprintf(tls, qbe, libc.Xstderr, __ccgo_ts+4108, libc.VaList(bp+8, *(*int32)(unsafe.Pointer(b + 168 + 1*4))))
 				x_dumpts(tls, qbe, b+152, (*_Fn)(unsafe.Pointer(fn)).Ftmp, libc.Xstderr)
 			}
 			goto _1
@@ -11414,7 +9720,7 @@ func x_fillcost(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 					break
 				}
 				n = (*_Blk)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer((*_Phi)(unsafe.Pointer(p)).Fblk + uintptr(a)*8)))).Floop
-				*(*_uint)(unsafe.Pointer(t + 108)) += uint32(n)
+				*(*_uint)(unsafe.Pointer(t + 108)) += libc.Uint32FromInt32(n)
 				s_tmpuse(tls, qbe, *(*_Ref)(unsafe.Pointer((*_Phi)(unsafe.Pointer(p)).Farg + uintptr(a)*4)), int32(1), n, fn)
 				goto _7
 			_7:
@@ -11447,13 +9753,13 @@ func x_fillcost(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 		b = (*_Blk)(unsafe.Pointer(b)).Flink
 	}
 	if qbe.x_debug[int32('S')] != 0 {
-		fprintf(tls, qbe, libc.Xstderr, __ccgo_ts+4066, 0)
+		fprintf(tls, qbe, libc.Xstderr, __ccgo_ts+4115, 0)
 		n = int32(_Tmp0)
 		for {
 			if !(n < (*_Fn)(unsafe.Pointer(fn)).Fntmp) {
 				break
 			}
-			fprintf(tls, qbe, libc.Xstderr, __ccgo_ts+4083, libc.VaList(bp+8, (*_Fn)(unsafe.Pointer(fn)).Ftmp+uintptr(n)*192, (*(*_Tmp)(unsafe.Pointer((*_Fn)(unsafe.Pointer(fn)).Ftmp + uintptr(n)*192))).Fcost))
+			fprintf(tls, qbe, libc.Xstderr, __ccgo_ts+4132, libc.VaList(bp+8, (*_Fn)(unsafe.Pointer(fn)).Ftmp+uintptr(n)*192, (*(*_Tmp)(unsafe.Pointer((*_Fn)(unsafe.Pointer(fn)).Ftmp + uintptr(n)*192))).Fcost))
 			goto _9
 		_9:
 			;
@@ -11474,6 +9780,8 @@ func s_tcmp0(tls *libc.TLS, qbe *_QBE, pa uintptr, pb uintptr) (r1 int32) {
 	} else {
 		v1 = libc.BoolInt32(cb > ca)
 	}
+	//orig: return (cb < ca) ? -1 : (cb > ca);
+	//(jnml) stabilize qsort 2072b73865f86b85843bd4514a8fc97cc3200809
 	r = v1
 	if r != 0 {
 		return r
@@ -11485,11 +9793,11 @@ func s_tcmp1(tls *libc.TLS, qbe *_QBE, pa uintptr, pb uintptr) (r int32) {
 	var c, v2, v5, v7 int32
 	var v1, v4 _uint
 	_, _, _, _, _, _ = c, v1, v2, v4, v5, v7
-	v1 = uint32(*(*int32)(unsafe.Pointer(pb)))
+	v1 = libc.Uint32FromInt32(*(*int32)(unsafe.Pointer(pb)))
 	v2 = libc.BoolInt32(*(*_bits)(unsafe.Pointer((*_BSet)(unsafe.Pointer(qbe.s_fst)).Ft + uintptr(v1/uint32(_NBit))*8))&(libc.Uint64FromInt32(1)<<(v1%uint32(_NBit))) != uint64(0))
 	goto _3
 _3:
-	v4 = uint32(*(*int32)(unsafe.Pointer(pa)))
+	v4 = libc.Uint32FromInt32(*(*int32)(unsafe.Pointer(pa)))
 	v5 = libc.BoolInt32(*(*_bits)(unsafe.Pointer((*_BSet)(unsafe.Pointer(qbe.s_fst)).Ft + uintptr(v4/uint32(_NBit))*8))&(libc.Uint64FromInt32(1)<<(v4%uint32(_NBit))) != uint64(0))
 	goto _6
 _6:
@@ -11533,7 +9841,7 @@ func s_slot1(tls *libc.TLS, qbe *_QBE, t int32) (r _Ref) {
 		(*(*_Tmp)(unsafe.Pointer(qbe.s_tmp + uintptr(t)*192))).Fslot = s
 	}
 	return _Ref{
-		F__ccgo0: uint32(_RSlot)&0x7<<0 | uint32(s&libc.Int32FromInt32(0x1fffffff))&0x1fffffff<<3,
+		F__ccgo0: uint32(_RSlot)&0x7<<0 | libc.Uint32FromInt32(s&libc.Int32FromInt32(0x1fffffff))&0x1fffffff<<3,
 	}
 }
 
@@ -11551,13 +9859,13 @@ func s_limit(tls *libc.TLS, qbe *_QBE, b uintptr, k int32, f uintptr) {
 	var i, nt, v2 int32
 	var _ /* t at bp+0 */ int32
 	_, _, _ = i, nt, v2
-	nt = int32(x_bscount(tls, qbe, b))
+	nt = libc.Int32FromUint32(x_bscount(tls, qbe, b))
 	if nt <= k {
 		return
 	}
 	if nt > qbe.s_maxt {
 		free(tls, qbe, qbe.s_tarr)
-		qbe.s_tarr = x_emalloc(tls, qbe, uint64(nt)*uint64(4))
+		qbe.s_tarr = x_emalloc(tls, qbe, libc.Uint64FromInt32(nt)*uint64(4))
 		qbe.s_maxt = nt
 	}
 	i = 0
@@ -11566,7 +9874,7 @@ func s_limit(tls *libc.TLS, qbe *_QBE, b uintptr, k int32, f uintptr) {
 		if !(x_bsiter(tls, qbe, b, bp) != 0) {
 			break
 		}
-		x_bsclr(tls, qbe, b, uint32(*(*int32)(unsafe.Pointer(bp))))
+		x_bsclr(tls, qbe, b, libc.Uint32FromInt32(*(*int32)(unsafe.Pointer(bp))))
 		v2 = i
 		i++
 		*(*int32)(unsafe.Pointer(qbe.s_tarr + uintptr(v2)*4)) = *(*int32)(unsafe.Pointer(bp))
@@ -11577,10 +9885,10 @@ func s_limit(tls *libc.TLS, qbe *_QBE, b uintptr, k int32, f uintptr) {
 	}
 	if nt > int32(1) {
 		if !(f != 0) {
-			qsort(tls, qbe, qbe.s_tarr, uint64(nt), uint64(4), __ccgo_fp(s_tcmp0))
+			qsort(tls, qbe, qbe.s_tarr, libc.Uint64FromInt32(nt), uint64(4), __ccgo_fp(s_tcmp0))
 		} else {
 			qbe.s_fst = f
-			qsort(tls, qbe, qbe.s_tarr, uint64(nt), uint64(4), __ccgo_fp(s_tcmp1))
+			qsort(tls, qbe, qbe.s_tarr, libc.Uint64FromInt32(nt), uint64(4), __ccgo_fp(s_tcmp1))
 		}
 	}
 	i = 0
@@ -11588,7 +9896,7 @@ func s_limit(tls *libc.TLS, qbe *_QBE, b uintptr, k int32, f uintptr) {
 		if !(i < k && i < nt) {
 			break
 		}
-		x_bsset(tls, qbe, b, uint32(*(*int32)(unsafe.Pointer(qbe.s_tarr + uintptr(i)*4))))
+		x_bsset(tls, qbe, b, libc.Uint32FromInt32(*(*int32)(unsafe.Pointer(qbe.s_tarr + uintptr(i)*4))))
 		goto _3
 	_3:
 		;
@@ -11618,7 +9926,7 @@ func s_limit2(tls *libc.TLS, qbe *_QBE, b1 uintptr, k1 int32, k2 int32, f uintpt
 	bp := tls.Alloc(16)
 	defer tls.Free(16)
 	var _ /* b2 at bp+0 */ [1]_BSet
-	x_bsinit(tls, qbe, bp, uint32(qbe.s_ntmp)) /* todo, free those */
+	x_bsinit(tls, qbe, bp, libc.Uint32FromInt32(qbe.s_ntmp)) /* todo, free those */
 	x_bscopy(tls, qbe, bp, b1)
 	x_bsinter(tls, qbe, b1, uintptr(unsafe.Pointer(&qbe.s_mask1)))
 	x_bsinter(tls, qbe, bp, uintptr(unsafe.Pointer(&qbe.s_mask1))+1*16)
@@ -11661,13 +9969,13 @@ func s_reloads(tls *libc.TLS, qbe *_QBE, u uintptr, v uintptr) {
 		if !(x_bsiter(tls, qbe, u, bp) != 0) {
 			break
 		}
-		v2 = uint32(*(*int32)(unsafe.Pointer(bp)))
+		v2 = libc.Uint32FromInt32(*(*int32)(unsafe.Pointer(bp)))
 		v3 = libc.BoolInt32(*(*_bits)(unsafe.Pointer((*_BSet)(unsafe.Pointer(v)).Ft + uintptr(v2/uint32(_NBit))*8))&(libc.Uint64FromInt32(1)<<(v2%uint32(_NBit))) != uint64(0))
 		goto _4
 	_4:
 		if !(v3 != 0) {
 			x_emit(tls, qbe, int32(_Oload), int32((*(*_Tmp)(unsafe.Pointer(qbe.s_tmp + uintptr(*(*int32)(unsafe.Pointer(bp)))*192))).Fcls), _Ref{
-				F__ccgo0: uint32(_RTmp)&0x7<<0 | uint32(*(*int32)(unsafe.Pointer(bp)))&0x1fffffff<<3,
+				F__ccgo0: uint32(_RTmp)&0x7<<0 | libc.Uint32FromInt32(*(*int32)(unsafe.Pointer(bp)))&0x1fffffff<<3,
 			}, s_slot1(tls, qbe, *(*int32)(unsafe.Pointer(bp))), _Ref{})
 		}
 		goto _1
@@ -11683,7 +9991,7 @@ func s_store2(tls *libc.TLS, qbe *_QBE, _r _Ref, s int32) {
 	*(*_Ref)(unsafe.Pointer(bp)) = _r
 	if s != -int32(1) {
 		x_emit(tls, qbe, int32(_Ostorew)+int32((*(*_Tmp)(unsafe.Pointer(qbe.s_tmp + uintptr(int32(*(*uint32)(unsafe.Pointer(bp + 0))&0xfffffff8>>3))*192))).Fcls), 0, _Ref{}, *(*_Ref)(unsafe.Pointer(bp)), _Ref{
-			F__ccgo0: uint32(_RSlot)&0x7<<0 | uint32(s&libc.Int32FromInt32(0x1fffffff))&0x1fffffff<<3,
+			F__ccgo0: uint32(_RSlot)&0x7<<0 | libc.Uint32FromInt32(s&libc.Int32FromInt32(0x1fffffff))&0x1fffffff<<3,
 		})
 	}
 }
@@ -11702,7 +10010,7 @@ func s_dopm(tls *libc.TLS, qbe *_QBE, b1 uintptr, i uintptr, v uintptr) (r1 uint
 	var v6 _uint
 	var _ /* u at bp+8 */ [1]_BSet
 	_, _, _, _, _, _, _, _, _, _, _ = i1, n, r, t, v1, v10, v2, v3, v4, v6, v7
-	x_bsinit(tls, qbe, bp+8, uint32(qbe.s_ntmp)) /* todo, free those */
+	x_bsinit(tls, qbe, bp+8, libc.Uint32FromInt32(qbe.s_ntmp)) /* todo, free those */
 	/* consecutive copies from
 	 * registers need to be handled
 	 * as one large instruction
@@ -11727,16 +10035,16 @@ func s_dopm(tls *libc.TLS, qbe *_QBE, b1 uintptr, i uintptr, v uintptr) (r1 uint
 		goto _5
 	_5:
 		if !(v4 != 0) {
-			v6 = uint32(t)
+			v6 = libc.Uint32FromInt32(t)
 			v7 = libc.BoolInt32(*(*_bits)(unsafe.Pointer((*_BSet)(unsafe.Pointer(v)).Ft + uintptr(v6/uint32(_NBit))*8))&(libc.Uint64FromInt32(1)<<(v6%uint32(_NBit))) != uint64(0))
 			goto _8
 		_8:
 			if v7 != 0 {
-				x_bsclr(tls, qbe, v, uint32(t))
+				x_bsclr(tls, qbe, v, libc.Uint32FromInt32(t))
 				s_store2(tls, qbe, (*_Ins)(unsafe.Pointer(i)).Fto, (*(*_Tmp)(unsafe.Pointer(qbe.s_tmp + uintptr(t)*192))).Fslot)
 			}
 		}
-		x_bsset(tls, qbe, v, uint32(int32(*(*uint32)(unsafe.Pointer(i + 8 + 0))&0xfffffff8>>3)))
+		x_bsset(tls, qbe, v, libc.Uint32FromInt32(int32(*(*uint32)(unsafe.Pointer(i + 8 + 0))&0xfffffff8>>3)))
 	}
 	x_bscopy(tls, qbe, bp+8, v)
 	if i != (*_Blk)(unsafe.Pointer(b1)).Fins && int32(*(*uint32)(unsafe.Pointer(i - libc.UintptrFromInt32(1)*16 + 0))&0x3fffffff>>0) == int32(_Ocall) {
@@ -11782,7 +10090,7 @@ func s_merge(tls *libc.TLS, qbe *_QBE, u uintptr, bu uintptr, v uintptr, bv uint
 				break
 			}
 			if (*(*_Tmp)(unsafe.Pointer(qbe.s_tmp + uintptr(*(*int32)(unsafe.Pointer(bp)))*192))).Fslot == -int32(1) {
-				x_bsset(tls, qbe, u, uint32(*(*int32)(unsafe.Pointer(bp))))
+				x_bsset(tls, qbe, u, libc.Uint32FromInt32(*(*int32)(unsafe.Pointer(bp))))
 			}
 			goto _1
 		_1:
@@ -11822,11 +10130,11 @@ func x_spill(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = b1, bp, hd, i, j, k, l, lvarg, m, n, p, r1, s1, s2, v11, v14, v15, v17, v18, v19, v20, v22, v24, v25, v27, v28, v3, v31, v32, v33, v35, v36, v39, v40, v41, v42, v44, v47, v48, v49, v5, v50, v52, v54, v55, v56, v57, v59, v6, v61, v62, v63, v64, v66, v68, v69, v7, v71, v73, v74, v75, v76, v78, v8, v80, v81, v83, v84, v85, v88, v89, v9, v91, v92
 	qbe.s_tmp = (*_Fn)(unsafe.Pointer(fn)).Ftmp
 	qbe.s_ntmp = (*_Fn)(unsafe.Pointer(fn)).Fntmp
-	x_bsinit(tls, qbe, bp1+16, uint32(qbe.s_ntmp))
-	x_bsinit(tls, qbe, bp1+32, uint32(qbe.s_ntmp))
-	x_bsinit(tls, qbe, bp1+48, uint32(qbe.s_ntmp))
-	x_bsinit(tls, qbe, uintptr(unsafe.Pointer(&qbe.s_mask1)), uint32(qbe.s_ntmp))
-	x_bsinit(tls, qbe, uintptr(unsafe.Pointer(&qbe.s_mask1))+1*16, uint32(qbe.s_ntmp))
+	x_bsinit(tls, qbe, bp1+16, libc.Uint32FromInt32(qbe.s_ntmp))
+	x_bsinit(tls, qbe, bp1+32, libc.Uint32FromInt32(qbe.s_ntmp))
+	x_bsinit(tls, qbe, bp1+48, libc.Uint32FromInt32(qbe.s_ntmp))
+	x_bsinit(tls, qbe, uintptr(unsafe.Pointer(&qbe.s_mask1)), libc.Uint32FromInt32(qbe.s_ntmp))
+	x_bsinit(tls, qbe, uintptr(unsafe.Pointer(&qbe.s_mask1))+1*16, libc.Uint32FromInt32(qbe.s_ntmp))
 	qbe.s_locs = (*_Fn)(unsafe.Pointer(fn)).Fslot
 	qbe.s_slot4 = 0
 	qbe.s_slot8 = 0
@@ -11842,7 +10150,7 @@ func x_spill(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 		if *(*int32)(unsafe.Pointer(bp1 + 12)) >= int32(_Tmp0) {
 			k = int32((*(*_Tmp)(unsafe.Pointer(qbe.s_tmp + uintptr(*(*int32)(unsafe.Pointer(bp1 + 12)))*192))).Fcls) >> int32(1)
 		}
-		x_bsset(tls, qbe, uintptr(unsafe.Pointer(&qbe.s_mask1))+uintptr(k)*16, uint32(*(*int32)(unsafe.Pointer(bp1 + 12))))
+		x_bsset(tls, qbe, uintptr(unsafe.Pointer(&qbe.s_mask1))+uintptr(k)*16, libc.Uint32FromInt32(*(*int32)(unsafe.Pointer(bp1 + 12))))
 		goto _1
 	_1:
 		;
@@ -11886,19 +10194,19 @@ func x_spill(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 				} else {
 					v5 = qbe.x_T.Fnfpr
 				}
-				n = uint32(v5)
+				n = libc.Uint32FromInt32(v5)
 				x_bscopy(tls, qbe, bp1+16, b1+136)
 				x_bsinter(tls, qbe, bp1+16, uintptr(unsafe.Pointer(&qbe.s_mask1))+uintptr(k)*16)
 				x_bscopy(tls, qbe, bp1+48, bp1+16)
 				x_bsinter(tls, qbe, bp1+16, hd+152)
 				x_bsdiff(tls, qbe, bp1+48, hd+152)
 				if x_bscount(tls, qbe, bp1+16) < n {
-					j = int32(x_bscount(tls, qbe, bp1+48)) /* live through */
+					j = libc.Int32FromUint32(x_bscount(tls, qbe, bp1+48)) /* live through */
 					l = *(*int32)(unsafe.Pointer(hd + 168 + uintptr(k)*4))
-					s_limit(tls, qbe, bp1+48, int32(n-uint32(l-j)), uintptr(0))
+					s_limit(tls, qbe, bp1+48, libc.Int32FromUint32(n-libc.Uint32FromInt32(l-j)), uintptr(0))
 					x_bsunion(tls, qbe, bp1+16, bp1+48)
 				} else {
-					s_limit(tls, qbe, bp1+16, int32(n), uintptr(0))
+					s_limit(tls, qbe, bp1+16, libc.Int32FromUint32(n), uintptr(0))
 				}
 				x_bsunion(tls, qbe, bp1+32, bp1+16)
 				goto _4
@@ -11947,7 +10255,7 @@ func x_spill(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 			if !(x_bsiter(tls, qbe, b1+136, bp1+12) != 0) {
 				break
 			}
-			v14 = uint32(*(*int32)(unsafe.Pointer(bp1 + 12)))
+			v14 = libc.Uint32FromInt32(*(*int32)(unsafe.Pointer(bp1 + 12)))
 			v15 = libc.BoolInt32(*(*_bits)(unsafe.Pointer((*_BSet)(unsafe.Pointer(bp1+32)).Ft + uintptr(v14/uint32(_NBit))*8))&(libc.Uint64FromInt32(1)<<(v14%uint32(_NBit))) != uint64(0))
 			goto _16
 		_16:
@@ -11979,21 +10287,21 @@ func x_spill(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 	_23:
 		if v22 == int32(_RTmp) {
 			*(*int32)(unsafe.Pointer(bp1 + 12)) = int32(*(*uint32)(unsafe.Pointer(b1 + 20 + 4 + 0)) & 0xfffffff8 >> 3)
-			v24 = uint32(*(*int32)(unsafe.Pointer(bp1 + 12)))
+			v24 = libc.Uint32FromInt32(*(*int32)(unsafe.Pointer(bp1 + 12)))
 			v25 = libc.BoolInt32(*(*_bits)(unsafe.Pointer((*_BSet)(unsafe.Pointer(bp1+32)).Ft + uintptr(v24/uint32(_NBit))*8))&(libc.Uint64FromInt32(1)<<(v24%uint32(_NBit))) != uint64(0))
 			goto _26
 		_26:
 			lvarg[0] = v25
-			x_bsset(tls, qbe, bp1+32, uint32(*(*int32)(unsafe.Pointer(bp1 + 12))))
+			x_bsset(tls, qbe, bp1+32, libc.Uint32FromInt32(*(*int32)(unsafe.Pointer(bp1 + 12))))
 			x_bscopy(tls, qbe, bp1+16, bp1+32)
 			s_limit2(tls, qbe, bp1+32, 0, 0, libc.UintptrFromInt32(0))
-			v27 = uint32(*(*int32)(unsafe.Pointer(bp1 + 12)))
+			v27 = libc.Uint32FromInt32(*(*int32)(unsafe.Pointer(bp1 + 12)))
 			v28 = libc.BoolInt32(*(*_bits)(unsafe.Pointer((*_BSet)(unsafe.Pointer(bp1+32)).Ft + uintptr(v27/uint32(_NBit))*8))&(libc.Uint64FromInt32(1)<<(v27%uint32(_NBit))) != uint64(0))
 			goto _29
 		_29:
 			if !(v28 != 0) {
 				if !(lvarg[0] != 0) {
-					x_bsclr(tls, qbe, bp1+16, uint32(*(*int32)(unsafe.Pointer(bp1 + 12))))
+					x_bsclr(tls, qbe, bp1+16, libc.Uint32FromInt32(*(*int32)(unsafe.Pointer(bp1 + 12))))
 				}
 				(*_Blk)(unsafe.Pointer(b1)).Fjmp.Farg = s_slot1(tls, qbe, *(*int32)(unsafe.Pointer(bp1 + 12)))
 			}
@@ -12020,17 +10328,17 @@ func x_spill(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 		_34:
 			if !(v33 != 0) {
 				*(*int32)(unsafe.Pointer(bp1 + 12)) = int32(*(*uint32)(unsafe.Pointer(i + 4 + 0)) & 0xfffffff8 >> 3)
-				v35 = uint32(*(*int32)(unsafe.Pointer(bp1 + 12)))
+				v35 = libc.Uint32FromInt32(*(*int32)(unsafe.Pointer(bp1 + 12)))
 				v36 = libc.BoolInt32(*(*_bits)(unsafe.Pointer((*_BSet)(unsafe.Pointer(bp1+32)).Ft + uintptr(v35/uint32(_NBit))*8))&(libc.Uint64FromInt32(1)<<(v35%uint32(_NBit))) != uint64(0))
 				goto _37
 			_37:
 				if v36 != 0 {
-					x_bsclr(tls, qbe, bp1+32, uint32(*(*int32)(unsafe.Pointer(bp1 + 12))))
+					x_bsclr(tls, qbe, bp1+32, libc.Uint32FromInt32(*(*int32)(unsafe.Pointer(bp1 + 12))))
 				} else {
 					/* make sure we have a reg
 					 * for the result */
-					x_bsset(tls, qbe, bp1+32, uint32(*(*int32)(unsafe.Pointer(bp1 + 12))))
-					x_bsset(tls, qbe, bp1+48, uint32(*(*int32)(unsafe.Pointer(bp1 + 12))))
+					x_bsset(tls, qbe, bp1+32, libc.Uint32FromInt32(*(*int32)(unsafe.Pointer(bp1 + 12))))
+					x_bsset(tls, qbe, bp1+48, libc.Uint32FromInt32(*(*int32)(unsafe.Pointer(bp1 + 12))))
 				}
 			}
 			j = (*(*func(*libc.TLS, *_QBE, int32) int32)(unsafe.Pointer(&struct{ uintptr }{qbe.x_T.Fmemargs})))(tls, qbe, int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0))
@@ -12105,8 +10413,8 @@ func x_spill(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 					goto _60
 				_60:
 					if v59 == int32(_RTmp) {
-						x_bsset(tls, qbe, bp1+32, uint32(int32(*(*uint32)(unsafe.Pointer(m + 32 + 0))&0xfffffff8>>3)))
-						x_bsset(tls, qbe, bp1+48, uint32(int32(*(*uint32)(unsafe.Pointer(m + 32 + 0))&0xfffffff8>>3)))
+						x_bsset(tls, qbe, bp1+32, libc.Uint32FromInt32(int32(*(*uint32)(unsafe.Pointer(m + 32 + 0))&0xfffffff8>>3)))
+						x_bsset(tls, qbe, bp1+48, libc.Uint32FromInt32(int32(*(*uint32)(unsafe.Pointer(m + 32 + 0))&0xfffffff8>>3)))
 					}
 					v61 = (*_Mem)(unsafe.Pointer(m)).Findex
 					*(*_Ref)(unsafe.Pointer(bp1 + 8)) = v61
@@ -12125,21 +10433,21 @@ func x_spill(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 					goto _67
 				_67:
 					if v66 == int32(_RTmp) {
-						x_bsset(tls, qbe, bp1+32, uint32(int32(*(*uint32)(unsafe.Pointer(m + 36 + 0))&0xfffffff8>>3)))
-						x_bsset(tls, qbe, bp1+48, uint32(int32(*(*uint32)(unsafe.Pointer(m + 36 + 0))&0xfffffff8>>3)))
+						x_bsset(tls, qbe, bp1+32, libc.Uint32FromInt32(int32(*(*uint32)(unsafe.Pointer(m + 36 + 0))&0xfffffff8>>3)))
+						x_bsset(tls, qbe, bp1+48, libc.Uint32FromInt32(int32(*(*uint32)(unsafe.Pointer(m + 36 + 0))&0xfffffff8>>3)))
 					}
 				case int32(_RTmp):
 					*(*int32)(unsafe.Pointer(bp1 + 12)) = int32(*(*uint32)(unsafe.Pointer(i + 8 + uintptr(n)*4 + 0)) & 0xfffffff8 >> 3)
-					v68 = uint32(*(*int32)(unsafe.Pointer(bp1 + 12)))
+					v68 = libc.Uint32FromInt32(*(*int32)(unsafe.Pointer(bp1 + 12)))
 					v69 = libc.BoolInt32(*(*_bits)(unsafe.Pointer((*_BSet)(unsafe.Pointer(bp1+32)).Ft + uintptr(v68/uint32(_NBit))*8))&(libc.Uint64FromInt32(1)<<(v68%uint32(_NBit))) != uint64(0))
 					goto _70
 				_70:
 					lvarg[n] = v69
-					x_bsset(tls, qbe, bp1+32, uint32(*(*int32)(unsafe.Pointer(bp1 + 12))))
+					x_bsset(tls, qbe, bp1+32, libc.Uint32FromInt32(*(*int32)(unsafe.Pointer(bp1 + 12))))
 					v71 = j
 					j--
 					if v71 <= 0 {
-						x_bsset(tls, qbe, bp1+48, uint32(*(*int32)(unsafe.Pointer(bp1 + 12))))
+						x_bsset(tls, qbe, bp1+48, libc.Uint32FromInt32(*(*int32)(unsafe.Pointer(bp1 + 12))))
 					}
 					break
 				}
@@ -12173,7 +10481,7 @@ func x_spill(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 			_79:
 				if v78 == int32(_RTmp) {
 					*(*int32)(unsafe.Pointer(bp1 + 12)) = int32(*(*uint32)(unsafe.Pointer(i + 8 + uintptr(n)*4 + 0)) & 0xfffffff8 >> 3)
-					v80 = uint32(*(*int32)(unsafe.Pointer(bp1 + 12)))
+					v80 = libc.Uint32FromInt32(*(*int32)(unsafe.Pointer(bp1 + 12)))
 					v81 = libc.BoolInt32(*(*_bits)(unsafe.Pointer((*_BSet)(unsafe.Pointer(bp1+32)).Ft + uintptr(v80/uint32(_NBit))*8))&(libc.Uint64FromInt32(1)<<(v80%uint32(_NBit))) != uint64(0))
 					goto _82
 				_82:
@@ -12182,7 +10490,7 @@ func x_spill(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 						 * argument is dead
 						 */
 						if !(lvarg[n] != 0) {
-							x_bsclr(tls, qbe, bp1+16, uint32(*(*int32)(unsafe.Pointer(bp1 + 12))))
+							x_bsclr(tls, qbe, bp1+16, libc.Uint32FromInt32(*(*int32)(unsafe.Pointer(bp1 + 12))))
 						}
 						*(*_Ref)(unsafe.Pointer(i + 8 + uintptr(n)*4)) = s_slot1(tls, qbe, *(*int32)(unsafe.Pointer(bp1 + 12)))
 					}
@@ -12206,7 +10514,7 @@ func x_spill(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 				if *(*int32)(unsafe.Pointer(bp1 + 12)) >= int32(_Tmp0) {
 					/* in case i->to was a
 					 * dead temporary */
-					x_bsclr(tls, qbe, bp1+32, uint32(*(*int32)(unsafe.Pointer(bp1 + 12))))
+					x_bsclr(tls, qbe, bp1+32, libc.Uint32FromInt32(*(*int32)(unsafe.Pointer(bp1 + 12))))
 				}
 			}
 			x_emiti(tls, qbe, *(*_Ins)(unsafe.Pointer(i)))
@@ -12226,15 +10534,15 @@ func x_spill(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 				break
 			}
 			*(*int32)(unsafe.Pointer(bp1 + 12)) = int32(*(*uint32)(unsafe.Pointer(p + 0)) & 0xfffffff8 >> 3)
-			v88 = uint32(*(*int32)(unsafe.Pointer(bp1 + 12)))
+			v88 = libc.Uint32FromInt32(*(*int32)(unsafe.Pointer(bp1 + 12)))
 			v89 = libc.BoolInt32(*(*_bits)(unsafe.Pointer((*_BSet)(unsafe.Pointer(bp1+32)).Ft + uintptr(v88/uint32(_NBit))*8))&(libc.Uint64FromInt32(1)<<(v88%uint32(_NBit))) != uint64(0))
 			goto _90
 		_90:
 			if v89 != 0 {
-				x_bsclr(tls, qbe, bp1+32, uint32(*(*int32)(unsafe.Pointer(bp1 + 12))))
+				x_bsclr(tls, qbe, bp1+32, libc.Uint32FromInt32(*(*int32)(unsafe.Pointer(bp1 + 12))))
 				s_store2(tls, qbe, (*_Phi)(unsafe.Pointer(p)).Fto, (*(*_Tmp)(unsafe.Pointer(qbe.s_tmp + uintptr(*(*int32)(unsafe.Pointer(bp1 + 12)))*192))).Fslot)
 			} else {
-				v91 = uint32(*(*int32)(unsafe.Pointer(bp1 + 12)))
+				v91 = libc.Uint32FromInt32(*(*int32)(unsafe.Pointer(bp1 + 12)))
 				v92 = libc.BoolInt32(*(*_bits)(unsafe.Pointer((*_BSet)(unsafe.Pointer(b1+120)).Ft + uintptr(v91/uint32(_NBit))*8))&(libc.Uint64FromInt32(1)<<(v91%uint32(_NBit))) != uint64(0))
 				goto _93
 			_93:
@@ -12249,7 +10557,7 @@ func x_spill(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 			p = (*_Phi)(unsafe.Pointer(p)).Flink
 		}
 		x_bscopy(tls, qbe, b1+120, bp1+32)
-		(*_Blk)(unsafe.Pointer(b1)).Fnins = uint32((___predefined_ptrdiff_t(uintptr(unsafe.Pointer(&qbe.x_insb))+uintptr(_NIns)*16) - int64(qbe.x_curi)) / 16)
+		(*_Blk)(unsafe.Pointer(b1)).Fnins = libc.Uint32FromInt64((___predefined_ptrdiff_t(uintptr(unsafe.Pointer(&qbe.x_insb))+uintptr(_NIns)*16) - int64(qbe.x_curi)) / 16)
 		x_idup(tls, qbe, b1+8, qbe.x_curi, uint64((*_Blk)(unsafe.Pointer(b1)).Fnins))
 		goto _2
 	_2:
@@ -12259,37 +10567,27 @@ func x_spill(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 	qbe.s_slot8 += qbe.s_slot8 & int32(3)
 	*(*int32)(unsafe.Pointer(fn + 72)) += qbe.s_slot8
 	if qbe.x_debug[int32('S')] != 0 {
-		fprintf(tls, qbe, libc.Xstderr, __ccgo_ts+4094, 0)
+		fprintf(tls, qbe, libc.Xstderr, __ccgo_ts+4143, 0)
 		b1 = (*_Fn)(unsafe.Pointer(fn)).Fstart
 		for {
 			if !(b1 != 0) {
 				break
 			}
-			fprintf(tls, qbe, libc.Xstderr, __ccgo_ts+4117, libc.VaList(bp1+72, b1+180, (*_Blk)(unsafe.Pointer(b1)).Floop))
+			fprintf(tls, qbe, libc.Xstderr, __ccgo_ts+4166, libc.VaList(bp1+72, b1+180, (*_Blk)(unsafe.Pointer(b1)).Floop))
 			x_dumpts(tls, qbe, b1+136, (*_Fn)(unsafe.Pointer(fn)).Ftmp, libc.Xstderr)
 			goto _94
 		_94:
 			;
 			b1 = (*_Blk)(unsafe.Pointer(b1)).Flink
 		}
-		fprintf(tls, qbe, libc.Xstderr, __ccgo_ts+4132, 0)
+		fprintf(tls, qbe, libc.Xstderr, __ccgo_ts+4181, 0)
 		x_printfn(tls, qbe, fn, libc.Xstderr)
 	}
 }
 
 const m_INT_MAX5 = 2147483647
 
-const m_UINT_MAX2 = 0xffffffff
-
 type _RMap = struct {
-	Ft [64]int32
-	Fr [64]int32
-	Fw [64]int32
-	Fb [1]_BSet
-	Fn int32
-}
-
-type _RMap1 = struct {
 	Ft [64]int32
 	Fr [64]int32
 	Fw [64]int32
@@ -12346,19 +10644,19 @@ func s_rref(tls *libc.TLS, qbe *_QBE, m uintptr, t int32) (r1 _Ref) {
 	if r == -int32(1) {
 		s = (*(*_Tmp)(unsafe.Pointer(qbe.s_tmp1 + uintptr(t)*192))).Fslot
 		return _Ref{
-			F__ccgo0: uint32(_RSlot)&0x7<<0 | uint32(s&libc.Int32FromInt32(0x1fffffff))&0x1fffffff<<3,
+			F__ccgo0: uint32(_RSlot)&0x7<<0 | libc.Uint32FromInt32(s&libc.Int32FromInt32(0x1fffffff))&0x1fffffff<<3,
 		}
 	} else {
 		return _Ref{
-			F__ccgo0: uint32(_RTmp)&0x7<<0 | uint32(r)&0x1fffffff<<3,
+			F__ccgo0: uint32(_RTmp)&0x7<<0 | libc.Uint32FromInt32(r)&0x1fffffff<<3,
 		}
 	}
 	return r1
 }
 
 func s_radd1(tls *libc.TLS, qbe *_QBE, m uintptr, t int32, r int32) {
-	x_bsset(tls, qbe, m+768, uint32(t))
-	x_bsset(tls, qbe, m+768, uint32(r))
+	x_bsset(tls, qbe, m+768, libc.Uint32FromInt32(t))
+	x_bsset(tls, qbe, m+768, libc.Uint32FromInt32(r))
 	*(*int32)(unsafe.Pointer(m + uintptr((*_RMap)(unsafe.Pointer(m)).Fn)*4)) = t
 	*(*int32)(unsafe.Pointer(m + 256 + uintptr((*_RMap)(unsafe.Pointer(m)).Fn)*4)) = r
 	(*_RMap)(unsafe.Pointer(m)).Fn++
@@ -12373,22 +10671,22 @@ func s_ralloctry(tls *libc.TLS, qbe *_QBE, m uintptr, t int32, try int32) (r2 _R
 	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = h, r, r0, r1, regs, v1, v11, v14, v15, v2, v4, v5, v7, v8, v9
 	if t < int32(_Tmp0) {
 		return _Ref{
-			F__ccgo0: uint32(_RTmp)&0x7<<0 | uint32(t)&0x1fffffff<<3,
+			F__ccgo0: uint32(_RTmp)&0x7<<0 | libc.Uint32FromInt32(t)&0x1fffffff<<3,
 		}
 	}
-	v1 = uint32(t)
+	v1 = libc.Uint32FromInt32(t)
 	v2 = libc.BoolInt32(*(*_bits)(unsafe.Pointer((*_BSet)(unsafe.Pointer(m+768)).Ft + uintptr(v1/uint32(_NBit))*8))&(libc.Uint64FromInt32(1)<<(v1%uint32(_NBit))) != uint64(0))
 	goto _3
 _3:
 	if v2 != 0 {
 		r = s_rfind(tls, qbe, m, t)
 		return _Ref{
-			F__ccgo0: uint32(_RTmp)&0x7<<0 | uint32(r)&0x1fffffff<<3,
+			F__ccgo0: uint32(_RTmp)&0x7<<0 | libc.Uint32FromInt32(r)&0x1fffffff<<3,
 		}
 	}
 	r = (*(*_Tmp)(unsafe.Pointer(qbe.s_tmp1 + uintptr(t)*192))).Fvisit
 	if v7 = r == -int32(1); !v7 {
-		v4 = uint32(r)
+		v4 = libc.Uint32FromInt32(r)
 		v5 = libc.BoolInt32(*(*_bits)(unsafe.Pointer((*_BSet)(unsafe.Pointer(m+768)).Ft + uintptr(v4/uint32(_NBit))*8))&(libc.Uint64FromInt32(1)<<(v4%uint32(_NBit))) != uint64(0))
 		goto _6
 	_6:
@@ -12397,7 +10695,7 @@ _3:
 		r = *(*int32)(unsafe.Pointer(s_hint(tls, qbe, t)))
 	}
 	if v11 = r == -int32(1); !v11 {
-		v8 = uint32(r)
+		v8 = libc.Uint32FromInt32(r)
 		v9 = libc.BoolInt32(*(*_bits)(unsafe.Pointer((*_BSet)(unsafe.Pointer(m+768)).Ft + uintptr(v8/uint32(_NBit))*8))&(libc.Uint64FromInt32(1)<<(v8%uint32(_NBit))) != uint64(0))
 		goto _10
 	_10:
@@ -12433,7 +10731,7 @@ _3:
 			if !(r < r1) {
 				break
 			}
-			v14 = uint32(r)
+			v14 = libc.Uint32FromInt32(r)
 			v15 = libc.BoolInt32(*(*_bits)(unsafe.Pointer((*_BSet)(unsafe.Pointer(m+768)).Ft + uintptr(v14/uint32(_NBit))*8))&(libc.Uint64FromInt32(1)<<(v14%uint32(_NBit))) != uint64(0))
 			goto _16
 		_16:
@@ -12445,7 +10743,7 @@ _3:
 			;
 			r++
 		}
-		_die_(tls, qbe, __ccgo_ts+4152, __ccgo_ts+4159, 0)
+		_die_(tls, qbe, __ccgo_ts+4201, __ccgo_ts+4208, 0)
 	}
 	goto Found
 Found:
@@ -12458,7 +10756,7 @@ Found:
 		*(*int32)(unsafe.Pointer(m + 512 + uintptr(h)*4)) = t
 	}
 	return _Ref{
-		F__ccgo0: uint32(_RTmp)&0x7<<0 | uint32(r)&0x1fffffff<<3,
+		F__ccgo0: uint32(_RTmp)&0x7<<0 | libc.Uint32FromInt32(r)&0x1fffffff<<3,
 	}
 }
 
@@ -12470,7 +10768,7 @@ func s_rfree(tls *libc.TLS, qbe *_QBE, m uintptr, t int32) (r1 int32) {
 	var i, r, v2 int32
 	var v1 _uint
 	_, _, _, _ = i, r, v1, v2
-	v1 = uint32(t)
+	v1 = libc.Uint32FromInt32(t)
 	v2 = libc.BoolInt32(*(*_bits)(unsafe.Pointer((*_BSet)(unsafe.Pointer(m+768)).Ft + uintptr(v1/uint32(_NBit))*8))&(libc.Uint64FromInt32(1)<<(v1%uint32(_NBit))) != uint64(0))
 	goto _3
 _3:
@@ -12488,11 +10786,11 @@ _3:
 		i++
 	}
 	r = *(*int32)(unsafe.Pointer(m + 256 + uintptr(i)*4))
-	x_bsclr(tls, qbe, m+768, uint32(t))
-	x_bsclr(tls, qbe, m+768, uint32(r))
+	x_bsclr(tls, qbe, m+768, libc.Uint32FromInt32(t))
+	x_bsclr(tls, qbe, m+768, libc.Uint32FromInt32(r))
 	(*_RMap)(unsafe.Pointer(m)).Fn--
-	libc.Xmemmove(tls, m+uintptr(i)*4, m+uintptr(i+int32(1))*4, uint64((*_RMap)(unsafe.Pointer(m)).Fn-i)*uint64(4))
-	libc.Xmemmove(tls, m+256+uintptr(i)*4, m+256+uintptr(i+int32(1))*4, uint64((*_RMap)(unsafe.Pointer(m)).Fn-i)*uint64(4))
+	libc.Xmemmove(tls, m+uintptr(i)*4, m+uintptr(i+int32(1))*4, libc.Uint64FromInt32((*_RMap)(unsafe.Pointer(m)).Fn-i)*uint64(4))
+	libc.Xmemmove(tls, m+256+uintptr(i)*4, m+256+uintptr(i+int32(1))*4, libc.Uint64FromInt32((*_RMap)(unsafe.Pointer(m)).Fn-i)*uint64(4))
 	return r
 }
 
@@ -12507,7 +10805,7 @@ func s_mdump(tls *libc.TLS, qbe *_QBE, m uintptr) {
 			break
 		}
 		if *(*int32)(unsafe.Pointer(m + uintptr(i)*4)) >= int32(_Tmp0) {
-			fprintf(tls, qbe, libc.Xstderr, __ccgo_ts+4172, libc.VaList(bp+8, qbe.s_tmp1+uintptr(*(*int32)(unsafe.Pointer(m + uintptr(i)*4)))*192, *(*int32)(unsafe.Pointer(m + 256 + uintptr(i)*4))))
+			fprintf(tls, qbe, libc.Xstderr, __ccgo_ts+4221, libc.VaList(bp+8, qbe.s_tmp1+uintptr(*(*int32)(unsafe.Pointer(m + uintptr(i)*4)))*192, *(*int32)(unsafe.Pointer(m + 256 + uintptr(i)*4))))
 		}
 		goto _1
 	_1:
@@ -12519,7 +10817,7 @@ func s_mdump(tls *libc.TLS, qbe *_QBE, m uintptr) {
 
 func s_pmadd(tls *libc.TLS, qbe *_QBE, src _Ref, dst _Ref, k int32) {
 	if qbe.s_npm == int32(_Tmp0) {
-		_die_(tls, qbe, __ccgo_ts+4152, __ccgo_ts+4183, 0)
+		_die_(tls, qbe, __ccgo_ts+4201, __ccgo_ts+4232, 0)
 	}
 	qbe.s_pm[qbe.s_npm].Fsrc = src
 	qbe.s_pm[qbe.s_npm].Fdst = dst
@@ -12602,7 +10900,7 @@ _4:
 		c = -int32(1)
 		x_emit(tls, qbe, int32(_Ocopy), qbe.s_pm[i].Fcls, qbe.s_pm[i].Fdst, qbe.s_pm[i].Fsrc, _Ref{})
 	default:
-		_die_(tls, qbe, __ccgo_ts+4152, __ccgo_ts+3480, 0)
+		_die_(tls, qbe, __ccgo_ts+4201, __ccgo_ts+3529, 0)
 	}
 	*(*_PMStat)(unsafe.Pointer(status + uintptr(i)*4)) = int32(_Moved)
 	return c
@@ -12614,7 +10912,7 @@ func s_pmgen(tls *libc.TLS, qbe *_QBE) {
 	var i int32
 	var status uintptr
 	_, _ = i, status
-	status = x_alloc(tls, qbe, uint64(qbe.s_npm)*uint64(4))
+	status = x_alloc(tls, qbe, libc.Uint64FromInt32(qbe.s_npm)*uint64(4))
 	i = 0
 	for {
 		if !(i < qbe.s_npm) {
@@ -12654,7 +10952,7 @@ _5:
 		v1 = s_rfree(tls, qbe, m, int32(*(*uint32)(unsafe.Pointer(bp + 8 + 0))&0xfffffff8>>3))
 	}
 	r1 = v1
-	v6 = uint32(r)
+	v6 = libc.Uint32FromInt32(r)
 	v7 = libc.BoolInt32(*(*_bits)(unsafe.Pointer((*_BSet)(unsafe.Pointer(m+768)).Ft + uintptr(v6/uint32(_NBit))*8))&(libc.Uint64FromInt32(1)<<(v6%uint32(_NBit))) != uint64(0))
 	goto _8
 _8:
@@ -12672,9 +10970,9 @@ _8:
 		}
 		t = *(*int32)(unsafe.Pointer(m + uintptr(n)*4))
 		s_rfree(tls, qbe, m, t)
-		x_bsset(tls, qbe, m+768, uint32(r))
+		x_bsset(tls, qbe, m+768, libc.Uint32FromInt32(r))
 		s_ralloc(tls, qbe, m, t)
-		x_bsclr(tls, qbe, m+768, uint32(r))
+		x_bsclr(tls, qbe, m+768, libc.Uint32FromInt32(r))
 	}
 	v11 = *(*_Ref)(unsafe.Pointer(bp + 8))
 	v12 = _Ref{}
@@ -12742,16 +11040,16 @@ func s_dopm1(tls *libc.TLS, qbe *_QBE, b1 uintptr, i uintptr, m uintptr) (r2 uin
 		r = s_rfind(tls, qbe, bp+8, t)
 		if r != -int32(1) {
 			s_pmadd(tls, qbe, _Ref{
-				F__ccgo0: uint32(_RTmp)&0x7<<0 | uint32(r1)&0x1fffffff<<3,
+				F__ccgo0: uint32(_RTmp)&0x7<<0 | libc.Uint32FromInt32(r1)&0x1fffffff<<3,
 			}, _Ref{
-				F__ccgo0: uint32(_RTmp)&0x7<<0 | uint32(r)&0x1fffffff<<3,
+				F__ccgo0: uint32(_RTmp)&0x7<<0 | libc.Uint32FromInt32(r)&0x1fffffff<<3,
 			}, int32((*(*_Tmp)(unsafe.Pointer(qbe.s_tmp1 + uintptr(t)*192))).Fcls))
 		} else {
 			if s != -int32(1) {
 				s_pmadd(tls, qbe, _Ref{
-					F__ccgo0: uint32(_RTmp)&0x7<<0 | uint32(r1)&0x1fffffff<<3,
+					F__ccgo0: uint32(_RTmp)&0x7<<0 | libc.Uint32FromInt32(r1)&0x1fffffff<<3,
 				}, _Ref{
-					F__ccgo0: uint32(_RSlot)&0x7<<0 | uint32(s&libc.Int32FromInt32(0x1fffffff))&0x1fffffff<<3,
+					F__ccgo0: uint32(_RSlot)&0x7<<0 | libc.Uint32FromInt32(s&libc.Int32FromInt32(0x1fffffff))&0x1fffffff<<3,
 				}, int32((*(*_Tmp)(unsafe.Pointer(qbe.s_tmp1 + uintptr(t)*192))).Fcls))
 			}
 		}
@@ -12923,7 +11221,7 @@ _7:
 					goto _8
 				}
 				(*_Ins)(unsafe.Pointer(i)).Fto = _Ref{
-					F__ccgo0: uint32(_RTmp)&0x7<<0 | uint32(rf)&0x1fffffff<<3,
+					F__ccgo0: uint32(_RTmp)&0x7<<0 | libc.Uint32FromInt32(rf)&0x1fffffff<<3,
 				}
 			}
 			break
@@ -13036,7 +11334,7 @@ _7:
 			t = v53
 		}
 		if v54 && v53 != 0 {
-			v55 = uint32(rf)
+			v55 = libc.Uint32FromInt32(rf)
 			v56 = libc.BoolInt32(*(*_bits)(unsafe.Pointer((*_BSet)(unsafe.Pointer(cur+768)).Ft + uintptr(v55/uint32(_NBit))*8))&(libc.Uint64FromInt32(1)<<(v55%uint32(_NBit))) != uint64(0))
 			goto _57
 		_57:
@@ -13049,9 +11347,9 @@ _7:
 				(*(*_Tmp)(unsafe.Pointer(qbe.s_tmp1 + uintptr(t)*192))).Fvisit = -int32(1)
 				s_ralloc(tls, qbe, cur, t)
 				x_emit(tls, qbe, int32(_Ocopy), int32((*(*_Tmp)(unsafe.Pointer(qbe.s_tmp1 + uintptr(t)*192))).Fcls), _Ref{
-					F__ccgo0: uint32(_RTmp)&0x7<<0 | uint32(rt)&0x1fffffff<<3,
+					F__ccgo0: uint32(_RTmp)&0x7<<0 | libc.Uint32FromInt32(rt)&0x1fffffff<<3,
 				}, _Ref{
-					F__ccgo0: uint32(_RTmp)&0x7<<0 | uint32(rf)&0x1fffffff<<3,
+					F__ccgo0: uint32(_RTmp)&0x7<<0 | libc.Uint32FromInt32(rf)&0x1fffffff<<3,
 				}, _Ref{})
 				qbe.s_stmov += uint32(1)
 				*(*int32)(unsafe.Pointer(cur + 512 + uintptr(rf)*4)) = 0
@@ -13062,7 +11360,7 @@ _7:
 					}
 					v61 = *(*_Ref)(unsafe.Pointer((*(*[4]uintptr)(unsafe.Pointer(bp + 16)))[r1]))
 					v62 = _Ref{
-						F__ccgo0: uint32(_RTmp)&0x7<<0 | uint32(rt)&0x1fffffff<<3,
+						F__ccgo0: uint32(_RTmp)&0x7<<0 | libc.Uint32FromInt32(rt)&0x1fffffff<<3,
 					}
 					*(*_Ref)(unsafe.Pointer(bp)) = v61
 					*(*_Ref)(unsafe.Pointer(bp + 4)) = v62
@@ -13071,7 +11369,7 @@ _7:
 				_64:
 					if v63 != 0 {
 						*(*_Ref)(unsafe.Pointer((*(*[4]uintptr)(unsafe.Pointer(bp + 16)))[r1])) = _Ref{
-							F__ccgo0: uint32(_RTmp)&0x7<<0 | uint32(rf)&0x1fffffff<<3,
+							F__ccgo0: uint32(_RTmp)&0x7<<0 | libc.Uint32FromInt32(rf)&0x1fffffff<<3,
 						}
 					}
 					goto _60
@@ -13087,7 +11385,7 @@ _7:
 		goto _8
 	_8:
 	}
-	(*_Blk)(unsafe.Pointer(b1)).Fnins = uint32((___predefined_ptrdiff_t(uintptr(unsafe.Pointer(&qbe.x_insb))+uintptr(_NIns)*16) - int64(qbe.x_curi)) / 16)
+	(*_Blk)(unsafe.Pointer(b1)).Fnins = libc.Uint32FromInt64((___predefined_ptrdiff_t(uintptr(unsafe.Pointer(&qbe.x_insb))+uintptr(_NIns)*16) - int64(qbe.x_curi)) / 16)
 	x_idup(tls, qbe, b1+8, qbe.x_curi, uint64((*_Blk)(unsafe.Pointer(b1)).Fnins))
 }
 
@@ -13142,7 +11440,7 @@ func s_prio2(tls *libc.TLS, qbe *_QBE, t1 int32, t2 int32) (r int32) {
 		}
 		return v2
 	}
-	return int32((*(*_Tmp)(unsafe.Pointer(qbe.s_tmp1 + uintptr(t1)*192))).Fcost - (*(*_Tmp)(unsafe.Pointer(qbe.s_tmp1 + uintptr(t2)*192))).Fcost)
+	return libc.Int32FromUint32((*(*_Tmp)(unsafe.Pointer(qbe.s_tmp1 + uintptr(t1)*192))).Fcost - (*(*_Tmp)(unsafe.Pointer(qbe.s_tmp1 + uintptr(t2)*192))).Fcost)
 }
 
 // C documentation
@@ -13180,15 +11478,15 @@ func x_rega(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 		if !(n < (*_Fn)(unsafe.Pointer(fn)).Fnblk) {
 			break
 		}
-		x_bsinit(tls, qbe, end+uintptr(n)*792+768, uint32((*_Fn)(unsafe.Pointer(fn)).Fntmp))
-		x_bsinit(tls, qbe, beg+uintptr(n)*792+768, uint32((*_Fn)(unsafe.Pointer(fn)).Fntmp))
+		x_bsinit(tls, qbe, end+uintptr(n)*792+768, libc.Uint32FromInt32((*_Fn)(unsafe.Pointer(fn)).Fntmp))
+		x_bsinit(tls, qbe, beg+uintptr(n)*792+768, libc.Uint32FromInt32((*_Fn)(unsafe.Pointer(fn)).Fntmp))
 		goto _1
 	_1:
 		;
 		n++
 	}
-	x_bsinit(tls, qbe, bp1+312+768, uint32((*_Fn)(unsafe.Pointer(fn)).Fntmp))
-	x_bsinit(tls, qbe, bp1+1104+768, uint32((*_Fn)(unsafe.Pointer(fn)).Fntmp))
+	x_bsinit(tls, qbe, bp1+312+768, libc.Uint32FromInt32((*_Fn)(unsafe.Pointer(fn)).Fntmp))
+	x_bsinit(tls, qbe, bp1+1104+768, libc.Uint32FromInt32((*_Fn)(unsafe.Pointer(fn)).Fntmp))
 	qbe.s_loop = int32(m_INT_MAX5)
 	*(*int32)(unsafe.Pointer(bp1 + 44)) = 0
 	for {
@@ -13333,7 +11631,7 @@ func x_rega(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 			goto _21
 		_21:
 			if v20 == int32(_RTmp) {
-				x_bsclr(tls, qbe, b1+120, uint32(int32(*(*uint32)(unsafe.Pointer(p + 0))&0xfffffff8>>3)))
+				x_bsclr(tls, qbe, b1+120, libc.Uint32FromInt32(int32(*(*uint32)(unsafe.Pointer(p + 0))&0xfffffff8>>3)))
 			}
 			goto _14
 		_14:
@@ -13491,19 +11789,19 @@ func x_rega(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 			*(*int32)(unsafe.Pointer(bp1 + 48)) = *(*int32)(unsafe.Pointer(m + 256 + uintptr(j)*4))
 			x = (*(*[64]int32)(unsafe.Pointer(bp1 + 52)))[*(*int32)(unsafe.Pointer(bp1 + 48))]
 			if v49 = x > 0; v49 {
-				v46 = uint32(x)
+				v46 = libc.Uint32FromInt32(x)
 				v47 = libc.BoolInt32(*(*_bits)(unsafe.Pointer((*_BSet)(unsafe.Pointer(m+768)).Ft + uintptr(v46/uint32(_NBit))*8))&(libc.Uint64FromInt32(1)<<(v46%uint32(_NBit))) != uint64(0))
 				goto _48
 			_48:
 			}
 			if v49 && !(v47 != 0) {
 				s_pmadd(tls, qbe, _Ref{
-					F__ccgo0: uint32(_RTmp)&0x7<<0 | uint32(x)&0x1fffffff<<3,
+					F__ccgo0: uint32(_RTmp)&0x7<<0 | libc.Uint32FromInt32(x)&0x1fffffff<<3,
 				}, _Ref{
-					F__ccgo0: uint32(_RTmp)&0x7<<0 | uint32(*(*int32)(unsafe.Pointer(bp1 + 48)))&0x1fffffff<<3,
+					F__ccgo0: uint32(_RTmp)&0x7<<0 | libc.Uint32FromInt32(*(*int32)(unsafe.Pointer(bp1 + 48)))&0x1fffffff<<3,
 				}, int32((*(*_Tmp)(unsafe.Pointer(qbe.s_tmp1 + uintptr(*(*int32)(unsafe.Pointer(bp1 + 44)))*192))).Fcls))
 				*(*int32)(unsafe.Pointer(m + 256 + uintptr(j)*4)) = x
-				x_bsset(tls, qbe, m+768, uint32(x))
+				x_bsset(tls, qbe, m+768, libc.Uint32FromInt32(x))
 			}
 			goto _45
 		_45:
@@ -13516,10 +11814,10 @@ func x_rega(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 		if j == 0 {
 			goto _22
 		}
-		qbe.s_stmov += uint32(j)
-		*(*_uint)(unsafe.Pointer(s + 16)) += uint32(j)
+		qbe.s_stmov += libc.Uint32FromInt32(j)
+		*(*_uint)(unsafe.Pointer(s + 16)) += libc.Uint32FromInt32(j)
 		i = x_alloc(tls, qbe, uint64((*_Blk)(unsafe.Pointer(s)).Fnins)*uint64(16))
-		x_icpy(tls, qbe, x_icpy(tls, qbe, i, qbe.x_curi, uint64(j)), (*_Blk)(unsafe.Pointer(s)).Fins, uint64((*_Blk)(unsafe.Pointer(s)).Fnins-uint32(j)))
+		x_icpy(tls, qbe, x_icpy(tls, qbe, i, qbe.x_curi, libc.Uint64FromInt32(j)), (*_Blk)(unsafe.Pointer(s)).Fins, uint64((*_Blk)(unsafe.Pointer(s)).Fnins-libc.Uint32FromInt32(j)))
 		(*_Blk)(unsafe.Pointer(s)).Fins = i
 		goto _22
 	_22:
@@ -13527,16 +11825,16 @@ func x_rega(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 		s = (*_Blk)(unsafe.Pointer(s)).Flink
 	}
 	if qbe.x_debug[int32('R')] != 0 {
-		fprintf(tls, qbe, libc.Xstderr, __ccgo_ts+4221, 0)
+		fprintf(tls, qbe, libc.Xstderr, __ccgo_ts+4270, 0)
 		n = uint32(0)
 		for {
 			if !(n < (*_Fn)(unsafe.Pointer(fn)).Fnblk) {
 				break
 			}
 			b1 = *(*uintptr)(unsafe.Pointer((*_Fn)(unsafe.Pointer(fn)).Frpo + uintptr(n)*8))
-			fprintf(tls, qbe, libc.Xstderr, __ccgo_ts+4244, libc.VaList(bp1+1912, b1+180))
+			fprintf(tls, qbe, libc.Xstderr, __ccgo_ts+4293, libc.VaList(bp1+1912, b1+180))
 			s_mdump(tls, qbe, beg+uintptr(n)*792)
-			fprintf(tls, qbe, libc.Xstderr, __ccgo_ts+4255, 0)
+			fprintf(tls, qbe, libc.Xstderr, __ccgo_ts+4304, 0)
 			s_mdump(tls, qbe, end+uintptr(n)*792)
 			goto _50
 		_50:
@@ -13591,7 +11889,7 @@ func x_rega(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 						goto _54
 					}
 					*(*_Ref)(unsafe.Pointer(bp1 + 1900)) = _Ref{
-						F__ccgo0: uint32(_RTmp)&0x7<<0 | uint32(*(*int32)(unsafe.Pointer(bp1 + 48)))&0x1fffffff<<3,
+						F__ccgo0: uint32(_RTmp)&0x7<<0 | libc.Uint32FromInt32(*(*int32)(unsafe.Pointer(bp1 + 48)))&0x1fffffff<<3,
 					}
 				}
 				u = uint32(0)
@@ -13653,8 +11951,8 @@ func x_rega(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 			(*_Blk)(unsafe.Pointer(b11)).Flink = blist
 			blist = b11
 			(*_Fn)(unsafe.Pointer(fn)).Fnblk++
-			x_strf(tls, qbe, b11+180, __ccgo_ts+4271, libc.VaList(bp1+1912, b1+180, s+180))
-			(*_Blk)(unsafe.Pointer(b11)).Fnins = uint32((___predefined_ptrdiff_t(uintptr(unsafe.Pointer(&qbe.x_insb))+uintptr(_NIns)*16) - int64(qbe.x_curi)) / 16)
+			x_strf(tls, qbe, b11+180, __ccgo_ts+4320, libc.VaList(bp1+1912, b1+180, s+180))
+			(*_Blk)(unsafe.Pointer(b11)).Fnins = libc.Uint32FromInt64((___predefined_ptrdiff_t(uintptr(unsafe.Pointer(&qbe.x_insb))+uintptr(_NIns)*16) - int64(qbe.x_curi)) / 16)
 			qbe.s_stmov += (*_Blk)(unsafe.Pointer(b11)).Fnins
 			qbe.s_stblk += uint32(1)
 			x_idup(tls, qbe, b11+8, qbe.x_curi, uint64((*_Blk)(unsafe.Pointer(b11)).Fnins))
@@ -13688,15 +11986,13 @@ func x_rega(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 	}
 	(*_Fn)(unsafe.Pointer(fn)).Freg = qbe.s_regu
 	if qbe.x_debug[int32('R')] != 0 {
-		fprintf(tls, qbe, libc.Xstderr, __ccgo_ts+4277, 0)
-		fprintf(tls, qbe, libc.Xstderr, __ccgo_ts+4313, libc.VaList(bp1+1912, qbe.s_stmov))
-		fprintf(tls, qbe, libc.Xstderr, __ccgo_ts+4330, libc.VaList(bp1+1912, qbe.s_stblk))
-		fprintf(tls, qbe, libc.Xstderr, __ccgo_ts+4347, 0)
+		fprintf(tls, qbe, libc.Xstderr, __ccgo_ts+4326, 0)
+		fprintf(tls, qbe, libc.Xstderr, __ccgo_ts+4362, libc.VaList(bp1+1912, qbe.s_stmov))
+		fprintf(tls, qbe, libc.Xstderr, __ccgo_ts+4379, libc.VaList(bp1+1912, qbe.s_stblk))
+		fprintf(tls, qbe, libc.Xstderr, __ccgo_ts+4396, 0)
 		x_printfn(tls, qbe, fn, libc.Xstderr)
 	}
 }
-
-const m_INT_MAX6 = 0x7fffffff
 
 const _SecText = 0
 
@@ -13710,36 +12006,36 @@ func x_emitlnk(tls *libc.TLS, qbe *_QBE, n uintptr, l uintptr, s int32, f uintpt
 	var pfx, sfx, v1 uintptr
 	_, _, _ = pfx, sfx, v1
 	if int32(*(*int8)(unsafe.Pointer(n))) == int32('"') {
-		v1 = __ccgo_ts + 4459
+		v1 = __ccgo_ts + 4508
 	} else {
 		v1 = uintptr(unsafe.Pointer(&qbe.x_T)) + 140
 	}
 	pfx = v1
-	sfx = __ccgo_ts + 4459
+	sfx = __ccgo_ts + 4508
 	if qbe.x_T.Fapple != 0 && (*_Lnk)(unsafe.Pointer(l)).Fthread != 0 {
-		(*_Lnk)(unsafe.Pointer(l)).Fsec = __ccgo_ts + 4460
-		(*_Lnk)(unsafe.Pointer(l)).Fsecf = __ccgo_ts + 4467
-		sfx = __ccgo_ts + 4502
-		fputs(tls, qbe, __ccgo_ts+4512, f)
-		fprintf(tls, qbe, f, __ccgo_ts+4566, libc.VaList(bp+8, pfx, n))
-		fprintf(tls, qbe, f, __ccgo_ts+4573, libc.VaList(bp+8, pfx, n, sfx))
+		(*_Lnk)(unsafe.Pointer(l)).Fsec = __ccgo_ts + 4509
+		(*_Lnk)(unsafe.Pointer(l)).Fsecf = __ccgo_ts + 4516
+		sfx = __ccgo_ts + 4551
+		fputs(tls, qbe, __ccgo_ts+4561, f)
+		fprintf(tls, qbe, f, __ccgo_ts+4615, libc.VaList(bp+8, pfx, n))
+		fprintf(tls, qbe, f, __ccgo_ts+4622, libc.VaList(bp+8, pfx, n, sfx))
 	}
 	if (*_Lnk)(unsafe.Pointer(l)).Fsec != 0 {
-		fprintf(tls, qbe, f, __ccgo_ts+4621, libc.VaList(bp+8, (*_Lnk)(unsafe.Pointer(l)).Fsec))
+		fprintf(tls, qbe, f, __ccgo_ts+4670, libc.VaList(bp+8, (*_Lnk)(unsafe.Pointer(l)).Fsec))
 		if (*_Lnk)(unsafe.Pointer(l)).Fsecf != 0 {
-			fprintf(tls, qbe, f, __ccgo_ts+4633, libc.VaList(bp+8, (*_Lnk)(unsafe.Pointer(l)).Fsecf))
+			fprintf(tls, qbe, f, __ccgo_ts+4682, libc.VaList(bp+8, (*_Lnk)(unsafe.Pointer(l)).Fsecf))
 		}
 	} else {
 		fputs(tls, qbe, *(*uintptr)(unsafe.Pointer(uintptr(unsafe.Pointer(&qbe.s_sec)) + libc.BoolUintptr(int32((*_Lnk)(unsafe.Pointer(l)).Fthread) != 0)*24 + uintptr(s)*8)), f)
 	}
 	fputc(tls, qbe, int32('\n'), f)
 	if (*_Lnk)(unsafe.Pointer(l)).Falign != 0 {
-		fprintf(tls, qbe, f, __ccgo_ts+4637, libc.VaList(bp+8, int32((*_Lnk)(unsafe.Pointer(l)).Falign)))
+		fprintf(tls, qbe, f, __ccgo_ts+4686, libc.VaList(bp+8, int32((*_Lnk)(unsafe.Pointer(l)).Falign)))
 	}
 	if (*_Lnk)(unsafe.Pointer(l)).Fexport != 0 {
-		fprintf(tls, qbe, f, __ccgo_ts+4649, libc.VaList(bp+8, pfx, n))
+		fprintf(tls, qbe, f, __ccgo_ts+4698, libc.VaList(bp+8, pfx, n))
 	}
-	fprintf(tls, qbe, f, __ccgo_ts+4662, libc.VaList(bp+8, pfx, n, sfx))
+	fprintf(tls, qbe, f, __ccgo_ts+4711, libc.VaList(bp+8, pfx, n, sfx))
 }
 
 func x_emitfnlnk(tls *libc.TLS, qbe *_QBE, n uintptr, l uintptr, f uintptr) {
@@ -13757,56 +12053,56 @@ func x_emitdat(tls *libc.TLS, qbe *_QBE, d uintptr, f uintptr) {
 	case int32(_DEnd):
 		if (*_Lnk)(unsafe.Pointer((*_Dat)(unsafe.Pointer(d)).Flnk)).Fcommon != 0 {
 			if qbe.s_zero == int64(-int32(1)) {
-				_die_(tls, qbe, __ccgo_ts+4699, __ccgo_ts+4706, 0)
+				_die_(tls, qbe, __ccgo_ts+4748, __ccgo_ts+4755, 0)
 			}
 			if int32(*(*int8)(unsafe.Pointer((*_Dat)(unsafe.Pointer(d)).Fname))) == int32('"') {
-				v1 = __ccgo_ts + 4459
+				v1 = __ccgo_ts + 4508
 			} else {
 				v1 = uintptr(unsafe.Pointer(&qbe.x_T)) + 140
 			}
 			p = v1
-			fprintf(tls, qbe, f, __ccgo_ts+4737, libc.VaList(bp+8, p, (*_Dat)(unsafe.Pointer(d)).Fname, qbe.s_zero))
+			fprintf(tls, qbe, f, __ccgo_ts+4786, libc.VaList(bp+8, p, (*_Dat)(unsafe.Pointer(d)).Fname, qbe.s_zero))
 			if (*_Lnk)(unsafe.Pointer((*_Dat)(unsafe.Pointer(d)).Flnk)).Falign != 0 {
-				fprintf(tls, qbe, f, __ccgo_ts+4752, libc.VaList(bp+8, int32((*_Lnk)(unsafe.Pointer((*_Dat)(unsafe.Pointer(d)).Flnk)).Falign)))
+				fprintf(tls, qbe, f, __ccgo_ts+4801, libc.VaList(bp+8, int32((*_Lnk)(unsafe.Pointer((*_Dat)(unsafe.Pointer(d)).Flnk)).Falign)))
 			}
 			fputc(tls, qbe, int32('\n'), f)
 		} else {
 			if qbe.s_zero != int64(-int32(1)) {
 				x_emitlnk(tls, qbe, (*_Dat)(unsafe.Pointer(d)).Fname, (*_Dat)(unsafe.Pointer(d)).Flnk, int32(_SecBss), f)
-				fprintf(tls, qbe, f, __ccgo_ts+4756, libc.VaList(bp+8, qbe.s_zero))
+				fprintf(tls, qbe, f, __ccgo_ts+4805, libc.VaList(bp+8, qbe.s_zero))
 			}
 		}
 	case int32(_DZ):
 		if qbe.s_zero != int64(-int32(1)) {
 			qbe.s_zero += (*_Dat)(unsafe.Pointer(d)).Fu.Fnum
 		} else {
-			fprintf(tls, qbe, f, __ccgo_ts+4756, libc.VaList(bp+8, (*_Dat)(unsafe.Pointer(d)).Fu.Fnum))
+			fprintf(tls, qbe, f, __ccgo_ts+4805, libc.VaList(bp+8, (*_Dat)(unsafe.Pointer(d)).Fu.Fnum))
 		}
 	default:
 		if qbe.s_zero != int64(-int32(1)) {
 			x_emitlnk(tls, qbe, (*_Dat)(unsafe.Pointer(d)).Fname, (*_Dat)(unsafe.Pointer(d)).Flnk, int32(_SecData), f)
 			if qbe.s_zero > 0 {
-				fprintf(tls, qbe, f, __ccgo_ts+4756, libc.VaList(bp+8, qbe.s_zero))
+				fprintf(tls, qbe, f, __ccgo_ts+4805, libc.VaList(bp+8, qbe.s_zero))
 			}
 			qbe.s_zero = int64(-int32(1))
 		}
 		if (*_Dat)(unsafe.Pointer(d)).Fisstr != 0 {
 			if (*_Dat)(unsafe.Pointer(d)).Ftype1 != int32(_DB) {
-				_err(tls, qbe, __ccgo_ts+4772, 0)
+				_err(tls, qbe, __ccgo_ts+4821, 0)
 			}
-			fprintf(tls, qbe, f, __ccgo_ts+4813, libc.VaList(bp+8, *(*uintptr)(unsafe.Pointer(&(*_Dat)(unsafe.Pointer(d)).Fu))))
+			fprintf(tls, qbe, f, __ccgo_ts+4862, libc.VaList(bp+8, *(*uintptr)(unsafe.Pointer(&(*_Dat)(unsafe.Pointer(d)).Fu))))
 		} else {
 			if (*_Dat)(unsafe.Pointer(d)).Fisref != 0 {
 				if int32(*(*int8)(unsafe.Pointer((*(*struct {
 					Fname uintptr
 					Foff  _int64_t
 				})(unsafe.Pointer(d + 24))).Fname))) == int32('"') {
-					v2 = __ccgo_ts + 4459
+					v2 = __ccgo_ts + 4508
 				} else {
 					v2 = uintptr(unsafe.Pointer(&qbe.x_T)) + 140
 				}
 				p = v2
-				fprintf(tls, qbe, f, __ccgo_ts+4825, libc.VaList(bp+8, qbe.s_dtoa[(*_Dat)(unsafe.Pointer(d)).Ftype1], p, (*(*struct {
+				fprintf(tls, qbe, f, __ccgo_ts+4874, libc.VaList(bp+8, qbe.s_dtoa[(*_Dat)(unsafe.Pointer(d)).Ftype1], p, (*(*struct {
 					Fname uintptr
 					Foff  _int64_t
 				})(unsafe.Pointer(d + 24))).Fname, (*(*struct {
@@ -13814,7 +12110,7 @@ func x_emitdat(tls *libc.TLS, qbe *_QBE, d uintptr, f uintptr) {
 					Foff  _int64_t
 				})(unsafe.Pointer(d + 24))).Foff))
 			} else {
-				fprintf(tls, qbe, f, __ccgo_ts+4838, libc.VaList(bp+8, qbe.s_dtoa[(*_Dat)(unsafe.Pointer(d)).Ftype1], (*_Dat)(unsafe.Pointer(d)).Fu.Fnum))
+				fprintf(tls, qbe, f, __ccgo_ts+4887, libc.VaList(bp+8, qbe.s_dtoa[(*_Dat)(unsafe.Pointer(d)).Ftype1], (*_Dat)(unsafe.Pointer(d)).Fu.Fnum))
 			}
 		}
 		break
@@ -13822,12 +12118,6 @@ func x_emitdat(tls *libc.TLS, qbe *_QBE, d uintptr, f uintptr) {
 }
 
 type _Asmbits = struct {
-	Fbits [16]int8
-	Fsize int32
-	Flink uintptr
-}
-
-type _Asmbits1 = struct {
 	Fbits [16]int8
 	Fsize int32
 	Flink uintptr
@@ -13846,7 +12136,7 @@ func x_stashbits(tls *libc.TLS, qbe *_QBE, bits uintptr, size int32) (r int32) {
 			break
 		}
 		if size <= (*_Asmbits)(unsafe.Pointer(b)).Fsize {
-			if libc.Xmemcmp(tls, bits, b, uint64(size)) == 0 {
+			if libc.Xmemcmp(tls, bits, b, libc.Uint64FromInt32(size)) == 0 {
 				return i
 			}
 		}
@@ -13857,7 +12147,7 @@ func x_stashbits(tls *libc.TLS, qbe *_QBE, bits uintptr, size int32) (r int32) {
 		i++
 	}
 	b = x_emalloc(tls, qbe, uint64(32))
-	libc.Xmemcpy(tls, b, bits, uint64(size))
+	libc.Xmemcpy(tls, b, bits, libc.Uint64FromInt32(size))
 	(*_Asmbits)(unsafe.Pointer(b)).Fsize = size
 	(*_Asmbits)(unsafe.Pointer(b)).Flink = uintptr(0)
 	*(*uintptr)(unsafe.Pointer(pb)) = b
@@ -13874,7 +12164,7 @@ func s_emitfin(tls *libc.TLS, qbe *_QBE, f uintptr, sec uintptr) {
 	if !(qbe.s_stash != 0) {
 		return
 	}
-	fprintf(tls, qbe, f, __ccgo_ts+4846, 0)
+	fprintf(tls, qbe, f, __ccgo_ts+4895, 0)
 	lg = int32(4)
 	for {
 		if !(lg >= int32(2)) {
@@ -13887,13 +12177,13 @@ func s_emitfin(tls *libc.TLS, qbe *_QBE, f uintptr, sec uintptr) {
 				break
 			}
 			if (*_Asmbits)(unsafe.Pointer(b)).Fsize == int32(1)<<lg {
-				fprintf(tls, qbe, f, __ccgo_ts+4878, libc.VaList(bp+8, *(*uintptr)(unsafe.Pointer(sec + uintptr(lg-int32(2))*8)), lg, uintptr(unsafe.Pointer(&qbe.x_T))+136, i))
+				fprintf(tls, qbe, f, __ccgo_ts+4927, libc.VaList(bp+8, *(*uintptr)(unsafe.Pointer(sec + uintptr(lg-int32(2))*8)), lg, uintptr(unsafe.Pointer(&qbe.x_T))+136, i))
 				p = b
 				for {
 					if !(p < b+uintptr((*_Asmbits)(unsafe.Pointer(b)).Fsize)) {
 						break
 					}
-					fprintf(tls, qbe, f, __ccgo_ts+4910, libc.VaList(bp+8, *(*_int32_t)(unsafe.Pointer(p))))
+					fprintf(tls, qbe, f, __ccgo_ts+4959, libc.VaList(bp+8, *(*_int32_t)(unsafe.Pointer(p))))
 					goto _3
 				_3:
 					;
@@ -13905,9 +12195,9 @@ func s_emitfin(tls *libc.TLS, qbe *_QBE, f uintptr, sec uintptr) {
 					} else {
 						d = *(*float64)(unsafe.Pointer(b))
 					}
-					fprintf(tls, qbe, f, __ccgo_ts+4920, libc.VaList(bp+8, d))
+					fprintf(tls, qbe, f, __ccgo_ts+4969, libc.VaList(bp+8, d))
 				} else {
-					fprintf(tls, qbe, f, __ccgo_ts+4932, 0)
+					fprintf(tls, qbe, f, __ccgo_ts+4981, 0)
 				}
 			}
 			goto _2
@@ -13934,14 +12224,14 @@ func s_emitfin(tls *libc.TLS, qbe *_QBE, f uintptr, sec uintptr) {
 
 func x_elf_emitfin(tls *libc.TLS, qbe *_QBE, f uintptr) {
 	s_emitfin(tls, qbe, f, uintptr(unsafe.Pointer(&qbe.s_sec1)))
-	fprintf(tls, qbe, f, __ccgo_ts+4943, 0)
+	fprintf(tls, qbe, f, __ccgo_ts+4992, 0)
 }
 
 func x_elf_emitfnfin(tls *libc.TLS, qbe *_QBE, fn uintptr, f uintptr) {
 	bp := tls.Alloc(32)
 	defer tls.Free(32)
-	fprintf(tls, qbe, f, __ccgo_ts+4982, libc.VaList(bp+8, fn))
-	fprintf(tls, qbe, f, __ccgo_ts+5003, libc.VaList(bp+8, fn, fn))
+	fprintf(tls, qbe, f, __ccgo_ts+5031, libc.VaList(bp+8, fn))
+	fprintf(tls, qbe, f, __ccgo_ts+5052, libc.VaList(bp+8, fn, fn))
 }
 
 func x_macho_emitfin(tls *libc.TLS, qbe *_QBE, f uintptr) {
@@ -13979,16 +12269,16 @@ func x_emitdbgfile(tls *libc.TLS, qbe *_QBE, fn uintptr, f uintptr) {
 	x_vgrow(tls, qbe, uintptr(unsafe.Pointer(&qbe.s_file)), uint64(v2))
 	*(*_uint32_t)(unsafe.Pointer(qbe.s_file + uintptr(qbe.s_nfile-uint32(1))*4)) = id
 	qbe.s_curfile = qbe.s_nfile
-	fprintf(tls, qbe, f, __ccgo_ts+5085, libc.VaList(bp+8, qbe.s_curfile, fn))
+	fprintf(tls, qbe, f, __ccgo_ts+5134, libc.VaList(bp+8, qbe.s_curfile, fn))
 }
 
 func x_emitdbgloc(tls *libc.TLS, qbe *_QBE, line _uint, col _uint, f uintptr) {
 	bp := tls.Alloc(32)
 	defer tls.Free(32)
 	if col != uint32(0) {
-		fprintf(tls, qbe, f, __ccgo_ts+5098, libc.VaList(bp+8, qbe.s_curfile, line, col))
+		fprintf(tls, qbe, f, __ccgo_ts+5147, libc.VaList(bp+8, qbe.s_curfile, line, col))
 	} else {
-		fprintf(tls, qbe, f, __ccgo_ts+5114, libc.VaList(bp+8, qbe.s_curfile, line))
+		fprintf(tls, qbe, f, __ccgo_ts+5163, libc.VaList(bp+8, qbe.s_curfile, line))
 	}
 }
 
@@ -13997,8 +12287,6 @@ type _Amd64Op = struct {
 	Fzflag int8
 	Flflag int8
 }
-
-type _Amd64Reg = int32
 
 const _RAX = 1
 
@@ -14062,8 +12350,6 @@ const _XMM13 = 30
 
 const _XMM14 = 31
 
-const _XMM15 = 32
-
 const _NFPR = 15
 
 const _NGPR = 16
@@ -14073,14 +12359,6 @@ const _NGPS = 9
 const _NFPS = 15
 
 const _NCLR = 5
-
-type _make_sure_reg_not_tmp = [1]int8
-
-type _Amd64Op1 = struct {
-	Fnmem  int8
-	Fzflag int8
-	Flflag int8
-}
 
 func s_amd64_memargs(tls *libc.TLS, qbe *_QBE, op int32) (r int32) {
 	return int32(qbe.x_amd64_op[op].Fnmem)
@@ -14124,20 +12402,6 @@ type _RAlloc = struct {
 	Flink uintptr
 }
 
-type _AClass1 = struct {
-	Ftype1 uintptr
-	Finmem int32
-	Falign int32
-	Fsize  _uint
-	Fcls   [2]int32
-	Fref   [2]_Ref
-}
-
-type _RAlloc1 = struct {
-	Fi    _Ins
-	Flink uintptr
-}
-
 func s_classify(tls *libc.TLS, qbe *_QBE, a uintptr, t uintptr, s _uint) {
 	var cls, f uintptr
 	var n, s1 _uint
@@ -14156,7 +12420,7 @@ func s_classify(tls *libc.TLS, qbe *_QBE, a uintptr, t uintptr, s _uint) {
 			cls = a + 20 + uintptr(s/uint32(8))*4
 			switch (*_Field)(unsafe.Pointer(f)).Ftype1 {
 			case int32(_FEnd):
-				_die_(tls, qbe, __ccgo_ts+5127, __ccgo_ts+3480, 0)
+				_die_(tls, qbe, __ccgo_ts+5176, __ccgo_ts+3529, 0)
 				fallthrough
 			case int32(_FPad):
 				/* don't change anything */
@@ -14238,7 +12502,7 @@ func s_retr(tls *libc.TLS, qbe *_QBE, reg uintptr, aret uintptr) (r int32) {
 	ca = 0
 	n = 0
 	for {
-		if !(uint32(n)*uint32(8) < (*_AClass)(unsafe.Pointer(aret)).Fsize) {
+		if !(libc.Uint32FromInt32(n)*uint32(8) < (*_AClass)(unsafe.Pointer(aret)).Fsize) {
 			break
 		}
 		k = *(*int32)(unsafe.Pointer(aret + 20 + uintptr(n)*4)) >> int32(1)
@@ -14246,7 +12510,7 @@ func s_retr(tls *libc.TLS, qbe *_QBE, reg uintptr, aret uintptr) (r int32) {
 		v3 = *(*int32)(unsafe.Pointer(v4))
 		*(*int32)(unsafe.Pointer(v4))++
 		*(*_Ref)(unsafe.Pointer(reg + uintptr(n)*4)) = _Ref{
-			F__ccgo0: uint32(_RTmp)&0x7<<0 | uint32(*(*int32)(unsafe.Pointer(uintptr(unsafe.Pointer(&qbe.s_retreg)) + uintptr(k)*8 + uintptr(v3)*4)))&0x1fffffff<<3,
+			F__ccgo0: uint32(_RTmp)&0x7<<0 | libc.Uint32FromInt32(*(*int32)(unsafe.Pointer(uintptr(unsafe.Pointer(&qbe.s_retreg)) + uintptr(k)*8 + uintptr(v3)*4)))&0x1fffffff<<3,
 		}
 		ca += int32(1) << (int32(2) * k)
 		goto _2
@@ -14266,7 +12530,7 @@ func s_selret(tls *libc.TLS, qbe *_QBE, b uintptr, fn uintptr) {
 	var _ /* reg at bp+0 */ [2]_Ref
 	_, _, _, _, _ = ca, j, k, r, r0
 	j = int32((*_Blk)(unsafe.Pointer(b)).Fjmp.Ftype1)
-	if !(uint32(j)-uint32(_Jretw) <= uint32(int32(_Jret0)-int32(_Jretw))) || j == int32(_Jret0) {
+	if !(libc.Uint32FromInt32(j)-uint32(_Jretw) <= libc.Uint32FromInt32(int32(_Jret0)-int32(_Jretw))) || j == int32(_Jret0) {
 		return
 	}
 	r0 = (*_Blk)(unsafe.Pointer(b)).Fjmp.Farg
@@ -14285,7 +12549,7 @@ func s_selret(tls *libc.TLS, qbe *_QBE, b uintptr, fn uintptr) {
 		} else {
 			ca = s_retr(tls, qbe, bp, bp+8)
 			if (*(*_AClass)(unsafe.Pointer(bp + 8))).Fsize > uint32(8) {
-				r = x_newtmp(tls, qbe, __ccgo_ts+5140, int32(_Kl), fn)
+				r = x_newtmp(tls, qbe, __ccgo_ts+5189, int32(_Kl), fn)
 				x_emit(tls, qbe, int32(_Oload), int32(_Kl), (*(*[2]_Ref)(unsafe.Pointer(bp)))[int32(1)], r, _Ref{})
 				x_emit(tls, qbe, int32(_Oadd), int32(_Kl), r, r0, x_getcon(tls, qbe, int64(8), fn))
 			}
@@ -14306,7 +12570,7 @@ func s_selret(tls *libc.TLS, qbe *_QBE, b uintptr, fn uintptr) {
 		}
 	}
 	(*_Blk)(unsafe.Pointer(b)).Fjmp.Farg = _Ref{
-		F__ccgo0: uint32(_RCall)&0x7<<0 | uint32(ca)&0x1fffffff<<3,
+		F__ccgo0: uint32(_RCall)&0x7<<0 | libc.Uint32FromInt32(ca)&0x1fffffff<<3,
 	}
 }
 
@@ -14359,7 +12623,7 @@ func s_argsclass(tls *libc.TLS, qbe *_QBE, i0 uintptr, i1 uintptr, ac uintptr, o
 			ni = v2
 			n = 0
 			for {
-				if !(uint32(n)*uint32(8) < (*_AClass)(unsafe.Pointer(a)).Fsize) {
+				if !(libc.Uint32FromInt32(n)*uint32(8) < (*_AClass)(unsafe.Pointer(a)).Fsize) {
 					break
 				}
 				if *(*int32)(unsafe.Pointer(a + 20 + uintptr(n)*4))>>int32(1) == 0 {
@@ -14388,7 +12652,7 @@ func s_argsclass(tls *libc.TLS, qbe *_QBE, i0 uintptr, i1 uintptr, ac uintptr, o
 		case int32(_Oargv):
 			varc = int32(1)
 		default:
-			_die_(tls, qbe, __ccgo_ts+5127, __ccgo_ts+3480, 0)
+			_die_(tls, qbe, __ccgo_ts+5176, __ccgo_ts+3529, 0)
 		}
 		goto _1
 	_1:
@@ -14397,12 +12661,10 @@ func s_argsclass(tls *libc.TLS, qbe *_QBE, i0 uintptr, i1 uintptr, ac uintptr, o
 		a += 40
 	}
 	if varc != 0 && envc != 0 {
-		_err(tls, qbe, __ccgo_ts+5144, 0)
+		_err(tls, qbe, __ccgo_ts+5193, 0)
 	}
 	return (varc|envc)<<int32(12) | (int32(6)-*(*int32)(unsafe.Pointer(bp)))<<int32(4) | (int32(8)-*(*int32)(unsafe.Pointer(bp + 4)))<<int32(8)
 }
-
-type _make_sure_sysv_arrays_ok = [1]int8
 
 /* layout of call's second argument (RCall)
  *
@@ -14499,14 +12761,14 @@ func s_rarg(tls *libc.TLS, qbe *_QBE, ty int32, ni uintptr, ns uintptr) (r _Ref)
 		v1 = *(*int32)(unsafe.Pointer(v2))
 		*(*int32)(unsafe.Pointer(v2))++
 		return _Ref{
-			F__ccgo0: uint32(_RTmp)&0x7<<0 | uint32(qbe.x_amd64_sysv_rsave[v1])&0x1fffffff<<3,
+			F__ccgo0: uint32(_RTmp)&0x7<<0 | libc.Uint32FromInt32(qbe.x_amd64_sysv_rsave[v1])&0x1fffffff<<3,
 		}
 	} else {
 		v4 = ns
 		v3 = *(*int32)(unsafe.Pointer(v4))
 		*(*int32)(unsafe.Pointer(v4))++
 		return _Ref{
-			F__ccgo0: uint32(_RTmp)&0x7<<0 | uint32(int32(_XMM0)+v3)&0x1fffffff<<3,
+			F__ccgo0: uint32(_RTmp)&0x7<<0 | libc.Uint32FromInt32(int32(_XMM0)+v3)&0x1fffffff<<3,
 		}
 	}
 	return r
@@ -14526,7 +12788,7 @@ func s_selcall(tls *libc.TLS, qbe *_QBE, fn uintptr, i0 uintptr, i1 uintptr, rap
 	var _ /* reg at bp+56 */ [2]_Ref
 	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = a1, ac, al, ca, i, off, r, r1, r2, ra, stk, v1, v11, v12, v13, v14, v16, v2, v3, v6, v7, v8, v9
 	*(*_Ref)(unsafe.Pointer(bp + 64)) = _Ref{}
-	ac = x_alloc(tls, qbe, uint64((int64(i1)-int64(i0))/16)*uint64(40))
+	ac = x_alloc(tls, qbe, libc.Uint64FromInt64((int64(i1)-int64(i0))/16)*uint64(40))
 	v1 = *(*_Ref)(unsafe.Pointer(i1 + 8 + 1*4))
 	v2 = _Ref{}
 	*(*_Ref)(unsafe.Pointer(bp)) = v1
@@ -14550,7 +12812,7 @@ _4:
 		v6 = a1
 		if (*_AClass)(unsafe.Pointer(v6)).Finmem != 0 {
 			if (*_AClass)(unsafe.Pointer(a1)).Falign > int32(4) {
-				_err(tls, qbe, __ccgo_ts+5189, 0)
+				_err(tls, qbe, __ccgo_ts+5238, 0)
 			}
 			stk += (*_AClass)(unsafe.Pointer(a1)).Fsize
 			if (*_AClass)(unsafe.Pointer(a1)).Falign == int32(4) {
@@ -14562,7 +12824,7 @@ _4:
 	}
 	stk += stk & uint32(15)
 	if stk != 0 {
-		r = x_getcon(tls, qbe, -int64(stk), fn)
+		r = x_getcon(tls, qbe, -libc.Int64FromUint32(stk), fn)
 		x_emit(tls, qbe, int32(_Osalloc), int32(_Kl), _Ref{}, r, _Ref{})
 	}
 	v7 = *(*_Ref)(unsafe.Pointer(i1 + 8 + 1*4))
@@ -14576,7 +12838,7 @@ _10:
 		if (*(*_AClass)(unsafe.Pointer(bp + 8))).Finmem != 0 {
 			/* get the return location from eax
 			 * it saves one callee-save reg */
-			r1 = x_newtmp(tls, qbe, __ccgo_ts+5140, int32(_Kl), fn)
+			r1 = x_newtmp(tls, qbe, __ccgo_ts+5189, int32(_Kl), fn)
 			x_emit(tls, qbe, int32(_Ocopy), int32(_Kl), (*_Ins)(unsafe.Pointer(i1)).Fto, _Ref{
 				F__ccgo0: uint32(_RTmp)&0x7<<0 | uint32(_RAX)&0x1fffffff<<3,
 			}, _Ref{})
@@ -14587,12 +12849,12 @@ _10:
 			 * this should still be fixed.
 			 */
 			if (*(*_AClass)(unsafe.Pointer(bp + 8))).Fsize > uint32(8) {
-				r = x_newtmp(tls, qbe, __ccgo_ts+5140, int32(_Kl), fn)
-				*(*_Ref)(unsafe.Pointer(bp + 8 + 28 + 1*4)) = x_newtmp(tls, qbe, __ccgo_ts+5140, *(*int32)(unsafe.Pointer(bp + 8 + 20 + 1*4)), fn)
+				r = x_newtmp(tls, qbe, __ccgo_ts+5189, int32(_Kl), fn)
+				*(*_Ref)(unsafe.Pointer(bp + 8 + 28 + 1*4)) = x_newtmp(tls, qbe, __ccgo_ts+5189, *(*int32)(unsafe.Pointer(bp + 8 + 20 + 1*4)), fn)
 				x_emit(tls, qbe, int32(_Ostorel), 0, _Ref{}, *(*_Ref)(unsafe.Pointer(bp + 8 + 28 + 1*4)), r)
 				x_emit(tls, qbe, int32(_Oadd), int32(_Kl), r, (*_Ins)(unsafe.Pointer(i1)).Fto, x_getcon(tls, qbe, int64(8), fn))
 			}
-			*(*_Ref)(unsafe.Pointer(bp + 8 + 28)) = x_newtmp(tls, qbe, __ccgo_ts+5140, *(*int32)(unsafe.Pointer(bp + 8 + 20)), fn)
+			*(*_Ref)(unsafe.Pointer(bp + 8 + 28)) = x_newtmp(tls, qbe, __ccgo_ts+5189, *(*int32)(unsafe.Pointer(bp + 8 + 20)), fn)
 			x_emit(tls, qbe, int32(_Ostorel), 0, _Ref{}, *(*_Ref)(unsafe.Pointer(bp + 8 + 28)), (*_Ins)(unsafe.Pointer(i1)).Fto)
 			ca += s_retr(tls, qbe, bp+56, bp+8)
 			if (*(*_AClass)(unsafe.Pointer(bp + 8))).Fsize > uint32(8) {
@@ -14611,10 +12873,10 @@ _10:
 		}
 		al = v11
 		(*_RAlloc)(unsafe.Pointer(ra)).Fi = _Ins{
-			F__ccgo0: uint32(int32(_Oalloc)+al)&0x3fffffff<<0 | uint32(_Kl)&0x3<<30,
+			F__ccgo0: libc.Uint32FromInt32(int32(_Oalloc)+al)&0x3fffffff<<0 | uint32(_Kl)&0x3<<30,
 			Fto:      r1,
 			Farg: [2]_Ref{
-				0: x_getcon(tls, qbe, int64((*(*_AClass)(unsafe.Pointer(bp + 8))).Fsize), fn),
+				0: x_getcon(tls, qbe, libc.Int64FromUint32((*(*_AClass)(unsafe.Pointer(bp + 8))).Fsize), fn),
 			},
 		}
 		(*_RAlloc)(unsafe.Pointer(ra)).Flink = *(*uintptr)(unsafe.Pointer(rap))
@@ -14634,7 +12896,7 @@ _10:
 		}
 	}
 	x_emit(tls, qbe, int32(_Ocall), int32(*(*uint32)(unsafe.Pointer(i1 + 0))&0xc0000000>>30), _Ref{}, *(*_Ref)(unsafe.Pointer(i1 + 8)), _Ref{
-		F__ccgo0: uint32(_RCall)&0x7<<0 | uint32(ca)&0x1fffffff<<3,
+		F__ccgo0: uint32(_RCall)&0x7<<0 | libc.Uint32FromInt32(ca)&0x1fffffff<<3,
 	})
 	v12 = _Ref{}
 	v13 = *(*_Ref)(unsafe.Pointer(bp + 64))
@@ -14673,7 +12935,7 @@ _15:
 		if int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0) == int32(_Oargc) {
 			if (*_AClass)(unsafe.Pointer(a1)).Fsize > uint32(8) {
 				r2 = s_rarg(tls, qbe, *(*int32)(unsafe.Pointer(a1 + 20 + 1*4)), bp+48, bp+52)
-				r = x_newtmp(tls, qbe, __ccgo_ts+5140, int32(_Kl), fn)
+				r = x_newtmp(tls, qbe, __ccgo_ts+5189, int32(_Kl), fn)
 				x_emit(tls, qbe, int32(_Oload), *(*int32)(unsafe.Pointer(a1 + 20 + 1*4)), r2, r, _Ref{})
 				x_emit(tls, qbe, int32(_Oadd), int32(_Kl), r, *(*_Ref)(unsafe.Pointer(i + 8 + 1*4)), x_getcon(tls, qbe, int64(8), fn))
 			}
@@ -14690,7 +12952,7 @@ _15:
 	if !(stk != 0) {
 		return
 	}
-	r = x_newtmp(tls, qbe, __ccgo_ts+5140, int32(_Kl), fn)
+	r = x_newtmp(tls, qbe, __ccgo_ts+5189, int32(_Kl), fn)
 	i = i0
 	a1 = ac
 	off = libc.Uint32FromInt32(0)
@@ -14701,7 +12963,7 @@ _15:
 		if int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0) >= int32(_Oarge) || !((*_AClass)(unsafe.Pointer(a1)).Finmem != 0) {
 			goto _18
 		}
-		r1 = x_newtmp(tls, qbe, __ccgo_ts+5140, int32(_Kl), fn)
+		r1 = x_newtmp(tls, qbe, __ccgo_ts+5189, int32(_Kl), fn)
 		if int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0) == int32(_Oargc) {
 			if (*_AClass)(unsafe.Pointer(a1)).Falign == int32(4) {
 				off += off & uint32(15)
@@ -14713,7 +12975,7 @@ _15:
 		} else {
 			x_emit(tls, qbe, int32(_Ostorel), 0, _Ref{}, *(*_Ref)(unsafe.Pointer(i + 8)), r1)
 		}
-		x_emit(tls, qbe, int32(_Oadd), int32(_Kl), r1, r, x_getcon(tls, qbe, int64(off), fn))
+		x_emit(tls, qbe, int32(_Oadd), int32(_Kl), r1, r, x_getcon(tls, qbe, libc.Int64FromUint32(off), fn))
 		off += (*_AClass)(unsafe.Pointer(a1)).Fsize
 		goto _18
 	_18:
@@ -14721,7 +12983,7 @@ _15:
 		i += 16
 		a1 += 40
 	}
-	x_emit(tls, qbe, int32(_Osalloc), int32(_Kl), r, x_getcon(tls, qbe, int64(stk), fn), _Ref{})
+	x_emit(tls, qbe, int32(_Osalloc), int32(_Kl), r, x_getcon(tls, qbe, libc.Int64FromUint32(stk), fn), _Ref{})
 }
 
 func s_selpar(tls *libc.TLS, qbe *_QBE, fn uintptr, i0 uintptr, i1 uintptr) (r1 int32) {
@@ -14736,7 +12998,7 @@ func s_selpar(tls *libc.TLS, qbe *_QBE, fn uintptr, i0 uintptr, i1 uintptr) (r1 
 	var _ /* ns at bp+52 */ int32
 	_, _, _, _, _, _, _, _, _, _, _, _ = a1, ac, al, fa, i, r, s, v1, v3, v5, v6, v7
 	*(*_Ref)(unsafe.Pointer(bp + 56)) = _Ref{}
-	ac = x_alloc(tls, qbe, uint64((int64(i1)-int64(i0))/16)*uint64(40))
+	ac = x_alloc(tls, qbe, libc.Uint64FromInt64((int64(i1)-int64(i0))/16)*uint64(40))
 	qbe.x_curi = uintptr(unsafe.Pointer(&qbe.x_insb)) + uintptr(_NIns)*16
 	v1 = libc.Int32FromInt32(0)
 	*(*int32)(unsafe.Pointer(bp + 52)) = v1
@@ -14748,7 +13010,7 @@ func s_selpar(tls *libc.TLS, qbe *_QBE, fn uintptr, i0 uintptr, i1 uintptr) (r1 
 		fa = s_argsclass(tls, qbe, i0, i1, ac, int32(_Opar), uintptr(0), bp+56)
 	}
 	(*_Fn)(unsafe.Pointer(fn)).Freg = x_amd64_sysv_argregs(tls, qbe, _Ref{
-		F__ccgo0: uint32(_RCall)&0x7<<0 | uint32(fa)&0x1fffffff<<3,
+		F__ccgo0: uint32(_RCall)&0x7<<0 | libc.Uint32FromInt32(fa)&0x1fffffff<<3,
 	}, uintptr(0))
 	i = i0
 	a1 = ac
@@ -14760,12 +13022,12 @@ func s_selpar(tls *libc.TLS, qbe *_QBE, fn uintptr, i0 uintptr, i1 uintptr) (r1 
 			goto _2
 		}
 		if (*_AClass)(unsafe.Pointer(a1)).Fsize > uint32(8) {
-			r = x_newtmp(tls, qbe, __ccgo_ts+5140, int32(_Kl), fn)
-			*(*_Ref)(unsafe.Pointer(a1 + 28 + 1*4)) = x_newtmp(tls, qbe, __ccgo_ts+5140, int32(_Kl), fn)
+			r = x_newtmp(tls, qbe, __ccgo_ts+5189, int32(_Kl), fn)
+			*(*_Ref)(unsafe.Pointer(a1 + 28 + 1*4)) = x_newtmp(tls, qbe, __ccgo_ts+5189, int32(_Kl), fn)
 			x_emit(tls, qbe, int32(_Ostorel), 0, _Ref{}, *(*_Ref)(unsafe.Pointer(a1 + 28 + 1*4)), r)
 			x_emit(tls, qbe, int32(_Oadd), int32(_Kl), r, (*_Ins)(unsafe.Pointer(i)).Fto, x_getcon(tls, qbe, int64(8), fn))
 		}
-		*(*_Ref)(unsafe.Pointer(a1 + 28)) = x_newtmp(tls, qbe, __ccgo_ts+5140, int32(_Kl), fn)
+		*(*_Ref)(unsafe.Pointer(a1 + 28)) = x_newtmp(tls, qbe, __ccgo_ts+5189, int32(_Kl), fn)
 		x_emit(tls, qbe, int32(_Ostorel), 0, _Ref{}, *(*_Ref)(unsafe.Pointer(a1 + 28)), (*_Ins)(unsafe.Pointer(i)).Fto)
 		/* specific to NAlign == 3 */
 		if (*_AClass)(unsafe.Pointer(a1)).Falign >= int32(2) {
@@ -14774,7 +13036,7 @@ func s_selpar(tls *libc.TLS, qbe *_QBE, fn uintptr, i0 uintptr, i1 uintptr) (r1 
 			v3 = 0
 		}
 		al = v3
-		x_emit(tls, qbe, int32(_Oalloc)+al, int32(_Kl), (*_Ins)(unsafe.Pointer(i)).Fto, x_getcon(tls, qbe, int64((*_AClass)(unsafe.Pointer(a1)).Fsize), fn), _Ref{})
+		x_emit(tls, qbe, int32(_Oalloc)+al, int32(_Kl), (*_Ins)(unsafe.Pointer(i)).Fto, x_getcon(tls, qbe, libc.Int64FromUint32((*_AClass)(unsafe.Pointer(a1)).Fsize), fn), _Ref{})
 		goto _2
 	_2:
 		;
@@ -14782,7 +13044,7 @@ func s_selpar(tls *libc.TLS, qbe *_QBE, fn uintptr, i0 uintptr, i1 uintptr) (r1 
 		a1 += 40
 	}
 	if (*_Fn)(unsafe.Pointer(fn)).Fretty >= 0 && (*(*_AClass)(unsafe.Pointer(bp + 8))).Finmem != 0 {
-		r = x_newtmp(tls, qbe, __ccgo_ts+5140, int32(_Kl), fn)
+		r = x_newtmp(tls, qbe, __ccgo_ts+5189, int32(_Kl), fn)
 		x_emit(tls, qbe, int32(_Ocopy), int32(_Kl), r, s_rarg(tls, qbe, int32(_Kl), bp+48, bp+52), _Ref{})
 		(*_Fn)(unsafe.Pointer(fn)).Fretr = r
 	}
@@ -14796,7 +13058,7 @@ func s_selpar(tls *libc.TLS, qbe *_QBE, fn uintptr, i0 uintptr, i1 uintptr) (r1 
 		switch (*_AClass)(unsafe.Pointer(a1)).Finmem {
 		case int32(1):
 			if (*_AClass)(unsafe.Pointer(a1)).Falign > int32(4) {
-				_err(tls, qbe, __ccgo_ts+5189, 0)
+				_err(tls, qbe, __ccgo_ts+5238, 0)
 			}
 			if (*_AClass)(unsafe.Pointer(a1)).Falign == int32(4) {
 				s = (s + int32(3)) & -int32(4)
@@ -14806,7 +13068,7 @@ func s_selpar(tls *libc.TLS, qbe *_QBE, fn uintptr, i0 uintptr, i1 uintptr) (r1 
 			goto _4
 		case int32(2):
 			x_emit(tls, qbe, int32(_Oload), int32(*(*uint32)(unsafe.Pointer(i + 0))&0xc0000000>>30), (*_Ins)(unsafe.Pointer(i)).Fto, _Ref{
-				F__ccgo0: uint32(_RSlot)&0x7<<0 | uint32(-s&libc.Int32FromInt32(0x1fffffff))&0x1fffffff<<3,
+				F__ccgo0: uint32(_RSlot)&0x7<<0 | libc.Uint32FromInt32(-s&libc.Int32FromInt32(0x1fffffff))&0x1fffffff<<3,
 			}, _Ref{})
 			s += int32(2)
 			goto _4
@@ -14853,7 +13115,7 @@ func s_split(tls *libc.TLS, qbe *_QBE, fn uintptr, b uintptr) (r uintptr) {
 	_, _, _ = bn, v1, v2
 	(*_Fn)(unsafe.Pointer(fn)).Fnblk++
 	bn = x_newblk(tls, qbe)
-	(*_Blk)(unsafe.Pointer(bn)).Fnins = uint32((___predefined_ptrdiff_t(uintptr(unsafe.Pointer(&qbe.x_insb))+uintptr(_NIns)*16) - int64(qbe.x_curi)) / 16)
+	(*_Blk)(unsafe.Pointer(bn)).Fnins = libc.Uint32FromInt64((___predefined_ptrdiff_t(uintptr(unsafe.Pointer(&qbe.x_insb))+uintptr(_NIns)*16) - int64(qbe.x_curi)) / 16)
 	x_idup(tls, qbe, bn+8, qbe.x_curi, uint64((*_Blk)(unsafe.Pointer(bn)).Fnins))
 	qbe.x_curi = uintptr(unsafe.Pointer(&qbe.x_insb)) + uintptr(_NIns)*16
 	v2 = b + 60
@@ -14925,7 +13187,7 @@ func s_selvaarg(tls *libc.TLS, qbe *_QBE, fn uintptr, b uintptr, i uintptr) {
 	       %loc =l phi @breg %lreg, @bstk %lstk
 	       i->to =(i->cls) load %loc
 	*/
-	loc = x_newtmp(tls, qbe, __ccgo_ts+5140, int32(_Kl), fn)
+	loc = x_newtmp(tls, qbe, __ccgo_ts+5189, int32(_Kl), fn)
 	x_emit(tls, qbe, int32(_Oload), int32(*(*uint32)(unsafe.Pointer(i + 0))&0xc0000000>>30), (*_Ins)(unsafe.Pointer(i)).Fto, loc, _Ref{})
 	b0 = s_split(tls, qbe, fn, b)
 	(*_Blk)(unsafe.Pointer(b0)).Fjmp = (*_Blk)(unsafe.Pointer(b)).Fjmp
@@ -14937,10 +13199,10 @@ func s_selvaarg(tls *libc.TLS, qbe *_QBE, fn uintptr, b uintptr, i uintptr) {
 	if (*_Blk)(unsafe.Pointer(b)).Fs2 != 0 && (*_Blk)(unsafe.Pointer(b)).Fs2 != (*_Blk)(unsafe.Pointer(b)).Fs1 {
 		s_chpred(tls, qbe, (*_Blk)(unsafe.Pointer(b)).Fs2, b, b0)
 	}
-	lreg = x_newtmp(tls, qbe, __ccgo_ts+5140, int32(_Kl), fn)
-	nr = x_newtmp(tls, qbe, __ccgo_ts+5140, int32(_Kl), fn)
-	r0 = x_newtmp(tls, qbe, __ccgo_ts+5140, int32(_Kw), fn)
-	r1 = x_newtmp(tls, qbe, __ccgo_ts+5140, int32(_Kl), fn)
+	lreg = x_newtmp(tls, qbe, __ccgo_ts+5189, int32(_Kl), fn)
+	nr = x_newtmp(tls, qbe, __ccgo_ts+5189, int32(_Kl), fn)
+	r0 = x_newtmp(tls, qbe, __ccgo_ts+5189, int32(_Kw), fn)
+	r1 = x_newtmp(tls, qbe, __ccgo_ts+5189, int32(_Kl), fn)
 	x_emit(tls, qbe, int32(_Ostorew), int32(_Kw), _Ref{}, r0, r1)
 	if isint != 0 {
 		v1 = _Ref{
@@ -14956,17 +13218,17 @@ func s_selvaarg(tls *libc.TLS, qbe *_QBE, fn uintptr, b uintptr, i uintptr) {
 		v2 = c16
 	}
 	x_emit(tls, qbe, int32(_Oadd), int32(_Kw), r0, nr, v2)
-	r0 = x_newtmp(tls, qbe, __ccgo_ts+5140, int32(_Kl), fn)
-	r1 = x_newtmp(tls, qbe, __ccgo_ts+5140, int32(_Kl), fn)
+	r0 = x_newtmp(tls, qbe, __ccgo_ts+5189, int32(_Kl), fn)
+	r1 = x_newtmp(tls, qbe, __ccgo_ts+5189, int32(_Kl), fn)
 	x_emit(tls, qbe, int32(_Oadd), int32(_Kl), lreg, r1, nr)
 	x_emit(tls, qbe, int32(_Oload), int32(_Kl), r1, r0, _Ref{})
 	x_emit(tls, qbe, int32(_Oadd), int32(_Kl), r0, ap, c16)
 	breg = s_split(tls, qbe, fn, b)
 	(*_Blk)(unsafe.Pointer(breg)).Fjmp.Ftype1 = int16(_Jjmp)
 	(*_Blk)(unsafe.Pointer(breg)).Fs1 = b0
-	lstk = x_newtmp(tls, qbe, __ccgo_ts+5140, int32(_Kl), fn)
-	r0 = x_newtmp(tls, qbe, __ccgo_ts+5140, int32(_Kl), fn)
-	r1 = x_newtmp(tls, qbe, __ccgo_ts+5140, int32(_Kl), fn)
+	lstk = x_newtmp(tls, qbe, __ccgo_ts+5189, int32(_Kl), fn)
+	r0 = x_newtmp(tls, qbe, __ccgo_ts+5189, int32(_Kl), fn)
+	r1 = x_newtmp(tls, qbe, __ccgo_ts+5189, int32(_Kl), fn)
 	x_emit(tls, qbe, int32(_Ostorel), int32(_Kw), _Ref{}, r1, r0)
 	x_emit(tls, qbe, int32(_Oadd), int32(_Kl), r1, lstk, c8)
 	x_emit(tls, qbe, int32(_Oload), int32(_Kl), lstk, r0, _Ref{})
@@ -14986,8 +13248,8 @@ func s_selvaarg(tls *libc.TLS, qbe *_QBE, fn uintptr, b uintptr, i uintptr) {
 	*(*uintptr)(unsafe.Pointer((*_Phi)(unsafe.Pointer((*_Blk)(unsafe.Pointer(b0)).Fphi)).Fblk + 1*8)) = breg
 	*(*_Ref)(unsafe.Pointer((*_Phi)(unsafe.Pointer((*_Blk)(unsafe.Pointer(b0)).Fphi)).Farg)) = lstk
 	*(*_Ref)(unsafe.Pointer((*_Phi)(unsafe.Pointer((*_Blk)(unsafe.Pointer(b0)).Fphi)).Farg + 1*4)) = lreg
-	r0 = x_newtmp(tls, qbe, __ccgo_ts+5140, int32(_Kl), fn)
-	r1 = x_newtmp(tls, qbe, __ccgo_ts+5140, int32(_Kw), fn)
+	r0 = x_newtmp(tls, qbe, __ccgo_ts+5189, int32(_Kl), fn)
+	r1 = x_newtmp(tls, qbe, __ccgo_ts+5189, int32(_Kw), fn)
 	(*_Blk)(unsafe.Pointer(b)).Fjmp.Ftype1 = int16(_Jjnz)
 	(*_Blk)(unsafe.Pointer(b)).Fjmp.Farg = r1
 	(*_Blk)(unsafe.Pointer(b)).Fs1 = breg
@@ -15017,21 +13279,21 @@ func s_selvastart(tls *libc.TLS, qbe *_QBE, fn uintptr, fa int32, ap _Ref) {
 	gp = fa >> int32(4) & int32(15) * int32(8)
 	fp = int32(48) + fa>>int32(8)&int32(15)*int32(16)
 	sp = fa >> int32(12)
-	r0 = x_newtmp(tls, qbe, __ccgo_ts+5140, int32(_Kl), fn)
-	r1 = x_newtmp(tls, qbe, __ccgo_ts+5140, int32(_Kl), fn)
+	r0 = x_newtmp(tls, qbe, __ccgo_ts+5189, int32(_Kl), fn)
+	r1 = x_newtmp(tls, qbe, __ccgo_ts+5189, int32(_Kl), fn)
 	x_emit(tls, qbe, int32(_Ostorel), int32(_Kw), _Ref{}, r1, r0)
 	x_emit(tls, qbe, int32(_Oadd), int32(_Kl), r1, _Ref{
 		F__ccgo0: uint32(_RTmp)&0x7<<0 | uint32(_RBP)&0x1fffffff<<3,
 	}, x_getcon(tls, qbe, int64(-int32(176)), fn))
 	x_emit(tls, qbe, int32(_Oadd), int32(_Kl), r0, ap, x_getcon(tls, qbe, int64(16), fn))
-	r0 = x_newtmp(tls, qbe, __ccgo_ts+5140, int32(_Kl), fn)
-	r1 = x_newtmp(tls, qbe, __ccgo_ts+5140, int32(_Kl), fn)
+	r0 = x_newtmp(tls, qbe, __ccgo_ts+5189, int32(_Kl), fn)
+	r1 = x_newtmp(tls, qbe, __ccgo_ts+5189, int32(_Kl), fn)
 	x_emit(tls, qbe, int32(_Ostorel), int32(_Kw), _Ref{}, r1, r0)
 	x_emit(tls, qbe, int32(_Oadd), int32(_Kl), r1, _Ref{
 		F__ccgo0: uint32(_RTmp)&0x7<<0 | uint32(_RBP)&0x1fffffff<<3,
 	}, x_getcon(tls, qbe, int64(sp), fn))
 	x_emit(tls, qbe, int32(_Oadd), int32(_Kl), r0, ap, x_getcon(tls, qbe, int64(8), fn))
-	r0 = x_newtmp(tls, qbe, __ccgo_ts+5140, int32(_Kl), fn)
+	r0 = x_newtmp(tls, qbe, __ccgo_ts+5189, int32(_Kl), fn)
 	x_emit(tls, qbe, int32(_Ostorew), int32(_Kw), _Ref{}, x_getcon(tls, qbe, int64(fp), fn), r0)
 	x_emit(tls, qbe, int32(_Oadd), int32(_Kl), r0, ap, x_getcon(tls, qbe, int64(4), fn))
 	x_emit(tls, qbe, int32(_Ostorew), int32(_Kw), _Ref{}, x_getcon(tls, qbe, int64(gp), fn), ap)
@@ -15062,7 +13324,7 @@ func x_amd64_sysv_abi(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 		if !(i < (*_Blk)(unsafe.Pointer(b)).Fins+uintptr((*_Blk)(unsafe.Pointer(b)).Fnins)*16) {
 			break
 		}
-		if !(uint32(int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0))-uint32(_Opar) <= uint32(int32(_Opare)-int32(_Opar))) {
+		if !(libc.Uint32FromInt32(int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0))-uint32(_Opar) <= libc.Uint32FromInt32(int32(_Opare)-int32(_Opar))) {
 			break
 		}
 		goto _2
@@ -15071,13 +13333,13 @@ func x_amd64_sysv_abi(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 		i += 16
 	}
 	fa = s_selpar(tls, qbe, fn, (*_Blk)(unsafe.Pointer(b)).Fins, i)
-	n = int32(int64((*_Blk)(unsafe.Pointer(b)).Fnins) - (int64(i)-int64((*_Blk)(unsafe.Pointer(b)).Fins))/16 + (___predefined_ptrdiff_t(uintptr(unsafe.Pointer(&qbe.x_insb))+uintptr(_NIns)*16)-int64(qbe.x_curi))/16)
-	i0 = x_alloc(tls, qbe, uint64(n)*uint64(16))
+	n = int32(libc.Int64FromUint32((*_Blk)(unsafe.Pointer(b)).Fnins) - (int64(i)-int64((*_Blk)(unsafe.Pointer(b)).Fins))/16 + (___predefined_ptrdiff_t(uintptr(unsafe.Pointer(&qbe.x_insb))+uintptr(_NIns)*16)-int64(qbe.x_curi))/16)
+	i0 = x_alloc(tls, qbe, libc.Uint64FromInt32(n)*uint64(16))
 	v3 = i0
 	ip = v3
-	ip = x_icpy(tls, qbe, v3, qbe.x_curi, uint64((___predefined_ptrdiff_t(uintptr(unsafe.Pointer(&qbe.x_insb))+uintptr(_NIns)*16)-int64(qbe.x_curi))/16))
-	ip = x_icpy(tls, qbe, ip, i, uint64((___predefined_ptrdiff_t((*_Blk)(unsafe.Pointer(b)).Fins+uintptr((*_Blk)(unsafe.Pointer(b)).Fnins)*16)-int64(i))/16))
-	(*_Blk)(unsafe.Pointer(b)).Fnins = uint32(n)
+	ip = x_icpy(tls, qbe, v3, qbe.x_curi, libc.Uint64FromInt64((___predefined_ptrdiff_t(uintptr(unsafe.Pointer(&qbe.x_insb))+uintptr(_NIns)*16)-int64(qbe.x_curi))/16))
+	ip = x_icpy(tls, qbe, ip, i, libc.Uint64FromInt64((___predefined_ptrdiff_t((*_Blk)(unsafe.Pointer(b)).Fins+uintptr((*_Blk)(unsafe.Pointer(b)).Fnins)*16)-int64(i))/16))
+	(*_Blk)(unsafe.Pointer(b)).Fnins = libc.Uint32FromInt32(n)
 	(*_Blk)(unsafe.Pointer(b)).Fins = i0
 	/* lower calls, returns, and vararg instructions */
 	*(*uintptr)(unsafe.Pointer(bp)) = uintptr(0)
@@ -15127,7 +13389,7 @@ func x_amd64_sysv_abi(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 			if !(i0 > (*_Blk)(unsafe.Pointer(b)).Fins) {
 				goto _14
 			}
-			if !(uint32(int32(*(*uint32)(unsafe.Pointer(i0 - libc.UintptrFromInt32(1)*16 + 0))&0x3fffffff>>0))-uint32(_Oarg) <= uint32(int32(_Oargv)-int32(_Oarg))) {
+			if !(libc.Uint32FromInt32(int32(*(*uint32)(unsafe.Pointer(i0 - libc.UintptrFromInt32(1)*16 + 0))&0x3fffffff>>0))-uint32(_Oarg) <= libc.Uint32FromInt32(int32(_Oargv)-int32(_Oarg))) {
 				goto _14
 			}
 			goto _15
@@ -15153,7 +13415,7 @@ func x_amd64_sysv_abi(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 			;
 		_11:
 			;
-			_die_(tls, qbe, __ccgo_ts+5127, __ccgo_ts+3480, 0)
+			_die_(tls, qbe, __ccgo_ts+5176, __ccgo_ts+3529, 0)
 		_13:
 			;
 			goto _5
@@ -15171,11 +13433,11 @@ func x_amd64_sysv_abi(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 				*(*uintptr)(unsafe.Pointer(bp)) = (*_RAlloc)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(bp)))).Flink
 			}
 		}
-		(*_Blk)(unsafe.Pointer(b)).Fnins = uint32((___predefined_ptrdiff_t(uintptr(unsafe.Pointer(&qbe.x_insb))+uintptr(_NIns)*16) - int64(qbe.x_curi)) / 16)
+		(*_Blk)(unsafe.Pointer(b)).Fnins = libc.Uint32FromInt64((___predefined_ptrdiff_t(uintptr(unsafe.Pointer(&qbe.x_insb))+uintptr(_NIns)*16) - int64(qbe.x_curi)) / 16)
 		x_idup(tls, qbe, b+8, qbe.x_curi, uint64((*_Blk)(unsafe.Pointer(b)).Fnins))
 	}
 	if qbe.x_debug[int32('A')] != 0 {
-		fprintf(tls, qbe, libc.Xstderr, __ccgo_ts+5232, 0)
+		fprintf(tls, qbe, libc.Xstderr, __ccgo_ts+5281, 0)
 		x_printfn(tls, qbe, fn, libc.Xstderr)
 	}
 }
@@ -15223,7 +13485,7 @@ _7:
 		val = *(*_int64_t)(unsafe.Pointer((*_Fn)(unsafe.Pointer(fn)).Fcon + uintptr(int32(*(*uint32)(unsafe.Pointer(bp + 12 + 0))&0xfffffff8>>3))*32 + 16))
 		return libc.BoolInt32(val < int64(-libc.Int32FromInt32(1)-libc.Int32FromInt32(0x7fffffff)) || val > int64(libc.Int32FromInt32(m_INT32_MAX1)))
 	default:
-		_die_(tls, qbe, __ccgo_ts+5256, __ccgo_ts+5269, 0)
+		_die_(tls, qbe, __ccgo_ts+5305, __ccgo_ts+5318, 0)
 	}
 	return r
 }
@@ -15340,12 +13602,12 @@ func s_fixarg(tls *libc.TLS, qbe *_QBE, r1 uintptr, k int32, i uintptr, fn uintp
 		 * immediates
 		 */
 		r11 = _Ref{
-			F__ccgo0: uint32(_RMem)&0x7<<0 | uint32((*_Fn)(unsafe.Pointer(fn)).Fnmem)&0x1fffffff<<3,
+			F__ccgo0: uint32(_RMem)&0x7<<0 | libc.Uint32FromInt32((*_Fn)(unsafe.Pointer(fn)).Fnmem)&0x1fffffff<<3,
 		}
 		v12 = fn + 40
 		*(*int32)(unsafe.Pointer(v12))++
 		v11 = *(*int32)(unsafe.Pointer(v12))
-		x_vgrow(tls, qbe, fn+24, uint64(v11))
+		x_vgrow(tls, qbe, fn+24, libc.Uint64FromInt32(v11))
 		libc.Xmemset(tls, bp+48, 0, uint64(48))
 		(*(*_Addr)(unsafe.Pointer(bp + 48))).Foffset.Ftype1 = int32(_CAddr)
 		if k&int32(1) != 0 {
@@ -15358,7 +13620,7 @@ func s_fixarg(tls *libc.TLS, qbe *_QBE, r1 uintptr, k int32, i uintptr, fn uintp
 		 * add symbol prefixes on the apple
 		 * target variant
 		 */
-		libc.Xsprintf(tls, bp+12, __ccgo_ts+5286, libc.VaList(bp+152, uintptr(unsafe.Pointer(&qbe.x_T))+136, n))
+		libc.Xsprintf(tls, bp+12, __ccgo_ts+5335, libc.VaList(bp+152, uintptr(unsafe.Pointer(&qbe.x_T))+136, n))
 		(*(*_Addr)(unsafe.Pointer(bp + 48))).Foffset.Fsym.Fid = x_intern(tls, qbe, bp+12)
 		*(*_Mem)(unsafe.Pointer((*_Fn)(unsafe.Pointer(fn)).Fmem + uintptr((*_Fn)(unsafe.Pointer(fn)).Fnmem-int32(1))*48)) = *(*_Addr)(unsafe.Pointer(bp + 48))
 	} else {
@@ -15377,7 +13639,7 @@ func s_fixarg(tls *libc.TLS, qbe *_QBE, r1 uintptr, k int32, i uintptr, fn uintp
 				 */
 				r11 = x_newtmp(tls, qbe, __ccgo_ts+217, int32(_Kl), fn)
 				x_emit(tls, qbe, int32(_Oaddr), int32(_Kl), r11, _Ref{
-					F__ccgo0: uint32(_RSlot)&0x7<<0 | uint32(s&libc.Int32FromInt32(0x1fffffff))&0x1fffffff<<3,
+					F__ccgo0: uint32(_RSlot)&0x7<<0 | libc.Uint32FromInt32(s&libc.Int32FromInt32(0x1fffffff))&0x1fffffff<<3,
 				}, _Ref{})
 			} else {
 				if qbe.x_T.Fapple != 0 && s_hascon(tls, qbe, *(*_Ref)(unsafe.Pointer(bp + 136)), bp+128, fn) != 0 && (*_Con)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(bp + 128)))).Ftype1 == int32(_CAddr) && (*_Con)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(bp + 128)))).Fsym.Ftype1 == int32(_SThr) {
@@ -15432,7 +13694,7 @@ func s_fixarg(tls *libc.TLS, qbe *_QBE, r1 uintptr, k int32, i uintptr, fn uintp
 						r11 = *(*_Ref)(unsafe.Pointer(bp + 136))
 					}
 				} else {
-					if v28 = !(uint32(op)-uint32(_Ostoreb) <= uint32(int32(_Ostored)-int32(_Ostoreb)) && r1 == i+8+1*4) && !(uint32(op)-uint32(_Oloadsb) <= uint32(int32(_Oload)-int32(_Oloadsb))) && op != int32(_Ocall); v28 {
+					if v28 = !(libc.Uint32FromInt32(op)-uint32(_Ostoreb) <= libc.Uint32FromInt32(int32(_Ostored)-int32(_Ostoreb)) && r1 == i+8+1*4) && !(libc.Uint32FromInt32(op)-uint32(_Oloadsb) <= libc.Uint32FromInt32(int32(_Oload)-int32(_Oloadsb))) && op != int32(_Ocall); v28 {
 						v21 = *(*_Ref)(unsafe.Pointer(bp + 136))
 						*(*_Ref)(unsafe.Pointer(bp + 8)) = v21
 						v22 = v21
@@ -15587,12 +13849,12 @@ _7:
 		v25 = fn + 40
 		*(*int32)(unsafe.Pointer(v25))++
 		v24 = *(*int32)(unsafe.Pointer(v25))
-		x_vgrow(tls, qbe, fn+24, uint64(v24))
+		x_vgrow(tls, qbe, fn+24, libc.Uint64FromInt32(v24))
 		*(*_Mem)(unsafe.Pointer((*_Fn)(unsafe.Pointer(fn)).Fmem + uintptr((*_Fn)(unsafe.Pointer(fn)).Fnmem-int32(1))*48)) = *(*_Addr)(unsafe.Pointer(bp + 16))
 		x_chuse(tls, qbe, (*(*_Addr)(unsafe.Pointer(bp + 16))).Fbase, +libc.Int32FromInt32(1), fn)
 		x_chuse(tls, qbe, (*(*_Addr)(unsafe.Pointer(bp + 16))).Findex, +libc.Int32FromInt32(1), fn)
 		*(*_Ref)(unsafe.Pointer(r1)) = _Ref{
-			F__ccgo0: uint32(_RMem)&0x7<<0 | uint32((*_Fn)(unsafe.Pointer(fn)).Fnmem-libc.Int32FromInt32(1))&0x1fffffff<<3,
+			F__ccgo0: uint32(_RMem)&0x7<<0 | libc.Uint32FromInt32((*_Fn)(unsafe.Pointer(fn)).Fnmem-libc.Int32FromInt32(1))&0x1fffffff<<3,
 		}
 	}
 }
@@ -15849,7 +14111,7 @@ _56:
 		*(*_Ref)(unsafe.Pointer(bp + 28)) = *(*_Ref)(unsafe.Pointer(bp + 12 + 8 + 1*4))
 	}
 	if (*(*_Tmp)(unsafe.Pointer((*_Fn)(unsafe.Pointer(fn)).Ftmp + uintptr(int32(*(*uint32)(unsafe.Pointer(bp + 28 + 0))&0xfffffff8>>3))*192))).Fslot != -int32(1) {
-		_err(tls, qbe, __ccgo_ts+5295, libc.VaList(bp+48, (*_Fn)(unsafe.Pointer(fn)).Ftmp+uintptr(int32(*(*uint32)(unsafe.Pointer(bp + 28 + 0))&0xfffffff8>>3))*192, qbe.x_optab[int32(*(*uint32)(unsafe.Pointer(bp + 12 + 0))&0x3fffffff>>0)].Fname))
+		_err(tls, qbe, __ccgo_ts+5344, libc.VaList(bp+48, (*_Fn)(unsafe.Pointer(fn)).Ftmp+uintptr(int32(*(*uint32)(unsafe.Pointer(bp + 28 + 0))&0xfffffff8>>3))*192, qbe.x_optab[int32(*(*uint32)(unsafe.Pointer(bp + 12 + 0))&0x3fffffff>>0)].Fname))
 	}
 	if int32(*(*uint32)(unsafe.Pointer(bp + 12 + 0))&0x3fffffff>>0) == int32(_Odiv) || int32(*(*uint32)(unsafe.Pointer(bp + 12 + 0))&0x3fffffff>>0) == int32(_Orem) {
 		x_emit(tls, qbe, int32(_Oxidiv), k, _Ref{}, *(*_Ref)(unsafe.Pointer(bp + 28)), _Ref{})
@@ -15917,7 +14179,7 @@ _70:
 		goto Emit
 	}
 	if (*(*_Tmp)(unsafe.Pointer((*_Fn)(unsafe.Pointer(fn)).Ftmp + uintptr(int32(*(*uint32)(unsafe.Pointer(bp + 28 + 0))&0xfffffff8>>3))*192))).Fslot != -int32(1) {
-		_err(tls, qbe, __ccgo_ts+5295, libc.VaList(bp+48, (*_Fn)(unsafe.Pointer(fn)).Ftmp+uintptr(int32(*(*uint32)(unsafe.Pointer(bp + 28 + 0))&0xfffffff8>>3))*192, qbe.x_optab[int32(*(*uint32)(unsafe.Pointer(bp + 12 + 0))&0x3fffffff>>0)].Fname))
+		_err(tls, qbe, __ccgo_ts+5344, libc.VaList(bp+48, (*_Fn)(unsafe.Pointer(fn)).Ftmp+uintptr(int32(*(*uint32)(unsafe.Pointer(bp + 28 + 0))&0xfffffff8>>3))*192, qbe.x_optab[int32(*(*uint32)(unsafe.Pointer(bp + 12 + 0))&0x3fffffff>>0)].Fname))
 	}
 	*(*_Ref)(unsafe.Pointer(bp + 12 + 8 + 1*4)) = _Ref{
 		F__ccgo0: uint32(_RTmp)&0x7<<0 | uint32(_RCX)&0x1fffffff<<3,
@@ -15934,7 +14196,7 @@ _70:
 	goto _49
 _15:
 	;
-	*(*_Ref)(unsafe.Pointer(bp + 28)) = x_newtmp(tls, qbe, __ccgo_ts+5324, int32(_Kl), fn)
+	*(*_Ref)(unsafe.Pointer(bp + 28)) = x_newtmp(tls, qbe, __ccgo_ts+5373, int32(_Kl), fn)
 	x_emit(tls, qbe, int32(_Osltof), k, (*(*_Ins)(unsafe.Pointer(bp + 12))).Fto, *(*_Ref)(unsafe.Pointer(bp + 28)), _Ref{})
 	x_emit(tls, qbe, int32(_Oextuw), int32(_Kl), *(*_Ref)(unsafe.Pointer(bp + 28)), *(*_Ref)(unsafe.Pointer(bp + 12 + 8)), _Ref{})
 	s_fixarg(tls, qbe, qbe.x_curi+8, k, qbe.x_curi, fn)
@@ -15951,7 +14213,7 @@ _16:
 	 * %sum =l add %cast, %addend
 	 * %result =d cast %sum
 	 */
-	*(*_Ref)(unsafe.Pointer(bp + 28)) = x_newtmp(tls, qbe, __ccgo_ts+5324, k, fn)
+	*(*_Ref)(unsafe.Pointer(bp + 28)) = x_newtmp(tls, qbe, __ccgo_ts+5373, k, fn)
 	if k == int32(_Ks) {
 		*(*int32)(unsafe.Pointer(bp + 36)) = int32(_Kw)
 		sh = libc.Int32FromInt32(23)
@@ -15964,7 +14226,7 @@ _16:
 		if !(j < int32(4)) {
 			break
 		}
-		tmp[j] = x_newtmp(tls, qbe, __ccgo_ts+5324, int32(_Kl), fn)
+		tmp[j] = x_newtmp(tls, qbe, __ccgo_ts+5373, int32(_Kl), fn)
 		goto _71
 	_71:
 		;
@@ -15974,7 +14236,7 @@ _16:
 		if !(j < int32(7)) {
 			break
 		}
-		tmp[j] = x_newtmp(tls, qbe, __ccgo_ts+5324, *(*int32)(unsafe.Pointer(bp + 36)), fn)
+		tmp[j] = x_newtmp(tls, qbe, __ccgo_ts+5373, *(*int32)(unsafe.Pointer(bp + 36)), fn)
 		goto _72
 	_72:
 		;
@@ -16010,7 +14272,7 @@ _18:
 Oftoui:
 	;
 	if k == int32(_Kw) {
-		*(*_Ref)(unsafe.Pointer(bp + 28)) = x_newtmp(tls, qbe, __ccgo_ts+5329, int32(_Kl), fn)
+		*(*_Ref)(unsafe.Pointer(bp + 28)) = x_newtmp(tls, qbe, __ccgo_ts+5378, int32(_Kl), fn)
 		x_emit(tls, qbe, int32(_Ocopy), int32(_Kw), (*(*_Ins)(unsafe.Pointer(bp + 12))).Fto, *(*_Ref)(unsafe.Pointer(bp + 28)), _Ref{})
 		libc.SetBitFieldPtr32Uint32(bp+12+0, uint32(_Kl), 30, 0xc0000000)
 		(*(*_Ins)(unsafe.Pointer(bp + 12))).Fto = *(*_Ref)(unsafe.Pointer(bp + 28))
@@ -16028,13 +14290,13 @@ Oftoui:
 	 * %tmp =l and %mask, %try1
 	 * %res =l or %tmp, %try0
 	 */
-	*(*_Ref)(unsafe.Pointer(bp + 28)) = x_newtmp(tls, qbe, __ccgo_ts+5329, *(*int32)(unsafe.Pointer(bp + 36)), fn)
+	*(*_Ref)(unsafe.Pointer(bp + 28)) = x_newtmp(tls, qbe, __ccgo_ts+5378, *(*int32)(unsafe.Pointer(bp + 36)), fn)
 	j = 0
 	for {
 		if !(j < int32(4)) {
 			break
 		}
-		tmp[j] = x_newtmp(tls, qbe, __ccgo_ts+5329, int32(_Kl), fn)
+		tmp[j] = x_newtmp(tls, qbe, __ccgo_ts+5378, int32(_Kl), fn)
 		goto _74
 	_74:
 		;
@@ -16156,10 +14418,10 @@ _45:
 	goto _49
 _48:
 	;
-	if uint32(int32(*(*uint32)(unsafe.Pointer(bp + 12 + 0))&0x3fffffff>>0))-uint32(_Oextsb) <= uint32(int32(_Oextuw)-int32(_Oextsb)) {
+	if libc.Uint32FromInt32(int32(*(*uint32)(unsafe.Pointer(bp + 12 + 0))&0x3fffffff>>0))-uint32(_Oextsb) <= libc.Uint32FromInt32(int32(_Oextuw)-int32(_Oextsb)) {
 		goto case_OExt
 	}
-	if uint32(int32(*(*uint32)(unsafe.Pointer(bp + 12 + 0))&0x3fffffff>>0))-uint32(_Oloadsb) <= uint32(int32(_Oload)-int32(_Oloadsb)) {
+	if libc.Uint32FromInt32(int32(*(*uint32)(unsafe.Pointer(bp + 12 + 0))&0x3fffffff>>0))-uint32(_Oloadsb) <= libc.Uint32FromInt32(int32(_Oload)-int32(_Oloadsb)) {
 		goto case_Oload
 	}
 	if x_iscmp(tls, qbe, int32(*(*uint32)(unsafe.Pointer(bp + 12 + 0))&0x3fffffff>>0), bp+36, bp+32) != 0 {
@@ -16190,7 +14452,7 @@ _48:
 		s_selcmp(tls, qbe, bp+12+8, *(*int32)(unsafe.Pointer(bp + 36)), swap, fn)
 		goto _49
 	}
-	_die_(tls, qbe, __ccgo_ts+5256, __ccgo_ts+5334, libc.VaList(bp+48, qbe.x_optab[int32(*(*uint32)(unsafe.Pointer(bp + 12 + 0))&0x3fffffff>>0)].Fname))
+	_die_(tls, qbe, __ccgo_ts+5305, __ccgo_ts+5383, libc.VaList(bp+48, qbe.x_optab[int32(*(*uint32)(unsafe.Pointer(bp + 12 + 0))&0x3fffffff>>0)].Fname))
 _49:
 	;
 	for {
@@ -16392,7 +14654,7 @@ func s_opn(tls *libc.TLS, qbe *_QBE, op int32, l int32, r int32) (r1 int32) {
 		}
 		return int32(2)
 	case int32(_Oadd):
-		return int32(qbe.s_Oaddtbl[(l+l*l)/int32(2)+r])
+		return libc.Int32FromUint8(qbe.s_Oaddtbl[(l+l*l)/int32(2)+r])
 	default:
 		return int32(2)
 	}
@@ -16428,7 +14690,7 @@ _7:
 		if !((*(*_Num)(unsafe.Pointer(tn + uintptr(int32(*(*uint32)(unsafe.Pointer(bp + 12 + 0))&0xfffffff8>>3))*12))).Fn != 0) {
 			(*(*_Num)(unsafe.Pointer(tn + uintptr(int32(*(*uint32)(unsafe.Pointer(bp + 12 + 0))&0xfffffff8>>3))*12))).Fn = uint8(2)
 		}
-		return int32((*(*_Num)(unsafe.Pointer(tn + uintptr(int32(*(*uint32)(unsafe.Pointer(bp + 12 + 0))&0xfffffff8>>3))*12))).Fn)
+		return libc.Int32FromUint8((*(*_Num)(unsafe.Pointer(tn + uintptr(int32(*(*uint32)(unsafe.Pointer(bp + 12 + 0))&0xfffffff8>>3))*12))).Fn)
 	case int32(_RCon):
 		if (*(*_Con)(unsafe.Pointer(con + uintptr(int32(*(*uint32)(unsafe.Pointer(bp + 12 + 0))&0xfffffff8>>3))*32))).Ftype1 != int32(_CBits) {
 			return int32(1)
@@ -16480,9 +14742,9 @@ func s_anumber(tls *libc.TLS, qbe *_QBE, tn uintptr, b1 uintptr, con uintptr) {
 		n = tn + uintptr(int32(*(*uint32)(unsafe.Pointer(i + 4 + 0))&0xfffffff8>>3))*12
 		(*_Num)(unsafe.Pointer(n)).Fl = *(*_Ref)(unsafe.Pointer(i + 8))
 		(*_Num)(unsafe.Pointer(n)).Fr = *(*_Ref)(unsafe.Pointer(i + 8 + 1*4))
-		(*_Num)(unsafe.Pointer(n)).Fnl = uint8(s_refn(tls, qbe, (*_Num)(unsafe.Pointer(n)).Fl, tn, con))
-		(*_Num)(unsafe.Pointer(n)).Fnr = uint8(s_refn(tls, qbe, (*_Num)(unsafe.Pointer(n)).Fr, tn, con))
-		(*_Num)(unsafe.Pointer(n)).Fn = uint8(s_opn(tls, qbe, int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0), int32((*_Num)(unsafe.Pointer(n)).Fnl), int32((*_Num)(unsafe.Pointer(n)).Fnr)))
+		(*_Num)(unsafe.Pointer(n)).Fnl = libc.Uint8FromInt32(s_refn(tls, qbe, (*_Num)(unsafe.Pointer(n)).Fl, tn, con))
+		(*_Num)(unsafe.Pointer(n)).Fnr = libc.Uint8FromInt32(s_refn(tls, qbe, (*_Num)(unsafe.Pointer(n)).Fr, tn, con))
+		(*_Num)(unsafe.Pointer(n)).Fn = libc.Uint8FromInt32(s_opn(tls, qbe, int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0), libc.Int32FromUint8((*_Num)(unsafe.Pointer(n)).Fnl), libc.Int32FromUint8((*_Num)(unsafe.Pointer(n)).Fnr)))
 		goto _1
 	_1:
 		;
@@ -16648,7 +14910,7 @@ _27:
 		s = (*(*_Tmp)(unsafe.Pointer((*_Fn)(unsafe.Pointer(fn)).Ftmp + uintptr(int32(*(*uint32)(unsafe.Pointer(a1 + 32 + 0))&0xfffffff8>>3))*192))).Fslot
 		if s != -int32(1) {
 			(*_Addr)(unsafe.Pointer(a1)).Fbase = _Ref{
-				F__ccgo0: uint32(_RSlot)&0x7<<0 | uint32(s&libc.Int32FromInt32(0x1fffffff))&0x1fffffff<<3,
+				F__ccgo0: uint32(_RSlot)&0x7<<0 | libc.Uint32FromInt32(s&libc.Int32FromInt32(0x1fffffff))&0x1fffffff<<3,
 			}
 		}
 	}
@@ -16710,7 +14972,7 @@ func x_amd64_isel(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 				sz = (sz + int64(n) - int64(1)) & int64(-n)
 				sz /= int64(4)
 				if sz > int64(int32(m_INT_MAX7)-(*_Fn)(unsafe.Pointer(fn)).Fslot) {
-					_die_(tls, qbe, __ccgo_ts+5256, __ccgo_ts+5357, 0)
+					_die_(tls, qbe, __ccgo_ts+5305, __ccgo_ts+5406, 0)
 				}
 				(*(*_Tmp)(unsafe.Pointer((*_Fn)(unsafe.Pointer(fn)).Ftmp + uintptr(int32(*(*uint32)(unsafe.Pointer(i + 4 + 0))&0xfffffff8>>3))*192))).Fslot = (*_Fn)(unsafe.Pointer(fn)).Fslot
 				p10 = fn + 72
@@ -16733,7 +14995,7 @@ func x_amd64_isel(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 	}
 	/* process basic blocks */
 	n = (*_Fn)(unsafe.Pointer(fn)).Fntmp
-	num = x_emalloc(tls, qbe, uint64(n)*uint64(12))
+	num = x_emalloc(tls, qbe, libc.Uint64FromInt32(n)*uint64(12))
 	b1 = (*_Fn)(unsafe.Pointer(fn)).Fstart
 	for {
 		if !(b1 != 0) {
@@ -16775,7 +15037,7 @@ func x_amd64_isel(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 			;
 			sb += 8
 		}
-		libc.Xmemset(tls, num, 0, uint64(n)*uint64(12))
+		libc.Xmemset(tls, num, 0, libc.Uint64FromInt32(n)*uint64(12))
 		s_anumber(tls, qbe, num, b1, (*_Fn)(unsafe.Pointer(fn)).Fcon)
 		s_seljmp(tls, qbe, b1, fn)
 		i = (*_Blk)(unsafe.Pointer(b1)).Fins + uintptr((*_Blk)(unsafe.Pointer(b1)).Fnins)*16
@@ -16789,7 +15051,7 @@ func x_amd64_isel(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 			goto _15
 		_15:
 		}
-		(*_Blk)(unsafe.Pointer(b1)).Fnins = uint32((___predefined_ptrdiff_t(uintptr(unsafe.Pointer(&qbe.x_insb))+uintptr(_NIns)*16) - int64(qbe.x_curi)) / 16)
+		(*_Blk)(unsafe.Pointer(b1)).Fnins = libc.Uint32FromInt64((___predefined_ptrdiff_t(uintptr(unsafe.Pointer(&qbe.x_insb))+uintptr(_NIns)*16) - int64(qbe.x_curi)) / 16)
 		x_idup(tls, qbe, b1+8, qbe.x_curi, uint64((*_Blk)(unsafe.Pointer(b1)).Fnins))
 		goto _11
 	_11:
@@ -16798,24 +15060,12 @@ func x_amd64_isel(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 	}
 	free(tls, qbe, num)
 	if qbe.x_debug[int32('I')] != 0 {
-		fprintf(tls, qbe, libc.Xstderr, __ccgo_ts+5373, 0)
+		fprintf(tls, qbe, libc.Xstderr, __ccgo_ts+5422, 0)
 		x_printfn(tls, qbe, fn, libc.Xstderr)
 	}
 }
 
-const m_INT_MAX8 = 0x7fffffff
-
-const m_UINT32_MAX1 = 4294967295
-
 type _E = struct {
-	Ff     uintptr
-	Ffn    uintptr
-	Ffp    int32
-	Ffsz   _uint64_t
-	Fnclob int32
-}
-
-type _E1 = struct {
 	Ff     uintptr
 	Ffn    uintptr
 	Ffp    int32
@@ -16849,7 +15099,7 @@ _2:
 	/* specific to NAlign == 3 */
 	if s < 0 {
 		if (*_E)(unsafe.Pointer(e)).Ffp == int32(_RSP) {
-			return int32(uint64(int32(4)*-s-int32(8)) + (*_E)(unsafe.Pointer(e)).Ffsz + uint64((*_E)(unsafe.Pointer(e)).Fnclob*int32(8)))
+			return libc.Int32FromUint64(libc.Uint64FromInt32(int32(4)*-s-int32(8)) + (*_E)(unsafe.Pointer(e)).Ffsz + libc.Uint64FromInt32((*_E)(unsafe.Pointer(e)).Fnclob*int32(8)))
 		} else {
 			return int32(4) * -s
 		}
@@ -16876,27 +15126,27 @@ func s_emitcon(tls *libc.TLS, qbe *_QBE, con uintptr, e uintptr) {
 	case int32(_CAddr):
 		l = x_str(tls, qbe, (*_Con)(unsafe.Pointer(con)).Fsym.Fid)
 		if int32(*(*int8)(unsafe.Pointer(l))) == int32('"') {
-			v1 = __ccgo_ts + 4459
+			v1 = __ccgo_ts + 4508
 		} else {
 			v1 = uintptr(unsafe.Pointer(&qbe.x_T)) + 140
 		}
 		p = v1
 		if (*_Con)(unsafe.Pointer(con)).Fsym.Ftype1 == int32(_SThr) {
 			if qbe.x_T.Fapple != 0 {
-				fprintf(tls, qbe, (*_E)(unsafe.Pointer(e)).Ff, __ccgo_ts+6688, libc.VaList(bp+8, p, l))
+				fprintf(tls, qbe, (*_E)(unsafe.Pointer(e)).Ff, __ccgo_ts+6737, libc.VaList(bp+8, p, l))
 			} else {
-				fprintf(tls, qbe, (*_E)(unsafe.Pointer(e)).Ff, __ccgo_ts+6698, libc.VaList(bp+8, p, l))
+				fprintf(tls, qbe, (*_E)(unsafe.Pointer(e)).Ff, __ccgo_ts+6747, libc.VaList(bp+8, p, l))
 			}
 		} else {
-			fprintf(tls, qbe, (*_E)(unsafe.Pointer(e)).Ff, __ccgo_ts+6714, libc.VaList(bp+8, p, l))
+			fprintf(tls, qbe, (*_E)(unsafe.Pointer(e)).Ff, __ccgo_ts+6763, libc.VaList(bp+8, p, l))
 		}
 		if *(*_int64_t)(unsafe.Pointer(con + 16)) != 0 {
-			fprintf(tls, qbe, (*_E)(unsafe.Pointer(e)).Ff, __ccgo_ts+6719, libc.VaList(bp+8, *(*_int64_t)(unsafe.Pointer(con + 16))))
+			fprintf(tls, qbe, (*_E)(unsafe.Pointer(e)).Ff, __ccgo_ts+6768, libc.VaList(bp+8, *(*_int64_t)(unsafe.Pointer(con + 16))))
 		}
 	case int32(_CBits):
-		fprintf(tls, qbe, (*_E)(unsafe.Pointer(e)).Ff, __ccgo_ts+6724, libc.VaList(bp+8, *(*_int64_t)(unsafe.Pointer(con + 16))))
+		fprintf(tls, qbe, (*_E)(unsafe.Pointer(e)).Ff, __ccgo_ts+6773, libc.VaList(bp+8, *(*_int64_t)(unsafe.Pointer(con + 16))))
 	default:
-		_die_(tls, qbe, __ccgo_ts+6728, __ccgo_ts+3480, 0)
+		_die_(tls, qbe, __ccgo_ts+6777, __ccgo_ts+3529, 0)
 	}
 }
 
@@ -16904,7 +15154,7 @@ func s_regtoa(tls *libc.TLS, qbe *_QBE, reg int32, sz int32) (r uintptr) {
 	bp := tls.Alloc(16)
 	defer tls.Free(16)
 	if reg >= int32(_XMM0) {
-		libc.Xsprintf(tls, uintptr(unsafe.Pointer(&qbe.s_buf)), __ccgo_ts+6741, libc.VaList(bp+8, reg-int32(_XMM0)))
+		libc.Xsprintf(tls, uintptr(unsafe.Pointer(&qbe.s_buf)), __ccgo_ts+6790, libc.VaList(bp+8, reg-int32(_XMM0)))
 		return uintptr(unsafe.Pointer(&qbe.s_buf))
 	} else {
 		return *(*uintptr)(unsafe.Pointer(uintptr(unsafe.Pointer(&qbe.s_rname)) + uintptr(reg)*32 + uintptr(sz)*8))
@@ -16923,7 +15173,7 @@ func s_getarg(tls *libc.TLS, qbe *_QBE, c int8, i uintptr) (r _Ref) {
 	case int32('='):
 		return (*_Ins)(unsafe.Pointer(i)).Fto
 	default:
-		_die_(tls, qbe, __ccgo_ts+6728, __ccgo_ts+6747, libc.VaList(bp+8, int32(c)))
+		_die_(tls, qbe, __ccgo_ts+6777, __ccgo_ts+6796, libc.VaList(bp+8, int32(c)))
 	}
 	return r
 }
@@ -16935,7 +15185,7 @@ func s_emitcopy(tls *libc.TLS, qbe *_QBE, r1 _Ref, r2 _Ref, k int32, e uintptr) 
 	libc.SetBitFieldPtr32Uint32(bp+0, uint32(_Ocopy), 0, 0x3fffffff)
 	*(*_Ref)(unsafe.Pointer(bp + 8)) = r2
 	(*(*_Ins)(unsafe.Pointer(bp))).Fto = r1
-	libc.SetBitFieldPtr32Uint32(bp+0, uint32(k), 30, 0xc0000000)
+	libc.SetBitFieldPtr32Uint32(bp+0, libc.Uint32FromInt32(k), 30, 0xc0000000)
 	s_emitins(tls, qbe, *(*_Ins)(unsafe.Pointer(bp)), e)
 }
 
@@ -17087,11 +15337,11 @@ _31:
 	goto _37
 _32:
 	;
-	fprintf(tls, qbe, (*_E)(unsafe.Pointer(e)).Ff, __ccgo_ts+3006, libc.VaList(bp+56, s_regtoa(tls, qbe, int32(*(*uint32)(unsafe.Pointer(bp + 12 + 0))&0xfffffff8>>3), sz)))
+	fprintf(tls, qbe, (*_E)(unsafe.Pointer(e)).Ff, __ccgo_ts+3053, libc.VaList(bp+56, s_regtoa(tls, qbe, int32(*(*uint32)(unsafe.Pointer(bp + 12 + 0))&0xfffffff8>>3), sz)))
 	goto _37
 _33:
 	;
-	fprintf(tls, qbe, (*_E)(unsafe.Pointer(e)).Ff, __ccgo_ts+6769, libc.VaList(bp+56, s_slot2(tls, qbe, *(*_Ref)(unsafe.Pointer(bp + 12)), e), s_regtoa(tls, qbe, (*_E)(unsafe.Pointer(e)).Ffp, int32(_SLong))))
+	fprintf(tls, qbe, (*_E)(unsafe.Pointer(e)).Ff, __ccgo_ts+6818, libc.VaList(bp+56, s_slot2(tls, qbe, *(*_Ref)(unsafe.Pointer(bp + 12)), e), s_regtoa(tls, qbe, (*_E)(unsafe.Pointer(e)).Ffp, int32(_SLong))))
 	goto _37
 _34:
 	;
@@ -17120,7 +15370,7 @@ _44:
 		*(*_int64_t)(unsafe.Pointer(bp + 16 + 16)) = int64(s_slot2(tls, qbe, (*_Mem)(unsafe.Pointer(m)).Fbase, e))
 		x_addcon(tls, qbe, m, bp+16, int32(1))
 		(*_Mem)(unsafe.Pointer(m)).Fbase = _Ref{
-			F__ccgo0: uint32(_RTmp)&0x7<<0 | uint32((*_E)(unsafe.Pointer(e)).Ffp)&0x1fffffff<<3,
+			F__ccgo0: uint32(_RTmp)&0x7<<0 | libc.Uint32FromInt32((*_E)(unsafe.Pointer(e)).Ffp)&0x1fffffff<<3,
 		}
 	}
 	if (*_Mem)(unsafe.Pointer(m)).Foffset.Ftype1 != int32(_CUndef) {
@@ -17135,10 +15385,10 @@ _44:
 	goto _48
 _48:
 	if !(v47 != 0) {
-		fprintf(tls, qbe, (*_E)(unsafe.Pointer(e)).Ff, __ccgo_ts+3006, libc.VaList(bp+56, s_regtoa(tls, qbe, int32(*(*uint32)(unsafe.Pointer(m + 32 + 0))&0xfffffff8>>3), int32(_SLong))))
+		fprintf(tls, qbe, (*_E)(unsafe.Pointer(e)).Ff, __ccgo_ts+3053, libc.VaList(bp+56, s_regtoa(tls, qbe, int32(*(*uint32)(unsafe.Pointer(m + 32 + 0))&0xfffffff8>>3), int32(_SLong))))
 	} else {
 		if (*_Mem)(unsafe.Pointer(m)).Foffset.Ftype1 == int32(_CAddr) {
-			fprintf(tls, qbe, (*_E)(unsafe.Pointer(e)).Ff, __ccgo_ts+6778, 0)
+			fprintf(tls, qbe, (*_E)(unsafe.Pointer(e)).Ff, __ccgo_ts+6827, 0)
 		}
 	}
 	v49 = (*_Mem)(unsafe.Pointer(m)).Findex
@@ -17149,7 +15399,7 @@ _48:
 	goto _52
 _52:
 	if !(v51 != 0) {
-		fprintf(tls, qbe, (*_E)(unsafe.Pointer(e)).Ff, __ccgo_ts+6784, libc.VaList(bp+56, s_regtoa(tls, qbe, int32(*(*uint32)(unsafe.Pointer(m + 36 + 0))&0xfffffff8>>3), int32(_SLong)), (*_Mem)(unsafe.Pointer(m)).Fscale))
+		fprintf(tls, qbe, (*_E)(unsafe.Pointer(e)).Ff, __ccgo_ts+6833, libc.VaList(bp+56, s_regtoa(tls, qbe, int32(*(*uint32)(unsafe.Pointer(m + 36 + 0))&0xfffffff8>>3), int32(_SLong)), (*_Mem)(unsafe.Pointer(m)).Fscale))
 	}
 	fputc(tls, qbe, int32(')'), (*_E)(unsafe.Pointer(e)).Ff)
 	goto _37
@@ -17160,7 +15410,7 @@ _35:
 	goto _37
 _36:
 	;
-	_die_(tls, qbe, __ccgo_ts+6728, __ccgo_ts+3480, 0)
+	_die_(tls, qbe, __ccgo_ts+6777, __ccgo_ts+3529, 0)
 _37:
 	;
 	goto _22
@@ -17206,24 +15456,24 @@ _60:
 	case int32(_RMem):
 		goto Mem
 	case int32(_RSlot):
-		fprintf(tls, qbe, (*_E)(unsafe.Pointer(e)).Ff, __ccgo_ts+6769, libc.VaList(bp+56, s_slot2(tls, qbe, *(*_Ref)(unsafe.Pointer(bp + 12)), e), s_regtoa(tls, qbe, (*_E)(unsafe.Pointer(e)).Ffp, int32(_SLong))))
+		fprintf(tls, qbe, (*_E)(unsafe.Pointer(e)).Ff, __ccgo_ts+6818, libc.VaList(bp+56, s_slot2(tls, qbe, *(*_Ref)(unsafe.Pointer(bp + 12)), e), s_regtoa(tls, qbe, (*_E)(unsafe.Pointer(e)).Ffp, int32(_SLong))))
 	case int32(_RCon):
 		*(*_Con)(unsafe.Pointer(bp + 16)) = *(*_Con)(unsafe.Pointer((*_Fn)(unsafe.Pointer((*_E)(unsafe.Pointer(e)).Ffn)).Fcon + uintptr(int32(*(*uint32)(unsafe.Pointer(bp + 12 + 0))&0xfffffff8>>3))*32))
 		s_emitcon(tls, qbe, bp+16, e)
 		if (*(*_Con)(unsafe.Pointer(bp + 16))).Ftype1 == int32(_CAddr) {
 			if (*(*_Con)(unsafe.Pointer(bp + 16))).Fsym.Ftype1 != int32(_SThr) || qbe.x_T.Fapple != 0 {
-				fprintf(tls, qbe, (*_E)(unsafe.Pointer(e)).Ff, __ccgo_ts+6795, 0)
+				fprintf(tls, qbe, (*_E)(unsafe.Pointer(e)).Ff, __ccgo_ts+6844, 0)
 			}
 		}
 	case int32(_RTmp):
-		fprintf(tls, qbe, (*_E)(unsafe.Pointer(e)).Ff, __ccgo_ts+6803, libc.VaList(bp+56, s_regtoa(tls, qbe, int32(*(*uint32)(unsafe.Pointer(bp + 12 + 0))&0xfffffff8>>3), int32(_SLong))))
+		fprintf(tls, qbe, (*_E)(unsafe.Pointer(e)).Ff, __ccgo_ts+6852, libc.VaList(bp+56, s_regtoa(tls, qbe, int32(*(*uint32)(unsafe.Pointer(bp + 12 + 0))&0xfffffff8>>3), int32(_SLong))))
 	default:
-		_die_(tls, qbe, __ccgo_ts+6728, __ccgo_ts+3480, 0)
+		_die_(tls, qbe, __ccgo_ts+6777, __ccgo_ts+3529, 0)
 	}
 	goto _22
 _21:
 	;
-	_die_(tls, qbe, __ccgo_ts+6728, __ccgo_ts+6810, libc.VaList(bp+56, int32(c)))
+	_die_(tls, qbe, __ccgo_ts+6777, __ccgo_ts+6859, libc.VaList(bp+56, int32(c)))
 _22:
 	;
 	goto Next
@@ -17280,7 +15530,7 @@ Table:
 		/* this linear search should really be a binary
 		 * search */
 		if int32(qbe.s_omap[o].Fop) == int32(_NOp) {
-			_die_(tls, qbe, __ccgo_ts+6728, __ccgo_ts+6840, libc.VaList(bp+40, qbe.x_optab[int32(*(*uint32)(unsafe.Pointer(bp + 12 + 0))&0x3fffffff>>0)].Fname, int32(*(*int8)(unsafe.Pointer(__ccgo_ts + 6860 + uintptr(int32(*(*uint32)(unsafe.Pointer(bp + 12 + 0))&0xc0000000>>30)))))))
+			_die_(tls, qbe, __ccgo_ts+6777, __ccgo_ts+6889, libc.VaList(bp+40, qbe.x_optab[int32(*(*uint32)(unsafe.Pointer(bp + 12 + 0))&0x3fffffff>>0)].Fname, int32(*(*int8)(unsafe.Pointer(__ccgo_ts + 6909 + uintptr(int32(*(*uint32)(unsafe.Pointer(bp + 12 + 0))&0xc0000000>>30)))))))
 		}
 		if int32(qbe.s_omap[o].Fop) == int32(*(*uint32)(unsafe.Pointer(bp + 12 + 0))&0x3fffffff>>0) {
 			if int32(qbe.s_omap[o].Fcls) == int32(*(*uint32)(unsafe.Pointer(bp + 12 + 0))&0xc0000000>>30) || int32(qbe.s_omap[o].Fcls) == int32(_Ki) && int32(*(*uint32)(unsafe.Pointer(bp + 12 + 0))&0xc0000000>>30)>>libc.Int32FromInt32(1) == 0 || int32(qbe.s_omap[o].Fcls) == int32(_Ka) {
@@ -17361,7 +15611,7 @@ _21:
 	_36:
 	}
 	if v37 && v35 == int32(_RTmp) {
-		s_emitf(tls, qbe, __ccgo_ts+6865, bp+12, e)
+		s_emitf(tls, qbe, __ccgo_ts+6914, bp+12, e)
 		goto _13
 	}
 	goto Table
@@ -17388,14 +15638,14 @@ _41:
 	}
 	if v46 && !(v44 != 0) {
 		ineg = _Ins{
-			F__ccgo0: uint32(_Oneg)&0x3fffffff<<0 | uint32(int32(*(*uint32)(unsafe.Pointer(bp + 12 + 0))&0xc0000000>>30))&0x3<<30,
+			F__ccgo0: uint32(_Oneg)&0x3fffffff<<0 | libc.Uint32FromInt32(int32(*(*uint32)(unsafe.Pointer(bp + 12 + 0))&0xc0000000>>30))&0x3<<30,
 			Fto:      (*(*_Ins)(unsafe.Pointer(bp + 12))).Fto,
 			Farg: [2]_Ref{
 				0: (*(*_Ins)(unsafe.Pointer(bp + 12))).Fto,
 			},
 		}
 		s_emitins(tls, qbe, ineg, e)
-		s_emitf(tls, qbe, __ccgo_ts+6883, bp+12, e)
+		s_emitf(tls, qbe, __ccgo_ts+6932, bp+12, e)
 		goto _13
 	}
 	goto Table
@@ -17409,12 +15659,12 @@ _5:
 	goto _50
 _50:
 	if !(v49 != 0) {
-		s_emitf(tls, qbe, __ccgo_ts+6896, bp+12, e)
+		s_emitf(tls, qbe, __ccgo_ts+6945, bp+12, e)
 	}
 	if int32(*(*uint32)(unsafe.Pointer(bp + 12 + 0))&0xc0000000>>30)>>libc.Int32FromInt32(1) == 0 {
-		s_emitf(tls, qbe, __ccgo_ts+6909, bp+12, e)
+		s_emitf(tls, qbe, __ccgo_ts+6958, bp+12, e)
 	} else {
-		fprintf(tls, qbe, (*_E)(unsafe.Pointer(e)).Ff, __ccgo_ts+6918, libc.VaList(bp+40, int32(*(*int8)(unsafe.Pointer(__ccgo_ts + 6947 + uintptr(int32(*(*uint32)(unsafe.Pointer(bp + 12 + 0))&0xc0000000>>30))))), uintptr(unsafe.Pointer(&qbe.x_T))+136, x_stashbits(tls, qbe, qbe.s_negmask[int32(*(*uint32)(unsafe.Pointer(bp + 12 + 0))&0xc0000000>>30)], int32(16)), s_regtoa(tls, qbe, int32(*(*uint32)(unsafe.Pointer(bp + 12 + 4 + 0))&0xfffffff8>>3), int32(_SLong))))
+		fprintf(tls, qbe, (*_E)(unsafe.Pointer(e)).Ff, __ccgo_ts+6967, libc.VaList(bp+40, int32(*(*int8)(unsafe.Pointer(__ccgo_ts + 6996 + uintptr(int32(*(*uint32)(unsafe.Pointer(bp + 12 + 0))&0xc0000000>>30))))), uintptr(unsafe.Pointer(&qbe.x_T))+136, x_stashbits(tls, qbe, qbe.s_negmask[int32(*(*uint32)(unsafe.Pointer(bp + 12 + 0))&0xc0000000>>30)], int32(16)), s_regtoa(tls, qbe, int32(*(*uint32)(unsafe.Pointer(bp + 12 + 4 + 0))&0xfffffff8>>3), int32(_SLong))))
 	}
 	goto _13
 _6:
@@ -17430,10 +15680,10 @@ _6:
 _54:
 	if v53 != 0 {
 		*(*_Ref)(unsafe.Pointer(bp + 12 + 8 + 1*4)) = _Ref{
-			F__ccgo0: uint32(_RTmp)&0x7<<0 | uint32(int32(_XMM0)+libc.Int32FromInt32(15))&0x1fffffff<<3,
+			F__ccgo0: uint32(_RTmp)&0x7<<0 | libc.Uint32FromInt32(int32(_XMM0)+libc.Int32FromInt32(15))&0x1fffffff<<3,
 		}
-		s_emitf(tls, qbe, __ccgo_ts+6952, bp+12, e)
-		s_emitf(tls, qbe, __ccgo_ts+6896, bp+12, e)
+		s_emitf(tls, qbe, __ccgo_ts+7001, bp+12, e)
+		s_emitf(tls, qbe, __ccgo_ts+6945, bp+12, e)
 		*(*_Ref)(unsafe.Pointer(bp + 12 + 8)) = (*(*_Ins)(unsafe.Pointer(bp + 12))).Fto
 	}
 	goto Table
@@ -17492,8 +15742,8 @@ _74:
 	if int32(*(*uint32)(unsafe.Pointer(bp + 12 + 0))&0xc0000000>>30) == int32(_Kl) && t0 == int32(_RCon) && (*(*_Con)(unsafe.Pointer((*_Fn)(unsafe.Pointer((*_E)(unsafe.Pointer(e)).Ffn)).Fcon + uintptr(int32(*(*uint32)(unsafe.Pointer(bp + 12 + 8 + 0))&0xfffffff8>>3))*32))).Ftype1 == int32(_CBits) {
 		val = *(*_int64_t)(unsafe.Pointer((*_Fn)(unsafe.Pointer((*_E)(unsafe.Pointer(e)).Ffn)).Fcon + uintptr(int32(*(*uint32)(unsafe.Pointer(bp + 12 + 8 + 0))&0xfffffff8>>3))*32 + 16))
 		if x_isreg(tls, qbe, (*(*_Ins)(unsafe.Pointer(bp + 12))).Fto) != 0 {
-			if val >= 0 && val <= int64(libc.Uint32FromUint32(0xffffffff)) {
-				s_emitf(tls, qbe, __ccgo_ts+5787, bp+12, e)
+			if val >= 0 && val <= libc.Int64FromUint32(libc.Uint32FromUint32(0xffffffff)) {
+				s_emitf(tls, qbe, __ccgo_ts+5836, bp+12, e)
 				goto _13
 			}
 		}
@@ -17515,14 +15765,14 @@ _74:
 	_81:
 		if v80 == int32(_RSlot) {
 			if val < int64(-libc.Int32FromInt32(1)-libc.Int32FromInt32(0x7fffffff)) || val > int64(libc.Int32FromInt32(m_INT32_MAX1)) {
-				s_emitf(tls, qbe, __ccgo_ts+6965, bp+12, e)
-				s_emitf(tls, qbe, __ccgo_ts+6977, bp+12, e)
+				s_emitf(tls, qbe, __ccgo_ts+7014, bp+12, e)
+				s_emitf(tls, qbe, __ccgo_ts+7026, bp+12, e)
 				goto _13
 			}
 		}
 	}
 	if x_isreg(tls, qbe, (*(*_Ins)(unsafe.Pointer(bp + 12))).Fto) != 0 && t0 == int32(_RCon) && (*(*_Con)(unsafe.Pointer((*_Fn)(unsafe.Pointer((*_E)(unsafe.Pointer(e)).Ffn)).Fcon + uintptr(int32(*(*uint32)(unsafe.Pointer(bp + 12 + 8 + 0))&0xfffffff8>>3))*32))).Ftype1 == int32(_CAddr) {
-		s_emitf(tls, qbe, __ccgo_ts+5997, bp+12, e)
+		s_emitf(tls, qbe, __ccgo_ts+6046, bp+12, e)
 		goto _13
 	}
 	v82 = (*(*_Ins)(unsafe.Pointer(bp + 12))).Fto
@@ -17548,17 +15798,17 @@ _88:
 		} else {
 			v89 = int32(_Ks)
 		}
-		libc.SetBitFieldPtr32Uint32(bp+12+0, uint32(v89), 30, 0xc0000000)
+		libc.SetBitFieldPtr32Uint32(bp+12+0, libc.Uint32FromInt32(v89), 30, 0xc0000000)
 		*(*_Ref)(unsafe.Pointer(bp + 12 + 8 + 1*4)) = _Ref{
-			F__ccgo0: uint32(_RTmp)&0x7<<0 | uint32(int32(_XMM0)+libc.Int32FromInt32(15))&0x1fffffff<<3,
+			F__ccgo0: uint32(_RTmp)&0x7<<0 | libc.Uint32FromInt32(int32(_XMM0)+libc.Int32FromInt32(15))&0x1fffffff<<3,
 		}
-		s_emitf(tls, qbe, __ccgo_ts+6995, bp+12, e)
-		s_emitf(tls, qbe, __ccgo_ts+7008, bp+12, e)
+		s_emitf(tls, qbe, __ccgo_ts+7044, bp+12, e)
+		s_emitf(tls, qbe, __ccgo_ts+7057, bp+12, e)
 		goto _13
 	}
 	/* conveniently, the assembler knows if it
 	 * should use movabsq when reading movq */
-	s_emitf(tls, qbe, __ccgo_ts+6896, bp+12, e)
+	s_emitf(tls, qbe, __ccgo_ts+6945, bp+12, e)
 	goto _13
 _8:
 	;
@@ -17585,17 +15835,17 @@ _8:
 		 * address at offset 0 of %fs */
 		con = (*_Fn)(unsafe.Pointer((*_E)(unsafe.Pointer(e)).Ffn)).Fcon + uintptr(int32(*(*uint32)(unsafe.Pointer(bp + 12 + 8 + 0))&0xfffffff8>>3))*32
 		sym = x_str(tls, qbe, (*_Con)(unsafe.Pointer(con)).Fsym.Fid)
-		s_emitf(tls, qbe, __ccgo_ts+7021, bp+12, e)
+		s_emitf(tls, qbe, __ccgo_ts+7070, bp+12, e)
 		if int32(*(*int8)(unsafe.Pointer(sym))) == int32('"') {
-			v98 = __ccgo_ts + 4459
+			v98 = __ccgo_ts + 4508
 		} else {
 			v98 = uintptr(unsafe.Pointer(&qbe.x_T)) + 140
 		}
-		fprintf(tls, qbe, (*_E)(unsafe.Pointer(e)).Ff, __ccgo_ts+7038, libc.VaList(bp+40, v98, sym))
+		fprintf(tls, qbe, (*_E)(unsafe.Pointer(e)).Ff, __ccgo_ts+7087, libc.VaList(bp+40, v98, sym))
 		if *(*_int64_t)(unsafe.Pointer(con + 16)) != 0 {
-			fprintf(tls, qbe, (*_E)(unsafe.Pointer(e)).Ff, __ccgo_ts+6719, libc.VaList(bp+40, *(*_int64_t)(unsafe.Pointer(con + 16))))
+			fprintf(tls, qbe, (*_E)(unsafe.Pointer(e)).Ff, __ccgo_ts+6768, libc.VaList(bp+40, *(*_int64_t)(unsafe.Pointer(con + 16))))
 		}
-		fprintf(tls, qbe, (*_E)(unsafe.Pointer(e)).Ff, __ccgo_ts+7055, libc.VaList(bp+40, s_regtoa(tls, qbe, int32(*(*uint32)(unsafe.Pointer(bp + 12 + 4 + 0))&0xfffffff8>>3), int32(_SLong)), s_regtoa(tls, qbe, int32(*(*uint32)(unsafe.Pointer(bp + 12 + 4 + 0))&0xfffffff8>>3), int32(_SLong))))
+		fprintf(tls, qbe, (*_E)(unsafe.Pointer(e)).Ff, __ccgo_ts+7104, libc.VaList(bp+40, s_regtoa(tls, qbe, int32(*(*uint32)(unsafe.Pointer(bp + 12 + 4 + 0))&0xfffffff8>>3), int32(_SLong)), s_regtoa(tls, qbe, int32(*(*uint32)(unsafe.Pointer(bp + 12 + 4 + 0))&0xfffffff8>>3), int32(_SLong))))
 		goto _13
 	}
 	goto Table
@@ -17621,13 +15871,13 @@ _103:
 _105:
 	switch v104 {
 	case int32(_RCon):
-		fprintf(tls, qbe, (*_E)(unsafe.Pointer(e)).Ff, __ccgo_ts+7069, 0)
+		fprintf(tls, qbe, (*_E)(unsafe.Pointer(e)).Ff, __ccgo_ts+7118, 0)
 		s_emitcon(tls, qbe, (*_Fn)(unsafe.Pointer((*_E)(unsafe.Pointer(e)).Ffn)).Fcon+uintptr(int32(*(*uint32)(unsafe.Pointer(bp + 12 + 8 + 0))&0xfffffff8>>3))*32, e)
 		fprintf(tls, qbe, (*_E)(unsafe.Pointer(e)).Ff, __ccgo_ts+82, 0)
 	case int32(_RTmp):
-		s_emitf(tls, qbe, __ccgo_ts+7077, bp+12, e)
+		s_emitf(tls, qbe, __ccgo_ts+7126, bp+12, e)
 	default:
-		_die_(tls, qbe, __ccgo_ts+6728, __ccgo_ts+7088, 0)
+		_die_(tls, qbe, __ccgo_ts+6777, __ccgo_ts+7137, 0)
 	}
 	goto _13
 _10:
@@ -17636,7 +15886,7 @@ _10:
 	 * maybe we should split Osalloc in 2 different
 	 * instructions depending on the result
 	 */
-	s_emitf(tls, qbe, __ccgo_ts+7110, bp+12, e)
+	s_emitf(tls, qbe, __ccgo_ts+7159, bp+12, e)
 	v106 = (*(*_Ins)(unsafe.Pointer(bp + 12))).Fto
 	v107 = _Ref{}
 	*(*_Ref)(unsafe.Pointer(bp)) = v106
@@ -17659,16 +15909,16 @@ _11:
 	 * so we use xmm15 as a temporary
 	 */
 	s_emitcopy(tls, qbe, _Ref{
-		F__ccgo0: uint32(_RTmp)&0x7<<0 | uint32(int32(_XMM0)+libc.Int32FromInt32(15))&0x1fffffff<<3,
+		F__ccgo0: uint32(_RTmp)&0x7<<0 | libc.Uint32FromInt32(int32(_XMM0)+libc.Int32FromInt32(15))&0x1fffffff<<3,
 	}, *(*_Ref)(unsafe.Pointer(bp + 12 + 8)), int32(*(*uint32)(unsafe.Pointer(bp + 12 + 0))&0xc0000000>>30), e)
 	s_emitcopy(tls, qbe, *(*_Ref)(unsafe.Pointer(bp + 12 + 8)), *(*_Ref)(unsafe.Pointer(bp + 12 + 8 + 1*4)), int32(*(*uint32)(unsafe.Pointer(bp + 12 + 0))&0xc0000000>>30), e)
 	s_emitcopy(tls, qbe, *(*_Ref)(unsafe.Pointer(bp + 12 + 8 + 1*4)), _Ref{
-		F__ccgo0: uint32(_RTmp)&0x7<<0 | uint32(int32(_XMM0)+libc.Int32FromInt32(15))&0x1fffffff<<3,
+		F__ccgo0: uint32(_RTmp)&0x7<<0 | libc.Uint32FromInt32(int32(_XMM0)+libc.Int32FromInt32(15))&0x1fffffff<<3,
 	}, int32(*(*uint32)(unsafe.Pointer(bp + 12 + 0))&0xc0000000>>30), e)
 	goto _13
 _12:
 	;
-	x_emitdbgloc(tls, qbe, uint32(int32(*(*uint32)(unsafe.Pointer(bp + 12 + 8 + 0))&0xfffffff8>>3)), uint32(int32(*(*uint32)(unsafe.Pointer(bp + 12 + 8 + 1*4 + 0))&0xfffffff8>>3)), (*_E)(unsafe.Pointer(e)).Ff)
+	x_emitdbgloc(tls, qbe, libc.Uint32FromInt32(int32(*(*uint32)(unsafe.Pointer(bp + 12 + 8 + 0))&0xfffffff8>>3)), libc.Uint32FromInt32(int32(*(*uint32)(unsafe.Pointer(bp + 12 + 8 + 1*4 + 0))&0xfffffff8>>3)), (*_E)(unsafe.Pointer(e)).Ff)
 	goto _13
 _13:
 }
@@ -17685,7 +15935,7 @@ func s_framesz(tls *libc.TLS, qbe *_QBE, e uintptr) {
 			if !(i < uint64(_NCLR)) {
 				break
 			}
-			o = o ^ (*_Fn)(unsafe.Pointer((*_E)(unsafe.Pointer(e)).Ffn)).Freg>>qbe.x_amd64_sysv_rclob[i]
+			o = _uint64_t(o ^ (*_Fn)(unsafe.Pointer((*_E)(unsafe.Pointer(e)).Ffn)).Freg>>qbe.x_amd64_sysv_rclob[i])
 			goto _1
 		_1:
 			;
@@ -17693,12 +15943,12 @@ func s_framesz(tls *libc.TLS, qbe *_QBE, e uintptr) {
 		}
 		o &= uint64(1)
 	}
-	f = uint64((*_Fn)(unsafe.Pointer((*_E)(unsafe.Pointer(e)).Ffn)).Fslot)
-	f = (f + uint64(3)) & uint64(-libc.Int32FromInt32(4))
+	f = libc.Uint64FromInt32((*_Fn)(unsafe.Pointer((*_E)(unsafe.Pointer(e)).Ffn)).Fslot)
+	f = (f + uint64(3)) & libc.Uint64FromInt32(-libc.Int32FromInt32(4))
 	if f > uint64(0) && (*_E)(unsafe.Pointer(e)).Ffp == int32(_RSP) && (*_Fn)(unsafe.Pointer((*_E)(unsafe.Pointer(e)).Ffn)).Fsalign == int32(4) {
 		f += uint64(2)
 	}
-	(*_E)(unsafe.Pointer(e)).Ffsz = uint64(4)*f + uint64(8)*o + uint64(int32(176)*int32((*_Fn)(unsafe.Pointer((*_E)(unsafe.Pointer(e)).Ffn)).Fvararg))
+	(*_E)(unsafe.Pointer(e)).Ffsz = uint64(4)*f + uint64(8)*o + libc.Uint64FromInt32(int32(176)*int32((*_Fn)(unsafe.Pointer((*_E)(unsafe.Pointer(e)).Ffn)).Fvararg))
 }
 
 func x_amd64_emitfn(tls *libc.TLS, qbe *_QBE, fn uintptr, f uintptr) {
@@ -17714,16 +15964,16 @@ func x_amd64_emitfn(tls *libc.TLS, qbe *_QBE, fn uintptr, f uintptr) {
 	}
 	e = bp
 	x_emitfnlnk(tls, qbe, fn+83, fn+168, f)
-	fputs(tls, qbe, __ccgo_ts+7150, f)
+	fputs(tls, qbe, __ccgo_ts+7199, f)
 	if !((*_Fn)(unsafe.Pointer(fn)).Fleaf != 0) || (*_Fn)(unsafe.Pointer(fn)).Fvararg != 0 || (*_Fn)(unsafe.Pointer(fn)).Fdynalloc != 0 {
 		(*_E)(unsafe.Pointer(e)).Ffp = int32(_RBP)
-		fputs(tls, qbe, __ccgo_ts+7160, f)
+		fputs(tls, qbe, __ccgo_ts+7209, f)
 	} else {
 		(*_E)(unsafe.Pointer(e)).Ffp = int32(_RSP)
 	}
 	s_framesz(tls, qbe, e)
 	if (*_E)(unsafe.Pointer(e)).Ffsz != 0 {
-		fprintf(tls, qbe, f, __ccgo_ts+7190, libc.VaList(bp+64, (*_E)(unsafe.Pointer(e)).Ffsz))
+		fprintf(tls, qbe, f, __ccgo_ts+7239, libc.VaList(bp+64, (*_E)(unsafe.Pointer(e)).Ffsz))
 	}
 	if (*_Fn)(unsafe.Pointer(fn)).Fvararg != 0 {
 		o = -int32(176)
@@ -17732,7 +15982,7 @@ func x_amd64_emitfn(tls *libc.TLS, qbe *_QBE, fn uintptr, f uintptr) {
 			if !(r < uintptr(unsafe.Pointer(&qbe.x_amd64_sysv_rsave))+6*4) {
 				break
 			}
-			fprintf(tls, qbe, f, __ccgo_ts+7209, libc.VaList(bp+64, *(*uintptr)(unsafe.Pointer(uintptr(unsafe.Pointer(&qbe.s_rname)) + uintptr(*(*int32)(unsafe.Pointer(r)))*32)), o))
+			fprintf(tls, qbe, f, __ccgo_ts+7258, libc.VaList(bp+64, *(*uintptr)(unsafe.Pointer(uintptr(unsafe.Pointer(&qbe.s_rname)) + uintptr(*(*int32)(unsafe.Pointer(r)))*32)), o))
 			goto _1
 		_1:
 			;
@@ -17744,7 +15994,7 @@ func x_amd64_emitfn(tls *libc.TLS, qbe *_QBE, fn uintptr, f uintptr) {
 			if !(n < int32(8)) {
 				break
 			}
-			fprintf(tls, qbe, f, __ccgo_ts+7232, libc.VaList(bp+64, n, o))
+			fprintf(tls, qbe, f, __ccgo_ts+7281, libc.VaList(bp+64, n, o))
 			goto _2
 		_2:
 			;
@@ -17759,9 +16009,9 @@ func x_amd64_emitfn(tls *libc.TLS, qbe *_QBE, fn uintptr, f uintptr) {
 		}
 		if (*_Fn)(unsafe.Pointer(fn)).Freg&(libc.Uint64FromInt32(1)<<*(*int32)(unsafe.Pointer(r))) != 0 {
 			*(*_Ref)(unsafe.Pointer(bp + 40 + 8)) = _Ref{
-				F__ccgo0: uint32(_RTmp)&0x7<<0 | uint32(*(*int32)(unsafe.Pointer(r)))&0x1fffffff<<3,
+				F__ccgo0: uint32(_RTmp)&0x7<<0 | libc.Uint32FromInt32(*(*int32)(unsafe.Pointer(r)))&0x1fffffff<<3,
 			}
-			s_emitf(tls, qbe, __ccgo_ts+7260, bp+40, e)
+			s_emitf(tls, qbe, __ccgo_ts+7309, bp+40, e)
 			(*_E)(unsafe.Pointer(e)).Fnclob++
 		}
 		goto _3
@@ -17776,7 +16026,7 @@ func x_amd64_emitfn(tls *libc.TLS, qbe *_QBE, fn uintptr, f uintptr) {
 			break
 		}
 		if lbl != 0 || (*_Blk)(unsafe.Pointer(b)).Fnpred > uint32(1) {
-			fprintf(tls, qbe, f, __ccgo_ts+7270, libc.VaList(bp+64, uintptr(unsafe.Pointer(&qbe.x_T))+136, uint32(qbe.s_id0)+(*_Blk)(unsafe.Pointer(b)).Fid))
+			fprintf(tls, qbe, f, __ccgo_ts+7319, libc.VaList(bp+64, uintptr(unsafe.Pointer(&qbe.x_T))+136, libc.Uint32FromInt32(qbe.s_id0)+(*_Blk)(unsafe.Pointer(b)).Fid))
 		}
 		i = (*_Blk)(unsafe.Pointer(b)).Fins
 		for {
@@ -17803,12 +16053,12 @@ func x_amd64_emitfn(tls *libc.TLS, qbe *_QBE, fn uintptr, f uintptr) {
 		goto _10
 	_6:
 		;
-		fprintf(tls, qbe, f, __ccgo_ts+7279, 0)
+		fprintf(tls, qbe, f, __ccgo_ts+7328, 0)
 		goto _10
 	_7:
 		;
 		if (*_Fn)(unsafe.Pointer(fn)).Fdynalloc != 0 {
-			fprintf(tls, qbe, f, __ccgo_ts+7285, libc.VaList(bp+64, (*_E)(unsafe.Pointer(e)).Ffsz+uint64((*_E)(unsafe.Pointer(e)).Fnclob*int32(8))))
+			fprintf(tls, qbe, f, __ccgo_ts+7334, libc.VaList(bp+64, (*_E)(unsafe.Pointer(e)).Ffsz+libc.Uint64FromInt32((*_E)(unsafe.Pointer(e)).Fnclob*int32(8))))
 		}
 		r = uintptr(unsafe.Pointer(&qbe.x_amd64_sysv_rclob)) + uintptr(_NCLR)*4
 		for {
@@ -17819,21 +16069,21 @@ func x_amd64_emitfn(tls *libc.TLS, qbe *_QBE, fn uintptr, f uintptr) {
 			v12 = r
 			if (*_Fn)(unsafe.Pointer(fn)).Freg&(libc.Uint64FromInt32(1)<<*(*int32)(unsafe.Pointer(v12))) != 0 {
 				*(*_Ref)(unsafe.Pointer(bp + 40 + 8)) = _Ref{
-					F__ccgo0: uint32(_RTmp)&0x7<<0 | uint32(*(*int32)(unsafe.Pointer(r)))&0x1fffffff<<3,
+					F__ccgo0: uint32(_RTmp)&0x7<<0 | libc.Uint32FromInt32(*(*int32)(unsafe.Pointer(r)))&0x1fffffff<<3,
 				}
-				s_emitf(tls, qbe, __ccgo_ts+7323, bp+40, e)
+				s_emitf(tls, qbe, __ccgo_ts+7372, bp+40, e)
 			}
 			goto _11
 		_11:
 		}
 		if (*_E)(unsafe.Pointer(e)).Ffp == int32(_RBP) {
-			fputs(tls, qbe, __ccgo_ts+7332, f)
+			fputs(tls, qbe, __ccgo_ts+7381, f)
 		} else {
 			if (*_E)(unsafe.Pointer(e)).Ffsz != 0 {
-				fprintf(tls, qbe, f, __ccgo_ts+7340, libc.VaList(bp+64, (*_E)(unsafe.Pointer(e)).Ffsz))
+				fprintf(tls, qbe, f, __ccgo_ts+7389, libc.VaList(bp+64, (*_E)(unsafe.Pointer(e)).Ffsz))
 			}
 		}
-		fputs(tls, qbe, __ccgo_ts+7359, f)
+		fputs(tls, qbe, __ccgo_ts+7408, f)
 		goto _10
 	_8:
 		;
@@ -17841,7 +16091,7 @@ func x_amd64_emitfn(tls *libc.TLS, qbe *_QBE, fn uintptr, f uintptr) {
 	Jmp:
 		;
 		if (*_Blk)(unsafe.Pointer(b)).Fs1 != (*_Blk)(unsafe.Pointer(b)).Flink {
-			fprintf(tls, qbe, f, __ccgo_ts+7365, libc.VaList(bp+64, uintptr(unsafe.Pointer(&qbe.x_T))+136, uint32(qbe.s_id0)+(*_Blk)(unsafe.Pointer((*_Blk)(unsafe.Pointer(b)).Fs1)).Fid))
+			fprintf(tls, qbe, f, __ccgo_ts+7414, libc.VaList(bp+64, uintptr(unsafe.Pointer(&qbe.x_T))+136, libc.Uint32FromInt32(qbe.s_id0)+(*_Blk)(unsafe.Pointer((*_Blk)(unsafe.Pointer(b)).Fs1)).Fid))
 		} else {
 			lbl = 0
 		}
@@ -17857,10 +16107,10 @@ func x_amd64_emitfn(tls *libc.TLS, qbe *_QBE, fn uintptr, f uintptr) {
 			} else {
 				c = x_cmpneg(tls, qbe, c)
 			}
-			fprintf(tls, qbe, f, __ccgo_ts+7378, libc.VaList(bp+64, qbe.s_ctoa[c], uintptr(unsafe.Pointer(&qbe.x_T))+136, uint32(qbe.s_id0)+(*_Blk)(unsafe.Pointer((*_Blk)(unsafe.Pointer(b)).Fs2)).Fid))
+			fprintf(tls, qbe, f, __ccgo_ts+7427, libc.VaList(bp+64, qbe.s_ctoa[c], uintptr(unsafe.Pointer(&qbe.x_T))+136, libc.Uint32FromInt32(qbe.s_id0)+(*_Blk)(unsafe.Pointer((*_Blk)(unsafe.Pointer(b)).Fs2)).Fid))
 			goto Jmp
 		}
-		_die_(tls, qbe, __ccgo_ts+6728, __ccgo_ts+7391, libc.VaList(bp+64, int32((*_Blk)(unsafe.Pointer(b)).Fjmp.Ftype1)))
+		_die_(tls, qbe, __ccgo_ts+6777, __ccgo_ts+7440, libc.VaList(bp+64, int32((*_Blk)(unsafe.Pointer(b)).Fjmp.Ftype1)))
 	_10:
 		;
 		goto _4
@@ -17873,12 +16123,6 @@ func x_amd64_emitfn(tls *libc.TLS, qbe *_QBE, fn uintptr, f uintptr) {
 		x_elf_emitfnfin(tls, qbe, fn+83, f)
 	}
 }
-
-const m_INT32_MAX2 = 0x7fffffff
-
-const m_UINT32_MAX2 = "0xffffffffu"
-
-type _Arm64Reg = int32
 
 const _R0 = 1
 
@@ -18014,8 +16258,6 @@ const _NGPS1 = 20
 
 const _NFPS1 = 23
 
-const _NCLR1 = 18
-
 func s_arm64_memargs(tls *libc.TLS, qbe *_QBE, op int32) (r int32) {
 	_ = op
 	return 0
@@ -18044,10 +16286,6 @@ func (qbe *_QBE) init4() {
 	*(*uintptr)(unsafe.Add(p, 120)) = __ccgo_fp(x_arm64_emitfn)
 	*(*uintptr)(unsafe.Add(p, 128)) = __ccgo_fp(x_macho_emitfin)
 }
-
-type _make_sure_globals_are_not_arguments = [1]int8
-
-type _make_sure_arrays_size_ok = [1]int8
 
 type _Class = struct {
 	Fclass int8
@@ -18081,34 +16319,6 @@ const _Cstk = 1
 
 const /* pass on the stack */
 _Cptr = 2
-
-type _Class1 = struct {
-	Fclass int8
-	Fishfa int8
-	Fhfa   struct {
-		Fbase int8
-		Fsize _uchar
-	}
-	Fsize  _uint
-	Falign _uint
-	Ft     uintptr
-	Fnreg  _uchar
-	Fngp   _uchar
-	Fnfp   _uchar
-	Freg   [4]int32
-	Fcls   [4]int32
-}
-
-type _Insl1 = struct {
-	Fi    _Ins
-	Flink uintptr
-}
-
-type _Params1 = struct {
-	Fngp _uint
-	Fnfp _uint
-	Fstk _uint
-}
 
 /* layout of call's second argument (RCall)
  *
@@ -18171,45 +16381,36 @@ func s_isfloatv(tls *libc.TLS, qbe *_QBE, t uintptr, cls uintptr) (r int32) {
 }
 
 func s_typclass1(tls *libc.TLS, qbe *_QBE, c uintptr, t uintptr, gp uintptr, fp uintptr) {
+	var hfasz, sz _uint64_t
 	var n _uint
-	var sz _uint64_t
-	var v2 int32
-	var v4, v6, p1 uintptr
-	_, _, _, _, _, _ = n, sz, v2, v4, v6, p1
-	sz = ((*_Typ)(unsafe.Pointer(t)).Fsize + uint64(7)) & uint64(-libc.Int32FromInt32(8))
+	var v1 int32
+	var v4, v7, p2, p5 uintptr
+	_, _, _, _, _, _, _, _ = hfasz, n, sz, v1, v4, v7, p2, p5
+	sz = ((*_Typ)(unsafe.Pointer(t)).Fsize + uint64(7)) & libc.Uint64FromInt32(-libc.Int32FromInt32(8))
 	(*_Class)(unsafe.Pointer(c)).Ft = t
 	(*_Class)(unsafe.Pointer(c)).Fclass = 0
 	(*_Class)(unsafe.Pointer(c)).Fngp = uint8(0)
 	(*_Class)(unsafe.Pointer(c)).Fnfp = uint8(0)
 	(*_Class)(unsafe.Pointer(c)).Falign = uint32(8)
 	if (*_Typ)(unsafe.Pointer(t)).Falign > int32(3) {
-		_err(tls, qbe, __ccgo_ts+7409, 0)
-	}
-	if (*_Typ)(unsafe.Pointer(t)).Fisdark != 0 || sz > uint64(16) || sz == uint64(0) {
-		/* large structs are replaced by a
-		 * pointer to some caller-allocated
-		 * memory */
-		p1 = c
-		*(*int8)(unsafe.Pointer(p1)) = int8(int32(*(*int8)(unsafe.Pointer(p1))) | int32(_Cptr))
-		(*_Class)(unsafe.Pointer(c)).Fsize = uint32(8)
-		(*_Class)(unsafe.Pointer(c)).Fngp = uint8(1)
-		*(*int32)(unsafe.Pointer(c + 28)) = *(*int32)(unsafe.Pointer(gp))
-		*(*int32)(unsafe.Pointer(c + 44)) = int32(_Kl)
-		return
+		_err(tls, qbe, __ccgo_ts+7458, 0)
 	}
 	(*_Class)(unsafe.Pointer(c)).Fsize = uint32(sz)
 	(*_Class)(unsafe.Pointer(c)).Fhfa.Fbase = int8(_Kx)
 	(*_Class)(unsafe.Pointer(c)).Fishfa = int8(s_isfloatv(tls, qbe, t, c+2))
 	if int32((*_Class)(unsafe.Pointer(c)).Fhfa.Fbase)&int32(1) != 0 {
-		v2 = int32(8)
+		v1 = int32(8)
 	} else {
-		v2 = int32(4)
+		v1 = int32(4)
 	}
-	(*_Class)(unsafe.Pointer(c)).Fhfa.Fsize = uint8((*_Typ)(unsafe.Pointer(t)).Fsize / uint64(v2))
+	hfasz = (*_Typ)(unsafe.Pointer(t)).Fsize / libc.Uint64FromInt32(v1)
+	p2 = c + 1
+	*(*int8)(unsafe.Pointer(p2)) = int8(int32(*(*int8)(unsafe.Pointer(p2))) & libc.BoolInt32(!((*_Typ)(unsafe.Pointer(t)).Fisdark != 0) && hfasz <= uint64(4)))
+	(*_Class)(unsafe.Pointer(c)).Fhfa.Fsize = uint8(hfasz)
 	if (*_Class)(unsafe.Pointer(c)).Fishfa != 0 {
 		n = uint32(0)
 		for {
-			if !(n < uint32((*_Class)(unsafe.Pointer(c)).Fhfa.Fsize)) {
+			if !(uint64(n) < hfasz) {
 				break
 			}
 			v4 = fp
@@ -18222,24 +16423,37 @@ func s_typclass1(tls *libc.TLS, qbe *_QBE, c uintptr, t uintptr, gp uintptr, fp 
 			n++
 			(*_Class)(unsafe.Pointer(c)).Fnfp++
 		}
+		(*_Class)(unsafe.Pointer(c)).Fnreg = uint8(n)
 	} else {
-		n = uint32(0)
-		for {
-			if !(uint64(n) < sz/uint64(8)) {
-				break
+		if (*_Typ)(unsafe.Pointer(t)).Fisdark != 0 || sz > uint64(16) || sz == uint64(0) {
+			/* large structs are replaced by a
+			 * pointer to some caller-allocated
+			 * memory */
+			p5 = c
+			*(*int8)(unsafe.Pointer(p5)) = int8(int32(*(*int8)(unsafe.Pointer(p5))) | int32(_Cptr))
+			(*_Class)(unsafe.Pointer(c)).Fsize = uint32(8)
+			(*_Class)(unsafe.Pointer(c)).Fngp = uint8(1)
+			*(*int32)(unsafe.Pointer(c + 28)) = *(*int32)(unsafe.Pointer(gp))
+			*(*int32)(unsafe.Pointer(c + 44)) = int32(_Kl)
+		} else {
+			n = uint32(0)
+			for {
+				if !(uint64(n) < sz/uint64(8)) {
+					break
+				}
+				v7 = gp
+				gp += 4
+				*(*int32)(unsafe.Pointer(c + 28 + uintptr(n)*4)) = *(*int32)(unsafe.Pointer(v7))
+				*(*int32)(unsafe.Pointer(c + 44 + uintptr(n)*4)) = int32(_Kl)
+				goto _6
+			_6:
+				;
+				n++
+				(*_Class)(unsafe.Pointer(c)).Fngp++
 			}
-			v6 = gp
-			gp += 4
-			*(*int32)(unsafe.Pointer(c + 28 + uintptr(n)*4)) = *(*int32)(unsafe.Pointer(v6))
-			*(*int32)(unsafe.Pointer(c + 44 + uintptr(n)*4)) = int32(_Kl)
-			goto _5
-		_5:
-			;
-			n++
-			(*_Class)(unsafe.Pointer(c)).Fngp++
+			(*_Class)(unsafe.Pointer(c)).Fnreg = uint8(n)
 		}
 	}
-	(*_Class)(unsafe.Pointer(c)).Fnreg = uint8(n)
 }
 
 func s_sttmps(tls *libc.TLS, qbe *_QBE, tmp uintptr, cls uintptr, nreg _uint, mem _Ref, fn uintptr) {
@@ -18254,16 +16468,16 @@ func s_sttmps(tls *libc.TLS, qbe *_QBE, tmp uintptr, cls uintptr, nreg _uint, me
 		if !(n < nreg) {
 			break
 		}
-		*(*_Ref)(unsafe.Pointer(tmp + uintptr(n)*4)) = x_newtmp(tls, qbe, __ccgo_ts+5140, *(*int32)(unsafe.Pointer(cls + uintptr(n)*4)), fn)
-		r = x_newtmp(tls, qbe, __ccgo_ts+5140, int32(_Kl), fn)
+		*(*_Ref)(unsafe.Pointer(tmp + uintptr(n)*4)) = x_newtmp(tls, qbe, __ccgo_ts+5189, *(*int32)(unsafe.Pointer(cls + uintptr(n)*4)), fn)
+		r = x_newtmp(tls, qbe, __ccgo_ts+5189, int32(_Kl), fn)
 		x_emit(tls, qbe, qbe.s_store3[*(*int32)(unsafe.Pointer(cls + uintptr(n)*4))], 0, _Ref{}, *(*_Ref)(unsafe.Pointer(tmp + uintptr(n)*4)), r)
-		x_emit(tls, qbe, int32(_Oadd), int32(_Kl), r, mem, x_getcon(tls, qbe, int64(off), fn))
+		x_emit(tls, qbe, int32(_Oadd), int32(_Kl), r, mem, x_getcon(tls, qbe, libc.Int64FromUint64(off), fn))
 		if *(*int32)(unsafe.Pointer(cls + uintptr(n)*4))&int32(1) != 0 {
 			v2 = int32(8)
 		} else {
 			v2 = int32(4)
 		}
-		off += uint64(v2)
+		off += libc.Uint64FromInt32(v2)
 		goto _1
 	_1:
 		;
@@ -18285,17 +16499,17 @@ func s_ldregs(tls *libc.TLS, qbe *_QBE, reg uintptr, cls uintptr, n int32, mem _
 		if !(i < n) {
 			break
 		}
-		r = x_newtmp(tls, qbe, __ccgo_ts+5140, int32(_Kl), fn)
+		r = x_newtmp(tls, qbe, __ccgo_ts+5189, int32(_Kl), fn)
 		x_emit(tls, qbe, int32(_Oload), *(*int32)(unsafe.Pointer(cls + uintptr(i)*4)), _Ref{
-			F__ccgo0: uint32(_RTmp)&0x7<<0 | uint32(*(*int32)(unsafe.Pointer(reg + uintptr(i)*4)))&0x1fffffff<<3,
+			F__ccgo0: uint32(_RTmp)&0x7<<0 | libc.Uint32FromInt32(*(*int32)(unsafe.Pointer(reg + uintptr(i)*4)))&0x1fffffff<<3,
 		}, r, _Ref{})
-		x_emit(tls, qbe, int32(_Oadd), int32(_Kl), r, mem, x_getcon(tls, qbe, int64(off), fn))
+		x_emit(tls, qbe, int32(_Oadd), int32(_Kl), r, mem, x_getcon(tls, qbe, libc.Int64FromUint64(off), fn))
 		if *(*int32)(unsafe.Pointer(cls + uintptr(i)*4))&int32(1) != 0 {
 			v2 = int32(8)
 		} else {
 			v2 = int32(4)
 		}
-		off += uint64(v2)
+		off += libc.Uint64FromInt32(v2)
 		goto _1
 	_1:
 		;
@@ -18311,7 +16525,7 @@ func s_selret1(tls *libc.TLS, qbe *_QBE, b uintptr, fn uintptr) {
 	var _ /* cr at bp+0 */ _Class
 	_, _, _, _ = cty, j, k, r
 	j = int32((*_Blk)(unsafe.Pointer(b)).Fjmp.Ftype1)
-	if !(uint32(j)-uint32(_Jretw) <= uint32(int32(_Jret0)-int32(_Jretw))) || j == int32(_Jret0) {
+	if !(libc.Uint32FromInt32(j)-uint32(_Jretw) <= libc.Uint32FromInt32(int32(_Jret0)-int32(_Jretw))) || j == int32(_Jret0) {
 		return
 	}
 	r = (*_Blk)(unsafe.Pointer(b)).Fjmp.Farg
@@ -18325,8 +16539,8 @@ func s_selret1(tls *libc.TLS, qbe *_QBE, b uintptr, fn uintptr) {
 			x_emit(tls, qbe, int32(_Oblit0), 0, _Ref{}, r, (*_Fn)(unsafe.Pointer(fn)).Fretr)
 			cty = 0
 		} else {
-			s_ldregs(tls, qbe, bp+28, bp+44, int32((*(*_Class)(unsafe.Pointer(bp))).Fnreg), r, fn)
-			cty = int32((*(*_Class)(unsafe.Pointer(bp))).Fnfp)<<int32(2) | int32((*(*_Class)(unsafe.Pointer(bp))).Fngp)
+			s_ldregs(tls, qbe, bp+28, bp+44, libc.Int32FromUint8((*(*_Class)(unsafe.Pointer(bp))).Fnreg), r, fn)
+			cty = libc.Int32FromUint8((*(*_Class)(unsafe.Pointer(bp))).Fnfp)<<int32(2) | libc.Int32FromUint8((*(*_Class)(unsafe.Pointer(bp))).Fngp)
 		}
 	} else {
 		k = j - int32(_Jretw)
@@ -18343,7 +16557,7 @@ func s_selret1(tls *libc.TLS, qbe *_QBE, b uintptr, fn uintptr) {
 		}
 	}
 	(*_Blk)(unsafe.Pointer(b)).Fjmp.Farg = _Ref{
-		F__ccgo0: uint32(_RCall)&0x7<<0 | uint32(cty)&0x1fffffff<<3,
+		F__ccgo0: uint32(_RCall)&0x7<<0 | libc.Uint32FromInt32(cty)&0x1fffffff<<3,
 	}
 }
 
@@ -18460,10 +16674,10 @@ func s_argsclass1(tls *libc.TLS, qbe *_QBE, i0 uintptr, i1 uintptr, carg uintptr
 	_12:
 		;
 		s_typclass1(tls, qbe, c, qbe.x_typ+uintptr(int32(*(*uint32)(unsafe.Pointer(i + 8 + 0))&0xfffffff8>>3))*112, gp, fp)
-		if int32((*_Class)(unsafe.Pointer(c)).Fngp) <= ngp {
-			if int32((*_Class)(unsafe.Pointer(c)).Fnfp) <= nfp {
-				ngp -= int32((*_Class)(unsafe.Pointer(c)).Fngp)
-				nfp -= int32((*_Class)(unsafe.Pointer(c)).Fnfp)
+		if libc.Int32FromUint8((*_Class)(unsafe.Pointer(c)).Fngp) <= ngp {
+			if libc.Int32FromUint8((*_Class)(unsafe.Pointer(c)).Fnfp) <= nfp {
+				ngp -= libc.Int32FromUint8((*_Class)(unsafe.Pointer(c)).Fngp)
+				nfp -= libc.Int32FromUint8((*_Class)(unsafe.Pointer(c)).Fnfp)
 				gp += uintptr((*_Class)(unsafe.Pointer(c)).Fngp) * 4
 				fp += uintptr((*_Class)(unsafe.Pointer(c)).Fnfp) * 4
 				goto _18
@@ -18490,7 +16704,7 @@ func s_argsclass1(tls *libc.TLS, qbe *_QBE, i0 uintptr, i1 uintptr, carg uintptr
 		goto _18
 	_17:
 		;
-		_die_(tls, qbe, __ccgo_ts+7452, __ccgo_ts+3480, 0)
+		_die_(tls, qbe, __ccgo_ts+7501, __ccgo_ts+3529, 0)
 	_18:
 		;
 		goto _1
@@ -18567,7 +16781,7 @@ func x_arm64_argregs(tls *libc.TLS, qbe *_QBE, _r _Ref, p uintptr) (r _bits) {
 		}
 		b |= libc.Uint64FromInt32(1) << (int32(_V0) + nfp)
 	}
-	return b | uint64(x8)<<int32(_R81) | uint64(x9)<<int32(_R91)
+	return b | libc.Uint64FromInt32(x8)<<int32(_R81) | libc.Uint64FromInt32(x9)<<int32(_R91)
 }
 
 func s_stkblob(tls *libc.TLS, qbe *_QBE, r _Ref, c uintptr, fn uintptr, ilp uintptr) {
@@ -18588,10 +16802,10 @@ func s_stkblob(tls *libc.TLS, qbe *_QBE, r _Ref, c uintptr, fn uintptr, ilp uint
 	}
 	sz = v1
 	(*_Insl)(unsafe.Pointer(il)).Fi = _Ins{
-		F__ccgo0: uint32(int32(_Oalloc)+al)&0x3fffffff<<0 | uint32(_Kl)&0x3<<30,
+		F__ccgo0: libc.Uint32FromInt32(int32(_Oalloc)+al)&0x3fffffff<<0 | uint32(_Kl)&0x3<<30,
 		Fto:      r,
 		Farg: [2]_Ref{
-			0: x_getcon(tls, qbe, int64(sz), fn),
+			0: x_getcon(tls, qbe, libc.Int64FromUint64(sz), fn),
 		},
 	}
 	(*_Insl)(unsafe.Pointer(il)).Flink = *(*uintptr)(unsafe.Pointer(ilp))
@@ -18612,7 +16826,7 @@ func s_selcall1(tls *libc.TLS, qbe *_QBE, fn uintptr, i0 uintptr, i1 uintptr, il
 	var _ /* cr at bp+8 */ _Class
 	var _ /* tmp at bp+72 */ [4]_Ref
 	_, _, _, _, _, _, _, _, _, _, _, _, _ = c, ca, cty, i, n, off, op, r, rstk, stk, v2, v3, v4
-	ca = x_alloc(tls, qbe, uint64((int64(i1)-int64(i0))/16)*uint64(64))
+	ca = x_alloc(tls, qbe, libc.Uint64FromInt64((int64(i1)-int64(i0))/16)*uint64(64))
 	cty = s_argsclass1(tls, qbe, i0, i1, ca)
 	stk = uint32(0)
 	i = i0
@@ -18622,7 +16836,7 @@ func s_selcall1(tls *libc.TLS, qbe *_QBE, fn uintptr, i0 uintptr, i1 uintptr, il
 			break
 		}
 		if int32((*_Class)(unsafe.Pointer(c)).Fclass)&int32(_Cptr) != 0 {
-			*(*_Ref)(unsafe.Pointer(i + 8)) = x_newtmp(tls, qbe, __ccgo_ts+5140, int32(_Kl), fn)
+			*(*_Ref)(unsafe.Pointer(i + 8)) = x_newtmp(tls, qbe, __ccgo_ts+5189, int32(_Kl), fn)
 			s_stkblob(tls, qbe, *(*_Ref)(unsafe.Pointer(i + 8)), c, fn, ilp)
 			libc.SetBitFieldPtr32Uint32(i+0, uint32(_Oarg), 0, 0x3fffffff)
 		}
@@ -18637,7 +16851,7 @@ func s_selcall1(tls *libc.TLS, qbe *_QBE, fn uintptr, i0 uintptr, i1 uintptr, il
 		c += 64
 	}
 	stk = s_align(tls, qbe, stk, uint32(16))
-	rstk = x_getcon(tls, qbe, int64(stk), fn)
+	rstk = x_getcon(tls, qbe, libc.Int64FromUint32(stk), fn)
 	if stk != 0 {
 		x_emit(tls, qbe, int32(_Oadd), int32(_Kl), _Ref{
 			F__ccgo0: uint32(_RTmp)&0x7<<0 | uint32(_SP)&0x1fffffff<<3,
@@ -18655,7 +16869,7 @@ _5:
 	if !(v4 != 0) {
 		s_typclass1(tls, qbe, bp+8, qbe.x_typ+uintptr(int32(*(*uint32)(unsafe.Pointer(i1 + 8 + 1*4 + 0))&0xfffffff8>>3))*112, uintptr(unsafe.Pointer(&qbe.s_gpreg)), uintptr(unsafe.Pointer(&qbe.s_fpreg)))
 		s_stkblob(tls, qbe, (*_Ins)(unsafe.Pointer(i1)).Fto, bp+8, fn, ilp)
-		cty |= int32((*(*_Class)(unsafe.Pointer(bp + 8))).Fnfp)<<int32(2) | int32((*(*_Class)(unsafe.Pointer(bp + 8))).Fngp)
+		cty |= libc.Int32FromUint8((*(*_Class)(unsafe.Pointer(bp + 8))).Fnfp)<<int32(2) | libc.Int32FromUint8((*(*_Class)(unsafe.Pointer(bp + 8))).Fngp)
 		if int32((*(*_Class)(unsafe.Pointer(bp + 8))).Fclass)&int32(_Cptr) != 0 {
 			/* spill & rega expect calls to be
 			 * followed by copies from regs,
@@ -18673,7 +16887,7 @@ _5:
 					break
 				}
 				r = _Ref{
-					F__ccgo0: uint32(_RTmp)&0x7<<0 | uint32(*(*int32)(unsafe.Pointer(bp + 8 + 28 + uintptr(n)*4)))&0x1fffffff<<3,
+					F__ccgo0: uint32(_RTmp)&0x7<<0 | libc.Uint32FromInt32(*(*int32)(unsafe.Pointer(bp + 8 + 28 + uintptr(n)*4)))&0x1fffffff<<3,
 				}
 				x_emit(tls, qbe, int32(_Ocopy), *(*int32)(unsafe.Pointer(bp + 8 + 44 + uintptr(n)*4)), (*(*[4]_Ref)(unsafe.Pointer(bp + 72)))[n], r, _Ref{})
 				goto _6
@@ -18696,7 +16910,7 @@ _5:
 		}
 	}
 	x_emit(tls, qbe, int32(_Ocall), 0, _Ref{}, *(*_Ref)(unsafe.Pointer(i1 + 8)), _Ref{
-		F__ccgo0: uint32(_RCall)&0x7<<0 | uint32(cty)&0x1fffffff<<3,
+		F__ccgo0: uint32(_RCall)&0x7<<0 | libc.Uint32FromInt32(cty)&0x1fffffff<<3,
 	})
 	if cty&(libc.Int32FromInt32(1)<<libc.Int32FromInt32(13)) != 0 {
 		/* struct return argument */
@@ -18715,11 +16929,11 @@ _5:
 		}
 		if int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0) == int32(_Oarg) || int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0) == int32(_Oarge) {
 			x_emit(tls, qbe, int32(_Ocopy), *(*int32)(unsafe.Pointer(c + 44)), _Ref{
-				F__ccgo0: uint32(_RTmp)&0x7<<0 | uint32(*(*int32)(unsafe.Pointer(c + 28)))&0x1fffffff<<3,
+				F__ccgo0: uint32(_RTmp)&0x7<<0 | libc.Uint32FromInt32(*(*int32)(unsafe.Pointer(c + 28)))&0x1fffffff<<3,
 			}, *(*_Ref)(unsafe.Pointer(i + 8)), _Ref{})
 		}
 		if int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0) == int32(_Oargc) {
-			s_ldregs(tls, qbe, c+28, c+44, int32((*_Class)(unsafe.Pointer(c)).Fnreg), *(*_Ref)(unsafe.Pointer(i + 8 + 1*4)), fn)
+			s_ldregs(tls, qbe, c+28, c+44, libc.Int32FromUint8((*_Class)(unsafe.Pointer(c)).Fnreg), *(*_Ref)(unsafe.Pointer(i + 8 + 1*4)), fn)
 		}
 		goto _7
 	_7:
@@ -18739,8 +16953,8 @@ _5:
 			goto _8
 		}
 		off = s_align(tls, qbe, off, (*_Class)(unsafe.Pointer(c)).Falign)
-		r = x_newtmp(tls, qbe, __ccgo_ts+5140, int32(_Kl), fn)
-		if int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0) == int32(_Oarg) || uint32(int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0))-uint32(_Oargsb) <= uint32(int32(_Oarguh)-int32(_Oargsb)) {
+		r = x_newtmp(tls, qbe, __ccgo_ts+5189, int32(_Kl), fn)
+		if int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0) == int32(_Oarg) || libc.Uint32FromInt32(int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0))-uint32(_Oargsb) <= libc.Uint32FromInt32(int32(_Oarguh)-int32(_Oargsb)) {
 			switch (*_Class)(unsafe.Pointer(c)).Fsize {
 			case uint32(1):
 				op = int32(_Ostoreb)
@@ -18751,7 +16965,7 @@ _5:
 			case uint32(8):
 				op = qbe.s_store3[*(*int32)(unsafe.Pointer(c + 44))]
 			default:
-				_die_(tls, qbe, __ccgo_ts+7452, __ccgo_ts+3480, 0)
+				_die_(tls, qbe, __ccgo_ts+7501, __ccgo_ts+3529, 0)
 			}
 			x_emit(tls, qbe, op, 0, _Ref{}, *(*_Ref)(unsafe.Pointer(i + 8)), r)
 		} else {
@@ -18762,7 +16976,7 @@ _5:
 		}
 		x_emit(tls, qbe, int32(_Oadd), int32(_Kl), r, _Ref{
 			F__ccgo0: uint32(_RTmp)&0x7<<0 | uint32(_SP)&0x1fffffff<<3,
-		}, x_getcon(tls, qbe, int64(off), fn))
+		}, x_getcon(tls, qbe, libc.Int64FromUint32(off), fn))
 		off += (*_Class)(unsafe.Pointer(c)).Fsize
 		goto _8
 	_8:
@@ -18808,11 +17022,11 @@ func s_selpar1(tls *libc.TLS, qbe *_QBE, fn uintptr, i0 uintptr, i1 uintptr) (r1
 	var _ /* il at bp+64 */ uintptr
 	var _ /* tmp at bp+72 */ [16]_Ref
 	_, _, _, _, _, _, _, _, _, _ = c, ca, cty, i, n, off, op, r, t, v5
-	ca = x_alloc(tls, qbe, uint64((int64(i1)-int64(i0))/16)*uint64(64))
+	ca = x_alloc(tls, qbe, libc.Uint64FromInt64((int64(i1)-int64(i0))/16)*uint64(64))
 	qbe.x_curi = uintptr(unsafe.Pointer(&qbe.x_insb)) + uintptr(_NIns)*16
 	cty = s_argsclass1(tls, qbe, i0, i1, ca)
 	(*_Fn)(unsafe.Pointer(fn)).Freg = x_arm64_argregs(tls, qbe, _Ref{
-		F__ccgo0: uint32(_RCall)&0x7<<0 | uint32(cty)&0x1fffffff<<3,
+		F__ccgo0: uint32(_RCall)&0x7<<0 | libc.Uint32FromInt32(cty)&0x1fffffff<<3,
 	}, uintptr(0))
 	*(*uintptr)(unsafe.Pointer(bp + 64)) = uintptr(0)
 	t = bp + 72
@@ -18847,7 +17061,7 @@ func s_selpar1(tls *libc.TLS, qbe *_QBE, fn uintptr, i0 uintptr, i1 uintptr) (r1
 	if (*_Fn)(unsafe.Pointer(fn)).Fretty >= 0 {
 		s_typclass1(tls, qbe, bp, qbe.x_typ+uintptr((*_Fn)(unsafe.Pointer(fn)).Fretty)*112, uintptr(unsafe.Pointer(&qbe.s_gpreg)), uintptr(unsafe.Pointer(&qbe.s_fpreg)))
 		if int32((*(*_Class)(unsafe.Pointer(bp))).Fclass)&int32(_Cptr) != 0 {
-			(*_Fn)(unsafe.Pointer(fn)).Fretr = x_newtmp(tls, qbe, __ccgo_ts+5140, int32(_Kl), fn)
+			(*_Fn)(unsafe.Pointer(fn)).Fretr = x_newtmp(tls, qbe, __ccgo_ts+5189, int32(_Kl), fn)
 			x_emit(tls, qbe, int32(_Ocopy), int32(_Kl), (*_Fn)(unsafe.Pointer(fn)).Fretr, _Ref{
 				F__ccgo0: uint32(_RTmp)&0x7<<0 | uint32(_R81)&0x1fffffff<<3,
 			}, _Ref{})
@@ -18865,16 +17079,16 @@ func s_selpar1(tls *libc.TLS, qbe *_QBE, fn uintptr, i0 uintptr, i1 uintptr) (r1
 		if int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0) == int32(_Oparc) && !(int32((*_Class)(unsafe.Pointer(c)).Fclass)&int32(_Cptr) != 0) {
 			if int32((*_Class)(unsafe.Pointer(c)).Fclass)&int32(_Cstk) != 0 {
 				off = s_align(tls, qbe, off, (*_Class)(unsafe.Pointer(c)).Falign)
-				(*(*_Tmp)(unsafe.Pointer((*_Fn)(unsafe.Pointer(fn)).Ftmp + uintptr(int32(*(*uint32)(unsafe.Pointer(i + 4 + 0))&0xfffffff8>>3))*192))).Fslot = int32(-(off + libc.Uint32FromInt32(2)))
+				(*(*_Tmp)(unsafe.Pointer((*_Fn)(unsafe.Pointer(fn)).Ftmp + uintptr(int32(*(*uint32)(unsafe.Pointer(i + 4 + 0))&0xfffffff8>>3))*192))).Fslot = libc.Int32FromUint32(-(off + libc.Uint32FromInt32(2)))
 				off += (*_Class)(unsafe.Pointer(c)).Fsize
 			} else {
 				n = 0
 				for {
-					if !(n < int32((*_Class)(unsafe.Pointer(c)).Fnreg)) {
+					if !(n < libc.Int32FromUint8((*_Class)(unsafe.Pointer(c)).Fnreg)) {
 						break
 					}
 					r = _Ref{
-						F__ccgo0: uint32(_RTmp)&0x7<<0 | uint32(*(*int32)(unsafe.Pointer(c + 28 + uintptr(n)*4)))&0x1fffffff<<3,
+						F__ccgo0: uint32(_RTmp)&0x7<<0 | libc.Uint32FromInt32(*(*int32)(unsafe.Pointer(c + 28 + uintptr(n)*4)))&0x1fffffff<<3,
 					}
 					v5 = t
 					t += 4
@@ -18888,7 +17102,7 @@ func s_selpar1(tls *libc.TLS, qbe *_QBE, fn uintptr, i0 uintptr, i1 uintptr) (r1
 		} else {
 			if int32((*_Class)(unsafe.Pointer(c)).Fclass)&int32(_Cstk) != 0 {
 				off = s_align(tls, qbe, off, (*_Class)(unsafe.Pointer(c)).Falign)
-				if uint32(int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0))-uint32(_Oparsb) <= uint32(int32(_Oparuh)-int32(_Oparsb)) {
+				if libc.Uint32FromInt32(int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0))-uint32(_Oparsb) <= libc.Uint32FromInt32(int32(_Oparuh)-int32(_Oparsb)) {
 					op = int32(_Oloadsb) + (int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0) - int32(_Oparsb))
 				} else {
 					op = int32(_Oload)
@@ -18899,7 +17113,7 @@ func s_selpar1(tls *libc.TLS, qbe *_QBE, fn uintptr, i0 uintptr, i1 uintptr) (r1
 				off += (*_Class)(unsafe.Pointer(c)).Fsize
 			} else {
 				x_emit(tls, qbe, int32(_Ocopy), *(*int32)(unsafe.Pointer(c + 44)), (*_Ins)(unsafe.Pointer(i)).Fto, _Ref{
-					F__ccgo0: uint32(_RTmp)&0x7<<0 | uint32(*(*int32)(unsafe.Pointer(c + 28)))&0x1fffffff<<3,
+					F__ccgo0: uint32(_RTmp)&0x7<<0 | libc.Uint32FromInt32(*(*int32)(unsafe.Pointer(c + 28)))&0x1fffffff<<3,
 				}, _Ref{})
 			}
 		}
@@ -18910,8 +17124,8 @@ func s_selpar1(tls *libc.TLS, qbe *_QBE, fn uintptr, i0 uintptr, i1 uintptr) (r1
 		c += 64
 	}
 	return _Params{
-		Fngp: uint32(cty >> int32(5) & int32(15)),
-		Fnfp: uint32(cty >> int32(9) & int32(15)),
+		Fngp: libc.Uint32FromInt32(cty >> int32(5) & int32(15)),
+		Fnfp: libc.Uint32FromInt32(cty >> int32(9) & int32(15)),
 		Fstk: s_align(tls, qbe, off, uint32(8)),
 	}
 }
@@ -18924,7 +17138,7 @@ func s_split1(tls *libc.TLS, qbe *_QBE, fn uintptr, b uintptr) (r uintptr) {
 	_, _, _ = bn, v1, v2
 	(*_Fn)(unsafe.Pointer(fn)).Fnblk++
 	bn = x_newblk(tls, qbe)
-	(*_Blk)(unsafe.Pointer(bn)).Fnins = uint32((___predefined_ptrdiff_t(uintptr(unsafe.Pointer(&qbe.x_insb))+uintptr(_NIns)*16) - int64(qbe.x_curi)) / 16)
+	(*_Blk)(unsafe.Pointer(bn)).Fnins = libc.Uint32FromInt64((___predefined_ptrdiff_t(uintptr(unsafe.Pointer(&qbe.x_insb))+uintptr(_NIns)*16) - int64(qbe.x_curi)) / 16)
 	x_idup(tls, qbe, bn+8, qbe.x_curi, uint64((*_Blk)(unsafe.Pointer(bn)).Fnins))
 	qbe.x_curi = uintptr(unsafe.Pointer(&qbe.x_insb)) + uintptr(_NIns)*16
 	v2 = b + 60
@@ -18971,8 +17185,8 @@ func s_apple_selvaarg(tls *libc.TLS, qbe *_QBE, fn uintptr, b uintptr, i uintptr
 	_ = b
 	c8 = x_getcon(tls, qbe, int64(8), fn)
 	ap = *(*_Ref)(unsafe.Pointer(i + 8))
-	stk8 = x_newtmp(tls, qbe, __ccgo_ts+5140, int32(_Kl), fn)
-	stk = x_newtmp(tls, qbe, __ccgo_ts+5140, int32(_Kl), fn)
+	stk8 = x_newtmp(tls, qbe, __ccgo_ts+5189, int32(_Kl), fn)
+	stk = x_newtmp(tls, qbe, __ccgo_ts+5189, int32(_Kl), fn)
 	x_emit(tls, qbe, int32(_Ostorel), 0, _Ref{}, stk8, ap)
 	x_emit(tls, qbe, int32(_Oadd), int32(_Kl), stk8, stk, c8)
 	x_emit(tls, qbe, int32(_Oload), int32(*(*uint32)(unsafe.Pointer(i + 0))&0xc0000000>>30), (*_Ins)(unsafe.Pointer(i)).Fto, stk, _Ref{})
@@ -19010,7 +17224,7 @@ func s_arm64_selvaarg(tls *libc.TLS, qbe *_QBE, fn uintptr, b uintptr, i uintptr
 	       %loc =l phi @breg %lreg, @bstk %lstk
 	       i->to =(i->cls) load %loc
 	*/
-	loc = x_newtmp(tls, qbe, __ccgo_ts+5140, int32(_Kl), fn)
+	loc = x_newtmp(tls, qbe, __ccgo_ts+5189, int32(_Kl), fn)
 	x_emit(tls, qbe, int32(_Oload), int32(*(*uint32)(unsafe.Pointer(i + 0))&0xc0000000>>30), (*_Ins)(unsafe.Pointer(i)).Fto, loc, _Ref{})
 	b0 = s_split1(tls, qbe, fn, b)
 	(*_Blk)(unsafe.Pointer(b0)).Fjmp = (*_Blk)(unsafe.Pointer(b)).Fjmp
@@ -19022,10 +17236,10 @@ func s_arm64_selvaarg(tls *libc.TLS, qbe *_QBE, fn uintptr, b uintptr, i uintptr
 	if (*_Blk)(unsafe.Pointer(b)).Fs2 != 0 && (*_Blk)(unsafe.Pointer(b)).Fs2 != (*_Blk)(unsafe.Pointer(b)).Fs1 {
 		s_chpred1(tls, qbe, (*_Blk)(unsafe.Pointer(b)).Fs2, b, b0)
 	}
-	lreg = x_newtmp(tls, qbe, __ccgo_ts+5140, int32(_Kl), fn)
-	nr = x_newtmp(tls, qbe, __ccgo_ts+5140, int32(_Kl), fn)
-	r0 = x_newtmp(tls, qbe, __ccgo_ts+5140, int32(_Kw), fn)
-	r1 = x_newtmp(tls, qbe, __ccgo_ts+5140, int32(_Kl), fn)
+	lreg = x_newtmp(tls, qbe, __ccgo_ts+5189, int32(_Kl), fn)
+	nr = x_newtmp(tls, qbe, __ccgo_ts+5189, int32(_Kl), fn)
+	r0 = x_newtmp(tls, qbe, __ccgo_ts+5189, int32(_Kw), fn)
+	r1 = x_newtmp(tls, qbe, __ccgo_ts+5189, int32(_Kl), fn)
 	x_emit(tls, qbe, int32(_Ostorew), int32(_Kw), _Ref{}, r0, r1)
 	if isgp != 0 {
 		v1 = c24
@@ -19039,8 +17253,8 @@ func s_arm64_selvaarg(tls *libc.TLS, qbe *_QBE, fn uintptr, b uintptr, i uintptr
 		v2 = c16
 	}
 	x_emit(tls, qbe, int32(_Oadd), int32(_Kw), r0, nr, v2)
-	r0 = x_newtmp(tls, qbe, __ccgo_ts+5140, int32(_Kl), fn)
-	r1 = x_newtmp(tls, qbe, __ccgo_ts+5140, int32(_Kl), fn)
+	r0 = x_newtmp(tls, qbe, __ccgo_ts+5189, int32(_Kl), fn)
+	r1 = x_newtmp(tls, qbe, __ccgo_ts+5189, int32(_Kl), fn)
 	x_emit(tls, qbe, int32(_Oadd), int32(_Kl), lreg, r1, nr)
 	x_emit(tls, qbe, int32(_Oload), int32(_Kl), r1, r0, _Ref{})
 	if isgp != 0 {
@@ -19052,8 +17266,8 @@ func s_arm64_selvaarg(tls *libc.TLS, qbe *_QBE, fn uintptr, b uintptr, i uintptr
 	breg = s_split1(tls, qbe, fn, b)
 	(*_Blk)(unsafe.Pointer(breg)).Fjmp.Ftype1 = int16(_Jjmp)
 	(*_Blk)(unsafe.Pointer(breg)).Fs1 = b0
-	lstk = x_newtmp(tls, qbe, __ccgo_ts+5140, int32(_Kl), fn)
-	r0 = x_newtmp(tls, qbe, __ccgo_ts+5140, int32(_Kl), fn)
+	lstk = x_newtmp(tls, qbe, __ccgo_ts+5189, int32(_Kl), fn)
+	r0 = x_newtmp(tls, qbe, __ccgo_ts+5189, int32(_Kl), fn)
 	x_emit(tls, qbe, int32(_Ostorel), int32(_Kw), _Ref{}, r0, ap)
 	x_emit(tls, qbe, int32(_Oadd), int32(_Kl), r0, lstk, c8)
 	x_emit(tls, qbe, int32(_Oload), int32(_Kl), lstk, ap, _Ref{})
@@ -19072,8 +17286,8 @@ func s_arm64_selvaarg(tls *libc.TLS, qbe *_QBE, fn uintptr, b uintptr, i uintptr
 	*(*uintptr)(unsafe.Pointer((*_Phi)(unsafe.Pointer((*_Blk)(unsafe.Pointer(b0)).Fphi)).Fblk + 1*8)) = breg
 	*(*_Ref)(unsafe.Pointer((*_Phi)(unsafe.Pointer((*_Blk)(unsafe.Pointer(b0)).Fphi)).Farg)) = lstk
 	*(*_Ref)(unsafe.Pointer((*_Phi)(unsafe.Pointer((*_Blk)(unsafe.Pointer(b0)).Fphi)).Farg + 1*4)) = lreg
-	r0 = x_newtmp(tls, qbe, __ccgo_ts+5140, int32(_Kl), fn)
-	r1 = x_newtmp(tls, qbe, __ccgo_ts+5140, int32(_Kw), fn)
+	r0 = x_newtmp(tls, qbe, __ccgo_ts+5189, int32(_Kl), fn)
+	r1 = x_newtmp(tls, qbe, __ccgo_ts+5189, int32(_Kw), fn)
 	(*_Blk)(unsafe.Pointer(b)).Fjmp.Ftype1 = int16(_Jjnz)
 	(*_Blk)(unsafe.Pointer(b)).Fjmp.Farg = r1
 	(*_Blk)(unsafe.Pointer(b)).Fs1 = breg
@@ -19093,41 +17307,41 @@ func s_arm64_selvaarg(tls *libc.TLS, qbe *_QBE, fn uintptr, b uintptr, i uintptr
 func s_apple_selvastart(tls *libc.TLS, qbe *_QBE, fn uintptr, p _Params, ap _Ref) {
 	var arg, off, stk _Ref
 	_, _, _ = arg, off, stk
-	off = x_getcon(tls, qbe, int64(p.Fstk), fn)
-	stk = x_newtmp(tls, qbe, __ccgo_ts+5140, int32(_Kl), fn)
-	arg = x_newtmp(tls, qbe, __ccgo_ts+5140, int32(_Kl), fn)
+	off = x_getcon(tls, qbe, libc.Int64FromUint32(p.Fstk), fn)
+	stk = x_newtmp(tls, qbe, __ccgo_ts+5189, int32(_Kl), fn)
+	arg = x_newtmp(tls, qbe, __ccgo_ts+5189, int32(_Kl), fn)
 	x_emit(tls, qbe, int32(_Ostorel), 0, _Ref{}, arg, ap)
 	x_emit(tls, qbe, int32(_Oadd), int32(_Kl), arg, stk, off)
 	x_emit(tls, qbe, int32(_Oaddr), int32(_Kl), stk, _Ref{
-		F__ccgo0: uint32(_RSlot)&0x7<<0 | uint32(-libc.Int32FromInt32(1)&libc.Int32FromInt32(0x1fffffff))&0x1fffffff<<3,
+		F__ccgo0: uint32(_RSlot)&0x7<<0 | libc.Uint32FromInt32(-libc.Int32FromInt32(1)&libc.Int32FromInt32(0x1fffffff))&0x1fffffff<<3,
 	}, _Ref{})
 }
 
 func s_arm64_selvastart(tls *libc.TLS, qbe *_QBE, fn uintptr, p _Params, ap _Ref) {
 	var r0, r1, rsave _Ref
 	_, _, _ = r0, r1, rsave
-	rsave = x_newtmp(tls, qbe, __ccgo_ts+5140, int32(_Kl), fn)
-	r0 = x_newtmp(tls, qbe, __ccgo_ts+5140, int32(_Kl), fn)
+	rsave = x_newtmp(tls, qbe, __ccgo_ts+5189, int32(_Kl), fn)
+	r0 = x_newtmp(tls, qbe, __ccgo_ts+5189, int32(_Kl), fn)
 	x_emit(tls, qbe, int32(_Ostorel), int32(_Kw), _Ref{}, r0, ap)
-	x_emit(tls, qbe, int32(_Oadd), int32(_Kl), r0, rsave, x_getcon(tls, qbe, int64(p.Fstk+uint32(192)), fn))
-	r0 = x_newtmp(tls, qbe, __ccgo_ts+5140, int32(_Kl), fn)
-	r1 = x_newtmp(tls, qbe, __ccgo_ts+5140, int32(_Kl), fn)
+	x_emit(tls, qbe, int32(_Oadd), int32(_Kl), r0, rsave, x_getcon(tls, qbe, libc.Int64FromUint32(p.Fstk+uint32(192)), fn))
+	r0 = x_newtmp(tls, qbe, __ccgo_ts+5189, int32(_Kl), fn)
+	r1 = x_newtmp(tls, qbe, __ccgo_ts+5189, int32(_Kl), fn)
 	x_emit(tls, qbe, int32(_Ostorel), int32(_Kw), _Ref{}, r1, r0)
 	x_emit(tls, qbe, int32(_Oadd), int32(_Kl), r1, rsave, x_getcon(tls, qbe, int64(64), fn))
 	x_emit(tls, qbe, int32(_Oadd), int32(_Kl), r0, ap, x_getcon(tls, qbe, int64(8), fn))
-	r0 = x_newtmp(tls, qbe, __ccgo_ts+5140, int32(_Kl), fn)
-	r1 = x_newtmp(tls, qbe, __ccgo_ts+5140, int32(_Kl), fn)
+	r0 = x_newtmp(tls, qbe, __ccgo_ts+5189, int32(_Kl), fn)
+	r1 = x_newtmp(tls, qbe, __ccgo_ts+5189, int32(_Kl), fn)
 	x_emit(tls, qbe, int32(_Ostorel), int32(_Kw), _Ref{}, r1, r0)
 	x_emit(tls, qbe, int32(_Oadd), int32(_Kl), r1, rsave, x_getcon(tls, qbe, int64(192), fn))
 	x_emit(tls, qbe, int32(_Oaddr), int32(_Kl), rsave, _Ref{
-		F__ccgo0: uint32(_RSlot)&0x7<<0 | uint32(-libc.Int32FromInt32(1)&libc.Int32FromInt32(0x1fffffff))&0x1fffffff<<3,
+		F__ccgo0: uint32(_RSlot)&0x7<<0 | libc.Uint32FromInt32(-libc.Int32FromInt32(1)&libc.Int32FromInt32(0x1fffffff))&0x1fffffff<<3,
 	}, _Ref{})
 	x_emit(tls, qbe, int32(_Oadd), int32(_Kl), r0, ap, x_getcon(tls, qbe, int64(16), fn))
-	r0 = x_newtmp(tls, qbe, __ccgo_ts+5140, int32(_Kl), fn)
-	x_emit(tls, qbe, int32(_Ostorew), int32(_Kw), _Ref{}, x_getcon(tls, qbe, int64((p.Fngp-uint32(8))*uint32(8)), fn), r0)
+	r0 = x_newtmp(tls, qbe, __ccgo_ts+5189, int32(_Kl), fn)
+	x_emit(tls, qbe, int32(_Ostorew), int32(_Kw), _Ref{}, x_getcon(tls, qbe, libc.Int64FromUint32((p.Fngp-uint32(8))*uint32(8)), fn), r0)
 	x_emit(tls, qbe, int32(_Oadd), int32(_Kl), r0, ap, x_getcon(tls, qbe, int64(24), fn))
-	r0 = x_newtmp(tls, qbe, __ccgo_ts+5140, int32(_Kl), fn)
-	x_emit(tls, qbe, int32(_Ostorew), int32(_Kw), _Ref{}, x_getcon(tls, qbe, int64((p.Fnfp-uint32(8))*uint32(16)), fn), r0)
+	r0 = x_newtmp(tls, qbe, __ccgo_ts+5189, int32(_Kl), fn)
+	x_emit(tls, qbe, int32(_Ostorew), int32(_Kw), _Ref{}, x_getcon(tls, qbe, libc.Int64FromUint32((p.Fnfp-uint32(8))*uint32(16)), fn), r0)
 	x_emit(tls, qbe, int32(_Oadd), int32(_Kl), r0, ap, x_getcon(tls, qbe, int64(28), fn))
 }
 
@@ -19157,7 +17371,7 @@ func x_arm64_abi(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 		if !(i < (*_Blk)(unsafe.Pointer(b)).Fins+uintptr((*_Blk)(unsafe.Pointer(b)).Fnins)*16) {
 			break
 		}
-		if !(uint32(int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0))-uint32(_Opar) <= uint32(int32(_Opare)-int32(_Opar))) {
+		if !(libc.Uint32FromInt32(int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0))-uint32(_Opar) <= libc.Uint32FromInt32(int32(_Opare)-int32(_Opar))) {
 			break
 		}
 		goto _2
@@ -19166,13 +17380,13 @@ func x_arm64_abi(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 		i += 16
 	}
 	p = s_selpar1(tls, qbe, fn, (*_Blk)(unsafe.Pointer(b)).Fins, i)
-	n = int32(int64((*_Blk)(unsafe.Pointer(b)).Fnins) - (int64(i)-int64((*_Blk)(unsafe.Pointer(b)).Fins))/16 + (___predefined_ptrdiff_t(uintptr(unsafe.Pointer(&qbe.x_insb))+uintptr(_NIns)*16)-int64(qbe.x_curi))/16)
-	i0 = x_alloc(tls, qbe, uint64(n)*uint64(16))
+	n = int32(libc.Int64FromUint32((*_Blk)(unsafe.Pointer(b)).Fnins) - (int64(i)-int64((*_Blk)(unsafe.Pointer(b)).Fins))/16 + (___predefined_ptrdiff_t(uintptr(unsafe.Pointer(&qbe.x_insb))+uintptr(_NIns)*16)-int64(qbe.x_curi))/16)
+	i0 = x_alloc(tls, qbe, libc.Uint64FromInt32(n)*uint64(16))
 	v3 = i0
 	ip = v3
-	ip = x_icpy(tls, qbe, v3, qbe.x_curi, uint64((___predefined_ptrdiff_t(uintptr(unsafe.Pointer(&qbe.x_insb))+uintptr(_NIns)*16)-int64(qbe.x_curi))/16))
-	ip = x_icpy(tls, qbe, ip, i, uint64((___predefined_ptrdiff_t((*_Blk)(unsafe.Pointer(b)).Fins+uintptr((*_Blk)(unsafe.Pointer(b)).Fnins)*16)-int64(i))/16))
-	(*_Blk)(unsafe.Pointer(b)).Fnins = uint32(n)
+	ip = x_icpy(tls, qbe, v3, qbe.x_curi, libc.Uint64FromInt64((___predefined_ptrdiff_t(uintptr(unsafe.Pointer(&qbe.x_insb))+uintptr(_NIns)*16)-int64(qbe.x_curi))/16))
+	ip = x_icpy(tls, qbe, ip, i, libc.Uint64FromInt64((___predefined_ptrdiff_t((*_Blk)(unsafe.Pointer(b)).Fins+uintptr((*_Blk)(unsafe.Pointer(b)).Fnins)*16)-int64(i))/16))
+	(*_Blk)(unsafe.Pointer(b)).Fnins = libc.Uint32FromInt32(n)
 	(*_Blk)(unsafe.Pointer(b)).Fins = i0
 	/* lower calls, returns, and vararg instructions */
 	*(*uintptr)(unsafe.Pointer(bp)) = uintptr(0)
@@ -19222,7 +17436,7 @@ func x_arm64_abi(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 			if !(i0 > (*_Blk)(unsafe.Pointer(b)).Fins) {
 				goto _14
 			}
-			if !(uint32(int32(*(*uint32)(unsafe.Pointer(i0 - libc.UintptrFromInt32(1)*16 + 0))&0x3fffffff>>0))-uint32(_Oarg) <= uint32(int32(_Oargv)-int32(_Oarg))) {
+			if !(libc.Uint32FromInt32(int32(*(*uint32)(unsafe.Pointer(i0 - libc.UintptrFromInt32(1)*16 + 0))&0x3fffffff>>0))-uint32(_Oarg) <= libc.Uint32FromInt32(int32(_Oargv)-int32(_Oarg))) {
 				goto _14
 			}
 			goto _15
@@ -19256,7 +17470,7 @@ func x_arm64_abi(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 			;
 		_11:
 			;
-			_die_(tls, qbe, __ccgo_ts+7452, __ccgo_ts+3480, 0)
+			_die_(tls, qbe, __ccgo_ts+7501, __ccgo_ts+3529, 0)
 		_13:
 			;
 			goto _5
@@ -19274,11 +17488,11 @@ func x_arm64_abi(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 				*(*uintptr)(unsafe.Pointer(bp)) = (*_Insl)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(bp)))).Flink
 			}
 		}
-		(*_Blk)(unsafe.Pointer(b)).Fnins = uint32((___predefined_ptrdiff_t(uintptr(unsafe.Pointer(&qbe.x_insb))+uintptr(_NIns)*16) - int64(qbe.x_curi)) / 16)
+		(*_Blk)(unsafe.Pointer(b)).Fnins = libc.Uint32FromInt64((___predefined_ptrdiff_t(uintptr(unsafe.Pointer(&qbe.x_insb))+uintptr(_NIns)*16) - int64(qbe.x_curi)) / 16)
 		x_idup(tls, qbe, b+8, qbe.x_curi, uint64((*_Blk)(unsafe.Pointer(b)).Fnins))
 	}
 	if qbe.x_debug[int32('A')] != 0 {
-		fprintf(tls, qbe, libc.Xstderr, __ccgo_ts+5232, 0)
+		fprintf(tls, qbe, libc.Xstderr, __ccgo_ts+5281, 0)
 		x_printfn(tls, qbe, fn, libc.Xstderr)
 	}
 }
@@ -19301,8 +17515,8 @@ func x_apple_extsb(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 		}
 		qbe.x_curi = uintptr(unsafe.Pointer(&qbe.x_insb)) + uintptr(_NIns)*16
 		j = int32((*_Blk)(unsafe.Pointer(b)).Fjmp.Ftype1)
-		if uint32(j)-uint32(_Jretsb) <= uint32(int32(_Jretuh)-int32(_Jretsb)) {
-			r = x_newtmp(tls, qbe, __ccgo_ts+5140, int32(_Kw), fn)
+		if libc.Uint32FromInt32(j)-uint32(_Jretsb) <= libc.Uint32FromInt32(int32(_Jretuh)-int32(_Jretsb)) {
+			r = x_newtmp(tls, qbe, __ccgo_ts+5189, int32(_Kw), fn)
 			op = int32(_Oextsb) + (j - int32(_Jretsb))
 			x_emit(tls, qbe, op, int32(_Kw), r, (*_Blk)(unsafe.Pointer(b)).Fjmp.Farg, _Ref{})
 			(*_Blk)(unsafe.Pointer(b)).Fjmp.Farg = r
@@ -19326,7 +17540,7 @@ func x_apple_extsb(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 				if !(i0 > (*_Blk)(unsafe.Pointer(b)).Fins) {
 					break
 				}
-				if !(uint32(int32(*(*uint32)(unsafe.Pointer(i0 - libc.UintptrFromInt32(1)*16 + 0))&0x3fffffff>>0))-uint32(_Oarg) <= uint32(int32(_Oargv)-int32(_Oarg))) {
+				if !(libc.Uint32FromInt32(int32(*(*uint32)(unsafe.Pointer(i0 - libc.UintptrFromInt32(1)*16 + 0))&0x3fffffff>>0))-uint32(_Oarg) <= libc.Uint32FromInt32(int32(_Oargv)-int32(_Oarg))) {
 					break
 				}
 				goto _4
@@ -19342,8 +17556,8 @@ func x_apple_extsb(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 				i -= 16
 				v7 = i
 				x_emiti(tls, qbe, *(*_Ins)(unsafe.Pointer(v7)))
-				if uint32(int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0))-uint32(_Oargsb) <= uint32(int32(_Oarguh)-int32(_Oargsb)) {
-					(*_Ins)(unsafe.Pointer(i)).Fto = x_newtmp(tls, qbe, __ccgo_ts+5140, int32(_Kl), fn)
+				if libc.Uint32FromInt32(int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0))-uint32(_Oargsb) <= libc.Uint32FromInt32(int32(_Oarguh)-int32(_Oargsb)) {
+					(*_Ins)(unsafe.Pointer(i)).Fto = x_newtmp(tls, qbe, __ccgo_ts+5189, int32(_Kl), fn)
 					*(*_Ref)(unsafe.Pointer(qbe.x_curi + 8)) = (*_Ins)(unsafe.Pointer(i)).Fto
 				}
 				goto _6
@@ -19356,7 +17570,7 @@ func x_apple_extsb(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 				}
 				i -= 16
 				v9 = i
-				if uint32(int32(*(*uint32)(unsafe.Pointer(v9 + 0))&0x3fffffff>>0))-uint32(_Oargsb) <= uint32(int32(_Oarguh)-int32(_Oargsb)) {
+				if libc.Uint32FromInt32(int32(*(*uint32)(unsafe.Pointer(v9 + 0))&0x3fffffff>>0))-uint32(_Oargsb) <= libc.Uint32FromInt32(int32(_Oarguh)-int32(_Oargsb)) {
 					op = int32(_Oextsb) + (int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0) - int32(_Oargsb))
 					x_emit(tls, qbe, op, int32(_Kw), (*_Ins)(unsafe.Pointer(i)).Fto, *(*_Ref)(unsafe.Pointer(i + 8)), _Ref{})
 				}
@@ -19366,7 +17580,7 @@ func x_apple_extsb(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 			goto _2
 		_2:
 		}
-		(*_Blk)(unsafe.Pointer(b)).Fnins = uint32((___predefined_ptrdiff_t(uintptr(unsafe.Pointer(&qbe.x_insb))+uintptr(_NIns)*16) - int64(qbe.x_curi)) / 16)
+		(*_Blk)(unsafe.Pointer(b)).Fnins = libc.Uint32FromInt64((___predefined_ptrdiff_t(uintptr(unsafe.Pointer(&qbe.x_insb))+uintptr(_NIns)*16) - int64(qbe.x_curi)) / 16)
 		x_idup(tls, qbe, b+8, qbe.x_curi, uint64((*_Blk)(unsafe.Pointer(b)).Fnins))
 		goto _1
 	_1:
@@ -19374,7 +17588,7 @@ func x_apple_extsb(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 		b = (*_Blk)(unsafe.Pointer(b)).Flink
 	}
 	if qbe.x_debug[int32('A')] != 0 {
-		fprintf(tls, qbe, libc.Xstderr, __ccgo_ts+7464, 0)
+		fprintf(tls, qbe, libc.Xstderr, __ccgo_ts+7513, 0)
 		x_printfn(tls, qbe, fn, libc.Xstderr)
 	}
 }
@@ -19389,13 +17603,9 @@ const _Iplo12 = 1
 
 const _Iphi12 = 2
 
-const _Iplo24 = 3
-
 const _Inlo12 = 4
 
 const _Inhi12 = 5
-
-const _Inlo24 = 6
 
 func s_imm(tls *libc.TLS, qbe *_QBE, c uintptr, k int32, pn uintptr) (r _Imm) {
 	var i int32
@@ -19411,7 +17621,7 @@ func s_imm(tls *libc.TLS, qbe *_QBE, c uintptr, k int32, pn uintptr) (r _Imm) {
 	i = int32(_Iplo12)
 	if n < 0 {
 		i = int32(_Inlo12)
-		n = int64(-uint64(n))
+		n = libc.Int64FromUint64(-libc.Uint64FromInt64(n))
 	}
 	*(*_int64_t)(unsafe.Pointer(pn)) = n
 	if n&int64(0x000fff) == n {
@@ -19542,9 +17752,9 @@ _7:
 			v10 = fn + 36
 			*(*int32)(unsafe.Pointer(v10))++
 			v9 = *(*int32)(unsafe.Pointer(v10))
-			x_vgrow(tls, qbe, fn+16, uint64(v9))
+			x_vgrow(tls, qbe, fn+16, libc.Uint64FromInt32(v9))
 			c = (*_Fn)(unsafe.Pointer(fn)).Fcon + uintptr((*_Fn)(unsafe.Pointer(fn)).Fncon-int32(1))*32
-			libc.Xsprintf(tls, bp+12, __ccgo_ts+5286, libc.VaList(bp+96, uintptr(unsafe.Pointer(&qbe.x_T))+136, n))
+			libc.Xsprintf(tls, bp+12, __ccgo_ts+5335, libc.VaList(bp+96, uintptr(unsafe.Pointer(&qbe.x_T))+136, n))
 			*(*_Con)(unsafe.Pointer(c)) = _Con{
 				Ftype1: int32(_CAddr),
 			}
@@ -19552,7 +17762,7 @@ _7:
 			r2 = x_newtmp(tls, qbe, __ccgo_ts+217, int32(_Kl), fn)
 			x_emit(tls, qbe, int32(_Oload), k, r1, r2, _Ref{})
 			x_emit(tls, qbe, int32(_Ocopy), int32(_Kl), r2, _Ref{
-				F__ccgo0: uint32(_RCon)&0x7<<0 | uint32((int64(c)-int64((*_Fn)(unsafe.Pointer(fn)).Fcon))/32)&0x1fffffff<<3,
+				F__ccgo0: uint32(_RCon)&0x7<<0 | libc.Uint32FromInt64((int64(c)-int64((*_Fn)(unsafe.Pointer(fn)).Fcon))/32)&0x1fffffff<<3,
 			}, _Ref{})
 		}
 		*(*_Ref)(unsafe.Pointer(pr)) = r1
@@ -19563,7 +17773,7 @@ _7:
 		}
 		r1 = x_newtmp(tls, qbe, __ccgo_ts+217, int32(_Kl), fn)
 		x_emit(tls, qbe, int32(_Oaddr), int32(_Kl), r1, _Ref{
-			F__ccgo0: uint32(_RSlot)&0x7<<0 | uint32(s&libc.Int32FromInt32(0x1fffffff))&0x1fffffff<<3,
+			F__ccgo0: uint32(_RSlot)&0x7<<0 | libc.Uint32FromInt32(s&libc.Int32FromInt32(0x1fffffff))&0x1fffffff<<3,
 		}, _Ref{})
 		*(*_Ref)(unsafe.Pointer(pr)) = r1
 		break
@@ -19715,7 +17925,7 @@ func s_sel1(tls *libc.TLS, qbe *_QBE, _i _Ins, fn uintptr) {
 	var _ /* cc at bp+20 */ int32
 	var _ /* ck at bp+16 */ int32
 	_, _ = i0, iarg
-	if uint32(int32(*(*uint32)(unsafe.Pointer(bp + 0))&0x3fffffff>>0))-uint32(_Oalloc) <= uint32(int32(_Oalloc1)-int32(_Oalloc)) {
+	if libc.Uint32FromInt32(int32(*(*uint32)(unsafe.Pointer(bp + 0))&0x3fffffff>>0))-uint32(_Oalloc) <= libc.Uint32FromInt32(int32(_Oalloc1)-int32(_Oalloc)) {
 		i0 = qbe.x_curi - uintptr(1)*16
 		x_salloc(tls, qbe, (*(*_Ins)(unsafe.Pointer(bp))).Fto, *(*_Ref)(unsafe.Pointer(bp + 8)), fn)
 		s_fixarg1(tls, qbe, i0+8, int32(_Kl), 0, fn)
@@ -19774,7 +17984,7 @@ func s_seljmp1(tls *libc.TLS, qbe *_QBE, b1 uintptr, fn uintptr) {
 		goto _5
 	_5:
 		if v4 != 0 {
-			use = int32((*(*_Tmp)(unsafe.Pointer((*_Fn)(unsafe.Pointer(fn)).Ftmp + uintptr(int32(*(*uint32)(unsafe.Pointer(bp + 16 + 0))&0xfffffff8>>3))*192))).Fnuse)
+			use = libc.Int32FromUint32((*(*_Tmp)(unsafe.Pointer((*_Fn)(unsafe.Pointer(fn)).Ftmp + uintptr(int32(*(*uint32)(unsafe.Pointer(bp + 16 + 0))&0xfffffff8>>3))*192))).Fnuse)
 			ir = i
 			break
 		}
@@ -19822,7 +18032,7 @@ func x_arm64_isel(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 			if !(i < (*_Blk)(unsafe.Pointer(b1)).Fins+uintptr((*_Blk)(unsafe.Pointer(b1)).Fnins)*16) {
 				break
 			}
-			if uint32(int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0)) == al {
+			if libc.Uint32FromInt32(int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0)) == al {
 				v3 = *(*_Ref)(unsafe.Pointer(i + 8))
 				*(*_Ref)(unsafe.Pointer(bp + 32)) = v3
 				v4 = v3
@@ -19846,7 +18056,7 @@ func x_arm64_isel(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 				if sz < 0 || sz >= int64(libc.Int32FromInt32(m_INT_MAX9)-libc.Int32FromInt32(15)) {
 					_err(tls, qbe, __ccgo_ts+194, libc.VaList(bp+48, sz))
 				}
-				sz = (sz + int64(n) - int64(1)) & int64(-n)
+				sz = (sz + libc.Int64FromUint32(n) - int64(1)) & libc.Int64FromUint32(-n)
 				sz /= int64(4)
 				(*(*_Tmp)(unsafe.Pointer((*_Fn)(unsafe.Pointer(fn)).Ftmp + uintptr(int32(*(*uint32)(unsafe.Pointer(i + 4 + 0))&0xfffffff8>>3))*192))).Fslot = (*_Fn)(unsafe.Pointer(fn)).Fslot
 				p10 = fn + 72
@@ -19919,7 +18129,7 @@ func x_arm64_isel(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 			goto _15
 		_15:
 		}
-		(*_Blk)(unsafe.Pointer(b1)).Fnins = uint32((___predefined_ptrdiff_t(uintptr(unsafe.Pointer(&qbe.x_insb))+uintptr(_NIns)*16) - int64(qbe.x_curi)) / 16)
+		(*_Blk)(unsafe.Pointer(b1)).Fnins = libc.Uint32FromInt64((___predefined_ptrdiff_t(uintptr(unsafe.Pointer(&qbe.x_insb))+uintptr(_NIns)*16) - int64(qbe.x_curi)) / 16)
 		x_idup(tls, qbe, b1+8, qbe.x_curi, uint64((*_Blk)(unsafe.Pointer(b1)).Fnins))
 		goto _11
 	_11:
@@ -19927,21 +18137,12 @@ func x_arm64_isel(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 		b1 = (*_Blk)(unsafe.Pointer(b1)).Flink
 	}
 	if qbe.x_debug[int32('I')] != 0 {
-		fprintf(tls, qbe, libc.Xstderr, __ccgo_ts+5373, 0)
+		fprintf(tls, qbe, libc.Xstderr, __ccgo_ts+5422, 0)
 		x_printfn(tls, qbe, fn, libc.Xstderr)
 	}
 }
 
-const m_INT_MAX10 = 0x7fffffff
-
 type _E2 = struct {
-	Ff       uintptr
-	Ffn      uintptr
-	Fframe   _uint64_t
-	Fpadding _uint
-}
-
-type _E3 = struct {
 	Ff       uintptr
 	Ffn      uintptr
 	Fframe   _uint64_t
@@ -19952,37 +18153,37 @@ func s_rname1(tls *libc.TLS, qbe *_QBE, r int32, k int32) (r1 uintptr) {
 	bp := tls.Alloc(16)
 	defer tls.Free(16)
 	if r == int32(_SP) {
-		libc.Xsprintf(tls, uintptr(unsafe.Pointer(&qbe.s_buf1)), __ccgo_ts+6681, 0)
+		libc.Xsprintf(tls, uintptr(unsafe.Pointer(&qbe.s_buf1)), __ccgo_ts+6730, 0)
 	} else {
 		if int32(_R0) <= r && r <= int32(_LR) {
 			switch k {
 			default:
-				_die_(tls, qbe, __ccgo_ts+8562, __ccgo_ts+8575, 0)
+				_die_(tls, qbe, __ccgo_ts+8611, __ccgo_ts+8624, 0)
 				fallthrough
 			case int32(_Kw):
-				libc.Xsprintf(tls, uintptr(unsafe.Pointer(&qbe.s_buf1)), __ccgo_ts+8589, libc.VaList(bp+8, r-int32(_R0)))
+				libc.Xsprintf(tls, uintptr(unsafe.Pointer(&qbe.s_buf1)), __ccgo_ts+8638, libc.VaList(bp+8, r-int32(_R0)))
 			case int32(_Kx):
 				fallthrough
 			case int32(_Kl):
-				libc.Xsprintf(tls, uintptr(unsafe.Pointer(&qbe.s_buf1)), __ccgo_ts+8593, libc.VaList(bp+8, r-int32(_R0)))
+				libc.Xsprintf(tls, uintptr(unsafe.Pointer(&qbe.s_buf1)), __ccgo_ts+8642, libc.VaList(bp+8, r-int32(_R0)))
 				break
 			}
 		} else {
 			if int32(_V0) <= r && r <= int32(_V30) {
 				switch k {
 				default:
-					_die_(tls, qbe, __ccgo_ts+8562, __ccgo_ts+8575, 0)
+					_die_(tls, qbe, __ccgo_ts+8611, __ccgo_ts+8624, 0)
 					fallthrough
 				case int32(_Ks):
-					libc.Xsprintf(tls, uintptr(unsafe.Pointer(&qbe.s_buf1)), __ccgo_ts+8597, libc.VaList(bp+8, r-int32(_V0)))
+					libc.Xsprintf(tls, uintptr(unsafe.Pointer(&qbe.s_buf1)), __ccgo_ts+8646, libc.VaList(bp+8, r-int32(_V0)))
 				case int32(_Kx):
 					fallthrough
 				case int32(_Kd):
-					libc.Xsprintf(tls, uintptr(unsafe.Pointer(&qbe.s_buf1)), __ccgo_ts+8601, libc.VaList(bp+8, r-int32(_V0)))
+					libc.Xsprintf(tls, uintptr(unsafe.Pointer(&qbe.s_buf1)), __ccgo_ts+8650, libc.VaList(bp+8, r-int32(_V0)))
 					break
 				}
 			} else {
-				_die_(tls, qbe, __ccgo_ts+8562, __ccgo_ts+8605, 0)
+				_die_(tls, qbe, __ccgo_ts+8611, __ccgo_ts+8654, 0)
 			}
 		}
 	}
@@ -20004,12 +18205,12 @@ _2:
 	}
 	if s < 0 {
 		if (*_Fn)(unsafe.Pointer((*_E2)(unsafe.Pointer(e)).Ffn)).Fvararg != 0 && !(qbe.x_T.Fapple != 0) {
-			return uint64(16) + (*_E2)(unsafe.Pointer(e)).Fframe + uint64(192) - uint64(s+libc.Int32FromInt32(2))
+			return uint64(16) + (*_E2)(unsafe.Pointer(e)).Fframe + uint64(192) - libc.Uint64FromInt32(s+libc.Int32FromInt32(2))
 		} else {
-			return uint64(16) + (*_E2)(unsafe.Pointer(e)).Fframe - uint64(s+libc.Int32FromInt32(2))
+			return uint64(16) + (*_E2)(unsafe.Pointer(e)).Fframe - libc.Uint64FromInt32(s+libc.Int32FromInt32(2))
 		}
 	} else {
-		return uint64(uint32(16) + (*_E2)(unsafe.Pointer(e)).Fpadding + uint32(int32(4)*s))
+		return uint64(uint32(16) + (*_E2)(unsafe.Pointer(e)).Fpadding + libc.Uint32FromInt32(int32(4)*s))
 	}
 	return r
 }
@@ -20057,7 +18258,7 @@ func s_emitf1(tls *libc.TLS, qbe *_QBE, s uintptr, i uintptr, e uintptr) {
 		c = v4
 		switch v4 {
 		default:
-			_die_(tls, qbe, __ccgo_ts+8562, __ccgo_ts+8622, 0)
+			_die_(tls, qbe, __ccgo_ts+8611, __ccgo_ts+8671, 0)
 			fallthrough
 		case int32('W'):
 			k = int32(_Kw)
@@ -20076,9 +18277,9 @@ func s_emitf1(tls *libc.TLS, qbe *_QBE, s uintptr, i uintptr, e uintptr) {
 				fputs(tls, qbe, s_rname1(tls, qbe, int32(_R18), k), (*_E2)(unsafe.Pointer(e)).Ff)
 			} else {
 				if k == int32(_Ks) {
-					v6 = __ccgo_ts + 8637
+					v6 = __ccgo_ts + 8686
 				} else {
-					v6 = __ccgo_ts + 8641
+					v6 = __ccgo_ts + 8690
 				}
 				fputs(tls, qbe, v6, (*_E2)(unsafe.Pointer(e)).Ff)
 			}
@@ -20112,20 +18313,20 @@ func s_emitf1(tls *libc.TLS, qbe *_QBE, s uintptr, i uintptr, e uintptr) {
 		_14:
 			switch v13 {
 			default:
-				_die_(tls, qbe, __ccgo_ts+8562, __ccgo_ts+8645, 0)
+				_die_(tls, qbe, __ccgo_ts+8611, __ccgo_ts+8694, 0)
 				fallthrough
 			case int32(_RTmp):
 				fputs(tls, qbe, s_rname1(tls, qbe, int32(*(*uint32)(unsafe.Pointer(bp + 12 + 0))&0xfffffff8>>3), k), (*_E2)(unsafe.Pointer(e)).Ff)
 			case int32(_RCon):
 				pc = (*_Fn)(unsafe.Pointer((*_E2)(unsafe.Pointer(e)).Ffn)).Fcon + uintptr(int32(*(*uint32)(unsafe.Pointer(bp + 12 + 0))&0xfffffff8>>3))*32
-				n = uint64(*(*_int64_t)(unsafe.Pointer(pc + 16)))
+				n = libc.Uint64FromInt64(*(*_int64_t)(unsafe.Pointer(pc + 16)))
 				if n>>int32(24) != 0 {
-					fprintf(tls, qbe, (*_E2)(unsafe.Pointer(e)).Ff, __ccgo_ts+8669, libc.VaList(bp+24, n))
+					fprintf(tls, qbe, (*_E2)(unsafe.Pointer(e)).Ff, __ccgo_ts+8718, libc.VaList(bp+24, n))
 				} else {
 					if n&uint64(0xfff000) != 0 {
-						fprintf(tls, qbe, (*_E2)(unsafe.Pointer(e)).Ff, __ccgo_ts+8674, libc.VaList(bp+24, n>>int32(12)))
+						fprintf(tls, qbe, (*_E2)(unsafe.Pointer(e)).Ff, __ccgo_ts+8723, libc.VaList(bp+24, n>>int32(12)))
 					} else {
-						fprintf(tls, qbe, (*_E2)(unsafe.Pointer(e)).Ff, __ccgo_ts+8669, libc.VaList(bp+24, n))
+						fprintf(tls, qbe, (*_E2)(unsafe.Pointer(e)).Ff, __ccgo_ts+8718, libc.VaList(bp+24, n))
 					}
 				}
 				break
@@ -20158,12 +18359,12 @@ func s_emitf1(tls *libc.TLS, qbe *_QBE, s uintptr, i uintptr, e uintptr) {
 		_23:
 			switch v22 {
 			default:
-				_die_(tls, qbe, __ccgo_ts+8562, __ccgo_ts+8688, 0)
+				_die_(tls, qbe, __ccgo_ts+8611, __ccgo_ts+8737, 0)
 				fallthrough
 			case int32(_RTmp):
-				fprintf(tls, qbe, (*_E2)(unsafe.Pointer(e)).Ff, __ccgo_ts+8719, libc.VaList(bp+24, s_rname1(tls, qbe, int32(*(*uint32)(unsafe.Pointer(bp + 12 + 0))&0xfffffff8>>3), int32(_Kl))))
+				fprintf(tls, qbe, (*_E2)(unsafe.Pointer(e)).Ff, __ccgo_ts+8768, libc.VaList(bp+24, s_rname1(tls, qbe, int32(*(*uint32)(unsafe.Pointer(bp + 12 + 0))&0xfffffff8>>3), int32(_Kl))))
 			case int32(_RSlot):
-				fprintf(tls, qbe, (*_E2)(unsafe.Pointer(e)).Ff, __ccgo_ts+8724, libc.VaList(bp+24, s_slot3(tls, qbe, *(*_Ref)(unsafe.Pointer(bp + 12)), e)))
+				fprintf(tls, qbe, (*_E2)(unsafe.Pointer(e)).Ff, __ccgo_ts+8773, libc.VaList(bp+24, s_slot3(tls, qbe, *(*_Ref)(unsafe.Pointer(bp + 12)), e)))
 				break
 			}
 			break
@@ -20180,25 +18381,25 @@ func s_loadaddr(tls *libc.TLS, qbe *_QBE, c uintptr, rn uintptr, e uintptr) {
 	_, _, _, _ = l, p, s, v1
 	switch (*_Con)(unsafe.Pointer(c)).Fsym.Ftype1 {
 	default:
-		_die_(tls, qbe, __ccgo_ts+8562, __ccgo_ts+3480, 0)
+		_die_(tls, qbe, __ccgo_ts+8611, __ccgo_ts+3529, 0)
 		fallthrough
 	case int32(_SGlo):
 		if qbe.x_T.Fapple != 0 {
-			s = __ccgo_ts + 8735
+			s = __ccgo_ts + 8784
 		} else {
-			s = __ccgo_ts + 8775
+			s = __ccgo_ts + 8824
 		}
 	case int32(_SThr):
 		if qbe.x_T.Fapple != 0 {
-			s = __ccgo_ts + 8809
+			s = __ccgo_ts + 8858
 		} else {
-			s = __ccgo_ts + 8857
+			s = __ccgo_ts + 8906
 		}
 		break
 	}
 	l = x_str(tls, qbe, (*_Con)(unsafe.Pointer(c)).Fsym.Fid)
 	if int32(*(*int8)(unsafe.Pointer(l))) == int32('"') {
-		v1 = __ccgo_ts + 4459
+		v1 = __ccgo_ts + 4508
 	} else {
 		v1 = uintptr(unsafe.Pointer(&qbe.x_T)) + 140
 	}
@@ -20218,7 +18419,7 @@ func s_loadaddr(tls *libc.TLS, qbe *_QBE, c uintptr, rn uintptr, e uintptr) {
 		case int32('O'):
 			if *(*_int64_t)(unsafe.Pointer(c + 16)) != 0 {
 				/* todo, handle large offsets */
-				fprintf(tls, qbe, (*_E2)(unsafe.Pointer(e)).Ff, __ccgo_ts+8942, libc.VaList(bp+8, *(*_int64_t)(unsafe.Pointer(c + 16))))
+				fprintf(tls, qbe, (*_E2)(unsafe.Pointer(e)).Ff, __ccgo_ts+8991, libc.VaList(bp+8, *(*_int64_t)(unsafe.Pointer(c + 16))))
 			}
 			break
 		}
@@ -20247,10 +18448,10 @@ func s_loadcon(tls *libc.TLS, qbe *_QBE, c uintptr, r int32, k int32, e uintptr)
 	if !(w != 0) {
 		n = int64(int32(n))
 	}
-	if n|int64(0xffff) == int64(-int32(1)) || x_arm64_logimm(tls, qbe, uint64(n), k) != 0 {
-		fprintf(tls, qbe, (*_E2)(unsafe.Pointer(e)).Ff, __ccgo_ts+8947, libc.VaList(bp+8, rn, n))
+	if n|int64(0xffff) == int64(-int32(1)) || x_arm64_logimm(tls, qbe, libc.Uint64FromInt64(n), k) != 0 {
+		fprintf(tls, qbe, (*_E2)(unsafe.Pointer(e)).Ff, __ccgo_ts+8996, libc.VaList(bp+8, rn, n))
 	} else {
-		fprintf(tls, qbe, (*_E2)(unsafe.Pointer(e)).Ff, __ccgo_ts+8962, libc.VaList(bp+8, rn, int32(n&libc.Int64FromInt32(0xffff))))
+		fprintf(tls, qbe, (*_E2)(unsafe.Pointer(e)).Ff, __ccgo_ts+9011, libc.VaList(bp+8, rn, int32(n&libc.Int64FromInt32(0xffff))))
 		sh = int32(16)
 		for {
 			n >>= int64(16)
@@ -20260,7 +18461,7 @@ func s_loadcon(tls *libc.TLS, qbe *_QBE, c uintptr, r int32, k int32, e uintptr)
 			if !(w != 0) && sh == int32(32) || sh == int32(64) {
 				break
 			}
-			fprintf(tls, qbe, (*_E2)(unsafe.Pointer(e)).Ff, __ccgo_ts+8976, libc.VaList(bp+8, rn, uint32(n&libc.Int64FromInt32(0xffff)), sh))
+			fprintf(tls, qbe, (*_E2)(unsafe.Pointer(e)).Ff, __ccgo_ts+9025, libc.VaList(bp+8, rn, libc.Uint32FromInt64(n&libc.Int64FromInt32(0xffff)), sh))
 			goto _1
 		_1:
 			;
@@ -20296,7 +18497,7 @@ _5:
 _7:
 	if v6 == int32(_RSlot) {
 		s = s_slot3(tls, qbe, r1, e)
-		if s > uint64(uint32(sz)*uint32(4095)) {
+		if s > uint64(libc.Uint32FromInt32(sz)*uint32(4095)) {
 			*(*_Ins)(unsafe.Pointer(bp)) = _Ins{
 				F__ccgo0: uint32(_Oaddr)&0x3fffffff<<0 | uint32(_Kl)&0x3<<30,
 				Fto: _Ref{
@@ -20342,10 +18543,10 @@ func s_emitins1(tls *libc.TLS, qbe *_QBE, i uintptr, e uintptr) {
 	goto _8
 _1:
 	;
-	if uint32(int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0))-uint32(_Oloadsb) <= uint32(int32(_Oload)-int32(_Oloadsb)) {
+	if libc.Uint32FromInt32(int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0))-uint32(_Oloadsb) <= libc.Uint32FromInt32(int32(_Oload)-int32(_Oloadsb)) {
 		s_fixarg2(tls, qbe, i+8, x_loadsz(tls, qbe, i), e)
 	}
-	if uint32(int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0))-uint32(_Ostoreb) <= uint32(int32(_Ostored)-int32(_Ostoreb)) {
+	if libc.Uint32FromInt32(int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0))-uint32(_Ostoreb) <= libc.Uint32FromInt32(int32(_Ostored)-int32(_Ostoreb)) {
 		s_fixarg2(tls, qbe, i+8+1*4, x_storesz(tls, qbe, i), e)
 	}
 	goto Table
@@ -20359,7 +18560,7 @@ Table:
 		/* this linear search should really be a binary
 		 * search */
 		if int32(qbe.s_omap1[o].Fop) == int32(_NOp) {
-			_die_(tls, qbe, __ccgo_ts+8562, __ccgo_ts+6840, libc.VaList(bp+24, qbe.x_optab[int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0)].Fname, int32(*(*int8)(unsafe.Pointer(__ccgo_ts + 6860 + uintptr(int32(*(*uint32)(unsafe.Pointer(i + 0))&0xc0000000>>30)))))))
+			_die_(tls, qbe, __ccgo_ts+8611, __ccgo_ts+6889, libc.VaList(bp+24, qbe.x_optab[int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0)].Fname, int32(*(*int8)(unsafe.Pointer(__ccgo_ts + 6909 + uintptr(int32(*(*uint32)(unsafe.Pointer(i + 0))&0xc0000000>>30)))))))
 		}
 		if int32(qbe.s_omap1[o].Fop) == int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0) {
 			if int32(qbe.s_omap1[o].Fcls) == int32(*(*uint32)(unsafe.Pointer(i + 0))&0xc0000000>>30) || int32(qbe.s_omap1[o].Fcls) == int32(_Ka) || int32(qbe.s_omap1[o].Fcls) == int32(_Ki) && int32(*(*uint32)(unsafe.Pointer(i + 0))&0xc0000000>>30)>>libc.Int32FromInt32(1) == 0 {
@@ -20413,7 +18614,7 @@ _20:
 			s_emitins1(tls, qbe, i, e)
 			*(*_Ref)(unsafe.Pointer(i + 8)) = (*_Ins)(unsafe.Pointer(i)).Fto
 		}
-		libc.SetBitFieldPtr32Uint32(i+0, uint32(int32(_Ostorew)+int32(*(*uint32)(unsafe.Pointer(i + 0))&0xc0000000>>30)), 0, 0x3fffffff)
+		libc.SetBitFieldPtr32Uint32(i+0, libc.Uint32FromInt32(int32(_Ostorew)+int32(*(*uint32)(unsafe.Pointer(i + 0))&0xc0000000>>30)), 0, 0x3fffffff)
 		libc.SetBitFieldPtr32Uint32(i+0, uint32(_Kw), 30, 0xc0000000)
 		*(*_Ref)(unsafe.Pointer(i + 8 + 1*4)) = r1
 		s_emitins1(tls, qbe, i, e)
@@ -20451,12 +18652,12 @@ _4:
 	rn = s_rname1(tls, qbe, int32(*(*uint32)(unsafe.Pointer(i + 4 + 0))&0xfffffff8>>3), int32(_Kl))
 	s = s_slot3(tls, qbe, *(*_Ref)(unsafe.Pointer(i + 8)), e)
 	if s <= uint64(4095) {
-		fprintf(tls, qbe, (*_E2)(unsafe.Pointer(e)).Ff, __ccgo_ts+9002, libc.VaList(bp+24, rn, s))
+		fprintf(tls, qbe, (*_E2)(unsafe.Pointer(e)).Ff, __ccgo_ts+9051, libc.VaList(bp+24, rn, s))
 	} else {
 		if s <= uint64(65535) {
-			fprintf(tls, qbe, (*_E2)(unsafe.Pointer(e)).Ff, __ccgo_ts+9022, libc.VaList(bp+24, rn, s, rn, rn))
+			fprintf(tls, qbe, (*_E2)(unsafe.Pointer(e)).Ff, __ccgo_ts+9071, libc.VaList(bp+24, rn, s, rn, rn))
 		} else {
-			fprintf(tls, qbe, (*_E2)(unsafe.Pointer(e)).Ff, __ccgo_ts+9054, libc.VaList(bp+24, rn, s&uint64(0xFFFF), rn, s>>int32(16), rn, rn))
+			fprintf(tls, qbe, (*_E2)(unsafe.Pointer(e)).Ff, __ccgo_ts+9103, libc.VaList(bp+24, rn, s&uint64(0xFFFF), rn, s>>int32(16), rn, rn))
 		}
 	}
 	goto _8
@@ -20483,20 +18684,20 @@ _34:
 	}
 	c = (*_Fn)(unsafe.Pointer((*_E2)(unsafe.Pointer(e)).Ffn)).Fcon + uintptr(int32(*(*uint32)(unsafe.Pointer(i + 8 + 0))&0xfffffff8>>3))*32
 	if (*_Con)(unsafe.Pointer(c)).Ftype1 != int32(_CAddr) || (*_Con)(unsafe.Pointer(c)).Fsym.Ftype1 != int32(_SGlo) || *(*_int64_t)(unsafe.Pointer(c + 16)) != 0 {
-		_die_(tls, qbe, __ccgo_ts+8562, __ccgo_ts+7088, 0)
+		_die_(tls, qbe, __ccgo_ts+8611, __ccgo_ts+7137, 0)
 	}
 	l = x_str(tls, qbe, (*_Con)(unsafe.Pointer(c)).Fsym.Fid)
 	if int32(*(*int8)(unsafe.Pointer(l))) == int32('"') {
-		v35 = __ccgo_ts + 4459
+		v35 = __ccgo_ts + 4508
 	} else {
 		v35 = uintptr(unsafe.Pointer(&qbe.x_T)) + 140
 	}
 	p = v35
-	fprintf(tls, qbe, (*_E2)(unsafe.Pointer(e)).Ff, __ccgo_ts+9110, libc.VaList(bp+24, p, l))
+	fprintf(tls, qbe, (*_E2)(unsafe.Pointer(e)).Ff, __ccgo_ts+9159, libc.VaList(bp+24, p, l))
 	goto _8
 _6:
 	;
-	s_emitf1(tls, qbe, __ccgo_ts+9120, i, e)
+	s_emitf1(tls, qbe, __ccgo_ts+9169, i, e)
 	v36 = (*_Ins)(unsafe.Pointer(i)).Fto
 	v37 = _Ref{}
 	*(*_Ref)(unsafe.Pointer(bp)) = v36
@@ -20505,12 +18706,12 @@ _6:
 	goto _39
 _39:
 	if !(v38 != 0) {
-		s_emitf1(tls, qbe, __ccgo_ts+9135, i, e)
+		s_emitf1(tls, qbe, __ccgo_ts+9184, i, e)
 	}
 	goto _8
 _7:
 	;
-	x_emitdbgloc(tls, qbe, uint32(int32(*(*uint32)(unsafe.Pointer(i + 8 + 0))&0xfffffff8>>3)), uint32(int32(*(*uint32)(unsafe.Pointer(i + 8 + 1*4 + 0))&0xfffffff8>>3)), (*_E2)(unsafe.Pointer(e)).Ff)
+	x_emitdbgloc(tls, qbe, libc.Uint32FromInt32(int32(*(*uint32)(unsafe.Pointer(i + 8 + 0))&0xfffffff8>>3)), libc.Uint32FromInt32(int32(*(*uint32)(unsafe.Pointer(i + 8 + 1*4 + 0))&0xfffffff8>>3)), (*_E2)(unsafe.Pointer(e)).Ff)
 	goto _8
 _8:
 }
@@ -20532,10 +18733,10 @@ func s_framelayout(tls *libc.TLS, qbe *_QBE, e uintptr) {
 		;
 		r += 4
 	}
-	f = uint64((*_Fn)(unsafe.Pointer((*_E2)(unsafe.Pointer(e)).Ffn)).Fslot)
-	f = (f + uint64(3)) & uint64(-libc.Int32FromInt32(4))
+	f = libc.Uint64FromInt32((*_Fn)(unsafe.Pointer((*_E2)(unsafe.Pointer(e)).Ffn)).Fslot)
+	f = (f + uint64(3)) & libc.Uint64FromInt32(-libc.Int32FromInt32(4))
 	o += o & uint32(1)
-	(*_E2)(unsafe.Pointer(e)).Fpadding = uint32(uint64(4) * (f - uint64((*_Fn)(unsafe.Pointer((*_E2)(unsafe.Pointer(e)).Ffn)).Fslot)))
+	(*_E2)(unsafe.Pointer(e)).Fpadding = uint32(uint64(4) * (f - libc.Uint64FromInt32((*_Fn)(unsafe.Pointer((*_E2)(unsafe.Pointer(e)).Ffn)).Fslot)))
 	(*_E2)(unsafe.Pointer(e)).Fframe = uint64(4)*f + uint64(uint32(8)*o)
 }
 
@@ -20582,7 +18783,7 @@ func x_arm64_emitfn(tls *libc.TLS, qbe *_QBE, fn uintptr, out uintptr) {
 		(*_Fn)(unsafe.Pointer((*_E2)(unsafe.Pointer(e)).Ffn)).Flnk.Falign = int8(4)
 	}
 	x_emitfnlnk(tls, qbe, (*_E2)(unsafe.Pointer(e)).Ffn+83, (*_E2)(unsafe.Pointer(e)).Ffn+168, (*_E2)(unsafe.Pointer(e)).Ff)
-	fputs(tls, qbe, __ccgo_ts+9179, (*_E2)(unsafe.Pointer(e)).Ff)
+	fputs(tls, qbe, __ccgo_ts+9228, (*_E2)(unsafe.Pointer(e)).Ff)
 	s_framelayout(tls, qbe, e)
 	if (*_Fn)(unsafe.Pointer((*_E2)(unsafe.Pointer(e)).Ffn)).Fvararg != 0 && !(qbe.x_T.Fapple != 0) {
 		n = int32(7)
@@ -20590,7 +18791,7 @@ func x_arm64_emitfn(tls *libc.TLS, qbe *_QBE, fn uintptr, out uintptr) {
 			if !(n >= 0) {
 				break
 			}
-			fprintf(tls, qbe, (*_E2)(unsafe.Pointer(e)).Ff, __ccgo_ts+9190, libc.VaList(bp+72, n))
+			fprintf(tls, qbe, (*_E2)(unsafe.Pointer(e)).Ff, __ccgo_ts+9239, libc.VaList(bp+72, n))
 			goto _1
 		_1:
 			;
@@ -20601,7 +18802,7 @@ func x_arm64_emitfn(tls *libc.TLS, qbe *_QBE, fn uintptr, out uintptr) {
 			if !(n >= 0) {
 				break
 			}
-			fprintf(tls, qbe, (*_E2)(unsafe.Pointer(e)).Ff, __ccgo_ts+9212, libc.VaList(bp+72, n-int32(1), n))
+			fprintf(tls, qbe, (*_E2)(unsafe.Pointer(e)).Ff, __ccgo_ts+9261, libc.VaList(bp+72, n-int32(1), n))
 			goto _2
 		_2:
 			;
@@ -20609,20 +18810,20 @@ func x_arm64_emitfn(tls *libc.TLS, qbe *_QBE, fn uintptr, out uintptr) {
 		}
 	}
 	if (*_E2)(unsafe.Pointer(e)).Fframe+uint64(16) <= uint64(512) {
-		fprintf(tls, qbe, (*_E2)(unsafe.Pointer(e)).Ff, __ccgo_ts+9239, libc.VaList(bp+72, (*_E2)(unsafe.Pointer(e)).Fframe+uint64(16)))
+		fprintf(tls, qbe, (*_E2)(unsafe.Pointer(e)).Ff, __ccgo_ts+9288, libc.VaList(bp+72, (*_E2)(unsafe.Pointer(e)).Fframe+uint64(16)))
 	} else {
 		if (*_E2)(unsafe.Pointer(e)).Fframe <= uint64(4095) {
-			fprintf(tls, qbe, (*_E2)(unsafe.Pointer(e)).Ff, __ccgo_ts+9267, libc.VaList(bp+72, (*_E2)(unsafe.Pointer(e)).Fframe))
+			fprintf(tls, qbe, (*_E2)(unsafe.Pointer(e)).Ff, __ccgo_ts+9316, libc.VaList(bp+72, (*_E2)(unsafe.Pointer(e)).Fframe))
 		} else {
 			if (*_E2)(unsafe.Pointer(e)).Fframe <= uint64(65535) {
-				fprintf(tls, qbe, (*_E2)(unsafe.Pointer(e)).Ff, __ccgo_ts+9312, libc.VaList(bp+72, (*_E2)(unsafe.Pointer(e)).Fframe))
+				fprintf(tls, qbe, (*_E2)(unsafe.Pointer(e)).Ff, __ccgo_ts+9361, libc.VaList(bp+72, (*_E2)(unsafe.Pointer(e)).Fframe))
 			} else {
-				fprintf(tls, qbe, (*_E2)(unsafe.Pointer(e)).Ff, __ccgo_ts+9371, libc.VaList(bp+72, (*_E2)(unsafe.Pointer(e)).Fframe&uint64(0xFFFF), (*_E2)(unsafe.Pointer(e)).Fframe>>int32(16)))
+				fprintf(tls, qbe, (*_E2)(unsafe.Pointer(e)).Ff, __ccgo_ts+9420, libc.VaList(bp+72, (*_E2)(unsafe.Pointer(e)).Fframe&uint64(0xFFFF), (*_E2)(unsafe.Pointer(e)).Fframe>>int32(16)))
 			}
 		}
 	}
-	fputs(tls, qbe, __ccgo_ts+9455, (*_E2)(unsafe.Pointer(e)).Ff)
-	s = int32(((*_E2)(unsafe.Pointer(e)).Fframe - uint64((*_E2)(unsafe.Pointer(e)).Fpadding)) / uint64(4))
+	fputs(tls, qbe, __ccgo_ts+9504, (*_E2)(unsafe.Pointer(e)).Ff)
+	s = libc.Int32FromUint64(((*_E2)(unsafe.Pointer(e)).Fframe - uint64((*_E2)(unsafe.Pointer(e)).Fpadding)) / uint64(4))
 	r = uintptr(unsafe.Pointer(&qbe.x_arm64_rclob))
 	for {
 		if !(*(*int32)(unsafe.Pointer(r)) >= 0) {
@@ -20633,10 +18834,10 @@ func x_arm64_emitfn(tls *libc.TLS, qbe *_QBE, fn uintptr, out uintptr) {
 			*(*_Ins)(unsafe.Pointer(bp + 32)) = _Ins{
 				Farg: [2]_Ref{
 					0: {
-						F__ccgo0: uint32(_RTmp)&0x7<<0 | uint32(*(*int32)(unsafe.Pointer(r)))&0x1fffffff<<3,
+						F__ccgo0: uint32(_RTmp)&0x7<<0 | libc.Uint32FromInt32(*(*int32)(unsafe.Pointer(r)))&0x1fffffff<<3,
 					},
 					1: {
-						F__ccgo0: uint32(_RSlot)&0x7<<0 | uint32(s&libc.Int32FromInt32(0x1fffffff))&0x1fffffff<<3,
+						F__ccgo0: uint32(_RSlot)&0x7<<0 | libc.Uint32FromInt32(s&libc.Int32FromInt32(0x1fffffff))&0x1fffffff<<3,
 					},
 				},
 			}
@@ -20646,7 +18847,7 @@ func x_arm64_emitfn(tls *libc.TLS, qbe *_QBE, fn uintptr, out uintptr) {
 			} else {
 				v4 = int32(_Ostorel)
 			}
-			libc.SetBitFieldPtr32Uint32(i+0, uint32(v4), 0, 0x3fffffff)
+			libc.SetBitFieldPtr32Uint32(i+0, libc.Uint32FromInt32(v4), 0, 0x3fffffff)
 			s_emitins1(tls, qbe, i, e)
 		}
 		goto _3
@@ -20661,7 +18862,7 @@ func x_arm64_emitfn(tls *libc.TLS, qbe *_QBE, fn uintptr, out uintptr) {
 			break
 		}
 		if lbl != 0 || (*_Blk)(unsafe.Pointer(b)).Fnpred > uint32(1) {
-			fprintf(tls, qbe, (*_E2)(unsafe.Pointer(e)).Ff, __ccgo_ts+9469, libc.VaList(bp+72, uintptr(unsafe.Pointer(&qbe.x_T))+136, uint32(qbe.s_id01)+(*_Blk)(unsafe.Pointer(b)).Fid))
+			fprintf(tls, qbe, (*_E2)(unsafe.Pointer(e)).Ff, __ccgo_ts+9518, libc.VaList(bp+72, uintptr(unsafe.Pointer(&qbe.x_T))+136, libc.Uint32FromInt32(qbe.s_id01)+(*_Blk)(unsafe.Pointer(b)).Fid))
 		}
 		i = (*_Blk)(unsafe.Pointer(b)).Fins
 		for {
@@ -20688,11 +18889,11 @@ func x_arm64_emitfn(tls *libc.TLS, qbe *_QBE, fn uintptr, out uintptr) {
 		goto _11
 	_7:
 		;
-		fprintf(tls, qbe, (*_E2)(unsafe.Pointer(e)).Ff, __ccgo_ts+9476, 0)
+		fprintf(tls, qbe, (*_E2)(unsafe.Pointer(e)).Ff, __ccgo_ts+9525, 0)
 		goto _11
 	_8:
 		;
-		s = int32(((*_E2)(unsafe.Pointer(e)).Fframe - uint64((*_E2)(unsafe.Pointer(e)).Fpadding)) / uint64(4))
+		s = libc.Int32FromUint64(((*_E2)(unsafe.Pointer(e)).Fframe - uint64((*_E2)(unsafe.Pointer(e)).Fpadding)) / uint64(4))
 		r = uintptr(unsafe.Pointer(&qbe.x_arm64_rclob))
 		for {
 			if !(*(*int32)(unsafe.Pointer(r)) >= 0) {
@@ -20703,11 +18904,11 @@ func x_arm64_emitfn(tls *libc.TLS, qbe *_QBE, fn uintptr, out uintptr) {
 				*(*_Ins)(unsafe.Pointer(bp + 48)) = _Ins{
 					F__ccgo0: uint32(_Oload)&0x3fffffff<<0 | libc.Uint32FromInt32(0)&0x3<<30,
 					Fto: _Ref{
-						F__ccgo0: uint32(_RTmp)&0x7<<0 | uint32(*(*int32)(unsafe.Pointer(r)))&0x1fffffff<<3,
+						F__ccgo0: uint32(_RTmp)&0x7<<0 | libc.Uint32FromInt32(*(*int32)(unsafe.Pointer(r)))&0x1fffffff<<3,
 					},
 					Farg: [2]_Ref{
 						0: {
-							F__ccgo0: uint32(_RSlot)&0x7<<0 | uint32(s&libc.Int32FromInt32(0x1fffffff))&0x1fffffff<<3,
+							F__ccgo0: uint32(_RSlot)&0x7<<0 | libc.Uint32FromInt32(s&libc.Int32FromInt32(0x1fffffff))&0x1fffffff<<3,
 						},
 					},
 				}
@@ -20717,7 +18918,7 @@ func x_arm64_emitfn(tls *libc.TLS, qbe *_QBE, fn uintptr, out uintptr) {
 				} else {
 					v13 = int32(_Kl)
 				}
-				libc.SetBitFieldPtr32Uint32(i+0, uint32(v13), 30, 0xc0000000)
+				libc.SetBitFieldPtr32Uint32(i+0, libc.Uint32FromInt32(v13), 30, 0xc0000000)
 				s_emitins1(tls, qbe, i, e)
 			}
 			goto _12
@@ -20726,26 +18927,26 @@ func x_arm64_emitfn(tls *libc.TLS, qbe *_QBE, fn uintptr, out uintptr) {
 			r += 4
 		}
 		if (*_Fn)(unsafe.Pointer((*_E2)(unsafe.Pointer(e)).Ffn)).Fdynalloc != 0 {
-			fputs(tls, qbe, __ccgo_ts+9488, (*_E2)(unsafe.Pointer(e)).Ff)
+			fputs(tls, qbe, __ccgo_ts+9537, (*_E2)(unsafe.Pointer(e)).Ff)
 		}
 		o = (*_E2)(unsafe.Pointer(e)).Fframe + uint64(16)
 		if (*_Fn)(unsafe.Pointer((*_E2)(unsafe.Pointer(e)).Ffn)).Fvararg != 0 && !(qbe.x_T.Fapple != 0) {
 			o += uint64(192)
 		}
 		if o <= uint64(504) {
-			fprintf(tls, qbe, (*_E2)(unsafe.Pointer(e)).Ff, __ccgo_ts+9502, libc.VaList(bp+72, o))
+			fprintf(tls, qbe, (*_E2)(unsafe.Pointer(e)).Ff, __ccgo_ts+9551, libc.VaList(bp+72, o))
 		} else {
 			if o-uint64(16) <= uint64(4095) {
-				fprintf(tls, qbe, (*_E2)(unsafe.Pointer(e)).Ff, __ccgo_ts+9528, libc.VaList(bp+72, o-uint64(16)))
+				fprintf(tls, qbe, (*_E2)(unsafe.Pointer(e)).Ff, __ccgo_ts+9577, libc.VaList(bp+72, o-uint64(16)))
 			} else {
 				if o-uint64(16) <= uint64(65535) {
-					fprintf(tls, qbe, (*_E2)(unsafe.Pointer(e)).Ff, __ccgo_ts+9571, libc.VaList(bp+72, o-uint64(16)))
+					fprintf(tls, qbe, (*_E2)(unsafe.Pointer(e)).Ff, __ccgo_ts+9620, libc.VaList(bp+72, o-uint64(16)))
 				} else {
-					fprintf(tls, qbe, (*_E2)(unsafe.Pointer(e)).Ff, __ccgo_ts+9628, libc.VaList(bp+72, (o-uint64(16))&uint64(0xFFFF), (o-uint64(16))>>int32(16)))
+					fprintf(tls, qbe, (*_E2)(unsafe.Pointer(e)).Ff, __ccgo_ts+9677, libc.VaList(bp+72, (o-uint64(16))&uint64(0xFFFF), (o-uint64(16))>>int32(16)))
 				}
 			}
 		}
-		fprintf(tls, qbe, (*_E2)(unsafe.Pointer(e)).Ff, __ccgo_ts+7359, 0)
+		fprintf(tls, qbe, (*_E2)(unsafe.Pointer(e)).Ff, __ccgo_ts+7408, 0)
 		goto _11
 	_9:
 		;
@@ -20753,7 +18954,7 @@ func x_arm64_emitfn(tls *libc.TLS, qbe *_QBE, fn uintptr, out uintptr) {
 	Jmp:
 		;
 		if (*_Blk)(unsafe.Pointer(b)).Fs1 != (*_Blk)(unsafe.Pointer(b)).Flink {
-			fprintf(tls, qbe, (*_E2)(unsafe.Pointer(e)).Ff, __ccgo_ts+9710, libc.VaList(bp+72, uintptr(unsafe.Pointer(&qbe.x_T))+136, uint32(qbe.s_id01)+(*_Blk)(unsafe.Pointer((*_Blk)(unsafe.Pointer(b)).Fs1)).Fid))
+			fprintf(tls, qbe, (*_E2)(unsafe.Pointer(e)).Ff, __ccgo_ts+9759, libc.VaList(bp+72, uintptr(unsafe.Pointer(&qbe.x_T))+136, libc.Uint32FromInt32(qbe.s_id01)+(*_Blk)(unsafe.Pointer((*_Blk)(unsafe.Pointer(b)).Fs1)).Fid))
 		} else {
 			lbl = 0
 		}
@@ -20762,7 +18963,7 @@ func x_arm64_emitfn(tls *libc.TLS, qbe *_QBE, fn uintptr, out uintptr) {
 		;
 		c = int32((*_Blk)(unsafe.Pointer(b)).Fjmp.Ftype1) - int32(_Jjf)
 		if c < 0 || c > int32(_NCmp) {
-			_die_(tls, qbe, __ccgo_ts+8562, __ccgo_ts+7391, libc.VaList(bp+72, int32((*_Blk)(unsafe.Pointer(b)).Fjmp.Ftype1)))
+			_die_(tls, qbe, __ccgo_ts+8611, __ccgo_ts+7440, libc.VaList(bp+72, int32((*_Blk)(unsafe.Pointer(b)).Fjmp.Ftype1)))
 		}
 		if (*_Blk)(unsafe.Pointer(b)).Flink == (*_Blk)(unsafe.Pointer(b)).Fs2 {
 			t = (*_Blk)(unsafe.Pointer(b)).Fs1
@@ -20771,7 +18972,7 @@ func x_arm64_emitfn(tls *libc.TLS, qbe *_QBE, fn uintptr, out uintptr) {
 		} else {
 			c = x_cmpneg(tls, qbe, c)
 		}
-		fprintf(tls, qbe, (*_E2)(unsafe.Pointer(e)).Ff, __ccgo_ts+9719, libc.VaList(bp+72, qbe.s_ctoa1[c], uintptr(unsafe.Pointer(&qbe.x_T))+136, uint32(qbe.s_id01)+(*_Blk)(unsafe.Pointer((*_Blk)(unsafe.Pointer(b)).Fs2)).Fid))
+		fprintf(tls, qbe, (*_E2)(unsafe.Pointer(e)).Ff, __ccgo_ts+9768, libc.VaList(bp+72, qbe.s_ctoa1[c], uintptr(unsafe.Pointer(&qbe.x_T))+136, libc.Uint32FromInt32(qbe.s_id01)+(*_Blk)(unsafe.Pointer((*_Blk)(unsafe.Pointer(b)).Fs2)).Fid))
 		goto Jmp
 	_11:
 		;
@@ -20789,8 +18990,6 @@ func x_arm64_emitfn(tls *libc.TLS, qbe *_QBE, fn uintptr, out uintptr) {
 type _Rv64Op = struct {
 	Fimm int8
 }
-
-type _Rv64Reg = int32
 
 const _T0 = 1
 
@@ -20916,19 +19115,11 @@ const _FS11 = 61
 
 const _T6 = 62
 
-const _FT11 = 63
-
 const _NGPR2 = 30
 
 const _NGPS2 = 14
 
 const _NFPS2 = 19
-
-const _NCLR2 = 23
-
-type _Rv64Op1 = struct {
-	Fimm int8
-}
 
 func s_rv64_memargs(tls *libc.TLS, qbe *_QBE, op int32) (r int32) {
 	_ = op
@@ -20946,10 +19137,6 @@ func (qbe *_QBE) init5() {
 	*(*uintptr)(unsafe.Add(p, 120)) = __ccgo_fp(x_rv64_emitfn)
 	*(*uintptr)(unsafe.Add(p, 128)) = __ccgo_fp(x_elf_emitfin)
 }
-
-type _make_sure_rsave_size_ok = [1]int8
-
-type _make_sure_rclob_size_ok = [1]int8
 
 /* the risc-v lp64d abi */
 
@@ -20982,23 +19169,6 @@ const /* pass second XLEN on the stack */
 _Cstk1 = 6
 
 const _Cfpint = 8
-
-type _Class3 = struct {
-	Fclass int8
-	Ftype1 uintptr
-	Freg   [2]int32
-	Fcls   [2]int32
-	Foff   [2]int32
-	Fngp   int8
-	Fnfp   int8
-	Fnreg  int8
-}
-
-type _Params3 = struct {
-	Fngp int32
-	Fnfp int32
-	Fstk int32
-}
 
 /* layout of call's second argument (RCall)
  *
@@ -21075,7 +19245,7 @@ func x_rv64_argregs(tls *libc.TLS, qbe *_QBE, _r _Ref, p uintptr) (r _bits) {
 		}
 		b |= libc.Uint64FromInt32(1) << (int32(_FA0) + nfp)
 	}
-	return b | uint64(t5)<<int32(_T5)
+	return b | libc.Uint64FromInt32(t5)<<int32(_T5)
 }
 
 func s_fpstruct(tls *libc.TLS, qbe *_QBE, t uintptr, off int32, c uintptr) (r int32) {
@@ -21104,7 +19274,7 @@ func s_fpstruct(tls *libc.TLS, qbe *_QBE, t uintptr, off int32, c uintptr) (r in
 				}
 				switch (*_Field)(unsafe.Pointer(f)).Ftype1 {
 				default:
-					_die_(tls, qbe, __ccgo_ts+9730, __ccgo_ts+3480, 0)
+					_die_(tls, qbe, __ccgo_ts+9779, __ccgo_ts+3529, 0)
 					fallthrough
 				case int32(_Fb):
 					fallthrough
@@ -21146,7 +19316,7 @@ func s_typclass2(tls *libc.TLS, qbe *_QBE, c uintptr, t uintptr, fpabi int32, gp
 	(*_Class2)(unsafe.Pointer(c)).Fngp = 0
 	(*_Class2)(unsafe.Pointer(c)).Fnfp = 0
 	if (*_Typ)(unsafe.Pointer(t)).Falign > int32(4) {
-		_err(tls, qbe, __ccgo_ts+9741, 0)
+		_err(tls, qbe, __ccgo_ts+9790, 0)
 	}
 	if (*_Typ)(unsafe.Pointer(t)).Fisdark != 0 || (*_Typ)(unsafe.Pointer(t)).Fsize > uint64(16) || (*_Typ)(unsafe.Pointer(t)).Fsize == uint64(0) {
 		/* large structs are replaced by a
@@ -21166,14 +19336,14 @@ func s_typclass2(tls *libc.TLS, qbe *_QBE, c uintptr, t uintptr, fpabi int32, gp
 					break
 				}
 				*(*int32)(unsafe.Pointer(c + 24 + uintptr(n)*4)) = int32(_Kl)
-				*(*int32)(unsafe.Pointer(c + 32 + uintptr(n)*4)) = int32(uint32(8) * n)
+				*(*int32)(unsafe.Pointer(c + 32 + uintptr(n)*4)) = libc.Int32FromUint32(uint32(8) * n)
 				goto _2
 			_2:
 				;
 				n++
 			}
 			(*_Class2)(unsafe.Pointer(c)).Fnfp = 0
-			(*_Class2)(unsafe.Pointer(c)).Fngp = int8(n)
+			(*_Class2)(unsafe.Pointer(c)).Fngp = libc.Int8FromUint32(n)
 		}
 	}
 	(*_Class2)(unsafe.Pointer(c)).Fnreg = int8(int32((*_Class2)(unsafe.Pointer(c)).Fnfp) + int32((*_Class2)(unsafe.Pointer(c)).Fngp))
@@ -21207,8 +19377,8 @@ func s_sttmps1(tls *libc.TLS, qbe *_QBE, tmp uintptr, ntmp int32, c uintptr, mem
 		if !(i < ntmp) {
 			break
 		}
-		*(*_Ref)(unsafe.Pointer(tmp + uintptr(i)*4)) = x_newtmp(tls, qbe, __ccgo_ts+5140, *(*int32)(unsafe.Pointer(c + 24 + uintptr(i)*4)), fn)
-		r = x_newtmp(tls, qbe, __ccgo_ts+5140, int32(_Kl), fn)
+		*(*_Ref)(unsafe.Pointer(tmp + uintptr(i)*4)) = x_newtmp(tls, qbe, __ccgo_ts+5189, *(*int32)(unsafe.Pointer(c + 24 + uintptr(i)*4)), fn)
+		r = x_newtmp(tls, qbe, __ccgo_ts+5189, int32(_Kl), fn)
 		x_emit(tls, qbe, qbe.s_st[*(*int32)(unsafe.Pointer(c + 24 + uintptr(i)*4))], 0, _Ref{}, *(*_Ref)(unsafe.Pointer(tmp + uintptr(i)*4)), r)
 		x_emit(tls, qbe, int32(_Oadd), int32(_Kl), r, mem, x_getcon(tls, qbe, int64(*(*int32)(unsafe.Pointer(c + 32 + uintptr(i)*4))), fn))
 		goto _1
@@ -21227,9 +19397,9 @@ func s_ldregs1(tls *libc.TLS, qbe *_QBE, c uintptr, mem _Ref, fn uintptr) {
 		if !(i < int32((*_Class2)(unsafe.Pointer(c)).Fnreg)) {
 			break
 		}
-		r = x_newtmp(tls, qbe, __ccgo_ts+5140, int32(_Kl), fn)
+		r = x_newtmp(tls, qbe, __ccgo_ts+5189, int32(_Kl), fn)
 		x_emit(tls, qbe, int32(_Oload), *(*int32)(unsafe.Pointer(c + 24 + uintptr(i)*4)), _Ref{
-			F__ccgo0: uint32(_RTmp)&0x7<<0 | uint32(*(*int32)(unsafe.Pointer(c + 16 + uintptr(i)*4)))&0x1fffffff<<3,
+			F__ccgo0: uint32(_RTmp)&0x7<<0 | libc.Uint32FromInt32(*(*int32)(unsafe.Pointer(c + 16 + uintptr(i)*4)))&0x1fffffff<<3,
 		}, r, _Ref{})
 		x_emit(tls, qbe, int32(_Oadd), int32(_Kl), r, mem, x_getcon(tls, qbe, int64(*(*int32)(unsafe.Pointer(c + 32 + uintptr(i)*4))), fn))
 		goto _1
@@ -21247,7 +19417,7 @@ func s_selret2(tls *libc.TLS, qbe *_QBE, b uintptr, fn uintptr) {
 	var _ /* cr at bp+0 */ _Class2
 	_, _, _, _ = cty, j, k, r
 	j = int32((*_Blk)(unsafe.Pointer(b)).Fjmp.Ftype1)
-	if !(uint32(j)-uint32(_Jretw) <= uint32(int32(_Jret0)-int32(_Jretw))) || j == int32(_Jret0) {
+	if !(libc.Uint32FromInt32(j)-uint32(_Jretw) <= libc.Uint32FromInt32(int32(_Jret0)-int32(_Jretw))) || j == int32(_Jret0) {
 		return
 	}
 	r = (*_Blk)(unsafe.Pointer(b)).Fjmp.Farg
@@ -21279,7 +19449,7 @@ func s_selret2(tls *libc.TLS, qbe *_QBE, b uintptr, fn uintptr) {
 		}
 	}
 	(*_Blk)(unsafe.Pointer(b)).Fjmp.Farg = _Ref{
-		F__ccgo0: uint32(_RCall)&0x7<<0 | uint32(cty)&0x1fffffff<<3,
+		F__ccgo0: uint32(_RCall)&0x7<<0 | libc.Uint32FromInt32(cty)&0x1fffffff<<3,
 	}
 }
 
@@ -21389,12 +19559,12 @@ func s_stkblob1(tls *libc.TLS, qbe *_QBE, r _Ref, t uintptr, fn uintptr, ilp uin
 	if al < 0 {
 		al = 0
 	}
-	sz = ((*_Typ)(unsafe.Pointer(t)).Fsize + uint64(7)) & uint64(^libc.Int32FromInt32(7))
+	sz = ((*_Typ)(unsafe.Pointer(t)).Fsize + uint64(7)) & libc.Uint64FromInt32(^libc.Int32FromInt32(7))
 	(*_Insl)(unsafe.Pointer(il)).Fi = _Ins{
-		F__ccgo0: uint32(int32(_Oalloc)+al)&0x3fffffff<<0 | uint32(_Kl)&0x3<<30,
+		F__ccgo0: libc.Uint32FromInt32(int32(_Oalloc)+al)&0x3fffffff<<0 | uint32(_Kl)&0x3<<30,
 		Fto:      r,
 		Farg: [2]_Ref{
-			0: x_getcon(tls, qbe, int64(sz), fn),
+			0: x_getcon(tls, qbe, libc.Int64FromUint64(sz), fn),
 		},
 	}
 	(*_Insl)(unsafe.Pointer(il)).Flink = *(*uintptr)(unsafe.Pointer(ilp))
@@ -21412,7 +19582,7 @@ func s_selcall2(tls *libc.TLS, qbe *_QBE, fn uintptr, i0 uintptr, i1 uintptr, il
 	var _ /* r at bp+56 */ _Ref
 	var _ /* tmp at bp+64 */ [2]_Ref
 	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = c, ca, cty, i, j, k, off, r1, r2, stk, v1, v12, v14, v2, v3, v6, v7, v8
-	ca = x_alloc(tls, qbe, uint64((int64(i1)-int64(i0))/16)*uint64(48))
+	ca = x_alloc(tls, qbe, libc.Uint64FromInt64((int64(i1)-int64(i0))/16)*uint64(48))
 	(*(*_Class2)(unsafe.Pointer(bp + 8))).Fclass = 0
 	v1 = *(*_Ref)(unsafe.Pointer(i1 + 8 + 1*4))
 	v2 = _Ref{}
@@ -21436,7 +19606,7 @@ _4:
 			goto _5
 		}
 		if int32((*_Class2)(unsafe.Pointer(c)).Fclass)&int32(_Cptr1) != 0 {
-			*(*_Ref)(unsafe.Pointer(i + 8)) = x_newtmp(tls, qbe, __ccgo_ts+5140, int32(_Kl), fn)
+			*(*_Ref)(unsafe.Pointer(i + 8)) = x_newtmp(tls, qbe, __ccgo_ts+5189, int32(_Kl), fn)
 			s_stkblob1(tls, qbe, *(*_Ref)(unsafe.Pointer(i + 8)), (*_Class2)(unsafe.Pointer(c)).Ftype1, fn, ilp)
 			libc.SetBitFieldPtr32Uint32(i+0, uint32(_Oarg), 0, 0x3fffffff)
 		}
@@ -21454,7 +19624,7 @@ _4:
 	}
 	stk += stk & uint64(15)
 	if stk != 0 {
-		x_emit(tls, qbe, int32(_Osalloc), int32(_Kl), _Ref{}, x_getcon(tls, qbe, int64(-stk), fn), _Ref{})
+		x_emit(tls, qbe, int32(_Osalloc), int32(_Kl), _Ref{}, x_getcon(tls, qbe, libc.Int64FromUint64(-stk), fn), _Ref{})
 	}
 	v6 = *(*_Ref)(unsafe.Pointer(i1 + 8 + 1*4))
 	v7 = _Ref{}
@@ -21482,7 +19652,7 @@ _9:
 					break
 				}
 				*(*_Ref)(unsafe.Pointer(bp + 56)) = _Ref{
-					F__ccgo0: uint32(_RTmp)&0x7<<0 | uint32(*(*int32)(unsafe.Pointer(bp + 8 + 16 + uintptr(j)*4)))&0x1fffffff<<3,
+					F__ccgo0: uint32(_RTmp)&0x7<<0 | libc.Uint32FromInt32(*(*int32)(unsafe.Pointer(bp + 8 + 16 + uintptr(j)*4)))&0x1fffffff<<3,
 				}
 				x_emit(tls, qbe, int32(_Ocopy), *(*int32)(unsafe.Pointer(bp + 8 + 24 + uintptr(j)*4)), (*(*[2]_Ref)(unsafe.Pointer(bp + 64)))[j], *(*_Ref)(unsafe.Pointer(bp + 56)), _Ref{})
 				goto _10
@@ -21505,7 +19675,7 @@ _9:
 		}
 	}
 	x_emit(tls, qbe, int32(_Ocall), 0, _Ref{}, *(*_Ref)(unsafe.Pointer(i1 + 8)), _Ref{
-		F__ccgo0: uint32(_RCall)&0x7<<0 | uint32(cty)&0x1fffffff<<3,
+		F__ccgo0: uint32(_RCall)&0x7<<0 | libc.Uint32FromInt32(cty)&0x1fffffff<<3,
 	})
 	if int32((*(*_Class2)(unsafe.Pointer(bp + 8))).Fclass)&int32(_Cptr1) != 0 {
 		/* struct return argument */
@@ -21533,14 +19703,14 @@ _9:
 					v12 = int32(_Kw)
 				}
 				k = v12
-				*(*_Ref)(unsafe.Pointer(bp + 56)) = x_newtmp(tls, qbe, __ccgo_ts+5140, k, fn)
+				*(*_Ref)(unsafe.Pointer(bp + 56)) = x_newtmp(tls, qbe, __ccgo_ts+5189, k, fn)
 				x_emit(tls, qbe, int32(_Ocopy), k, _Ref{
-					F__ccgo0: uint32(_RTmp)&0x7<<0 | uint32(*(*int32)(unsafe.Pointer(c + 16)))&0x1fffffff<<3,
+					F__ccgo0: uint32(_RTmp)&0x7<<0 | libc.Uint32FromInt32(*(*int32)(unsafe.Pointer(c + 16)))&0x1fffffff<<3,
 				}, *(*_Ref)(unsafe.Pointer(bp + 56)), _Ref{})
 				*(*int32)(unsafe.Pointer(c + 16)) = int32(*(*uint32)(unsafe.Pointer(bp + 56 + 0)) & 0xfffffff8 >> 3)
 			} else {
 				x_emit(tls, qbe, int32(_Ocopy), *(*int32)(unsafe.Pointer(c + 24)), _Ref{
-					F__ccgo0: uint32(_RTmp)&0x7<<0 | uint32(*(*int32)(unsafe.Pointer(c + 16)))&0x1fffffff<<3,
+					F__ccgo0: uint32(_RTmp)&0x7<<0 | libc.Uint32FromInt32(*(*int32)(unsafe.Pointer(c + 16)))&0x1fffffff<<3,
 				}, *(*_Ref)(unsafe.Pointer(i + 8)), _Ref{})
 			}
 		}
@@ -21564,7 +19734,7 @@ _9:
 			}
 			k = v14
 			x_emit(tls, qbe, int32(_Ocast), k, _Ref{
-				F__ccgo0: uint32(_RTmp)&0x7<<0 | uint32(*(*int32)(unsafe.Pointer(c + 16)))&0x1fffffff<<3,
+				F__ccgo0: uint32(_RTmp)&0x7<<0 | libc.Uint32FromInt32(*(*int32)(unsafe.Pointer(c + 16)))&0x1fffffff<<3,
 			}, *(*_Ref)(unsafe.Pointer(i + 8)), _Ref{})
 		}
 		if int32((*_Class2)(unsafe.Pointer(c)).Fclass)&int32(_Cptr1) != 0 {
@@ -21584,7 +19754,7 @@ _9:
 	}
 	/* populate the stack */
 	off = uint64(0)
-	*(*_Ref)(unsafe.Pointer(bp + 56)) = x_newtmp(tls, qbe, __ccgo_ts+5140, int32(_Kl), fn)
+	*(*_Ref)(unsafe.Pointer(bp + 56)) = x_newtmp(tls, qbe, __ccgo_ts+5189, int32(_Kl), fn)
 	i = i0
 	c = ca
 	for {
@@ -21595,7 +19765,7 @@ _9:
 			goto _15
 		}
 		if int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0) == int32(_Oarg) {
-			r1 = x_newtmp(tls, qbe, __ccgo_ts+5140, int32(_Kl), fn)
+			r1 = x_newtmp(tls, qbe, __ccgo_ts+5189, int32(_Kl), fn)
 			x_emit(tls, qbe, int32(_Ostorew)+int32(*(*uint32)(unsafe.Pointer(i + 0))&0xc0000000>>30), int32(_Kw), _Ref{}, *(*_Ref)(unsafe.Pointer(i + 8)), r1)
 			if int32(*(*uint32)(unsafe.Pointer(i + 0))&0xc0000000>>30) == int32(_Kw) {
 				/* TODO: we only need this sign
@@ -21604,27 +19774,27 @@ _9:
 				 * (see rv64/isel.c:fixarg)
 				 */
 				libc.SetBitFieldPtr32Uint32(qbe.x_curi+0, uint32(_Ostorel), 0, 0x3fffffff)
-				*(*_Ref)(unsafe.Pointer(qbe.x_curi + 8)) = x_newtmp(tls, qbe, __ccgo_ts+5140, int32(_Kl), fn)
+				*(*_Ref)(unsafe.Pointer(qbe.x_curi + 8)) = x_newtmp(tls, qbe, __ccgo_ts+5189, int32(_Kl), fn)
 				x_emit(tls, qbe, int32(_Oextsw), int32(_Kl), *(*_Ref)(unsafe.Pointer(qbe.x_curi + 8)), *(*_Ref)(unsafe.Pointer(i + 8)), _Ref{})
 			}
-			x_emit(tls, qbe, int32(_Oadd), int32(_Kl), r1, *(*_Ref)(unsafe.Pointer(bp + 56)), x_getcon(tls, qbe, int64(off), fn))
+			x_emit(tls, qbe, int32(_Oadd), int32(_Kl), r1, *(*_Ref)(unsafe.Pointer(bp + 56)), x_getcon(tls, qbe, libc.Int64FromUint64(off), fn))
 			off += uint64(8)
 		}
 		if int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0) == int32(_Oargc) {
 			if int32((*_Class2)(unsafe.Pointer(c)).Fclass)&int32(_Cstk11) != 0 {
-				r1 = x_newtmp(tls, qbe, __ccgo_ts+5140, int32(_Kl), fn)
-				r2 = x_newtmp(tls, qbe, __ccgo_ts+5140, int32(_Kl), fn)
+				r1 = x_newtmp(tls, qbe, __ccgo_ts+5189, int32(_Kl), fn)
+				r2 = x_newtmp(tls, qbe, __ccgo_ts+5189, int32(_Kl), fn)
 				x_emit(tls, qbe, int32(_Ostorel), 0, _Ref{}, r2, r1)
-				x_emit(tls, qbe, int32(_Oadd), int32(_Kl), r1, *(*_Ref)(unsafe.Pointer(bp + 56)), x_getcon(tls, qbe, int64(off), fn))
+				x_emit(tls, qbe, int32(_Oadd), int32(_Kl), r1, *(*_Ref)(unsafe.Pointer(bp + 56)), x_getcon(tls, qbe, libc.Int64FromUint64(off), fn))
 				x_emit(tls, qbe, int32(_Oload), int32(_Kl), r2, *(*_Ref)(unsafe.Pointer(i + 8 + 1*4)), _Ref{})
 				off += uint64(8)
 			}
 			if int32((*_Class2)(unsafe.Pointer(c)).Fclass)&int32(_Cstk2) != 0 {
-				r1 = x_newtmp(tls, qbe, __ccgo_ts+5140, int32(_Kl), fn)
-				r2 = x_newtmp(tls, qbe, __ccgo_ts+5140, int32(_Kl), fn)
+				r1 = x_newtmp(tls, qbe, __ccgo_ts+5189, int32(_Kl), fn)
+				r2 = x_newtmp(tls, qbe, __ccgo_ts+5189, int32(_Kl), fn)
 				x_emit(tls, qbe, int32(_Ostorel), 0, _Ref{}, r2, r1)
-				x_emit(tls, qbe, int32(_Oadd), int32(_Kl), r1, *(*_Ref)(unsafe.Pointer(bp + 56)), x_getcon(tls, qbe, int64(off), fn))
-				r1 = x_newtmp(tls, qbe, __ccgo_ts+5140, int32(_Kl), fn)
+				x_emit(tls, qbe, int32(_Oadd), int32(_Kl), r1, *(*_Ref)(unsafe.Pointer(bp + 56)), x_getcon(tls, qbe, libc.Int64FromUint64(off), fn))
+				r1 = x_newtmp(tls, qbe, __ccgo_ts+5189, int32(_Kl), fn)
 				x_emit(tls, qbe, int32(_Oload), int32(_Kl), r2, r1, _Ref{})
 				x_emit(tls, qbe, int32(_Oadd), int32(_Kl), r1, *(*_Ref)(unsafe.Pointer(i + 8 + 1*4)), x_getcon(tls, qbe, int64(8), fn))
 				off += uint64(8)
@@ -21636,7 +19806,7 @@ _9:
 		i += 16
 		c += 48
 	}
-	x_emit(tls, qbe, int32(_Osalloc), int32(_Kl), *(*_Ref)(unsafe.Pointer(bp + 56)), x_getcon(tls, qbe, int64(stk), fn), _Ref{})
+	x_emit(tls, qbe, int32(_Osalloc), int32(_Kl), *(*_Ref)(unsafe.Pointer(bp + 56)), x_getcon(tls, qbe, libc.Int64FromUint64(stk), fn), _Ref{})
 }
 
 func s_selpar2(tls *libc.TLS, qbe *_QBE, fn uintptr, i0 uintptr, i1 uintptr) (r1 _Params2) {
@@ -21649,13 +19819,13 @@ func s_selpar2(tls *libc.TLS, qbe *_QBE, fn uintptr, i0 uintptr, i1 uintptr) (r1
 	var _ /* il at bp+48 */ uintptr
 	var _ /* tmp at bp+56 */ [17]_Ref
 	_, _, _, _, _, _, _, _, _, _, _, _, _ = c, ca, cty, i, j, k, nt, r, s, t, v2, v5, v7
-	ca = x_alloc(tls, qbe, uint64((int64(i1)-int64(i0))/16)*uint64(48))
+	ca = x_alloc(tls, qbe, libc.Uint64FromInt64((int64(i1)-int64(i0))/16)*uint64(48))
 	(*(*_Class2)(unsafe.Pointer(bp))).Fclass = 0
 	qbe.x_curi = uintptr(unsafe.Pointer(&qbe.x_insb)) + uintptr(_NIns)*16
 	if (*_Fn)(unsafe.Pointer(fn)).Fretty >= 0 {
 		s_typclass2(tls, qbe, bp, qbe.x_typ+uintptr((*_Fn)(unsafe.Pointer(fn)).Fretty)*112, int32(1), uintptr(unsafe.Pointer(&qbe.s_gpreg1)), uintptr(unsafe.Pointer(&qbe.s_fpreg1)))
 		if int32((*(*_Class2)(unsafe.Pointer(bp))).Fclass)&int32(_Cptr1) != 0 {
-			(*_Fn)(unsafe.Pointer(fn)).Fretr = x_newtmp(tls, qbe, __ccgo_ts+5140, int32(_Kl), fn)
+			(*_Fn)(unsafe.Pointer(fn)).Fretr = x_newtmp(tls, qbe, __ccgo_ts+5189, int32(_Kl), fn)
 			x_emit(tls, qbe, int32(_Ocopy), int32(_Kl), (*_Fn)(unsafe.Pointer(fn)).Fretr, _Ref{
 				F__ccgo0: uint32(_RTmp)&0x7<<0 | uint32(_A0)&0x1fffffff<<3,
 			}, _Ref{})
@@ -21663,7 +19833,7 @@ func s_selpar2(tls *libc.TLS, qbe *_QBE, fn uintptr, i0 uintptr, i1 uintptr) (r1
 	}
 	cty = s_argsclass2(tls, qbe, i0, i1, ca, int32((*(*_Class2)(unsafe.Pointer(bp))).Fclass)&int32(_Cptr1))
 	(*_Fn)(unsafe.Pointer(fn)).Freg = x_rv64_argregs(tls, qbe, _Ref{
-		F__ccgo0: uint32(_RCall)&0x7<<0 | uint32(cty)&0x1fffffff<<3,
+		F__ccgo0: uint32(_RCall)&0x7<<0 | libc.Uint32FromInt32(cty)&0x1fffffff<<3,
 	}, uintptr(0))
 	*(*uintptr)(unsafe.Pointer(bp + 48)) = uintptr(0)
 	t = bp + 56
@@ -21682,7 +19852,7 @@ func s_selpar2(tls *libc.TLS, qbe *_QBE, fn uintptr, i0 uintptr, i1 uintptr) (r1
 				v2 = int32(_Kw)
 			}
 			*(*int32)(unsafe.Pointer(c + 24)) = v2
-			(*_Ins)(unsafe.Pointer(i)).Fto = x_newtmp(tls, qbe, __ccgo_ts+5140, k, fn)
+			(*_Ins)(unsafe.Pointer(i)).Fto = x_newtmp(tls, qbe, __ccgo_ts+5189, k, fn)
 			x_emit(tls, qbe, int32(_Ocast), k, r, (*_Ins)(unsafe.Pointer(i)).Fto, _Ref{})
 		}
 		if int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0) == int32(_Oparc) {
@@ -21741,7 +19911,7 @@ func s_selpar2(tls *libc.TLS, qbe *_QBE, fn uintptr, i0 uintptr, i1 uintptr) (r1
 					break
 				}
 				r = _Ref{
-					F__ccgo0: uint32(_RTmp)&0x7<<0 | uint32(*(*int32)(unsafe.Pointer(c + 16 + uintptr(j)*4)))&0x1fffffff<<3,
+					F__ccgo0: uint32(_RTmp)&0x7<<0 | libc.Uint32FromInt32(*(*int32)(unsafe.Pointer(c + 16 + uintptr(j)*4)))&0x1fffffff<<3,
 				}
 				v7 = t
 				t += 4
@@ -21753,7 +19923,7 @@ func s_selpar2(tls *libc.TLS, qbe *_QBE, fn uintptr, i0 uintptr, i1 uintptr) (r1
 			}
 			if int32((*_Class2)(unsafe.Pointer(c)).Fclass)&int32(_Cstk2) != 0 {
 				x_emit(tls, qbe, int32(_Oload), int32(_Kl), *(*_Ref)(unsafe.Pointer(t)), _Ref{
-					F__ccgo0: uint32(_RSlot)&0x7<<0 | uint32(-s&libc.Int32FromInt32(0x1fffffff))&0x1fffffff<<3,
+					F__ccgo0: uint32(_RSlot)&0x7<<0 | libc.Uint32FromInt32(-s&libc.Int32FromInt32(0x1fffffff))&0x1fffffff<<3,
 				}, _Ref{})
 				t += 4
 				s++
@@ -21761,12 +19931,12 @@ func s_selpar2(tls *libc.TLS, qbe *_QBE, fn uintptr, i0 uintptr, i1 uintptr) (r1
 		} else {
 			if int32((*_Class2)(unsafe.Pointer(c)).Fclass)&int32(_Cstk11) != 0 {
 				x_emit(tls, qbe, int32(_Oload), *(*int32)(unsafe.Pointer(c + 24)), (*_Ins)(unsafe.Pointer(i)).Fto, _Ref{
-					F__ccgo0: uint32(_RSlot)&0x7<<0 | uint32(-s&libc.Int32FromInt32(0x1fffffff))&0x1fffffff<<3,
+					F__ccgo0: uint32(_RSlot)&0x7<<0 | libc.Uint32FromInt32(-s&libc.Int32FromInt32(0x1fffffff))&0x1fffffff<<3,
 				}, _Ref{})
 				s++
 			} else {
 				x_emit(tls, qbe, int32(_Ocopy), *(*int32)(unsafe.Pointer(c + 24)), (*_Ins)(unsafe.Pointer(i)).Fto, _Ref{
-					F__ccgo0: uint32(_RTmp)&0x7<<0 | uint32(*(*int32)(unsafe.Pointer(c + 16)))&0x1fffffff<<3,
+					F__ccgo0: uint32(_RTmp)&0x7<<0 | libc.Uint32FromInt32(*(*int32)(unsafe.Pointer(c + 16)))&0x1fffffff<<3,
 				}, _Ref{})
 			}
 		}
@@ -21786,8 +19956,8 @@ func s_selpar2(tls *libc.TLS, qbe *_QBE, fn uintptr, i0 uintptr, i1 uintptr) (r1
 func s_selvaarg1(tls *libc.TLS, qbe *_QBE, fn uintptr, i uintptr) {
 	var loc, newloc _Ref
 	_, _ = loc, newloc
-	loc = x_newtmp(tls, qbe, __ccgo_ts+5140, int32(_Kl), fn)
-	newloc = x_newtmp(tls, qbe, __ccgo_ts+5140, int32(_Kl), fn)
+	loc = x_newtmp(tls, qbe, __ccgo_ts+5189, int32(_Kl), fn)
+	newloc = x_newtmp(tls, qbe, __ccgo_ts+5189, int32(_Kl), fn)
 	x_emit(tls, qbe, int32(_Ostorel), int32(_Kw), _Ref{}, newloc, *(*_Ref)(unsafe.Pointer(i + 8)))
 	x_emit(tls, qbe, int32(_Oadd), int32(_Kl), newloc, loc, x_getcon(tls, qbe, int64(8), fn))
 	x_emit(tls, qbe, int32(_Oload), int32(*(*uint32)(unsafe.Pointer(i + 0))&0xc0000000>>30), (*_Ins)(unsafe.Pointer(i)).Fto, loc, _Ref{})
@@ -21798,7 +19968,7 @@ func s_selvastart1(tls *libc.TLS, qbe *_QBE, fn uintptr, p _Params2, ap _Ref) {
 	var rsave _Ref
 	var s, v1 int32
 	_, _, _ = rsave, s, v1
-	rsave = x_newtmp(tls, qbe, __ccgo_ts+5140, int32(_Kl), fn)
+	rsave = x_newtmp(tls, qbe, __ccgo_ts+5189, int32(_Kl), fn)
 	x_emit(tls, qbe, int32(_Ostorel), int32(_Kw), _Ref{}, rsave, ap)
 	if p.Fstk > int32(2)+int32(8)*int32((*_Fn)(unsafe.Pointer(fn)).Fvararg) {
 		v1 = p.Fstk
@@ -21807,7 +19977,7 @@ func s_selvastart1(tls *libc.TLS, qbe *_QBE, fn uintptr, p _Params2, ap _Ref) {
 	}
 	s = v1
 	x_emit(tls, qbe, int32(_Oaddr), int32(_Kl), rsave, _Ref{
-		F__ccgo0: uint32(_RSlot)&0x7<<0 | uint32(-s&libc.Int32FromInt32(0x1fffffff))&0x1fffffff<<3,
+		F__ccgo0: uint32(_RSlot)&0x7<<0 | libc.Uint32FromInt32(-s&libc.Int32FromInt32(0x1fffffff))&0x1fffffff<<3,
 	}, _Ref{})
 }
 
@@ -21837,7 +20007,7 @@ func x_rv64_abi(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 		if !(i < (*_Blk)(unsafe.Pointer(b)).Fins+uintptr((*_Blk)(unsafe.Pointer(b)).Fnins)*16) {
 			break
 		}
-		if !(uint32(int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0))-uint32(_Opar) <= uint32(int32(_Opare)-int32(_Opar))) {
+		if !(libc.Uint32FromInt32(int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0))-uint32(_Opar) <= libc.Uint32FromInt32(int32(_Opare)-int32(_Opar))) {
 			break
 		}
 		goto _2
@@ -21846,13 +20016,13 @@ func x_rv64_abi(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 		i += 16
 	}
 	p = s_selpar2(tls, qbe, fn, (*_Blk)(unsafe.Pointer(b)).Fins, i)
-	n = int32(int64((*_Blk)(unsafe.Pointer(b)).Fnins) - (int64(i)-int64((*_Blk)(unsafe.Pointer(b)).Fins))/16 + (___predefined_ptrdiff_t(uintptr(unsafe.Pointer(&qbe.x_insb))+uintptr(_NIns)*16)-int64(qbe.x_curi))/16)
-	i0 = x_alloc(tls, qbe, uint64(n)*uint64(16))
+	n = int32(libc.Int64FromUint32((*_Blk)(unsafe.Pointer(b)).Fnins) - (int64(i)-int64((*_Blk)(unsafe.Pointer(b)).Fins))/16 + (___predefined_ptrdiff_t(uintptr(unsafe.Pointer(&qbe.x_insb))+uintptr(_NIns)*16)-int64(qbe.x_curi))/16)
+	i0 = x_alloc(tls, qbe, libc.Uint64FromInt32(n)*uint64(16))
 	v3 = i0
 	ip = v3
-	ip = x_icpy(tls, qbe, v3, qbe.x_curi, uint64((___predefined_ptrdiff_t(uintptr(unsafe.Pointer(&qbe.x_insb))+uintptr(_NIns)*16)-int64(qbe.x_curi))/16))
-	ip = x_icpy(tls, qbe, ip, i, uint64((___predefined_ptrdiff_t((*_Blk)(unsafe.Pointer(b)).Fins+uintptr((*_Blk)(unsafe.Pointer(b)).Fnins)*16)-int64(i))/16))
-	(*_Blk)(unsafe.Pointer(b)).Fnins = uint32(n)
+	ip = x_icpy(tls, qbe, v3, qbe.x_curi, libc.Uint64FromInt64((___predefined_ptrdiff_t(uintptr(unsafe.Pointer(&qbe.x_insb))+uintptr(_NIns)*16)-int64(qbe.x_curi))/16))
+	ip = x_icpy(tls, qbe, ip, i, libc.Uint64FromInt64((___predefined_ptrdiff_t((*_Blk)(unsafe.Pointer(b)).Fins+uintptr((*_Blk)(unsafe.Pointer(b)).Fnins)*16)-int64(i))/16))
+	(*_Blk)(unsafe.Pointer(b)).Fnins = libc.Uint32FromInt32(n)
 	(*_Blk)(unsafe.Pointer(b)).Fins = i0
 	/* lower calls, returns, and vararg instructions */
 	*(*uintptr)(unsafe.Pointer(bp)) = uintptr(0)
@@ -21902,7 +20072,7 @@ func x_rv64_abi(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 			if !(i0 > (*_Blk)(unsafe.Pointer(b)).Fins) {
 				goto _14
 			}
-			if !(uint32(int32(*(*uint32)(unsafe.Pointer(i0 - libc.UintptrFromInt32(1)*16 + 0))&0x3fffffff>>0))-uint32(_Oarg) <= uint32(int32(_Oargv)-int32(_Oarg))) {
+			if !(libc.Uint32FromInt32(int32(*(*uint32)(unsafe.Pointer(i0 - libc.UintptrFromInt32(1)*16 + 0))&0x3fffffff>>0))-uint32(_Oarg) <= libc.Uint32FromInt32(int32(_Oargv)-int32(_Oarg))) {
 				goto _14
 			}
 			goto _15
@@ -21928,7 +20098,7 @@ func x_rv64_abi(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 			;
 		_11:
 			;
-			_die_(tls, qbe, __ccgo_ts+9730, __ccgo_ts+3480, 0)
+			_die_(tls, qbe, __ccgo_ts+9779, __ccgo_ts+3529, 0)
 		_13:
 			;
 			goto _5
@@ -21946,11 +20116,11 @@ func x_rv64_abi(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 				*(*uintptr)(unsafe.Pointer(bp)) = (*_Insl)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(bp)))).Flink
 			}
 		}
-		(*_Blk)(unsafe.Pointer(b)).Fnins = uint32((___predefined_ptrdiff_t(uintptr(unsafe.Pointer(&qbe.x_insb))+uintptr(_NIns)*16) - int64(qbe.x_curi)) / 16)
+		(*_Blk)(unsafe.Pointer(b)).Fnins = libc.Uint32FromInt64((___predefined_ptrdiff_t(uintptr(unsafe.Pointer(&qbe.x_insb))+uintptr(_NIns)*16) - int64(qbe.x_curi)) / 16)
 		x_idup(tls, qbe, b+8, qbe.x_curi, uint64((*_Blk)(unsafe.Pointer(b)).Fnins))
 	}
 	if qbe.x_debug[int32('A')] != 0 {
-		fprintf(tls, qbe, libc.Xstderr, __ccgo_ts+5232, 0)
+		fprintf(tls, qbe, libc.Xstderr, __ccgo_ts+5281, 0)
 		x_printfn(tls, qbe, fn, libc.Xstderr)
 	}
 }
@@ -21958,10 +20128,10 @@ func x_rv64_abi(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 const m_INT_MAX11 = 2147483647
 
 func s_memarg(tls *libc.TLS, qbe *_QBE, r uintptr, op int32, i uintptr) (r1 int32) {
-	if uint32(op)-uint32(_Oloadsb) <= uint32(int32(_Oload)-int32(_Oloadsb)) || op == int32(_Ocall) {
+	if libc.Uint32FromInt32(op)-uint32(_Oloadsb) <= libc.Uint32FromInt32(int32(_Oload)-int32(_Oloadsb)) || op == int32(_Ocall) {
 		return libc.BoolInt32(r == i+8)
 	}
-	if uint32(op)-uint32(_Ostoreb) <= uint32(int32(_Ostored)-int32(_Ostoreb)) {
+	if libc.Uint32FromInt32(op)-uint32(_Ostoreb) <= libc.Uint32FromInt32(int32(_Ostored)-int32(_Ostoreb)) {
 		return libc.BoolInt32(r == i+8+1*4)
 	}
 	return 0
@@ -22031,15 +20201,15 @@ _9:
 			v12 = fn + 36
 			*(*int32)(unsafe.Pointer(v12))++
 			v11 = *(*int32)(unsafe.Pointer(v12))
-			x_vgrow(tls, qbe, fn+16, uint64(v11))
+			x_vgrow(tls, qbe, fn+16, libc.Uint64FromInt32(v11))
 			c = (*_Fn)(unsafe.Pointer(fn)).Fcon + uintptr((*_Fn)(unsafe.Pointer(fn)).Fncon-int32(1))*32
-			libc.Xsprintf(tls, bp+12, __ccgo_ts+5286, libc.VaList(bp+56, uintptr(unsafe.Pointer(&qbe.x_T))+136, n))
+			libc.Xsprintf(tls, bp+12, __ccgo_ts+5335, libc.VaList(bp+56, uintptr(unsafe.Pointer(&qbe.x_T))+136, n))
 			*(*_Con)(unsafe.Pointer(c)) = _Con{
 				Ftype1: int32(_CAddr),
 			}
 			(*_Con)(unsafe.Pointer(c)).Fsym.Fid = x_intern(tls, qbe, bp+12)
 			x_emit(tls, qbe, int32(_Oload), k, r11, _Ref{
-				F__ccgo0: uint32(_RCon)&0x7<<0 | uint32((int64(c)-int64((*_Fn)(unsafe.Pointer(fn)).Fcon))/32)&0x1fffffff<<3,
+				F__ccgo0: uint32(_RCon)&0x7<<0 | libc.Uint32FromInt64((int64(c)-int64((*_Fn)(unsafe.Pointer(fn)).Fcon))/32)&0x1fffffff<<3,
 			}, _Ref{})
 			break
 		}
@@ -22056,13 +20226,13 @@ _9:
 			 */
 			if s_memarg(tls, qbe, r1, op, i) != 0 {
 				r11 = _Ref{
-					F__ccgo0: uint32(_RSlot)&0x7<<0 | uint32(s&libc.Int32FromInt32(0x1fffffff))&0x1fffffff<<3,
+					F__ccgo0: uint32(_RSlot)&0x7<<0 | libc.Uint32FromInt32(s&libc.Int32FromInt32(0x1fffffff))&0x1fffffff<<3,
 				}
 				break
 			}
 			r11 = x_newtmp(tls, qbe, __ccgo_ts+217, k, fn)
 			x_emit(tls, qbe, int32(_Oaddr), k, r11, _Ref{
-				F__ccgo0: uint32(_RSlot)&0x7<<0 | uint32(s&libc.Int32FromInt32(0x1fffffff))&0x1fffffff<<3,
+				F__ccgo0: uint32(_RSlot)&0x7<<0 | libc.Uint32FromInt32(s&libc.Int32FromInt32(0x1fffffff))&0x1fffffff<<3,
 			}, _Ref{})
 			break
 		}
@@ -22186,7 +20356,7 @@ func s_selcmp2(tls *libc.TLS, qbe *_QBE, _i _Ins, k int32, op int32, fn uintptr)
 		} else {
 			v2 = int32(_Oceqs)
 		}
-		libc.SetBitFieldPtr32Uint32(bp+0, uint32(v2), 0, 0x3fffffff)
+		libc.SetBitFieldPtr32Uint32(bp+0, libc.Uint32FromInt32(v2), 0, 0x3fffffff)
 	default:
 	}
 	if op < int32(_NCmpI) {
@@ -22195,7 +20365,7 @@ func s_selcmp2(tls *libc.TLS, qbe *_QBE, _i _Ins, k int32, op int32, fn uintptr)
 		} else {
 			v3 = int32(_Ocultl)
 		}
-		libc.SetBitFieldPtr32Uint32(bp+0, uint32(v3), 0, 0x3fffffff)
+		libc.SetBitFieldPtr32Uint32(bp+0, libc.Uint32FromInt32(v3), 0, 0x3fffffff)
 	}
 	if swap != 0 {
 		r = *(*_Ref)(unsafe.Pointer(bp + 8))
@@ -22219,7 +20389,7 @@ func s_sel2(tls *libc.TLS, qbe *_QBE, _i _Ins, fn uintptr) {
 	var _ /* cc at bp+20 */ int32
 	var _ /* ck at bp+16 */ int32
 	_ = i0
-	if uint32(int32(*(*uint32)(unsafe.Pointer(bp + 0))&0x3fffffff>>0))-uint32(_Oalloc) <= uint32(int32(_Oalloc1)-int32(_Oalloc)) {
+	if libc.Uint32FromInt32(int32(*(*uint32)(unsafe.Pointer(bp + 0))&0x3fffffff>>0))-uint32(_Oalloc) <= libc.Uint32FromInt32(int32(_Oalloc1)-int32(_Oalloc)) {
 		i0 = qbe.x_curi - uintptr(1)*16
 		x_salloc(tls, qbe, (*(*_Ins)(unsafe.Pointer(bp))).Fto, *(*_Ref)(unsafe.Pointer(bp + 8)), fn)
 		s_fixarg3(tls, qbe, i0+8, int32(_Kl), i0, fn)
@@ -22291,10 +20461,10 @@ func x_rv64_isel(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 				if sz < 0 || sz >= int64(libc.Int32FromInt32(m_INT_MAX11)-libc.Int32FromInt32(15)) {
 					_err(tls, qbe, __ccgo_ts+194, libc.VaList(bp+48, sz))
 				}
-				sz = (sz + int64(n) - int64(1)) & int64(-n)
+				sz = (sz + libc.Int64FromUint32(n) - int64(1)) & libc.Int64FromUint32(-n)
 				sz /= int64(4)
 				if sz > int64(int32(m_INT_MAX11)-(*_Fn)(unsafe.Pointer(fn)).Fslot) {
-					_die_(tls, qbe, __ccgo_ts+9785, __ccgo_ts+5357, 0)
+					_die_(tls, qbe, __ccgo_ts+9834, __ccgo_ts+5406, 0)
 				}
 				(*(*_Tmp)(unsafe.Pointer((*_Fn)(unsafe.Pointer(fn)).Ftmp + uintptr(int32(*(*uint32)(unsafe.Pointer(i + 4 + 0))&0xfffffff8>>3))*192))).Fslot = (*_Fn)(unsafe.Pointer(fn)).Fslot
 				p10 = fn + 72
@@ -22367,7 +20537,7 @@ func x_rv64_isel(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 			goto _15
 		_15:
 		}
-		(*_Blk)(unsafe.Pointer(b1)).Fnins = uint32((___predefined_ptrdiff_t(uintptr(unsafe.Pointer(&qbe.x_insb))+uintptr(_NIns)*16) - int64(qbe.x_curi)) / 16)
+		(*_Blk)(unsafe.Pointer(b1)).Fnins = libc.Uint32FromInt64((___predefined_ptrdiff_t(uintptr(unsafe.Pointer(&qbe.x_insb))+uintptr(_NIns)*16) - int64(qbe.x_curi)) / 16)
 		x_idup(tls, qbe, b1+8, qbe.x_curi, uint64((*_Blk)(unsafe.Pointer(b1)).Fnins))
 		goto _11
 	_11:
@@ -22375,12 +20545,10 @@ func x_rv64_isel(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 		b1 = (*_Blk)(unsafe.Pointer(b1)).Flink
 	}
 	if qbe.x_debug[int32('I')] != 0 {
-		fprintf(tls, qbe, libc.Xstderr, __ccgo_ts+5373, 0)
+		fprintf(tls, qbe, libc.Xstderr, __ccgo_ts+5422, 0)
 		x_printfn(tls, qbe, fn, libc.Xstderr)
 	}
 }
-
-const m_INT_MAX12 = 0x7fffffff
 
 func s_slot5(tls *libc.TLS, qbe *_QBE, r1 _Ref, fn uintptr) (r _int64_t) {
 	bp := tls.Alloc(16)
@@ -22405,7 +20573,7 @@ func s_emitaddr(tls *libc.TLS, qbe *_QBE, c uintptr, f uintptr) {
 	defer tls.Free(16)
 	fputs(tls, qbe, x_str(tls, qbe, (*_Con)(unsafe.Pointer(c)).Fsym.Fid), f)
 	if *(*_int64_t)(unsafe.Pointer(c + 16)) != 0 {
-		fprintf(tls, qbe, f, __ccgo_ts+8942, libc.VaList(bp+8, *(*_int64_t)(unsafe.Pointer(c + 16))))
+		fprintf(tls, qbe, f, __ccgo_ts+8991, libc.VaList(bp+8, *(*_int64_t)(unsafe.Pointer(c + 16))))
 	}
 }
 
@@ -22442,13 +20610,13 @@ func s_emitf2(tls *libc.TLS, qbe *_QBE, s uintptr, i uintptr, fn uintptr, f uint
 		c = v4
 		switch v4 {
 		default:
-			_die_(tls, qbe, __ccgo_ts+11264, __ccgo_ts+8622, 0)
+			_die_(tls, qbe, __ccgo_ts+11313, __ccgo_ts+8671, 0)
 			fallthrough
 		case int32('?'):
 			if k>>int32(1) == 0 {
-				fputs(tls, qbe, __ccgo_ts+11256, f)
+				fputs(tls, qbe, __ccgo_ts+11305, f)
 			} else {
-				fputs(tls, qbe, __ccgo_ts+11259, f)
+				fputs(tls, qbe, __ccgo_ts+11308, f)
 			}
 		case int32('k'):
 			if int32(*(*uint32)(unsafe.Pointer(i + 0))&0xc0000000>>30) != int32(_Kl) {
@@ -22484,13 +20652,13 @@ func s_emitf2(tls *libc.TLS, qbe *_QBE, s uintptr, i uintptr, fn uintptr, f uint
 		_13:
 			switch v12 {
 			default:
-				_die_(tls, qbe, __ccgo_ts+11264, __ccgo_ts+8645, 0)
+				_die_(tls, qbe, __ccgo_ts+11313, __ccgo_ts+8694, 0)
 				fallthrough
 			case int32(_RTmp):
 				fputs(tls, qbe, qbe.s_rname2[int32(*(*uint32)(unsafe.Pointer(bp + 12 + 0))&0xfffffff8>>3)], f)
 			case int32(_RCon):
 				pc = (*_Fn)(unsafe.Pointer(fn)).Fcon + uintptr(int32(*(*uint32)(unsafe.Pointer(bp + 12 + 0))&0xfffffff8>>3))*32
-				fprintf(tls, qbe, f, __ccgo_ts+3040, libc.VaList(bp+24, int32(*(*_int64_t)(unsafe.Pointer(pc + 16)))))
+				fprintf(tls, qbe, f, __ccgo_ts+3087, libc.VaList(bp+24, int32(*(*_int64_t)(unsafe.Pointer(pc + 16)))))
 				break
 			}
 		case int32('M'):
@@ -22516,24 +20684,24 @@ func s_emitf2(tls *libc.TLS, qbe *_QBE, s uintptr, i uintptr, fn uintptr, f uint
 		_21:
 			switch v20 {
 			default:
-				_die_(tls, qbe, __ccgo_ts+11264, __ccgo_ts+11276, 0)
+				_die_(tls, qbe, __ccgo_ts+11313, __ccgo_ts+11325, 0)
 				fallthrough
 			case int32(_RTmp):
-				fprintf(tls, qbe, f, __ccgo_ts+11301, libc.VaList(bp+24, qbe.s_rname2[int32(*(*uint32)(unsafe.Pointer(bp + 12 + 0))&0xfffffff8>>3)]))
+				fprintf(tls, qbe, f, __ccgo_ts+11350, libc.VaList(bp+24, qbe.s_rname2[int32(*(*uint32)(unsafe.Pointer(bp + 12 + 0))&0xfffffff8>>3)]))
 			case int32(_RCon):
 				pc = (*_Fn)(unsafe.Pointer(fn)).Fcon + uintptr(int32(*(*uint32)(unsafe.Pointer(bp + 12 + 0))&0xfffffff8>>3))*32
 				s_emitaddr(tls, qbe, pc, f)
-				if uint32(int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0))-uint32(_Ostoreb) <= uint32(int32(_Ostored)-int32(_Ostoreb)) || uint32(int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0))-uint32(_Oloadsb) <= uint32(int32(_Oload)-int32(_Oloadsb)) && int32(*(*uint32)(unsafe.Pointer(i + 0))&0xc0000000>>30)>>libc.Int32FromInt32(1) == int32(1) {
+				if libc.Uint32FromInt32(int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0))-uint32(_Ostoreb) <= libc.Uint32FromInt32(int32(_Ostored)-int32(_Ostoreb)) || libc.Uint32FromInt32(int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0))-uint32(_Oloadsb) <= libc.Uint32FromInt32(int32(_Oload)-int32(_Oloadsb)) && int32(*(*uint32)(unsafe.Pointer(i + 0))&0xc0000000>>30)>>libc.Int32FromInt32(1) == int32(1) {
 					/* store (and float load)
 					 * pseudo-instructions need a
 					 * temporary register in which to
 					 * load the address
 					 */
-					fprintf(tls, qbe, f, __ccgo_ts+11307, 0)
+					fprintf(tls, qbe, f, __ccgo_ts+11356, 0)
 				}
 			case int32(_RSlot):
 				offset = s_slot5(tls, qbe, *(*_Ref)(unsafe.Pointer(bp + 12)), fn)
-				fprintf(tls, qbe, f, __ccgo_ts+11312, libc.VaList(bp+24, int32(offset)))
+				fprintf(tls, qbe, f, __ccgo_ts+11361, libc.VaList(bp+24, int32(offset)))
 				break
 			}
 			break
@@ -22549,15 +20717,15 @@ func s_loadaddr1(tls *libc.TLS, qbe *_QBE, c uintptr, rn uintptr, f uintptr) {
 	var _ /* off at bp+0 */ [32]int8
 	if (*_Con)(unsafe.Pointer(c)).Fsym.Ftype1 == int32(_SThr) {
 		if *(*_int64_t)(unsafe.Pointer(c + 16)) != 0 {
-			libc.Xsprintf(tls, bp, __ccgo_ts+8942, libc.VaList(bp+40, *(*_int64_t)(unsafe.Pointer(c + 16))))
+			libc.Xsprintf(tls, bp, __ccgo_ts+8991, libc.VaList(bp+40, *(*_int64_t)(unsafe.Pointer(c + 16))))
 		} else {
 			(*(*[32]int8)(unsafe.Pointer(bp)))[0] = 0
 		}
-		fprintf(tls, qbe, f, __ccgo_ts+11319, libc.VaList(bp+40, rn, x_str(tls, qbe, (*_Con)(unsafe.Pointer(c)).Fsym.Fid), bp))
-		fprintf(tls, qbe, f, __ccgo_ts+11346, libc.VaList(bp+40, rn, rn, x_str(tls, qbe, (*_Con)(unsafe.Pointer(c)).Fsym.Fid), bp))
-		fprintf(tls, qbe, f, __ccgo_ts+11382, libc.VaList(bp+40, rn, rn, x_str(tls, qbe, (*_Con)(unsafe.Pointer(c)).Fsym.Fid), bp))
+		fprintf(tls, qbe, f, __ccgo_ts+11368, libc.VaList(bp+40, rn, x_str(tls, qbe, (*_Con)(unsafe.Pointer(c)).Fsym.Fid), bp))
+		fprintf(tls, qbe, f, __ccgo_ts+11395, libc.VaList(bp+40, rn, rn, x_str(tls, qbe, (*_Con)(unsafe.Pointer(c)).Fsym.Fid), bp))
+		fprintf(tls, qbe, f, __ccgo_ts+11431, libc.VaList(bp+40, rn, rn, x_str(tls, qbe, (*_Con)(unsafe.Pointer(c)).Fsym.Fid), bp))
 	} else {
-		fprintf(tls, qbe, f, __ccgo_ts+11414, libc.VaList(bp+40, rn))
+		fprintf(tls, qbe, f, __ccgo_ts+11463, libc.VaList(bp+40, rn))
 		s_emitaddr(tls, qbe, c, f)
 		fputc(tls, qbe, int32('\n'), f)
 	}
@@ -22578,9 +20746,9 @@ func s_loadcon1(tls *libc.TLS, qbe *_QBE, c uintptr, r int32, k int32, f uintptr
 		if !(k&libc.Int32FromInt32(1) != 0) {
 			n = int64(int32(n))
 		}
-		fprintf(tls, qbe, f, __ccgo_ts+11423, libc.VaList(bp+8, rn, n))
+		fprintf(tls, qbe, f, __ccgo_ts+11472, libc.VaList(bp+8, rn, n))
 	default:
-		_die_(tls, qbe, __ccgo_ts+11264, __ccgo_ts+5269, 0)
+		_die_(tls, qbe, __ccgo_ts+11313, __ccgo_ts+5318, 0)
 	}
 }
 
@@ -22640,8 +20808,8 @@ _14:
 	if v13 == int32(_RSlot) {
 		s = s_slot5(tls, qbe, *(*_Ref)(unsafe.Pointer(bp + 12)), fn)
 		if s < int64(-int32(2048)) || s > int64(2047) {
-			fprintf(tls, qbe, f, __ccgo_ts+11436, libc.VaList(bp+24, s))
-			fprintf(tls, qbe, f, __ccgo_ts+11449, 0)
+			fprintf(tls, qbe, f, __ccgo_ts+11485, libc.VaList(bp+24, s))
+			fprintf(tls, qbe, f, __ccgo_ts+11498, 0)
 			*(*_Ref)(unsafe.Pointer(pr)) = _Ref{
 				F__ccgo0: uint32(_RTmp)&0x7<<0 | uint32(_T6)&0x1fffffff<<3,
 			}
@@ -22676,10 +20844,10 @@ func s_emitins2(tls *libc.TLS, qbe *_QBE, i uintptr, fn uintptr, f uintptr) {
 	goto _8
 _1:
 	;
-	if uint32(int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0))-uint32(_Oloadsb) <= uint32(int32(_Oload)-int32(_Oloadsb)) {
+	if libc.Uint32FromInt32(int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0))-uint32(_Oloadsb) <= libc.Uint32FromInt32(int32(_Oload)-int32(_Oloadsb)) {
 		s_fixmem(tls, qbe, i+8, fn, f)
 	} else {
-		if uint32(int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0))-uint32(_Ostoreb) <= uint32(int32(_Ostored)-int32(_Ostoreb)) {
+		if libc.Uint32FromInt32(int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0))-uint32(_Ostoreb) <= libc.Uint32FromInt32(int32(_Ostored)-int32(_Ostoreb)) {
 			s_fixmem(tls, qbe, i+8+1*4, fn, f)
 		}
 	}
@@ -22694,7 +20862,7 @@ Table:
 		/* this linear search should really be a binary
 		 * search */
 		if int32(qbe.s_omap2[o].Fop) == int32(_NOp) {
-			_die_(tls, qbe, __ccgo_ts+11264, __ccgo_ts+6840, libc.VaList(bp+24, qbe.x_optab[int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0)].Fname, int32(*(*int8)(unsafe.Pointer(__ccgo_ts + 6860 + uintptr(int32(*(*uint32)(unsafe.Pointer(i + 0))&0xc0000000>>30)))))))
+			_die_(tls, qbe, __ccgo_ts+11313, __ccgo_ts+6889, libc.VaList(bp+24, qbe.x_optab[int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0)].Fname, int32(*(*int8)(unsafe.Pointer(__ccgo_ts + 6909 + uintptr(int32(*(*uint32)(unsafe.Pointer(i + 0))&0xc0000000>>30)))))))
 		}
 		if int32(qbe.s_omap2[o].Fop) == int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0) {
 			if int32(qbe.s_omap2[o].Fcls) == int32(*(*uint32)(unsafe.Pointer(i + 0))&0xc0000000>>30) || int32(qbe.s_omap2[o].Fcls) == int32(_Ka) || int32(qbe.s_omap2[o].Fcls) == int32(_Ki) && int32(*(*uint32)(unsafe.Pointer(i + 0))&0xc0000000>>30)>>libc.Int32FromInt32(1) == 0 {
@@ -22757,7 +20925,7 @@ _20:
 		case int32(_RSlot):
 			fallthrough
 		case int32(_RCon):
-			_die_(tls, qbe, __ccgo_ts+11264, __ccgo_ts+11466, 0)
+			_die_(tls, qbe, __ccgo_ts+11313, __ccgo_ts+11515, 0)
 		default:
 			*(*_Ref)(unsafe.Pointer(i + 8 + 1*4)) = (*_Ins)(unsafe.Pointer(i)).Fto
 			(*_Ins)(unsafe.Pointer(i)).Fto = _Ref{}
@@ -22812,9 +20980,9 @@ _4:
 	rn = qbe.s_rname2[int32(*(*uint32)(unsafe.Pointer(i + 4 + 0))&0xfffffff8>>3)]
 	s = s_slot5(tls, qbe, *(*_Ref)(unsafe.Pointer(i + 8)), fn)
 	if -s < int64(2048) {
-		fprintf(tls, qbe, f, __ccgo_ts+11480, libc.VaList(bp+24, rn, s))
+		fprintf(tls, qbe, f, __ccgo_ts+11529, libc.VaList(bp+24, rn, s))
 	} else {
-		fprintf(tls, qbe, f, __ccgo_ts+11498, libc.VaList(bp+24, rn, s, rn, rn))
+		fprintf(tls, qbe, f, __ccgo_ts+11547, libc.VaList(bp+24, rn, s, rn, rn))
 	}
 	goto _8
 _5:
@@ -22850,24 +21018,24 @@ _42:
 	if (*_Con)(unsafe.Pointer(con)).Ftype1 != int32(_CAddr) || (*_Con)(unsafe.Pointer(con)).Fsym.Ftype1 != int32(_SGlo) || *(*_int64_t)(unsafe.Pointer(con + 16)) != 0 {
 		goto Invalid
 	}
-	fprintf(tls, qbe, f, __ccgo_ts+11527, libc.VaList(bp+24, x_str(tls, qbe, (*_Con)(unsafe.Pointer(con)).Fsym.Fid)))
+	fprintf(tls, qbe, f, __ccgo_ts+11576, libc.VaList(bp+24, x_str(tls, qbe, (*_Con)(unsafe.Pointer(con)).Fsym.Fid)))
 	goto _45
 _43:
 	;
-	s_emitf2(tls, qbe, __ccgo_ts+11032, i, fn, f)
+	s_emitf2(tls, qbe, __ccgo_ts+11081, i, fn, f)
 	goto _45
 _44:
 	;
 	goto Invalid
 Invalid:
 	;
-	_die_(tls, qbe, __ccgo_ts+11264, __ccgo_ts+7088, 0)
+	_die_(tls, qbe, __ccgo_ts+11313, __ccgo_ts+7137, 0)
 _45:
 	;
 	goto _8
 _6:
 	;
-	s_emitf2(tls, qbe, __ccgo_ts+9120, i, fn, f)
+	s_emitf2(tls, qbe, __ccgo_ts+9169, i, fn, f)
 	v46 = (*_Ins)(unsafe.Pointer(i)).Fto
 	v47 = _Ref{}
 	*(*_Ref)(unsafe.Pointer(bp)) = v46
@@ -22876,12 +21044,12 @@ _6:
 	goto _49
 _49:
 	if !(v48 != 0) {
-		s_emitf2(tls, qbe, __ccgo_ts+11537, i, fn, f)
+		s_emitf2(tls, qbe, __ccgo_ts+11586, i, fn, f)
 	}
 	goto _8
 _7:
 	;
-	x_emitdbgloc(tls, qbe, uint32(int32(*(*uint32)(unsafe.Pointer(i + 8 + 0))&0xfffffff8>>3)), uint32(int32(*(*uint32)(unsafe.Pointer(i + 8 + 1*4 + 0))&0xfffffff8>>3)), f)
+	x_emitdbgloc(tls, qbe, libc.Uint32FromInt32(int32(*(*uint32)(unsafe.Pointer(i + 8 + 0))&0xfffffff8>>3)), libc.Uint32FromInt32(int32(*(*uint32)(unsafe.Pointer(i + 8 + 1*4 + 0))&0xfffffff8>>3)), f)
 	goto _8
 _8:
 }
@@ -22924,22 +21092,22 @@ func x_rv64_emitfn(tls *libc.TLS, qbe *_QBE, fn uintptr, f uintptr) {
 		/* TODO: only need space for registers
 		 * unused by named arguments
 		 */
-		fprintf(tls, qbe, f, __ccgo_ts+11547, 0)
+		fprintf(tls, qbe, f, __ccgo_ts+11596, 0)
 		r = int32(_A0)
 		for {
 			if !(r <= int32(_A7)) {
 				break
 			}
-			fprintf(tls, qbe, f, __ccgo_ts+11565, libc.VaList(bp+8, qbe.s_rname2[r], int32(8)*(r-int32(_A0))))
+			fprintf(tls, qbe, f, __ccgo_ts+11614, libc.VaList(bp+8, qbe.s_rname2[r], int32(8)*(r-int32(_A0))))
 			goto _1
 		_1:
 			;
 			r++
 		}
 	}
-	fprintf(tls, qbe, f, __ccgo_ts+11581, 0)
-	fprintf(tls, qbe, f, __ccgo_ts+11598, 0)
-	fprintf(tls, qbe, f, __ccgo_ts+11614, 0)
+	fprintf(tls, qbe, f, __ccgo_ts+11630, 0)
+	fprintf(tls, qbe, f, __ccgo_ts+11647, 0)
+	fprintf(tls, qbe, f, __ccgo_ts+11663, 0)
 	frame = (int32(16) + int32(4)*(*_Fn)(unsafe.Pointer(fn)).Fslot + int32(15)) & ^libc.Int32FromInt32(15)
 	pr = uintptr(unsafe.Pointer(&qbe.x_rv64_rclob))
 	for {
@@ -22956,9 +21124,9 @@ func x_rv64_emitfn(tls *libc.TLS, qbe *_QBE, fn uintptr, f uintptr) {
 	}
 	frame = (frame + int32(15)) & ^libc.Int32FromInt32(15)
 	if frame <= int32(2048) {
-		fprintf(tls, qbe, f, __ccgo_ts+11632, libc.VaList(bp+8, frame))
+		fprintf(tls, qbe, f, __ccgo_ts+11681, libc.VaList(bp+8, frame))
 	} else {
-		fprintf(tls, qbe, f, __ccgo_ts+11650, libc.VaList(bp+8, frame))
+		fprintf(tls, qbe, f, __ccgo_ts+11699, libc.VaList(bp+8, frame))
 	}
 	pr = uintptr(unsafe.Pointer(&qbe.x_rv64_rclob))
 	off = libc.Int32FromInt32(0)
@@ -22968,11 +21136,11 @@ func x_rv64_emitfn(tls *libc.TLS, qbe *_QBE, fn uintptr, f uintptr) {
 		}
 		if (*_Fn)(unsafe.Pointer(fn)).Freg&(libc.Uint64FromInt32(1)<<*(*int32)(unsafe.Pointer(pr))) != 0 {
 			if *(*int32)(unsafe.Pointer(pr)) < int32(_FT0) {
-				v4 = __ccgo_ts + 11678
+				v4 = __ccgo_ts + 11727
 			} else {
-				v4 = __ccgo_ts + 11681
+				v4 = __ccgo_ts + 11730
 			}
-			fprintf(tls, qbe, f, __ccgo_ts+11685, libc.VaList(bp+8, v4, qbe.s_rname2[*(*int32)(unsafe.Pointer(pr))], off))
+			fprintf(tls, qbe, f, __ccgo_ts+11734, libc.VaList(bp+8, v4, qbe.s_rname2[*(*int32)(unsafe.Pointer(pr))], off))
 			off += int32(8)
 		}
 		goto _3
@@ -22987,7 +21155,7 @@ func x_rv64_emitfn(tls *libc.TLS, qbe *_QBE, fn uintptr, f uintptr) {
 			break
 		}
 		if lbl != 0 || (*_Blk)(unsafe.Pointer(b)).Fnpred > uint32(1) {
-			fprintf(tls, qbe, f, __ccgo_ts+11701, libc.VaList(bp+8, uint32(qbe.s_id02)+(*_Blk)(unsafe.Pointer(b)).Fid))
+			fprintf(tls, qbe, f, __ccgo_ts+11750, libc.VaList(bp+8, libc.Uint32FromInt32(qbe.s_id02)+(*_Blk)(unsafe.Pointer(b)).Fid))
 		}
 		i = (*_Blk)(unsafe.Pointer(b)).Fins
 		for {
@@ -23014,15 +21182,15 @@ func x_rv64_emitfn(tls *libc.TLS, qbe *_QBE, fn uintptr, f uintptr) {
 		goto _11
 	_7:
 		;
-		fprintf(tls, qbe, f, __ccgo_ts+11708, 0)
+		fprintf(tls, qbe, f, __ccgo_ts+11757, 0)
 		goto _11
 	_8:
 		;
 		if (*_Fn)(unsafe.Pointer(fn)).Fdynalloc != 0 {
 			if frame-int32(16) <= int32(2048) {
-				fprintf(tls, qbe, f, __ccgo_ts+11717, libc.VaList(bp+8, frame-int32(16)))
+				fprintf(tls, qbe, f, __ccgo_ts+11766, libc.VaList(bp+8, frame-int32(16)))
 			} else {
-				fprintf(tls, qbe, f, __ccgo_ts+11735, libc.VaList(bp+8, frame-int32(16)))
+				fprintf(tls, qbe, f, __ccgo_ts+11784, libc.VaList(bp+8, frame-int32(16)))
 			}
 		}
 		pr = uintptr(unsafe.Pointer(&qbe.x_rv64_rclob))
@@ -23033,11 +21201,11 @@ func x_rv64_emitfn(tls *libc.TLS, qbe *_QBE, fn uintptr, f uintptr) {
 			}
 			if (*_Fn)(unsafe.Pointer(fn)).Freg&(libc.Uint64FromInt32(1)<<*(*int32)(unsafe.Pointer(pr))) != 0 {
 				if *(*int32)(unsafe.Pointer(pr)) < int32(_FT0) {
-					v13 = __ccgo_ts + 3685
+					v13 = __ccgo_ts + 3734
 				} else {
-					v13 = __ccgo_ts + 11763
+					v13 = __ccgo_ts + 11812
 				}
-				fprintf(tls, qbe, f, __ccgo_ts+11685, libc.VaList(bp+8, v13, qbe.s_rname2[*(*int32)(unsafe.Pointer(pr))], off))
+				fprintf(tls, qbe, f, __ccgo_ts+11734, libc.VaList(bp+8, v13, qbe.s_rname2[*(*int32)(unsafe.Pointer(pr))], off))
 				off += int32(8)
 			}
 			goto _12
@@ -23045,7 +21213,7 @@ func x_rv64_emitfn(tls *libc.TLS, qbe *_QBE, fn uintptr, f uintptr) {
 			;
 			pr += 4
 		}
-		fprintf(tls, qbe, f, __ccgo_ts+11767, libc.VaList(bp+8, int32(16)+int32((*_Fn)(unsafe.Pointer(fn)).Fvararg)*int32(64)))
+		fprintf(tls, qbe, f, __ccgo_ts+11816, libc.VaList(bp+8, int32(16)+int32((*_Fn)(unsafe.Pointer(fn)).Fvararg)*int32(64)))
 		goto _11
 	_9:
 		;
@@ -23053,7 +21221,7 @@ func x_rv64_emitfn(tls *libc.TLS, qbe *_QBE, fn uintptr, f uintptr) {
 	Jmp:
 		;
 		if (*_Blk)(unsafe.Pointer(b)).Fs1 != (*_Blk)(unsafe.Pointer(b)).Flink {
-			fprintf(tls, qbe, f, __ccgo_ts+11817, libc.VaList(bp+8, uint32(qbe.s_id02)+(*_Blk)(unsafe.Pointer((*_Blk)(unsafe.Pointer(b)).Fs1)).Fid))
+			fprintf(tls, qbe, f, __ccgo_ts+11866, libc.VaList(bp+8, libc.Uint32FromInt32(qbe.s_id02)+(*_Blk)(unsafe.Pointer((*_Blk)(unsafe.Pointer(b)).Fs1)).Fid))
 		} else {
 			lbl = 0
 		}
@@ -23068,11 +21236,11 @@ func x_rv64_emitfn(tls *libc.TLS, qbe *_QBE, fn uintptr, f uintptr) {
 			neg = int32(1)
 		}
 		if neg != 0 {
-			v14 = __ccgo_ts + 9149
+			v14 = __ccgo_ts + 9198
 		} else {
-			v14 = __ccgo_ts + 9146
+			v14 = __ccgo_ts + 9195
 		}
-		fprintf(tls, qbe, f, __ccgo_ts+11826, libc.VaList(bp+8, v14, qbe.s_rname2[int32(*(*uint32)(unsafe.Pointer(b + 20 + 4 + 0))&0xfffffff8>>3)], uint32(qbe.s_id02)+(*_Blk)(unsafe.Pointer((*_Blk)(unsafe.Pointer(b)).Fs2)).Fid))
+		fprintf(tls, qbe, f, __ccgo_ts+11875, libc.VaList(bp+8, v14, qbe.s_rname2[int32(*(*uint32)(unsafe.Pointer(b + 20 + 4 + 0))&0xfffffff8>>3)], libc.Uint32FromInt32(qbe.s_id02)+(*_Blk)(unsafe.Pointer((*_Blk)(unsafe.Pointer(b)).Fs2)).Fid))
 		goto Jmp
 	_11:
 		;
@@ -23092,7 +21260,7 @@ func __ccgo_fp(f interface{}) uintptr {
 
 var __ccgo_ts = (*reflect.StringHeader)(unsafe.Pointer(&__ccgo_ts1)).Data
 
-var __ccgo_ts1 = "/* end data */\n\n\x00**** Function %s ****\x00\n> After parsing:\n\x00/* end function %s */\n\n\x00\n\x00unknown target '%s'\n\x00util.c\x00emalloc, out of memory\x00interning table overflow\x00emit, too many instructions\x00%s.%d\x00invalid alloc size %ld\x00isel\x00unlikely alloc argument %%%s for %%%s\x00[\x00 %s\x00 ]\n\x00add\x00sub\x00neg\x00div\x00rem\x00udiv\x00urem\x00mul\x00and\x00or\x00xor\x00sar\x00shr\x00shl\x00ceqw\x00cnew\x00csgew\x00csgtw\x00cslew\x00csltw\x00cugew\x00cugtw\x00culew\x00cultw\x00ceql\x00cnel\x00csgel\x00csgtl\x00cslel\x00csltl\x00cugel\x00cugtl\x00culel\x00cultl\x00ceqs\x00cges\x00cgts\x00cles\x00clts\x00cnes\x00cos\x00cuos\x00ceqd\x00cged\x00cgtd\x00cled\x00cltd\x00cned\x00cod\x00cuod\x00storeb\x00storeh\x00storew\x00storel\x00stores\x00stored\x00loadsb\x00loadub\x00loadsh\x00loaduh\x00loadsw\x00loaduw\x00load\x00extsb\x00extub\x00extsh\x00extuh\x00extsw\x00extuw\x00exts\x00truncd\x00stosi\x00stoui\x00dtosi\x00dtoui\x00swtof\x00uwtof\x00sltof\x00ultof\x00cast\x00alloc4\x00alloc8\x00alloc16\x00vaarg\x00vastart\x00copy\x00dbgloc\x00nop\x00addr\x00blit0\x00blit1\x00swap\x00sign\x00salloc\x00xidiv\x00xdiv\x00xcmp\x00xtest\x00acmp\x00acmn\x00afcmp\x00reqz\x00rnez\x00par\x00parsb\x00parub\x00parsh\x00paruh\x00parc\x00pare\x00arg\x00argsb\x00argub\x00argsh\x00arguh\x00argc\x00arge\x00argv\x00call\x00flagieq\x00flagine\x00flagisge\x00flagisgt\x00flagisle\x00flagislt\x00flagiuge\x00flagiugt\x00flagiule\x00flagiult\x00flagfeq\x00flagfge\x00flagfgt\x00flagfle\x00flagflt\x00flagfne\x00flagfo\x00flagfuo\x00loadw\x00loadl\x00loads\x00loadd\x00alloc1\x00alloc2\x00blit\x00env\x00phi\x00jmp\x00jnz\x00ret\x00hlt\x00export\x00thread\x00function\x00type\x00data\x00section\x00align\x00dbgfile\x00l\x00w\x00sh\x00uh\x00h\x00sb\x00ub\x00b\x00d\x00s\x00z\x00...\x00_%f\x00_%lf\x00unterminated string\x00invalid character %c (%d)\x00identifier too long\x00unknown keyword %s\x00label\x00=\x00,\x00(\x00)\x00{\x00}\x00newline\x00??\x00%s expected, got %s instead\x00undefined type :%s\x00invalid class specifier\x00too many instructions\x00no parameters allowed after '...'\x00only one '...' allowed\x00only one environment allowed\x00invalid argument\x00invalid function parameter\x00label or } expected\x00label, instruction or jump expected\x00multiple definitions of block @%s\x00invalid return value\x00invalid argument for jnz jump\x00invalid jump to the start block\x00line number too big\x00cannot use vastart in non-variadic function\x00size class must be w, l, s, or d\x00too many arguments\x00invalid instruction argument\x00, or end of line expected\x00unexpected phi instruction\x00blit size must be constant\x00invalid blit size\x00invalid instruction\x00temporary %%%s is assigned with multiple types\x00multiple entries for @%s in phi %%%s\x00invalid type for operand %%%s in phi %%%s\x00predecessors not matched in phi %%%s\x00invalid instruction type in %s\x00second\x00first\x00no %s operand expected in %s\x00missing %s operand in %s\x00invalid type for %s operand %%%s in %s\x00invalid type for jump argument %%%s in block @%s\x00block @%s is used undefined\x00function name expected\x00function body must start with {\x00empty function\x00last block misses jump\x00invalid type member specifier\x00, or } expected\x00type name and then = expected\x00alignment expected\x00type body must start with {\x00dark types need alignment\x00} expected\x00invalid union member\x00invalid token after offset in ref\x00data name, then = expected\x00expected data contents in { .. }\x00invalid size specifier %c in data\x00constant literal expected\x00only one section allowed\x00section \"name\" expected\x00only data may have thread linkage\x00only data and function have linkage\x00top-level definition expected\x00thread \x00$%s\x00%+li\x00s_%f\x00d_%lf\x00%li\x00R%d\x00%%%s\x00UNDEF\x00S%d\x00%04x\x00:%s\x00 + \x00%d * \x00%d\x00retw\x00retl\x00rets\x00retd\x00retsb\x00retub\x00retsh\x00retuh\x00retc\x00ret0\x00jfieq\x00jfine\x00jfisge\x00jfisgt\x00jfisle\x00jfislt\x00jfiuge\x00jfiugt\x00jfiule\x00jfiult\x00jffeq\x00jffge\x00jffgt\x00jffle\x00jfflt\x00jffne\x00jffo\x00jffuo\x00function $%s() {\n\x00@%s\n\x00\t\x00 =%c phi \x00@%s \x00, \x00 =%c \x00%s\x00 \x00\t%s\x00, :%s\x00\thlt\n\x00\tjmp @%s\n\x00\t%s \x00@%s, @%s\n\x00}\n\x00slot %%%s is read but never stored to\x00\n> After slot promotion:\n\x00\n> Slot coalescing:\n\x00\tkill [\x00 %%%s\x00\tfuse (% 3db) [\x00[%d,%d)\x00{}\x00\tsums %u/%u/%u (killed/fused/total)\n\n\x00ssa.c\x00unreachable\x00invalid input\x00\n> Dominators:\n\x00%10s:\x00\n> After SSA construction:\n\x00ssa temporary %%%s defined more than once\x00%%%s violates ssa invariant\x00ssa temporary %%%s is used undefined in @%s\x00alias.c\x00load.c\x00ld\x00\n> After load elimination:\n\x00\n> Copy information:\x00\n%10s not seen!\x00\n%10s copy of \x00\n\n> After copy elimination:\n\x00fold.c\x00\n> SCCP findings:\x00\n%10s: \x00Top\x00\n dead code: \x00%s \x00(none)\x00\n\n> After constant folding:\n\x00invalid address operand for '%s'\x00blt\x00\n> Liveness analysis:\n\x00\t%-10sin:   \x00\t          out:  \x00\t          gen:  \x00\t          live: \x00%d %d\n\x00\n> Loop information:\n\x00\t%-10s\x00 (% 3d \x00% 3d) \x00\n> Spill costs:\n\x00\t%-10s %d\n\x00\n> Block information:\n\x00\t%-10s (% 5d) \x00\n> After spilling:\n\x00rega.c\x00no more regs\x00 (%s, R%d)\x00cannot have more moves than registers\x00\n> Register mappings:\n\x00\t%-10s beg\x00\t           end\x00%s_%s\x00\n> Register allocation statistics:\n\x00\tnew moves:  %d\n\x00\tnew blocks: %d\n\x00\n> After register allocation:\n\x00.text\x00.data\x00.bss\x00.abort \"unreachable\"\x00.section .tdata,\"awT\"\x00.section .tbss,\"awT\"\x00\x00__DATA\x00__thread_data,thread_local_regular\x00$tlv$init\x00.section __DATA,__thread_vars,thread_local_variables\n\x00%s%s:\n\x00\t.quad __tlv_bootstrap\n\t.quad 0\n\t.quad %s%s%s\n\n\x00.section %s\x00,%s\x00.balign %d\n\x00.globl %s%s\n\x00%s%s%s:\n\x00\t.byte\x00\t.short\x00\t.int\x00\t.quad\x00emit.c\x00invalid common data definition\x00.comm %s%s,%ld\x00,%d\x00\t.fill %ld,1,0\n\x00strings only supported for 'b' currently\x00\t.ascii %s\n\x00%s %s%s%+ld\n\x00%s %ld\n\x00/* floating point constants */\n\x00.section %s\n.p2align %d\n%sfp%d:\x00\n\t.int %d\x00 /* %f */\n\n\x00\n\n\x00.rodata\x00.section .note.GNU-stack,\"\",@progbits\n\x00.type %s, @function\n\x00.size %s, .-%s\n\x00__TEXT,__literal4,4byte_literals\x00__TEXT,__literal8,8byte_literals\x00.file %u %s\n\x00\t.loc %u %u %u\n\x00\t.loc %u %u\n\x00amd64/sysv.c\x00abi\x00sysv abi does not support variadic env calls\x00sysv abi requires alignments of 16 or less\x00\n> After ABI lowering:\n\x00amd64/isel.c\x00invalid constant\x00\"%sfp%d\"\x00unlikely argument %%%s in %s\x00utof\x00ftou\x00unknown instruction %s\x00alloc too large\x00\n> After instruction selection:\n\x00+add%k %1, %=\x00-sub%k %1, %=\x00+and%k %1, %=\x00+or%k %1, %=\x00+xor%k %1, %=\x00-sar%k %B1, %=\x00-shr%k %B1, %=\x00-shl%k %B1, %=\x00+imul%k %1, %=\x00+mulss %1, %=\x00+mulsd %1, %=\x00-div%k %1, %=\x00movq %L0, %M1\x00movl %W0, %M1\x00movw %H0, %M1\x00movb %B0, %M1\x00movss %S0, %M1\x00movsd %D0, %M1\x00mov%k %M0, %=\x00movslq %M0, %L=\x00movl %M0, %W=\x00movsw%k %M0, %=\x00movzw%k %M0, %=\x00movsb%k %M0, %=\x00movzb%k %M0, %=\x00movslq %W0, %L=\x00movl %W0, %W=\x00movsw%k %H0, %=\x00movzw%k %H0, %=\x00movsb%k %B0, %=\x00movzb%k %B0, %=\x00cvtss2sd %0, %=\x00cvtsd2ss %0, %=\x00cvttss2si%k %0, %=\x00cvttsd2si%k %0, %=\x00cvtsi2%k %W0, %=\x00cvtsi2%k %L0, %=\x00movq %D0, %L=\x00movq %L0, %D=\x00lea%k %M0, %=\x00xchg%k %0, %1\x00cqto\x00div%k %0\x00idiv%k %0\x00ucomiss %S0, %S1\x00ucomisd %D0, %D1\x00cmp%k %0, %1\x00test%k %0, %1\x00setbe %B=\n\tmovzb%k %B=, %=\x00setb %B=\n\tmovzb%k %B=, %=\x00setle %B=\n\tmovzb%k %B=, %=\x00setl %B=\n\tmovzb%k %B=, %=\x00setg %B=\n\tmovzb%k %B=, %=\x00setge %B=\n\tmovzb%k %B=, %=\x00seta %B=\n\tmovzb%k %B=, %=\x00setae %B=\n\tmovzb%k %B=, %=\x00setz %B=\n\tmovzb%k %B=, %=\x00setnz %B=\n\tmovzb%k %B=, %=\x00setnp %B=\n\tmovzb%k %B=, %=\x00setp %B=\n\tmovzb%k %B=, %=\x00rax\x00eax\x00ax\x00al\x00rcx\x00ecx\x00cx\x00cl\x00rdx\x00edx\x00dx\x00dl\x00rsi\x00esi\x00si\x00sil\x00rdi\x00edi\x00di\x00dil\x00r8\x00r8d\x00r8w\x00r8b\x00r9\x00r9d\x00r9w\x00r9b\x00r10\x00r10d\x00r10w\x00r10b\x00r11\x00r11d\x00r11w\x00r11b\x00rbx\x00ebx\x00bx\x00bl\x00r12\x00r12d\x00r12w\x00r12b\x00r13\x00r13d\x00r13w\x00r13b\x00r14\x00r14d\x00r14w\x00r14b\x00r15\x00r15d\x00r15w\x00r15b\x00rbp\x00ebp\x00bp\x00bpl\x00rsp\x00esp\x00sp\x00spl\x00%s%s@TLVP\x00%%fs:%s%s@tpoff\x00%s%s\x00%+ld\x00%ld\x00amd64/emit.c\x00xmm%d\x00invalid arg letter %c\x00%d(%%%s)\x00%%rip\x00, %%%s, %d\x00(%%rip)\x00(%%%s)\x00invalid format specifier %%%c\x00no match for %s(%c)\x00wlsd\x00imul%k %0, %1, %=\x00add%k %0, %=\x00mov%k %0, %=\x00neg%k %=\x00\txorp%c %sfp%d(%%rip), %%%s\n\x00xxsd\x00mov%k %=, %1\x00movl %0, %=\x00movl %0>>32, 4+%=\x00mov%k %0, %1\x00mov%k %1, %=\x00movq %%fs:0, %L=\x00\tleaq %s%s@tpoff\x00(%%%s), %%%s\n\x00\tcallq \x00callq *%L0\x00invalid call argument\x00subq %L0, %%rsp\x00nz\x00ge\x00g\x00le\x00ae\x00a\x00be\x00np\x00p\x00\tendbr64\n\x00\tpushq %rbp\n\tmovq %rsp, %rbp\n\x00\tsubq $%lu, %%rsp\n\x00\tmovq %%%s, %d(%%rbp)\n\x00\tmovaps %%xmm%d, %d(%%rbp)\n\x00pushq %L0\x00%sbb%d:\n\x00\tud2\n\x00\tmovq %%rbp, %%rsp\n\tsubq $%lu, %%rsp\n\x00popq %L0\x00\tleave\n\x00\taddq $%lu, %%rsp\n\x00\tret\n\x00\tjmp %sbb%d\n\x00\tj%s %sbb%d\n\x00unhandled jump %d\x00alignments larger than 8 are not supported\x00arm64/abi.c\x00\n> After Apple pre-ABI:\n\x00add %=, %0, %1\x00fadd %=, %0, %1\x00sub %=, %0, %1\x00fsub %=, %0, %1\x00neg %=, %0\x00fneg %=, %0\x00and %=, %0, %1\x00orr %=, %0, %1\x00eor %=, %0, %1\x00asr %=, %0, %1\x00lsr %=, %0, %1\x00lsl %=, %0, %1\x00mul %=, %0, %1\x00fmul %=, %0, %1\x00sdiv %=, %0, %1\x00fdiv %=, %0, %1\x00udiv %=, %0, %1\x00sdiv %?, %0, %1\n\tmsub\t%=, %?, %1, %0\x00udiv %?, %0, %1\n\tmsub\t%=, %?, %1, %0\x00mov %=, %0\x00fmov %=, %0\x00mov %?, %0\n\tmov\t%0, %1\n\tmov\t%1, %?\x00fmov %?, %0\n\tfmov\t%0, %1\n\tfmov\t%1, %?\x00strb %W0, %M1\x00strh %W0, %M1\x00str %W0, %M1\x00str %L0, %M1\x00str %S0, %M1\x00str %D0, %M1\x00ldrsb %=, %M0\x00ldrb %W=, %M0\x00ldrsh %=, %M0\x00ldrh %W=, %M0\x00ldr %=, %M0\x00ldrsw %=, %M0\x00ldr %W=, %M0\x00sxtb %=, %W0\x00uxtb %W=, %W0\x00sxth %=, %W0\x00uxth %W=, %W0\x00sxtw %L=, %W0\x00mov %W=, %W0\x00fcvt %=, %S0\x00fcvt %=, %D0\x00fmov %=, %S0\x00fmov %=, %D0\x00fmov %=, %W0\x00fmov %=, %L0\x00fcvtzs %=, %S0\x00fcvtzu %=, %S0\x00fcvtzs %=, %D0\x00fcvtzu %=, %D0\x00scvtf %=, %W0\x00ucvtf %=, %W0\x00scvtf %=, %L0\x00ucvtf %=, %L0\x00blr %L0\x00cmp %0, %1\x00cmn %0, %1\x00fcmpe %0, %1\x00cset %=, eq\x00cset %=, ne\x00cset %=, ge\x00cset %=, gt\x00cset %=, le\x00cset %=, lt\x00cset %=, cs\x00cset %=, hi\x00cset %=, ls\x00cset %=, cc\x00cset %=, mi\x00cset %=, vc\x00cset %=, vs\x00arm64/emit.c\x00invalid class\x00w%d\x00x%d\x00s%d\x00d%d\x00invalid register\x00invalid escape\x00s31\x00d31\x00invalid second argument\x00#%lu\x00#%lu, lsl #12\x00todo (arm emit): unhandled ref\x00[%s]\x00[x29, %lu]\x00\tadrp\tR, S@pageO\n\tadd\tR, R, S@pageoffO\n\x00\tadrp\tR, SO\n\tadd\tR, R, #:lo12:SO\n\x00\tadrp\tR, S@tlvppage\n\tldr\tR, [R, S@tlvppageoff]\n\x00\tmrs\tR, tpidr_el0\n\tadd\tR, R, #:tprel_hi12:SO, lsl #12\n\tadd\tR, R, #:tprel_lo12_nc:SO\n\x00+%li\x00\tmov\t%s, #%li\n\x00\tmov\t%s, #%d\n\x00\tmovk\t%s, #0x%x, lsl #%d\n\x00\tadd\t%s, x29, #%lu\n\x00\tmov\t%s, #%lu\n\tadd\t%s, x29, %s\n\x00\tmov\t%s, #%lu\n\tmovk\t%s, #%lu, lsl #16\n\tadd\t%s, x29, %s\n\x00\tbl\t%s%s\n\x00sub sp, sp, %0\x00mov %=, sp\x00eq\x00ne\x00gt\x00lt\x00cs\x00hi\x00ls\x00cc\x00mi\x00vc\x00vs\x00\thint\t#34\n\x00\tstr\tq%d, [sp, -16]!\n\x00\tstp\tx%d, x%d, [sp, -16]!\n\x00\tstp\tx29, x30, [sp, -%lu]!\n\x00\tsub\tsp, sp, #%lu\n\tstp\tx29, x30, [sp, -16]!\n\x00\tmov\tx16, #%lu\n\tsub\tsp, sp, x16\n\tstp\tx29, x30, [sp, -16]!\n\x00\tmov\tx16, #%lu\n\tmovk\tx16, #%lu, lsl #16\n\tsub\tsp, sp, x16\n\tstp\tx29, x30, [sp, -16]!\n\x00\tmov\tx29, sp\n\x00%s%d:\n\x00\tbrk\t#1000\n\x00\tmov sp, x29\n\x00\tldp\tx29, x30, [sp], %lu\n\x00\tldp\tx29, x30, [sp], 16\n\tadd\tsp, sp, #%lu\n\x00\tldp\tx29, x30, [sp], 16\n\tmov\tx16, #%lu\n\tadd\tsp, sp, x16\n\x00\tldp\tx29, x30, [sp], 16\n\tmov\tx16, #%lu\n\tmovk\tx16, #%lu, lsl #16\n\tadd\tsp, sp, x16\n\x00\tb\t%s%d\n\x00\tb%s\t%s%d\n\x00rv64/abi.c\x00alignments larger than 16 are not supported\x00rv64/isel.c\x00add%k %=, %0, %1\x00fadd.%k %=, %0, %1\x00sub%k %=, %0, %1\x00fsub.%k %=, %0, %1\x00neg%k %=, %0\x00fneg.%k %=, %0\x00div%k %=, %0, %1\x00fdiv.%k %=, %0, %1\x00rem%k %=, %0, %1\x00rem %=, %0, %1\x00divu%k %=, %0, %1\x00remu%k %=, %0, %1\x00mul%k %=, %0, %1\x00fmul.%k %=, %0, %1\x00or %=, %0, %1\x00xor %=, %0, %1\x00sra%k %=, %0, %1\x00srl%k %=, %0, %1\x00sll%k %=, %0, %1\x00slt %=, %0, %1\x00sltu %=, %0, %1\x00feq.s %=, %0, %1\x00fge.s %=, %0, %1\x00fgt.s %=, %0, %1\x00fle.s %=, %0, %1\x00flt.s %=, %0, %1\x00feq.d %=, %0, %1\x00fge.d %=, %0, %1\x00fgt.d %=, %0, %1\x00fle.d %=, %0, %1\x00flt.d %=, %0, %1\x00sb %0, %M1\x00sh %0, %M1\x00sw %0, %M1\x00sd %0, %M1\x00fsw %0, %M1\x00fsd %0, %M1\x00lb %=, %M0\x00lbu %=, %M0\x00lh %=, %M0\x00lhu %=, %M0\x00lw %=, %M0\x00lwu %=, %M0\x00ld %=, %M0\x00flw %=, %M0\x00fld %=, %M0\x00sext.b %=, %0\x00zext.b %=, %0\x00sext.h %=, %0\x00zext.h %=, %0\x00sext.w %=, %0\x00zext.w %=, %0\x00fcvt.s.d %=, %0\x00fcvt.d.s %=, %0\x00fcvt.w.s %=, %0, rtz\x00fcvt.l.s %=, %0, rtz\x00fcvt.wu.s %=, %0, rtz\x00fcvt.lu.s %=, %0, rtz\x00fcvt.w.d %=, %0, rtz\x00fcvt.l.d %=, %0, rtz\x00fcvt.wu.d %=, %0, rtz\x00fcvt.lu.d %=, %0, rtz\x00fcvt.%k.w %=, %0\x00fcvt.%k.wu %=, %0\x00fcvt.%k.l %=, %0\x00fcvt.%k.lu %=, %0\x00fmv.x.w %=, %0\x00fmv.x.d %=, %0\x00fmv.w.x %=, %0\x00fmv.d.x %=, %0\x00mv %=, %0\x00fmv.%k %=, %0\x00mv %?, %0\n\tmv %0, %1\n\tmv %1, %?\x00fmv.%k %?, %0\n\tfmv.%k %0, %1\n\tfmv.%k %1, %?\x00seqz %=, %0\x00snez %=, %0\x00jalr %0\x00t0\x00t1\x00t2\x00t3\x00t4\x00t5\x00a0\x00a1\x00a2\x00a3\x00a4\x00a5\x00a6\x00a7\x00s1\x00s2\x00s3\x00s4\x00s5\x00s6\x00s7\x00s8\x00s9\x00s10\x00s11\x00fp\x00gp\x00tp\x00ra\x00ft0\x00ft1\x00ft2\x00ft3\x00ft4\x00ft5\x00ft6\x00ft7\x00ft8\x00ft9\x00ft10\x00fa0\x00fa1\x00fa2\x00fa3\x00fa4\x00fa5\x00fa6\x00fa7\x00fs0\x00fs1\x00fs2\x00fs3\x00fs4\x00fs5\x00fs6\x00fs7\x00fs8\x00fs9\x00fs10\x00fs11\x00t6\x00ft11\x00rv64/emit.c\x00invalid address argument\x000(%s)\x00, t6\x00%d(fp)\x00\tlui %s, %%tprel_hi(%s)%s\n\x00\tadd %s, %s, tp, %%tprel_add(%s)%s\n\x00\taddi %s, %s, %%tprel_lo(%s)%s\n\x00\tla %s, \x00\tli %s, %li\n\x00\tli t6, %ld\n\x00\tadd t6, fp, t6\n\x00unimplemented\x00\tadd %s, fp, %ld\n\x00\tli %s, %ld\n\tadd %s, fp, %s\n\x00\tcall %s\n\x00mv %=, sp\x00\tadd sp, sp, -64\n\x00\tsd %s, %d(sp)\n\x00\tsd fp, -16(sp)\n\x00\tsd ra, -8(sp)\n\x00\tadd fp, sp, -16\n\x00\tadd sp, sp, -%d\n\x00\tli t6, %d\n\tsub sp, sp, t6\n\x00sd\x00fsd\x00\t%s %s, %d(sp)\n\x00.L%d:\n\x00\tebreak\n\x00\tadd sp, fp, -%d\n\x00\tli t6, %d\n\tsub sp, fp, t6\n\x00fld\x00\tadd sp, fp, %d\n\tld ra, 8(fp)\n\tld fp, 0(fp)\n\tret\n\x00\tj .L%d\n\x00\tb%sz %s, .L%d\n\x00"
+var __ccgo_ts1 = "/* end data */\n\n\x00**** Function %s ****\x00\n> After parsing:\n\x00/* end function %s */\n\n\x00\n\x00unknown target '%s'\n\x00util.c\x00emalloc, out of memory\x00interning table overflow\x00emit, too many instructions\x00%s.%d\x00invalid alloc size %ld\x00isel\x00unlikely alloc argument %%%s for %%%s\x00[\x00 %s\x00 ]\n\x00add\x00sub\x00neg\x00div\x00rem\x00udiv\x00urem\x00mul\x00and\x00or\x00xor\x00sar\x00shr\x00shl\x00ceqw\x00cnew\x00csgew\x00csgtw\x00cslew\x00csltw\x00cugew\x00cugtw\x00culew\x00cultw\x00ceql\x00cnel\x00csgel\x00csgtl\x00cslel\x00csltl\x00cugel\x00cugtl\x00culel\x00cultl\x00ceqs\x00cges\x00cgts\x00cles\x00clts\x00cnes\x00cos\x00cuos\x00ceqd\x00cged\x00cgtd\x00cled\x00cltd\x00cned\x00cod\x00cuod\x00storeb\x00storeh\x00storew\x00storel\x00stores\x00stored\x00loadsb\x00loadub\x00loadsh\x00loaduh\x00loadsw\x00loaduw\x00load\x00extsb\x00extub\x00extsh\x00extuh\x00extsw\x00extuw\x00exts\x00truncd\x00stosi\x00stoui\x00dtosi\x00dtoui\x00swtof\x00uwtof\x00sltof\x00ultof\x00cast\x00alloc4\x00alloc8\x00alloc16\x00vaarg\x00vastart\x00copy\x00dbgloc\x00nop\x00addr\x00blit0\x00blit1\x00swap\x00sign\x00salloc\x00xidiv\x00xdiv\x00xcmp\x00xtest\x00acmp\x00acmn\x00afcmp\x00reqz\x00rnez\x00par\x00parsb\x00parub\x00parsh\x00paruh\x00parc\x00pare\x00arg\x00argsb\x00argub\x00argsh\x00arguh\x00argc\x00arge\x00argv\x00call\x00flagieq\x00flagine\x00flagisge\x00flagisgt\x00flagisle\x00flagislt\x00flagiuge\x00flagiugt\x00flagiule\x00flagiult\x00flagfeq\x00flagfge\x00flagfgt\x00flagfle\x00flagflt\x00flagfne\x00flagfo\x00flagfuo\x00loadw\x00loadl\x00loads\x00loadd\x00alloc1\x00alloc2\x00blit\x00env\x00phi\x00jmp\x00jnz\x00ret\x00hlt\x00export\x00thread\x00common\x00function\x00type\x00data\x00section\x00align\x00dbgfile\x00l\x00w\x00sh\x00uh\x00h\x00sb\x00ub\x00b\x00d\x00s\x00z\x00...\x00_%f\x00_%lf\x00unterminated string\x00invalid character %c (%d)\x00identifier too long\x00unknown keyword %s\x00label\x00=\x00,\x00(\x00)\x00{\x00}\x00newline\x00??\x00%s expected, got %s instead\x00undefined type :%s\x00invalid class specifier\x00too many instructions\x00no parameters allowed after '...'\x00only one '...' allowed\x00only one environment allowed\x00invalid argument\x00invalid function parameter\x00label or } expected\x00label, instruction or jump expected\x00multiple definitions of block @%s\x00invalid return value\x00invalid argument for jnz jump\x00invalid jump to the start block\x00line number too big\x00column number too big\x00cannot use vastart in non-variadic function\x00size class must be w, l, s, or d\x00too many arguments\x00invalid instruction argument\x00, or end of line expected\x00unexpected phi instruction\x00blit size must be constant\x00invalid blit size\x00invalid instruction\x00temporary %%%s is assigned with multiple types\x00multiple entries for @%s in phi %%%s\x00invalid type for operand %%%s in phi %%%s\x00predecessors not matched in phi %%%s\x00invalid instruction type in %s\x00second\x00first\x00no %s operand expected in %s\x00missing %s operand in %s\x00invalid type for %s operand %%%s in %s\x00invalid type for jump argument %%%s in block @%s\x00block @%s is used undefined\x00function name expected\x00function body must start with {\x00empty function\x00last block misses jump\x00invalid type member specifier\x00, or } expected\x00type name and then = expected\x00alignment expected\x00type body must start with {\x00dark types need alignment\x00} expected\x00invalid union member\x00invalid token after offset in ref\x00data name, then = expected\x00invalid alignment\x00expected data contents in { .. }\x00invalid size specifier %c in data\x00constant literal expected\x00only one section allowed\x00section \"name\" expected\x00only data may have thread linkage\x00only data and function have linkage\x00top-level definition expected\x00thread \x00$%s\x00%+li\x00s_%f\x00d_%lf\x00%li\x00R%d\x00%%%s\x00UNDEF\x00S%d\x00%04x\x00:%s\x00 + \x00%d * \x00%d\x00R\x00retw\x00retl\x00rets\x00retd\x00retsb\x00retub\x00retsh\x00retuh\x00retc\x00ret0\x00jfieq\x00jfine\x00jfisge\x00jfisgt\x00jfisle\x00jfislt\x00jfiuge\x00jfiugt\x00jfiule\x00jfiult\x00jffeq\x00jffge\x00jffgt\x00jffle\x00jfflt\x00jffne\x00jffo\x00jffuo\x00function $%s() {\n\x00@%s\n\x00\t\x00 =%c phi \x00@%s \x00, \x00 =%c \x00%s\x00 \x00\t%s\x00, :%s\x00\thlt\n\x00\tjmp @%s\n\x00\t%s \x00@%s, @%s\n\x00}\n\x00slot %%%s is read but never stored to\x00\n> After slot promotion:\n\x00\n> Slot coalescing:\n\x00\tkill [\x00 %%%s\x00\tfuse (% 3db) [\x00[%d,%d)\x00{}\x00\tsums %u/%u/%u (killed/fused/total)\n\n\x00ssa.c\x00unreachable\x00invalid input\x00\n> Dominators:\n\x00%10s:\x00\n> After SSA construction:\n\x00ssa temporary %%%s defined more than once\x00%%%s violates ssa invariant\x00ssa temporary %%%s is used undefined in @%s\x00alias.c\x00load.c\x00ld\x00\n> After load elimination:\n\x00\n> Copy information:\x00\n%10s not seen!\x00\n%10s copy of \x00\n\n> After copy elimination:\n\x00fold.c\x00\n> SCCP findings:\x00\n%10s: \x00Top\x00\n dead code: \x00%s \x00(none)\x00\n\n> After constant folding:\n\x00invalid address operand for '%s'\x00blt\x00\n> Liveness analysis:\n\x00\t%-10sin:   \x00\t          out:  \x00\t          gen:  \x00\t          live: \x00%d %d\n\x00\n> Loop information:\n\x00\t%-10s\x00 (% 3d \x00% 3d) \x00\n> Spill costs:\n\x00\t%-10s %d\n\x00\n> Block information:\n\x00\t%-10s (% 5d) \x00\n> After spilling:\n\x00rega.c\x00no more regs\x00 (%s, R%d)\x00cannot have more moves than registers\x00\n> Register mappings:\n\x00\t%-10s beg\x00\t           end\x00%s_%s\x00\n> Register allocation statistics:\n\x00\tnew moves:  %d\n\x00\tnew blocks: %d\n\x00\n> After register allocation:\n\x00.text\x00.data\x00.bss\x00.abort \"unreachable\"\x00.section .tdata,\"awT\"\x00.section .tbss,\"awT\"\x00\x00__DATA\x00__thread_data,thread_local_regular\x00$tlv$init\x00.section __DATA,__thread_vars,thread_local_variables\n\x00%s%s:\n\x00\t.quad __tlv_bootstrap\n\t.quad 0\n\t.quad %s%s%s\n\n\x00.section %s\x00,%s\x00.balign %d\n\x00.globl %s%s\n\x00%s%s%s:\n\x00\t.byte\x00\t.short\x00\t.int\x00\t.quad\x00emit.c\x00invalid common data definition\x00.comm %s%s,%ld\x00,%d\x00\t.fill %ld,1,0\n\x00strings only supported for 'b' currently\x00\t.ascii %s\n\x00%s %s%s%+ld\n\x00%s %ld\n\x00/* floating point constants */\n\x00.section %s\n.p2align %d\n%sfp%d:\x00\n\t.int %d\x00 /* %f */\n\n\x00\n\n\x00.rodata\x00.section .note.GNU-stack,\"\",@progbits\n\x00.type %s, @function\n\x00.size %s, .-%s\n\x00__TEXT,__literal4,4byte_literals\x00__TEXT,__literal8,8byte_literals\x00.file %u %s\n\x00\t.loc %u %u %u\n\x00\t.loc %u %u\n\x00amd64/sysv.c\x00abi\x00sysv abi does not support variadic env calls\x00sysv abi requires alignments of 16 or less\x00\n> After ABI lowering:\n\x00amd64/isel.c\x00invalid constant\x00\"%sfp%d\"\x00unlikely argument %%%s in %s\x00utof\x00ftou\x00unknown instruction %s\x00alloc too large\x00\n> After instruction selection:\n\x00+add%k %1, %=\x00-sub%k %1, %=\x00+and%k %1, %=\x00+or%k %1, %=\x00+xor%k %1, %=\x00-sar%k %B1, %=\x00-shr%k %B1, %=\x00-shl%k %B1, %=\x00+imul%k %1, %=\x00+mulss %1, %=\x00+mulsd %1, %=\x00-div%k %1, %=\x00movq %L0, %M1\x00movl %W0, %M1\x00movw %H0, %M1\x00movb %B0, %M1\x00movss %S0, %M1\x00movsd %D0, %M1\x00mov%k %M0, %=\x00movslq %M0, %L=\x00movl %M0, %W=\x00movsw%k %M0, %=\x00movzw%k %M0, %=\x00movsb%k %M0, %=\x00movzb%k %M0, %=\x00movslq %W0, %L=\x00movl %W0, %W=\x00movsw%k %H0, %=\x00movzw%k %H0, %=\x00movsb%k %B0, %=\x00movzb%k %B0, %=\x00cvtss2sd %0, %=\x00cvtsd2ss %0, %=\x00cvttss2si%k %0, %=\x00cvttsd2si%k %0, %=\x00cvtsi2%k %W0, %=\x00cvtsi2%k %L0, %=\x00movq %D0, %L=\x00movq %L0, %D=\x00lea%k %M0, %=\x00xchg%k %0, %1\x00cqto\x00div%k %0\x00idiv%k %0\x00ucomiss %S0, %S1\x00ucomisd %D0, %D1\x00cmp%k %0, %1\x00test%k %0, %1\x00setbe %B=\n\tmovzb%k %B=, %=\x00setb %B=\n\tmovzb%k %B=, %=\x00setle %B=\n\tmovzb%k %B=, %=\x00setl %B=\n\tmovzb%k %B=, %=\x00setg %B=\n\tmovzb%k %B=, %=\x00setge %B=\n\tmovzb%k %B=, %=\x00seta %B=\n\tmovzb%k %B=, %=\x00setae %B=\n\tmovzb%k %B=, %=\x00setz %B=\n\tmovzb%k %B=, %=\x00setnz %B=\n\tmovzb%k %B=, %=\x00setnp %B=\n\tmovzb%k %B=, %=\x00setp %B=\n\tmovzb%k %B=, %=\x00rax\x00eax\x00ax\x00al\x00rcx\x00ecx\x00cx\x00cl\x00rdx\x00edx\x00dx\x00dl\x00rsi\x00esi\x00si\x00sil\x00rdi\x00edi\x00di\x00dil\x00r8\x00r8d\x00r8w\x00r8b\x00r9\x00r9d\x00r9w\x00r9b\x00r10\x00r10d\x00r10w\x00r10b\x00r11\x00r11d\x00r11w\x00r11b\x00rbx\x00ebx\x00bx\x00bl\x00r12\x00r12d\x00r12w\x00r12b\x00r13\x00r13d\x00r13w\x00r13b\x00r14\x00r14d\x00r14w\x00r14b\x00r15\x00r15d\x00r15w\x00r15b\x00rbp\x00ebp\x00bp\x00bpl\x00rsp\x00esp\x00sp\x00spl\x00%s%s@TLVP\x00%%fs:%s%s@tpoff\x00%s%s\x00%+ld\x00%ld\x00amd64/emit.c\x00xmm%d\x00invalid arg letter %c\x00%d(%%%s)\x00%%rip\x00, %%%s, %d\x00(%%rip)\x00(%%%s)\x00invalid format specifier %%%c\x00no match for %s(%c)\x00wlsd\x00imul%k %0, %1, %=\x00add%k %0, %=\x00mov%k %0, %=\x00neg%k %=\x00\txorp%c %sfp%d(%%rip), %%%s\n\x00xxsd\x00mov%k %=, %1\x00movl %0, %=\x00movl %0>>32, 4+%=\x00mov%k %0, %1\x00mov%k %1, %=\x00movq %%fs:0, %L=\x00\tleaq %s%s@tpoff\x00(%%%s), %%%s\n\x00\tcallq \x00callq *%L0\x00invalid call argument\x00subq %L0, %%rsp\x00nz\x00ge\x00g\x00le\x00ae\x00a\x00be\x00np\x00p\x00\tendbr64\n\x00\tpushq %rbp\n\tmovq %rsp, %rbp\n\x00\tsubq $%lu, %%rsp\n\x00\tmovq %%%s, %d(%%rbp)\n\x00\tmovaps %%xmm%d, %d(%%rbp)\n\x00pushq %L0\x00%sbb%d:\n\x00\tud2\n\x00\tmovq %%rbp, %%rsp\n\tsubq $%lu, %%rsp\n\x00popq %L0\x00\tleave\n\x00\taddq $%lu, %%rsp\n\x00\tret\n\x00\tjmp %sbb%d\n\x00\tj%s %sbb%d\n\x00unhandled jump %d\x00alignments larger than 8 are not supported\x00arm64/abi.c\x00\n> After Apple pre-ABI:\n\x00add %=, %0, %1\x00fadd %=, %0, %1\x00sub %=, %0, %1\x00fsub %=, %0, %1\x00neg %=, %0\x00fneg %=, %0\x00and %=, %0, %1\x00orr %=, %0, %1\x00eor %=, %0, %1\x00asr %=, %0, %1\x00lsr %=, %0, %1\x00lsl %=, %0, %1\x00mul %=, %0, %1\x00fmul %=, %0, %1\x00sdiv %=, %0, %1\x00fdiv %=, %0, %1\x00udiv %=, %0, %1\x00sdiv %?, %0, %1\n\tmsub\t%=, %?, %1, %0\x00udiv %?, %0, %1\n\tmsub\t%=, %?, %1, %0\x00mov %=, %0\x00fmov %=, %0\x00mov %?, %0\n\tmov\t%0, %1\n\tmov\t%1, %?\x00fmov %?, %0\n\tfmov\t%0, %1\n\tfmov\t%1, %?\x00strb %W0, %M1\x00strh %W0, %M1\x00str %W0, %M1\x00str %L0, %M1\x00str %S0, %M1\x00str %D0, %M1\x00ldrsb %=, %M0\x00ldrb %W=, %M0\x00ldrsh %=, %M0\x00ldrh %W=, %M0\x00ldr %=, %M0\x00ldrsw %=, %M0\x00ldr %W=, %M0\x00sxtb %=, %W0\x00uxtb %W=, %W0\x00sxth %=, %W0\x00uxth %W=, %W0\x00sxtw %L=, %W0\x00mov %W=, %W0\x00fcvt %=, %S0\x00fcvt %=, %D0\x00fmov %=, %S0\x00fmov %=, %D0\x00fmov %=, %W0\x00fmov %=, %L0\x00fcvtzs %=, %S0\x00fcvtzu %=, %S0\x00fcvtzs %=, %D0\x00fcvtzu %=, %D0\x00scvtf %=, %W0\x00ucvtf %=, %W0\x00scvtf %=, %L0\x00ucvtf %=, %L0\x00blr %L0\x00cmp %0, %1\x00cmn %0, %1\x00fcmpe %0, %1\x00cset %=, eq\x00cset %=, ne\x00cset %=, ge\x00cset %=, gt\x00cset %=, le\x00cset %=, lt\x00cset %=, cs\x00cset %=, hi\x00cset %=, ls\x00cset %=, cc\x00cset %=, mi\x00cset %=, vc\x00cset %=, vs\x00arm64/emit.c\x00invalid class\x00w%d\x00x%d\x00s%d\x00d%d\x00invalid register\x00invalid escape\x00s31\x00d31\x00invalid second argument\x00#%lu\x00#%lu, lsl #12\x00todo (arm emit): unhandled ref\x00[%s]\x00[x29, %lu]\x00\tadrp\tR, S@pageO\n\tadd\tR, R, S@pageoffO\n\x00\tadrp\tR, SO\n\tadd\tR, R, #:lo12:SO\n\x00\tadrp\tR, S@tlvppage\n\tldr\tR, [R, S@tlvppageoff]\n\x00\tmrs\tR, tpidr_el0\n\tadd\tR, R, #:tprel_hi12:SO, lsl #12\n\tadd\tR, R, #:tprel_lo12_nc:SO\n\x00+%li\x00\tmov\t%s, #%li\n\x00\tmov\t%s, #%d\n\x00\tmovk\t%s, #0x%x, lsl #%d\n\x00\tadd\t%s, x29, #%lu\n\x00\tmov\t%s, #%lu\n\tadd\t%s, x29, %s\n\x00\tmov\t%s, #%lu\n\tmovk\t%s, #%lu, lsl #16\n\tadd\t%s, x29, %s\n\x00\tbl\t%s%s\n\x00sub sp, sp, %0\x00mov %=, sp\x00eq\x00ne\x00gt\x00lt\x00cs\x00hi\x00ls\x00cc\x00mi\x00vc\x00vs\x00\thint\t#34\n\x00\tstr\tq%d, [sp, -16]!\n\x00\tstp\tx%d, x%d, [sp, -16]!\n\x00\tstp\tx29, x30, [sp, -%lu]!\n\x00\tsub\tsp, sp, #%lu\n\tstp\tx29, x30, [sp, -16]!\n\x00\tmov\tx16, #%lu\n\tsub\tsp, sp, x16\n\tstp\tx29, x30, [sp, -16]!\n\x00\tmov\tx16, #%lu\n\tmovk\tx16, #%lu, lsl #16\n\tsub\tsp, sp, x16\n\tstp\tx29, x30, [sp, -16]!\n\x00\tmov\tx29, sp\n\x00%s%d:\n\x00\tbrk\t#1000\n\x00\tmov sp, x29\n\x00\tldp\tx29, x30, [sp], %lu\n\x00\tldp\tx29, x30, [sp], 16\n\tadd\tsp, sp, #%lu\n\x00\tldp\tx29, x30, [sp], 16\n\tmov\tx16, #%lu\n\tadd\tsp, sp, x16\n\x00\tldp\tx29, x30, [sp], 16\n\tmov\tx16, #%lu\n\tmovk\tx16, #%lu, lsl #16\n\tadd\tsp, sp, x16\n\x00\tb\t%s%d\n\x00\tb%s\t%s%d\n\x00rv64/abi.c\x00alignments larger than 16 are not supported\x00rv64/isel.c\x00add%k %=, %0, %1\x00fadd.%k %=, %0, %1\x00sub%k %=, %0, %1\x00fsub.%k %=, %0, %1\x00neg%k %=, %0\x00fneg.%k %=, %0\x00div%k %=, %0, %1\x00fdiv.%k %=, %0, %1\x00rem%k %=, %0, %1\x00rem %=, %0, %1\x00divu%k %=, %0, %1\x00remu%k %=, %0, %1\x00mul%k %=, %0, %1\x00fmul.%k %=, %0, %1\x00or %=, %0, %1\x00xor %=, %0, %1\x00sra%k %=, %0, %1\x00srl%k %=, %0, %1\x00sll%k %=, %0, %1\x00slt %=, %0, %1\x00sltu %=, %0, %1\x00feq.s %=, %0, %1\x00fge.s %=, %0, %1\x00fgt.s %=, %0, %1\x00fle.s %=, %0, %1\x00flt.s %=, %0, %1\x00feq.d %=, %0, %1\x00fge.d %=, %0, %1\x00fgt.d %=, %0, %1\x00fle.d %=, %0, %1\x00flt.d %=, %0, %1\x00sb %0, %M1\x00sh %0, %M1\x00sw %0, %M1\x00sd %0, %M1\x00fsw %0, %M1\x00fsd %0, %M1\x00lb %=, %M0\x00lbu %=, %M0\x00lh %=, %M0\x00lhu %=, %M0\x00lw %=, %M0\x00lwu %=, %M0\x00ld %=, %M0\x00flw %=, %M0\x00fld %=, %M0\x00sext.b %=, %0\x00zext.b %=, %0\x00sext.h %=, %0\x00zext.h %=, %0\x00sext.w %=, %0\x00zext.w %=, %0\x00fcvt.s.d %=, %0\x00fcvt.d.s %=, %0\x00fcvt.w.s %=, %0, rtz\x00fcvt.l.s %=, %0, rtz\x00fcvt.wu.s %=, %0, rtz\x00fcvt.lu.s %=, %0, rtz\x00fcvt.w.d %=, %0, rtz\x00fcvt.l.d %=, %0, rtz\x00fcvt.wu.d %=, %0, rtz\x00fcvt.lu.d %=, %0, rtz\x00fcvt.%k.w %=, %0\x00fcvt.%k.wu %=, %0\x00fcvt.%k.l %=, %0\x00fcvt.%k.lu %=, %0\x00fmv.x.w %=, %0\x00fmv.x.d %=, %0\x00fmv.w.x %=, %0\x00fmv.d.x %=, %0\x00mv %=, %0\x00fmv.%k %=, %0\x00mv %?, %0\n\tmv %0, %1\n\tmv %1, %?\x00fmv.%k %?, %0\n\tfmv.%k %0, %1\n\tfmv.%k %1, %?\x00seqz %=, %0\x00snez %=, %0\x00jalr %0\x00t0\x00t1\x00t2\x00t3\x00t4\x00t5\x00a0\x00a1\x00a2\x00a3\x00a4\x00a5\x00a6\x00a7\x00s1\x00s2\x00s3\x00s4\x00s5\x00s6\x00s7\x00s8\x00s9\x00s10\x00s11\x00fp\x00gp\x00tp\x00ra\x00ft0\x00ft1\x00ft2\x00ft3\x00ft4\x00ft5\x00ft6\x00ft7\x00ft8\x00ft9\x00ft10\x00fa0\x00fa1\x00fa2\x00fa3\x00fa4\x00fa5\x00fa6\x00fa7\x00fs0\x00fs1\x00fs2\x00fs3\x00fs4\x00fs5\x00fs6\x00fs7\x00fs8\x00fs9\x00fs10\x00fs11\x00t6\x00ft11\x00rv64/emit.c\x00invalid address argument\x000(%s)\x00, t6\x00%d(fp)\x00\tlui %s, %%tprel_hi(%s)%s\n\x00\tadd %s, %s, tp, %%tprel_add(%s)%s\n\x00\taddi %s, %s, %%tprel_lo(%s)%s\n\x00\tla %s, \x00\tli %s, %li\n\x00\tli t6, %ld\n\x00\tadd t6, fp, t6\n\x00unimplemented\x00\tadd %s, fp, %ld\n\x00\tli %s, %ld\n\tadd %s, fp, %s\n\x00\tcall %s\n\x00mv %=, sp\x00\tadd sp, sp, -64\n\x00\tsd %s, %d(sp)\n\x00\tsd fp, -16(sp)\n\x00\tsd ra, -8(sp)\n\x00\tadd fp, sp, -16\n\x00\tadd sp, sp, -%d\n\x00\tli t6, %d\n\tsub sp, sp, t6\n\x00sd\x00fsd\x00\t%s %s, %d(sp)\n\x00.L%d:\n\x00\tebreak\n\x00\tadd sp, fp, -%d\n\x00\tli t6, %d\n\tsub sp, fp, t6\n\x00fld\x00\tadd sp, fp, %d\n\tld ra, 8(fp)\n\tld fp, 0(fp)\n\tret\n\x00\tj .L%d\n\x00\tb%sz %s, .L%d\n\x00"
 
 type _QBE struct {
 	mallocs          map[uintptr]struct{}
@@ -23143,7 +21311,7 @@ type _QBE struct {
 	s_itbl           [4096]_Bucket
 	s_jtoa           [32]uintptr
 	s_ktoc           [5]int8
-	s_kwmap          [139]uintptr
+	s_kwmap          [140]uintptr
 	s_lexh           [512]_uchar
 	s_lnum           int32
 	s_locs           int32
@@ -23187,38 +21355,39 @@ type _QBE struct {
 		Fdst _Ref
 		Fcls int32
 	}
-	s_pool   uintptr
-	s_ptr    [256]uintptr
-	s_rcls   int32
-	s_regu   _bits
-	s_retreg [2][2]int32
-	s_rname  [17][4]uintptr
-	s_rname2 [64]uintptr
-	s_sec    [2][3]uintptr
-	s_sec1   [3]uintptr
-	s_sec2   [3]uintptr
-	s_slot4  int32
-	s_slot8  int32
-	s_st     [4]int32
-	s_stash  uintptr
-	s_stblk  _uint
-	s_stmov  _uint
-	s_store3 [4]int32
-	s_tarr   uintptr
-	s_thead  int32
-	s_tlist  [6]uintptr
-	s_tmp    uintptr
-	s_tmp1   uintptr
-	s_tmph   [16384]int32
-	s_tok    [80]int8
-	s_tokval struct {
+	s_pool    uintptr
+	s_ptr     [256]uintptr
+	s_rcls    int32
+	s_regu    _bits
+	s_retreg  [2][2]int32
+	s_rname   [17][4]uintptr
+	s_rname2  [64]uintptr
+	s_sec     [2][3]uintptr
+	s_sec1    [3]uintptr
+	s_sec2    [3]uintptr
+	s_slot4   int32
+	s_slot8   int32
+	s_st      [4]int32
+	s_stash   uintptr
+	s_stblk   _uint
+	s_stmov   _uint
+	s_store3  [4]int32
+	s_tarr    uintptr
+	s_thead   int32
+	s_tlist   [6]uintptr
+	s_tmp     uintptr
+	s_tmp1    uintptr
+	s_tmph    uintptr
+	s_tmphcap int32
+	s_tok     [80]int8
+	s_tokval  struct {
 		Fchr  int8
 		Ffltd float64
 		Fflts float32
 		Fnum  _int64_t
 		Fstr  uintptr
 	}
-	s_ttoa             [139]uintptr
+	s_ttoa             [140]uintptr
 	s_ulog2_tab64      [64]int32
 	s_usewrk           uintptr
 	s_val              uintptr
@@ -23592,50 +21761,50 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 		},
 	}
 	qbe.s_ctoa = [18]uintptr{
-		0:  __ccgo_ts + 1228,
-		1:  __ccgo_ts + 7126,
-		2:  __ccgo_ts + 7129,
-		3:  __ccgo_ts + 7132,
-		4:  __ccgo_ts + 7134,
-		5:  __ccgo_ts + 1204,
-		6:  __ccgo_ts + 7137,
-		7:  __ccgo_ts + 7140,
-		8:  __ccgo_ts + 7142,
-		9:  __ccgo_ts + 1222,
-		10: __ccgo_ts + 1228,
-		11: __ccgo_ts + 7137,
-		12: __ccgo_ts + 7140,
-		13: __ccgo_ts + 7142,
-		14: __ccgo_ts + 1222,
-		15: __ccgo_ts + 7126,
-		16: __ccgo_ts + 7145,
-		17: __ccgo_ts + 7148,
+		0:  __ccgo_ts + 1235,
+		1:  __ccgo_ts + 7175,
+		2:  __ccgo_ts + 7178,
+		3:  __ccgo_ts + 7181,
+		4:  __ccgo_ts + 7183,
+		5:  __ccgo_ts + 1211,
+		6:  __ccgo_ts + 7186,
+		7:  __ccgo_ts + 7189,
+		8:  __ccgo_ts + 7191,
+		9:  __ccgo_ts + 1229,
+		10: __ccgo_ts + 1235,
+		11: __ccgo_ts + 7186,
+		12: __ccgo_ts + 7189,
+		13: __ccgo_ts + 7191,
+		14: __ccgo_ts + 1229,
+		15: __ccgo_ts + 7175,
+		16: __ccgo_ts + 7194,
+		17: __ccgo_ts + 7197,
 	}
 	qbe.s_ctoa1 = [18]uintptr{
-		0:  __ccgo_ts + 9146,
-		1:  __ccgo_ts + 9149,
-		2:  __ccgo_ts + 7129,
-		3:  __ccgo_ts + 9152,
-		4:  __ccgo_ts + 7134,
-		5:  __ccgo_ts + 9155,
-		6:  __ccgo_ts + 9158,
-		7:  __ccgo_ts + 9161,
-		8:  __ccgo_ts + 9164,
-		9:  __ccgo_ts + 9167,
-		10: __ccgo_ts + 9146,
-		11: __ccgo_ts + 7129,
-		12: __ccgo_ts + 9152,
-		13: __ccgo_ts + 9164,
-		14: __ccgo_ts + 9170,
-		15: __ccgo_ts + 9149,
-		16: __ccgo_ts + 9173,
-		17: __ccgo_ts + 9176,
+		0:  __ccgo_ts + 9195,
+		1:  __ccgo_ts + 9198,
+		2:  __ccgo_ts + 7178,
+		3:  __ccgo_ts + 9201,
+		4:  __ccgo_ts + 7183,
+		5:  __ccgo_ts + 9204,
+		6:  __ccgo_ts + 9207,
+		7:  __ccgo_ts + 9210,
+		8:  __ccgo_ts + 9213,
+		9:  __ccgo_ts + 9216,
+		10: __ccgo_ts + 9195,
+		11: __ccgo_ts + 7178,
+		12: __ccgo_ts + 9201,
+		13: __ccgo_ts + 9213,
+		14: __ccgo_ts + 9219,
+		15: __ccgo_ts + 9198,
+		16: __ccgo_ts + 9222,
+		17: __ccgo_ts + 9225,
 	}
 	qbe.s_dtoa = [6]uintptr{
-		2: __ccgo_ts + 4671,
-		3: __ccgo_ts + 4678,
-		4: __ccgo_ts + 4686,
-		5: __ccgo_ts + 4692,
+		2: __ccgo_ts + 4720,
+		3: __ccgo_ts + 4727,
+		4: __ccgo_ts + 4735,
+		5: __ccgo_ts + 4741,
 	}
 	qbe.s_extcpy = [7]_bits{
 		1: libc.Uint64FromInt32(1)<<int32(_Wsb) | libc.Uint64FromInt32(1)<<int32(_Wsh) | libc.Uint64FromInt32(1)<<int32(_Wsw),
@@ -23686,40 +21855,40 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 		7: int32(_A7),
 	}
 	qbe.s_jtoa = [32]uintptr{
-		1:  __ccgo_ts + 3043,
-		2:  __ccgo_ts + 3048,
-		3:  __ccgo_ts + 3053,
-		4:  __ccgo_ts + 3058,
-		5:  __ccgo_ts + 3063,
-		6:  __ccgo_ts + 3069,
-		7:  __ccgo_ts + 3075,
-		8:  __ccgo_ts + 3081,
-		9:  __ccgo_ts + 3087,
-		10: __ccgo_ts + 3092,
+		1:  __ccgo_ts + 3092,
+		2:  __ccgo_ts + 3097,
+		3:  __ccgo_ts + 3102,
+		4:  __ccgo_ts + 3107,
+		5:  __ccgo_ts + 3112,
+		6:  __ccgo_ts + 3118,
+		7:  __ccgo_ts + 3124,
+		8:  __ccgo_ts + 3130,
+		9:  __ccgo_ts + 3136,
+		10: __ccgo_ts + 3141,
 		11: __ccgo_ts + 1133,
 		12: __ccgo_ts + 1137,
-		13: __ccgo_ts + 3097,
-		14: __ccgo_ts + 3103,
-		15: __ccgo_ts + 3109,
-		16: __ccgo_ts + 3116,
-		17: __ccgo_ts + 3123,
-		18: __ccgo_ts + 3130,
-		19: __ccgo_ts + 3137,
-		20: __ccgo_ts + 3144,
-		21: __ccgo_ts + 3151,
-		22: __ccgo_ts + 3158,
-		23: __ccgo_ts + 3165,
-		24: __ccgo_ts + 3171,
-		25: __ccgo_ts + 3177,
-		26: __ccgo_ts + 3183,
-		27: __ccgo_ts + 3189,
-		28: __ccgo_ts + 3195,
-		29: __ccgo_ts + 3201,
-		30: __ccgo_ts + 3206,
+		13: __ccgo_ts + 3146,
+		14: __ccgo_ts + 3152,
+		15: __ccgo_ts + 3158,
+		16: __ccgo_ts + 3165,
+		17: __ccgo_ts + 3172,
+		18: __ccgo_ts + 3179,
+		19: __ccgo_ts + 3186,
+		20: __ccgo_ts + 3193,
+		21: __ccgo_ts + 3200,
+		22: __ccgo_ts + 3207,
+		23: __ccgo_ts + 3214,
+		24: __ccgo_ts + 3220,
+		25: __ccgo_ts + 3226,
+		26: __ccgo_ts + 3232,
+		27: __ccgo_ts + 3238,
+		28: __ccgo_ts + 3244,
+		29: __ccgo_ts + 3250,
+		30: __ccgo_ts + 3255,
 		31: __ccgo_ts + 1145,
 	}
 	qbe.s_ktoc = [5]int8{'w', 'l', 's', 'd'}
-	qbe.s_kwmap = [139]uintptr{
+	qbe.s_kwmap = [140]uintptr{
 		88:  __ccgo_ts + 1082,
 		89:  __ccgo_ts + 1088,
 		90:  __ccgo_ts + 1094,
@@ -23737,23 +21906,24 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 		102: __ccgo_ts + 1149,
 		103: __ccgo_ts + 1156,
 		104: __ccgo_ts + 1163,
-		105: __ccgo_ts + 1172,
-		106: __ccgo_ts + 1177,
-		107: __ccgo_ts + 1182,
-		108: __ccgo_ts + 1190,
-		109: __ccgo_ts + 1196,
-		110: __ccgo_ts + 1204,
-		111: __ccgo_ts + 1206,
-		112: __ccgo_ts + 1208,
-		113: __ccgo_ts + 1211,
-		114: __ccgo_ts + 1214,
-		115: __ccgo_ts + 1216,
-		116: __ccgo_ts + 1219,
-		117: __ccgo_ts + 1222,
-		118: __ccgo_ts + 1224,
-		119: __ccgo_ts + 1226,
-		120: __ccgo_ts + 1228,
-		137: __ccgo_ts + 1230,
+		105: __ccgo_ts + 1170,
+		106: __ccgo_ts + 1179,
+		107: __ccgo_ts + 1184,
+		108: __ccgo_ts + 1189,
+		109: __ccgo_ts + 1197,
+		110: __ccgo_ts + 1203,
+		111: __ccgo_ts + 1211,
+		112: __ccgo_ts + 1213,
+		113: __ccgo_ts + 1215,
+		114: __ccgo_ts + 1218,
+		115: __ccgo_ts + 1221,
+		116: __ccgo_ts + 1223,
+		117: __ccgo_ts + 1226,
+		118: __ccgo_ts + 1229,
+		119: __ccgo_ts + 1231,
+		120: __ccgo_ts + 1233,
+		121: __ccgo_ts + 1235,
+		138: __ccgo_ts + 1237,
 	}
 	qbe.s_match = [13]_bits{
 		4:  libc.Uint64FromInt32(1) << int32(_Pob),
@@ -23787,216 +21957,216 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 		0: {
 			Fop:  int16(_Oadd),
 			Fcls: int16(_Ka),
-			Ffmt: __ccgo_ts + 5406,
+			Ffmt: __ccgo_ts + 5455,
 		},
 		1: {
 			Fop:  int16(_Osub),
 			Fcls: int16(_Ka),
-			Ffmt: __ccgo_ts + 5420,
+			Ffmt: __ccgo_ts + 5469,
 		},
 		2: {
 			Fop:  int16(_Oand),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 5434,
+			Ffmt: __ccgo_ts + 5483,
 		},
 		3: {
 			Fop:  int16(_Oor),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 5448,
+			Ffmt: __ccgo_ts + 5497,
 		},
 		4: {
 			Fop:  int16(_Oxor),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 5461,
+			Ffmt: __ccgo_ts + 5510,
 		},
 		5: {
 			Fop:  int16(_Osar),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 5475,
+			Ffmt: __ccgo_ts + 5524,
 		},
 		6: {
 			Fop:  int16(_Oshr),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 5490,
+			Ffmt: __ccgo_ts + 5539,
 		},
 		7: {
 			Fop:  int16(_Oshl),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 5505,
+			Ffmt: __ccgo_ts + 5554,
 		},
 		8: {
 			Fop:  int16(_Omul),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 5520,
+			Ffmt: __ccgo_ts + 5569,
 		},
 		9: {
 			Fop:  int16(_Omul),
 			Fcls: int16(_Ks),
-			Ffmt: __ccgo_ts + 5535,
+			Ffmt: __ccgo_ts + 5584,
 		},
 		10: {
 			Fop:  int16(_Omul),
 			Fcls: int16(_Kd),
-			Ffmt: __ccgo_ts + 5549,
+			Ffmt: __ccgo_ts + 5598,
 		},
 		11: {
 			Fop:  int16(_Odiv),
 			Fcls: int16(_Ka),
-			Ffmt: __ccgo_ts + 5563,
+			Ffmt: __ccgo_ts + 5612,
 		},
 		12: {
 			Fop:  int16(_Ostorel),
 			Fcls: int16(_Ka),
-			Ffmt: __ccgo_ts + 5577,
+			Ffmt: __ccgo_ts + 5626,
 		},
 		13: {
 			Fop:  int16(_Ostorew),
 			Fcls: int16(_Ka),
-			Ffmt: __ccgo_ts + 5591,
+			Ffmt: __ccgo_ts + 5640,
 		},
 		14: {
 			Fop:  int16(_Ostoreh),
 			Fcls: int16(_Ka),
-			Ffmt: __ccgo_ts + 5605,
+			Ffmt: __ccgo_ts + 5654,
 		},
 		15: {
 			Fop:  int16(_Ostoreb),
 			Fcls: int16(_Ka),
-			Ffmt: __ccgo_ts + 5619,
+			Ffmt: __ccgo_ts + 5668,
 		},
 		16: {
 			Fop:  int16(_Ostores),
 			Fcls: int16(_Ka),
-			Ffmt: __ccgo_ts + 5633,
+			Ffmt: __ccgo_ts + 5682,
 		},
 		17: {
 			Fop:  int16(_Ostored),
 			Fcls: int16(_Ka),
-			Ffmt: __ccgo_ts + 5648,
+			Ffmt: __ccgo_ts + 5697,
 		},
 		18: {
 			Fop:  int16(_Oload),
 			Fcls: int16(_Ka),
-			Ffmt: __ccgo_ts + 5663,
+			Ffmt: __ccgo_ts + 5712,
 		},
 		19: {
 			Fop:  int16(_Oloadsw),
 			Fcls: int16(_Kl),
-			Ffmt: __ccgo_ts + 5677,
+			Ffmt: __ccgo_ts + 5726,
 		},
 		20: {
 			Fop:  int16(_Oloadsw),
-			Ffmt: __ccgo_ts + 5693,
+			Ffmt: __ccgo_ts + 5742,
 		},
 		21: {
 			Fop:  int16(_Oloaduw),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 5693,
+			Ffmt: __ccgo_ts + 5742,
 		},
 		22: {
 			Fop:  int16(_Oloadsh),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 5707,
+			Ffmt: __ccgo_ts + 5756,
 		},
 		23: {
 			Fop:  int16(_Oloaduh),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 5723,
+			Ffmt: __ccgo_ts + 5772,
 		},
 		24: {
 			Fop:  int16(_Oloadsb),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 5739,
+			Ffmt: __ccgo_ts + 5788,
 		},
 		25: {
 			Fop:  int16(_Oloadub),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 5755,
+			Ffmt: __ccgo_ts + 5804,
 		},
 		26: {
 			Fop:  int16(_Oextsw),
 			Fcls: int16(_Kl),
-			Ffmt: __ccgo_ts + 5771,
+			Ffmt: __ccgo_ts + 5820,
 		},
 		27: {
 			Fop:  int16(_Oextuw),
 			Fcls: int16(_Kl),
-			Ffmt: __ccgo_ts + 5787,
+			Ffmt: __ccgo_ts + 5836,
 		},
 		28: {
 			Fop:  int16(_Oextsh),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 5801,
+			Ffmt: __ccgo_ts + 5850,
 		},
 		29: {
 			Fop:  int16(_Oextuh),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 5817,
+			Ffmt: __ccgo_ts + 5866,
 		},
 		30: {
 			Fop:  int16(_Oextsb),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 5833,
+			Ffmt: __ccgo_ts + 5882,
 		},
 		31: {
 			Fop:  int16(_Oextub),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 5849,
+			Ffmt: __ccgo_ts + 5898,
 		},
 		32: {
 			Fop:  int16(_Oexts),
 			Fcls: int16(_Kd),
-			Ffmt: __ccgo_ts + 5865,
+			Ffmt: __ccgo_ts + 5914,
 		},
 		33: {
 			Fop:  int16(_Otruncd),
 			Fcls: int16(_Ks),
-			Ffmt: __ccgo_ts + 5881,
+			Ffmt: __ccgo_ts + 5930,
 		},
 		34: {
 			Fop:  int16(_Ostosi),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 5897,
+			Ffmt: __ccgo_ts + 5946,
 		},
 		35: {
 			Fop:  int16(_Odtosi),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 5916,
+			Ffmt: __ccgo_ts + 5965,
 		},
 		36: {
 			Fop:  int16(_Oswtof),
 			Fcls: int16(_Ka),
-			Ffmt: __ccgo_ts + 5935,
+			Ffmt: __ccgo_ts + 5984,
 		},
 		37: {
 			Fop:  int16(_Osltof),
 			Fcls: int16(_Ka),
-			Ffmt: __ccgo_ts + 5952,
+			Ffmt: __ccgo_ts + 6001,
 		},
 		38: {
 			Fop:  int16(_Ocast),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 5969,
+			Ffmt: __ccgo_ts + 6018,
 		},
 		39: {
 			Fop:  int16(_Ocast),
 			Fcls: int16(_Ka),
-			Ffmt: __ccgo_ts + 5983,
+			Ffmt: __ccgo_ts + 6032,
 		},
 		40: {
 			Fop:  int16(_Oaddr),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 5997,
+			Ffmt: __ccgo_ts + 6046,
 		},
 		41: {
 			Fop:  int16(_Oswap),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 6011,
+			Ffmt: __ccgo_ts + 6060,
 		},
 		42: {
 			Fop:  int16(_Osign),
 			Fcls: int16(_Kl),
-			Ffmt: __ccgo_ts + 6025,
+			Ffmt: __ccgo_ts + 6074,
 		},
 		43: {
 			Fop:  int16(_Osign),
@@ -24005,122 +22175,122 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 		44: {
 			Fop:  int16(_Oxdiv),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 6030,
+			Ffmt: __ccgo_ts + 6079,
 		},
 		45: {
 			Fop:  int16(_Oxidiv),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 6039,
+			Ffmt: __ccgo_ts + 6088,
 		},
 		46: {
 			Fop:  int16(_Oxcmp),
 			Fcls: int16(_Ks),
-			Ffmt: __ccgo_ts + 6049,
+			Ffmt: __ccgo_ts + 6098,
 		},
 		47: {
 			Fop:  int16(_Oxcmp),
 			Fcls: int16(_Kd),
-			Ffmt: __ccgo_ts + 6066,
+			Ffmt: __ccgo_ts + 6115,
 		},
 		48: {
 			Fop:  int16(_Oxcmp),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 6083,
+			Ffmt: __ccgo_ts + 6132,
 		},
 		49: {
 			Fop:  int16(_Oxtest),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 6096,
+			Ffmt: __ccgo_ts + 6145,
 		},
 		50: {
 			Fop:  int16(int32(_Oflag) + int32(_Ciule)),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 6110,
+			Ffmt: __ccgo_ts + 6159,
 		},
 		51: {
 			Fop:  int16(int32(_Oflag) + int32(_Ciult)),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 6137,
+			Ffmt: __ccgo_ts + 6186,
 		},
 		52: {
 			Fop:  int16(int32(_Oflag) + int32(_Cisle)),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 6163,
+			Ffmt: __ccgo_ts + 6212,
 		},
 		53: {
 			Fop:  int16(int32(_Oflag) + int32(_Cislt)),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 6190,
+			Ffmt: __ccgo_ts + 6239,
 		},
 		54: {
 			Fop:  int16(int32(_Oflag) + int32(_Cisgt)),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 6216,
+			Ffmt: __ccgo_ts + 6265,
 		},
 		55: {
 			Fop:  int16(int32(_Oflag) + int32(_Cisge)),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 6242,
+			Ffmt: __ccgo_ts + 6291,
 		},
 		56: {
 			Fop:  int16(int32(_Oflag) + int32(_Ciugt)),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 6269,
+			Ffmt: __ccgo_ts + 6318,
 		},
 		57: {
 			Fop:  int16(int32(_Oflag) + int32(_Ciuge)),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 6295,
+			Ffmt: __ccgo_ts + 6344,
 		},
 		58: {
 			Fop:  int16(int32(_Oflag) + int32(_Cieq)),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 6322,
+			Ffmt: __ccgo_ts + 6371,
 		},
 		59: {
 			Fop:  int16(int32(_Oflag) + int32(_Cine)),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 6348,
+			Ffmt: __ccgo_ts + 6397,
 		},
 		60: {
 			Fop:  int16(int32(_Oflag) + int32(_NCmpI) + int32(_Cfle)),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 6110,
+			Ffmt: __ccgo_ts + 6159,
 		},
 		61: {
 			Fop:  int16(int32(_Oflag) + int32(_NCmpI) + int32(_Cflt)),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 6137,
+			Ffmt: __ccgo_ts + 6186,
 		},
 		62: {
 			Fop:  int16(int32(_Oflag) + int32(_NCmpI) + int32(_Cfgt)),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 6269,
+			Ffmt: __ccgo_ts + 6318,
 		},
 		63: {
 			Fop:  int16(int32(_Oflag) + int32(_NCmpI) + int32(_Cfge)),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 6295,
+			Ffmt: __ccgo_ts + 6344,
 		},
 		64: {
 			Fop:  int16(int32(_Oflag) + int32(_NCmpI) + int32(_Cfeq)),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 6322,
+			Ffmt: __ccgo_ts + 6371,
 		},
 		65: {
 			Fop:  int16(int32(_Oflag) + int32(_NCmpI) + int32(_Cfne)),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 6348,
+			Ffmt: __ccgo_ts + 6397,
 		},
 		66: {
 			Fop:  int16(int32(_Oflag) + int32(_NCmpI) + int32(_Cfo)),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 6375,
+			Ffmt: __ccgo_ts + 6424,
 		},
 		67: {
 			Fop:  int16(int32(_Oflag) + int32(_NCmpI) + int32(_Cfuo)),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 6402,
+			Ffmt: __ccgo_ts + 6451,
 		},
 		68: {
 			Fop: int16(_NOp),
@@ -24134,388 +22304,388 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 		0: {
 			Fop:  int16(_Oadd),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 7489,
+			Ffmt: __ccgo_ts + 7538,
 		},
 		1: {
 			Fop:  int16(_Oadd),
 			Fcls: int16(_Ka),
-			Ffmt: __ccgo_ts + 7504,
+			Ffmt: __ccgo_ts + 7553,
 		},
 		2: {
 			Fop:  int16(_Osub),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 7520,
+			Ffmt: __ccgo_ts + 7569,
 		},
 		3: {
 			Fop:  int16(_Osub),
 			Fcls: int16(_Ka),
-			Ffmt: __ccgo_ts + 7535,
+			Ffmt: __ccgo_ts + 7584,
 		},
 		4: {
 			Fop:  int16(_Oneg),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 7551,
+			Ffmt: __ccgo_ts + 7600,
 		},
 		5: {
 			Fop:  int16(_Oneg),
 			Fcls: int16(_Ka),
-			Ffmt: __ccgo_ts + 7562,
+			Ffmt: __ccgo_ts + 7611,
 		},
 		6: {
 			Fop:  int16(_Oand),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 7574,
+			Ffmt: __ccgo_ts + 7623,
 		},
 		7: {
 			Fop:  int16(_Oor),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 7589,
+			Ffmt: __ccgo_ts + 7638,
 		},
 		8: {
 			Fop:  int16(_Oxor),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 7604,
+			Ffmt: __ccgo_ts + 7653,
 		},
 		9: {
 			Fop:  int16(_Osar),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 7619,
+			Ffmt: __ccgo_ts + 7668,
 		},
 		10: {
 			Fop:  int16(_Oshr),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 7634,
+			Ffmt: __ccgo_ts + 7683,
 		},
 		11: {
 			Fop:  int16(_Oshl),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 7649,
+			Ffmt: __ccgo_ts + 7698,
 		},
 		12: {
 			Fop:  int16(_Omul),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 7664,
+			Ffmt: __ccgo_ts + 7713,
 		},
 		13: {
 			Fop:  int16(_Omul),
 			Fcls: int16(_Ka),
-			Ffmt: __ccgo_ts + 7679,
+			Ffmt: __ccgo_ts + 7728,
 		},
 		14: {
 			Fop:  int16(_Odiv),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 7695,
+			Ffmt: __ccgo_ts + 7744,
 		},
 		15: {
 			Fop:  int16(_Odiv),
 			Fcls: int16(_Ka),
-			Ffmt: __ccgo_ts + 7711,
+			Ffmt: __ccgo_ts + 7760,
 		},
 		16: {
 			Fop:  int16(_Oudiv),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 7727,
+			Ffmt: __ccgo_ts + 7776,
 		},
 		17: {
 			Fop:  int16(_Orem),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 7743,
+			Ffmt: __ccgo_ts + 7792,
 		},
 		18: {
 			Fop:  int16(_Ourem),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 7780,
+			Ffmt: __ccgo_ts + 7829,
 		},
 		19: {
 			Fop:  int16(_Ocopy),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 7817,
+			Ffmt: __ccgo_ts + 7866,
 		},
 		20: {
 			Fop:  int16(_Ocopy),
 			Fcls: int16(_Ka),
-			Ffmt: __ccgo_ts + 7828,
+			Ffmt: __ccgo_ts + 7877,
 		},
 		21: {
 			Fop:  int16(_Oswap),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 7840,
+			Ffmt: __ccgo_ts + 7889,
 		},
 		22: {
 			Fop:  int16(_Oswap),
 			Fcls: int16(_Ka),
-			Ffmt: __ccgo_ts + 7875,
+			Ffmt: __ccgo_ts + 7924,
 		},
 		23: {
 			Fop:  int16(_Ostoreb),
-			Ffmt: __ccgo_ts + 7913,
+			Ffmt: __ccgo_ts + 7962,
 		},
 		24: {
 			Fop:  int16(_Ostoreh),
-			Ffmt: __ccgo_ts + 7927,
+			Ffmt: __ccgo_ts + 7976,
 		},
 		25: {
 			Fop:  int16(_Ostorew),
-			Ffmt: __ccgo_ts + 7941,
+			Ffmt: __ccgo_ts + 7990,
 		},
 		26: {
 			Fop:  int16(_Ostorel),
-			Ffmt: __ccgo_ts + 7954,
+			Ffmt: __ccgo_ts + 8003,
 		},
 		27: {
 			Fop:  int16(_Ostores),
-			Ffmt: __ccgo_ts + 7967,
+			Ffmt: __ccgo_ts + 8016,
 		},
 		28: {
 			Fop:  int16(_Ostored),
-			Ffmt: __ccgo_ts + 7980,
+			Ffmt: __ccgo_ts + 8029,
 		},
 		29: {
 			Fop:  int16(_Oloadsb),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 7993,
+			Ffmt: __ccgo_ts + 8042,
 		},
 		30: {
 			Fop:  int16(_Oloadub),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 8007,
+			Ffmt: __ccgo_ts + 8056,
 		},
 		31: {
 			Fop:  int16(_Oloadsh),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 8021,
+			Ffmt: __ccgo_ts + 8070,
 		},
 		32: {
 			Fop:  int16(_Oloaduh),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 8035,
+			Ffmt: __ccgo_ts + 8084,
 		},
 		33: {
 			Fop:  int16(_Oloadsw),
-			Ffmt: __ccgo_ts + 8049,
+			Ffmt: __ccgo_ts + 8098,
 		},
 		34: {
 			Fop:  int16(_Oloadsw),
 			Fcls: int16(_Kl),
-			Ffmt: __ccgo_ts + 8061,
+			Ffmt: __ccgo_ts + 8110,
 		},
 		35: {
 			Fop:  int16(_Oloaduw),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 8075,
+			Ffmt: __ccgo_ts + 8124,
 		},
 		36: {
 			Fop:  int16(_Oload),
 			Fcls: int16(_Ka),
-			Ffmt: __ccgo_ts + 8049,
+			Ffmt: __ccgo_ts + 8098,
 		},
 		37: {
 			Fop:  int16(_Oextsb),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 8088,
+			Ffmt: __ccgo_ts + 8137,
 		},
 		38: {
 			Fop:  int16(_Oextub),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 8101,
+			Ffmt: __ccgo_ts + 8150,
 		},
 		39: {
 			Fop:  int16(_Oextsh),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 8115,
+			Ffmt: __ccgo_ts + 8164,
 		},
 		40: {
 			Fop:  int16(_Oextuh),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 8128,
+			Ffmt: __ccgo_ts + 8177,
 		},
 		41: {
 			Fop:  int16(_Oextsw),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 8142,
+			Ffmt: __ccgo_ts + 8191,
 		},
 		42: {
 			Fop:  int16(_Oextuw),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 8156,
+			Ffmt: __ccgo_ts + 8205,
 		},
 		43: {
 			Fop:  int16(_Oexts),
 			Fcls: int16(_Kd),
-			Ffmt: __ccgo_ts + 8169,
+			Ffmt: __ccgo_ts + 8218,
 		},
 		44: {
 			Fop:  int16(_Otruncd),
 			Fcls: int16(_Ks),
-			Ffmt: __ccgo_ts + 8182,
+			Ffmt: __ccgo_ts + 8231,
 		},
 		45: {
 			Fop:  int16(_Ocast),
-			Ffmt: __ccgo_ts + 8195,
+			Ffmt: __ccgo_ts + 8244,
 		},
 		46: {
 			Fop:  int16(_Ocast),
 			Fcls: int16(_Kl),
-			Ffmt: __ccgo_ts + 8208,
+			Ffmt: __ccgo_ts + 8257,
 		},
 		47: {
 			Fop:  int16(_Ocast),
 			Fcls: int16(_Ks),
-			Ffmt: __ccgo_ts + 8221,
+			Ffmt: __ccgo_ts + 8270,
 		},
 		48: {
 			Fop:  int16(_Ocast),
 			Fcls: int16(_Kd),
-			Ffmt: __ccgo_ts + 8234,
+			Ffmt: __ccgo_ts + 8283,
 		},
 		49: {
 			Fop:  int16(_Ostosi),
 			Fcls: int16(_Ka),
-			Ffmt: __ccgo_ts + 8247,
+			Ffmt: __ccgo_ts + 8296,
 		},
 		50: {
 			Fop:  int16(_Ostoui),
 			Fcls: int16(_Ka),
-			Ffmt: __ccgo_ts + 8262,
+			Ffmt: __ccgo_ts + 8311,
 		},
 		51: {
 			Fop:  int16(_Odtosi),
 			Fcls: int16(_Ka),
-			Ffmt: __ccgo_ts + 8277,
+			Ffmt: __ccgo_ts + 8326,
 		},
 		52: {
 			Fop:  int16(_Odtoui),
 			Fcls: int16(_Ka),
-			Ffmt: __ccgo_ts + 8292,
+			Ffmt: __ccgo_ts + 8341,
 		},
 		53: {
 			Fop:  int16(_Oswtof),
 			Fcls: int16(_Ka),
-			Ffmt: __ccgo_ts + 8307,
+			Ffmt: __ccgo_ts + 8356,
 		},
 		54: {
 			Fop:  int16(_Ouwtof),
 			Fcls: int16(_Ka),
-			Ffmt: __ccgo_ts + 8321,
+			Ffmt: __ccgo_ts + 8370,
 		},
 		55: {
 			Fop:  int16(_Osltof),
 			Fcls: int16(_Ka),
-			Ffmt: __ccgo_ts + 8335,
+			Ffmt: __ccgo_ts + 8384,
 		},
 		56: {
 			Fop:  int16(_Oultof),
 			Fcls: int16(_Ka),
-			Ffmt: __ccgo_ts + 8349,
+			Ffmt: __ccgo_ts + 8398,
 		},
 		57: {
 			Fop:  int16(_Ocall),
-			Ffmt: __ccgo_ts + 8363,
+			Ffmt: __ccgo_ts + 8412,
 		},
 		58: {
 			Fop:  int16(_Oacmp),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 8371,
+			Ffmt: __ccgo_ts + 8420,
 		},
 		59: {
 			Fop:  int16(_Oacmn),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 8382,
+			Ffmt: __ccgo_ts + 8431,
 		},
 		60: {
 			Fop:  int16(_Oafcmp),
 			Fcls: int16(_Ka),
-			Ffmt: __ccgo_ts + 8393,
+			Ffmt: __ccgo_ts + 8442,
 		},
 		61: {
 			Fop:  int16(int32(_Oflag) + int32(_Cieq)),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 8406,
+			Ffmt: __ccgo_ts + 8455,
 		},
 		62: {
 			Fop:  int16(int32(_Oflag) + int32(_Cine)),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 8418,
+			Ffmt: __ccgo_ts + 8467,
 		},
 		63: {
 			Fop:  int16(int32(_Oflag) + int32(_Cisge)),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 8430,
+			Ffmt: __ccgo_ts + 8479,
 		},
 		64: {
 			Fop:  int16(int32(_Oflag) + int32(_Cisgt)),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 8442,
+			Ffmt: __ccgo_ts + 8491,
 		},
 		65: {
 			Fop:  int16(int32(_Oflag) + int32(_Cisle)),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 8454,
+			Ffmt: __ccgo_ts + 8503,
 		},
 		66: {
 			Fop:  int16(int32(_Oflag) + int32(_Cislt)),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 8466,
+			Ffmt: __ccgo_ts + 8515,
 		},
 		67: {
 			Fop:  int16(int32(_Oflag) + int32(_Ciuge)),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 8478,
+			Ffmt: __ccgo_ts + 8527,
 		},
 		68: {
 			Fop:  int16(int32(_Oflag) + int32(_Ciugt)),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 8490,
+			Ffmt: __ccgo_ts + 8539,
 		},
 		69: {
 			Fop:  int16(int32(_Oflag) + int32(_Ciule)),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 8502,
+			Ffmt: __ccgo_ts + 8551,
 		},
 		70: {
 			Fop:  int16(int32(_Oflag) + int32(_Ciult)),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 8514,
+			Ffmt: __ccgo_ts + 8563,
 		},
 		71: {
 			Fop:  int16(int32(_Oflag) + int32(_NCmpI) + int32(_Cfeq)),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 8406,
+			Ffmt: __ccgo_ts + 8455,
 		},
 		72: {
 			Fop:  int16(int32(_Oflag) + int32(_NCmpI) + int32(_Cfge)),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 8430,
+			Ffmt: __ccgo_ts + 8479,
 		},
 		73: {
 			Fop:  int16(int32(_Oflag) + int32(_NCmpI) + int32(_Cfgt)),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 8442,
+			Ffmt: __ccgo_ts + 8491,
 		},
 		74: {
 			Fop:  int16(int32(_Oflag) + int32(_NCmpI) + int32(_Cfle)),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 8502,
+			Ffmt: __ccgo_ts + 8551,
 		},
 		75: {
 			Fop:  int16(int32(_Oflag) + int32(_NCmpI) + int32(_Cflt)),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 8526,
+			Ffmt: __ccgo_ts + 8575,
 		},
 		76: {
 			Fop:  int16(int32(_Oflag) + int32(_NCmpI) + int32(_Cfne)),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 8418,
+			Ffmt: __ccgo_ts + 8467,
 		},
 		77: {
 			Fop:  int16(int32(_Oflag) + int32(_NCmpI) + int32(_Cfo)),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 8538,
+			Ffmt: __ccgo_ts + 8587,
 		},
 		78: {
 			Fop:  int16(int32(_Oflag) + int32(_NCmpI) + int32(_Cfuo)),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 8550,
+			Ffmt: __ccgo_ts + 8599,
 		},
 		79: {
 			Fop: int16(_NOp),
@@ -24529,389 +22699,389 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 		0: {
 			Fop:  int16(_Oadd),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 9797,
+			Ffmt: __ccgo_ts + 9846,
 		},
 		1: {
 			Fop:  int16(_Oadd),
 			Fcls: int16(_Ka),
-			Ffmt: __ccgo_ts + 9814,
+			Ffmt: __ccgo_ts + 9863,
 		},
 		2: {
 			Fop:  int16(_Osub),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 9833,
+			Ffmt: __ccgo_ts + 9882,
 		},
 		3: {
 			Fop:  int16(_Osub),
 			Fcls: int16(_Ka),
-			Ffmt: __ccgo_ts + 9850,
+			Ffmt: __ccgo_ts + 9899,
 		},
 		4: {
 			Fop:  int16(_Oneg),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 9869,
+			Ffmt: __ccgo_ts + 9918,
 		},
 		5: {
 			Fop:  int16(_Oneg),
 			Fcls: int16(_Ka),
-			Ffmt: __ccgo_ts + 9882,
+			Ffmt: __ccgo_ts + 9931,
 		},
 		6: {
 			Fop:  int16(_Odiv),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 9897,
+			Ffmt: __ccgo_ts + 9946,
 		},
 		7: {
 			Fop:  int16(_Odiv),
 			Fcls: int16(_Ka),
-			Ffmt: __ccgo_ts + 9914,
+			Ffmt: __ccgo_ts + 9963,
 		},
 		8: {
 			Fop:  int16(_Orem),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 9933,
+			Ffmt: __ccgo_ts + 9982,
 		},
 		9: {
 			Fop:  int16(_Orem),
 			Fcls: int16(_Kl),
-			Ffmt: __ccgo_ts + 9950,
+			Ffmt: __ccgo_ts + 9999,
 		},
 		10: {
 			Fop:  int16(_Oudiv),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 9965,
+			Ffmt: __ccgo_ts + 10014,
 		},
 		11: {
 			Fop:  int16(_Ourem),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 9983,
+			Ffmt: __ccgo_ts + 10032,
 		},
 		12: {
 			Fop:  int16(_Omul),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 10001,
+			Ffmt: __ccgo_ts + 10050,
 		},
 		13: {
 			Fop:  int16(_Omul),
 			Fcls: int16(_Ka),
-			Ffmt: __ccgo_ts + 10018,
+			Ffmt: __ccgo_ts + 10067,
 		},
 		14: {
 			Fop:  int16(_Oand),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 7574,
+			Ffmt: __ccgo_ts + 7623,
 		},
 		15: {
 			Fop:  int16(_Oor),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 10037,
+			Ffmt: __ccgo_ts + 10086,
 		},
 		16: {
 			Fop:  int16(_Oxor),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 10051,
+			Ffmt: __ccgo_ts + 10100,
 		},
 		17: {
 			Fop:  int16(_Osar),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 10066,
+			Ffmt: __ccgo_ts + 10115,
 		},
 		18: {
 			Fop:  int16(_Oshr),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 10083,
+			Ffmt: __ccgo_ts + 10132,
 		},
 		19: {
 			Fop:  int16(_Oshl),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 10100,
+			Ffmt: __ccgo_ts + 10149,
 		},
 		20: {
 			Fop:  int16(_Ocsltl),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 10117,
+			Ffmt: __ccgo_ts + 10166,
 		},
 		21: {
 			Fop:  int16(_Ocultl),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 10132,
+			Ffmt: __ccgo_ts + 10181,
 		},
 		22: {
 			Fop:  int16(_Oceqs),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 10148,
+			Ffmt: __ccgo_ts + 10197,
 		},
 		23: {
 			Fop:  int16(_Ocges),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 10165,
+			Ffmt: __ccgo_ts + 10214,
 		},
 		24: {
 			Fop:  int16(_Ocgts),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 10182,
+			Ffmt: __ccgo_ts + 10231,
 		},
 		25: {
 			Fop:  int16(_Ocles),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 10199,
+			Ffmt: __ccgo_ts + 10248,
 		},
 		26: {
 			Fop:  int16(_Oclts),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 10216,
+			Ffmt: __ccgo_ts + 10265,
 		},
 		27: {
 			Fop:  int16(_Oceqd),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 10233,
+			Ffmt: __ccgo_ts + 10282,
 		},
 		28: {
 			Fop:  int16(_Ocged),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 10250,
+			Ffmt: __ccgo_ts + 10299,
 		},
 		29: {
 			Fop:  int16(_Ocgtd),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 10267,
+			Ffmt: __ccgo_ts + 10316,
 		},
 		30: {
 			Fop:  int16(_Ocled),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 10284,
+			Ffmt: __ccgo_ts + 10333,
 		},
 		31: {
 			Fop:  int16(_Ocltd),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 10301,
+			Ffmt: __ccgo_ts + 10350,
 		},
 		32: {
 			Fop:  int16(_Ostoreb),
-			Ffmt: __ccgo_ts + 10318,
+			Ffmt: __ccgo_ts + 10367,
 		},
 		33: {
 			Fop:  int16(_Ostoreh),
-			Ffmt: __ccgo_ts + 10329,
+			Ffmt: __ccgo_ts + 10378,
 		},
 		34: {
 			Fop:  int16(_Ostorew),
-			Ffmt: __ccgo_ts + 10340,
+			Ffmt: __ccgo_ts + 10389,
 		},
 		35: {
 			Fop:  int16(_Ostorel),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 10351,
+			Ffmt: __ccgo_ts + 10400,
 		},
 		36: {
 			Fop:  int16(_Ostores),
-			Ffmt: __ccgo_ts + 10362,
+			Ffmt: __ccgo_ts + 10411,
 		},
 		37: {
 			Fop:  int16(_Ostored),
-			Ffmt: __ccgo_ts + 10374,
+			Ffmt: __ccgo_ts + 10423,
 		},
 		38: {
 			Fop:  int16(_Oloadsb),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 10386,
+			Ffmt: __ccgo_ts + 10435,
 		},
 		39: {
 			Fop:  int16(_Oloadub),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 10397,
+			Ffmt: __ccgo_ts + 10446,
 		},
 		40: {
 			Fop:  int16(_Oloadsh),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 10409,
+			Ffmt: __ccgo_ts + 10458,
 		},
 		41: {
 			Fop:  int16(_Oloaduh),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 10420,
+			Ffmt: __ccgo_ts + 10469,
 		},
 		42: {
 			Fop:  int16(_Oloadsw),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 10432,
+			Ffmt: __ccgo_ts + 10481,
 		},
 		43: {
 			Fop:  int16(_Oloaduw),
-			Ffmt: __ccgo_ts + 10432,
+			Ffmt: __ccgo_ts + 10481,
 		},
 		44: {
 			Fop:  int16(_Oloaduw),
 			Fcls: int16(_Kl),
-			Ffmt: __ccgo_ts + 10443,
+			Ffmt: __ccgo_ts + 10492,
 		},
 		45: {
 			Fop:  int16(_Oload),
-			Ffmt: __ccgo_ts + 10432,
+			Ffmt: __ccgo_ts + 10481,
 		},
 		46: {
 			Fop:  int16(_Oload),
 			Fcls: int16(_Kl),
-			Ffmt: __ccgo_ts + 10455,
+			Ffmt: __ccgo_ts + 10504,
 		},
 		47: {
 			Fop:  int16(_Oload),
 			Fcls: int16(_Ks),
-			Ffmt: __ccgo_ts + 10466,
+			Ffmt: __ccgo_ts + 10515,
 		},
 		48: {
 			Fop:  int16(_Oload),
 			Fcls: int16(_Kd),
-			Ffmt: __ccgo_ts + 10478,
+			Ffmt: __ccgo_ts + 10527,
 		},
 		49: {
 			Fop:  int16(_Oextsb),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 10490,
+			Ffmt: __ccgo_ts + 10539,
 		},
 		50: {
 			Fop:  int16(_Oextub),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 10504,
+			Ffmt: __ccgo_ts + 10553,
 		},
 		51: {
 			Fop:  int16(_Oextsh),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 10518,
+			Ffmt: __ccgo_ts + 10567,
 		},
 		52: {
 			Fop:  int16(_Oextuh),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 10532,
+			Ffmt: __ccgo_ts + 10581,
 		},
 		53: {
 			Fop:  int16(_Oextsw),
 			Fcls: int16(_Kl),
-			Ffmt: __ccgo_ts + 10546,
+			Ffmt: __ccgo_ts + 10595,
 		},
 		54: {
 			Fop:  int16(_Oextuw),
 			Fcls: int16(_Kl),
-			Ffmt: __ccgo_ts + 10560,
+			Ffmt: __ccgo_ts + 10609,
 		},
 		55: {
 			Fop:  int16(_Otruncd),
 			Fcls: int16(_Ks),
-			Ffmt: __ccgo_ts + 10574,
+			Ffmt: __ccgo_ts + 10623,
 		},
 		56: {
 			Fop:  int16(_Oexts),
 			Fcls: int16(_Kd),
-			Ffmt: __ccgo_ts + 10590,
+			Ffmt: __ccgo_ts + 10639,
 		},
 		57: {
 			Fop:  int16(_Ostosi),
-			Ffmt: __ccgo_ts + 10606,
+			Ffmt: __ccgo_ts + 10655,
 		},
 		58: {
 			Fop:  int16(_Ostosi),
 			Fcls: int16(_Kl),
-			Ffmt: __ccgo_ts + 10627,
+			Ffmt: __ccgo_ts + 10676,
 		},
 		59: {
 			Fop:  int16(_Ostoui),
-			Ffmt: __ccgo_ts + 10648,
+			Ffmt: __ccgo_ts + 10697,
 		},
 		60: {
 			Fop:  int16(_Ostoui),
 			Fcls: int16(_Kl),
-			Ffmt: __ccgo_ts + 10670,
+			Ffmt: __ccgo_ts + 10719,
 		},
 		61: {
 			Fop:  int16(_Odtosi),
-			Ffmt: __ccgo_ts + 10692,
+			Ffmt: __ccgo_ts + 10741,
 		},
 		62: {
 			Fop:  int16(_Odtosi),
 			Fcls: int16(_Kl),
-			Ffmt: __ccgo_ts + 10713,
+			Ffmt: __ccgo_ts + 10762,
 		},
 		63: {
 			Fop:  int16(_Odtoui),
-			Ffmt: __ccgo_ts + 10734,
+			Ffmt: __ccgo_ts + 10783,
 		},
 		64: {
 			Fop:  int16(_Odtoui),
 			Fcls: int16(_Kl),
-			Ffmt: __ccgo_ts + 10756,
+			Ffmt: __ccgo_ts + 10805,
 		},
 		65: {
 			Fop:  int16(_Oswtof),
 			Fcls: int16(_Ka),
-			Ffmt: __ccgo_ts + 10778,
+			Ffmt: __ccgo_ts + 10827,
 		},
 		66: {
 			Fop:  int16(_Ouwtof),
 			Fcls: int16(_Ka),
-			Ffmt: __ccgo_ts + 10795,
+			Ffmt: __ccgo_ts + 10844,
 		},
 		67: {
 			Fop:  int16(_Osltof),
 			Fcls: int16(_Ka),
-			Ffmt: __ccgo_ts + 10813,
+			Ffmt: __ccgo_ts + 10862,
 		},
 		68: {
 			Fop:  int16(_Oultof),
 			Fcls: int16(_Ka),
-			Ffmt: __ccgo_ts + 10830,
+			Ffmt: __ccgo_ts + 10879,
 		},
 		69: {
 			Fop:  int16(_Ocast),
-			Ffmt: __ccgo_ts + 10848,
+			Ffmt: __ccgo_ts + 10897,
 		},
 		70: {
 			Fop:  int16(_Ocast),
 			Fcls: int16(_Kl),
-			Ffmt: __ccgo_ts + 10863,
+			Ffmt: __ccgo_ts + 10912,
 		},
 		71: {
 			Fop:  int16(_Ocast),
 			Fcls: int16(_Ks),
-			Ffmt: __ccgo_ts + 10878,
+			Ffmt: __ccgo_ts + 10927,
 		},
 		72: {
 			Fop:  int16(_Ocast),
 			Fcls: int16(_Kd),
-			Ffmt: __ccgo_ts + 10893,
+			Ffmt: __ccgo_ts + 10942,
 		},
 		73: {
 			Fop:  int16(_Ocopy),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 10908,
+			Ffmt: __ccgo_ts + 10957,
 		},
 		74: {
 			Fop:  int16(_Ocopy),
 			Fcls: int16(_Ka),
-			Ffmt: __ccgo_ts + 10918,
+			Ffmt: __ccgo_ts + 10967,
 		},
 		75: {
 			Fop:  int16(_Oswap),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 10932,
+			Ffmt: __ccgo_ts + 10981,
 		},
 		76: {
 			Fop:  int16(_Oswap),
 			Fcls: int16(_Ka),
-			Ffmt: __ccgo_ts + 10964,
+			Ffmt: __ccgo_ts + 11013,
 		},
 		77: {
 			Fop:  int16(_Oreqz),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 11008,
+			Ffmt: __ccgo_ts + 11057,
 		},
 		78: {
 			Fop:  int16(_Ornez),
 			Fcls: int16(_Ki),
-			Ffmt: __ccgo_ts + 11020,
+			Ffmt: __ccgo_ts + 11069,
 		},
 		79: {
 			Fop:  int16(_Ocall),
-			Ffmt: __ccgo_ts + 11032,
+			Ffmt: __ccgo_ts + 11081,
 		},
 		80: {
 			Fop: int16(_NOp),
@@ -24938,188 +23108,188 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 	}
 	qbe.s_rname = [17][4]uintptr{
 		1: {
-			0: __ccgo_ts + 6428,
-			1: __ccgo_ts + 6432,
-			2: __ccgo_ts + 6436,
-			3: __ccgo_ts + 6439,
+			0: __ccgo_ts + 6477,
+			1: __ccgo_ts + 6481,
+			2: __ccgo_ts + 6485,
+			3: __ccgo_ts + 6488,
 		},
 		2: {
-			0: __ccgo_ts + 6442,
-			1: __ccgo_ts + 6446,
-			2: __ccgo_ts + 6450,
-			3: __ccgo_ts + 6453,
+			0: __ccgo_ts + 6491,
+			1: __ccgo_ts + 6495,
+			2: __ccgo_ts + 6499,
+			3: __ccgo_ts + 6502,
 		},
 		3: {
-			0: __ccgo_ts + 6456,
-			1: __ccgo_ts + 6460,
-			2: __ccgo_ts + 6464,
-			3: __ccgo_ts + 6467,
+			0: __ccgo_ts + 6505,
+			1: __ccgo_ts + 6509,
+			2: __ccgo_ts + 6513,
+			3: __ccgo_ts + 6516,
 		},
 		4: {
-			0: __ccgo_ts + 6470,
-			1: __ccgo_ts + 6474,
-			2: __ccgo_ts + 6478,
-			3: __ccgo_ts + 6481,
+			0: __ccgo_ts + 6519,
+			1: __ccgo_ts + 6523,
+			2: __ccgo_ts + 6527,
+			3: __ccgo_ts + 6530,
 		},
 		5: {
-			0: __ccgo_ts + 6485,
-			1: __ccgo_ts + 6489,
-			2: __ccgo_ts + 6493,
-			3: __ccgo_ts + 6496,
+			0: __ccgo_ts + 6534,
+			1: __ccgo_ts + 6538,
+			2: __ccgo_ts + 6542,
+			3: __ccgo_ts + 6545,
 		},
 		6: {
-			0: __ccgo_ts + 6500,
-			1: __ccgo_ts + 6503,
-			2: __ccgo_ts + 6507,
-			3: __ccgo_ts + 6511,
+			0: __ccgo_ts + 6549,
+			1: __ccgo_ts + 6552,
+			2: __ccgo_ts + 6556,
+			3: __ccgo_ts + 6560,
 		},
 		7: {
-			0: __ccgo_ts + 6515,
-			1: __ccgo_ts + 6518,
-			2: __ccgo_ts + 6522,
-			3: __ccgo_ts + 6526,
+			0: __ccgo_ts + 6564,
+			1: __ccgo_ts + 6567,
+			2: __ccgo_ts + 6571,
+			3: __ccgo_ts + 6575,
 		},
 		8: {
-			0: __ccgo_ts + 6530,
-			1: __ccgo_ts + 6534,
-			2: __ccgo_ts + 6539,
-			3: __ccgo_ts + 6544,
+			0: __ccgo_ts + 6579,
+			1: __ccgo_ts + 6583,
+			2: __ccgo_ts + 6588,
+			3: __ccgo_ts + 6593,
 		},
 		9: {
-			0: __ccgo_ts + 6549,
-			1: __ccgo_ts + 6553,
-			2: __ccgo_ts + 6558,
-			3: __ccgo_ts + 6563,
+			0: __ccgo_ts + 6598,
+			1: __ccgo_ts + 6602,
+			2: __ccgo_ts + 6607,
+			3: __ccgo_ts + 6612,
 		},
 		10: {
-			0: __ccgo_ts + 6568,
-			1: __ccgo_ts + 6572,
-			2: __ccgo_ts + 6576,
-			3: __ccgo_ts + 6579,
+			0: __ccgo_ts + 6617,
+			1: __ccgo_ts + 6621,
+			2: __ccgo_ts + 6625,
+			3: __ccgo_ts + 6628,
 		},
 		11: {
-			0: __ccgo_ts + 6582,
-			1: __ccgo_ts + 6586,
-			2: __ccgo_ts + 6591,
-			3: __ccgo_ts + 6596,
+			0: __ccgo_ts + 6631,
+			1: __ccgo_ts + 6635,
+			2: __ccgo_ts + 6640,
+			3: __ccgo_ts + 6645,
 		},
 		12: {
-			0: __ccgo_ts + 6601,
-			1: __ccgo_ts + 6605,
-			2: __ccgo_ts + 6610,
-			3: __ccgo_ts + 6615,
+			0: __ccgo_ts + 6650,
+			1: __ccgo_ts + 6654,
+			2: __ccgo_ts + 6659,
+			3: __ccgo_ts + 6664,
 		},
 		13: {
-			0: __ccgo_ts + 6620,
-			1: __ccgo_ts + 6624,
-			2: __ccgo_ts + 6629,
-			3: __ccgo_ts + 6634,
+			0: __ccgo_ts + 6669,
+			1: __ccgo_ts + 6673,
+			2: __ccgo_ts + 6678,
+			3: __ccgo_ts + 6683,
 		},
 		14: {
-			0: __ccgo_ts + 6639,
-			1: __ccgo_ts + 6643,
-			2: __ccgo_ts + 6648,
-			3: __ccgo_ts + 6653,
+			0: __ccgo_ts + 6688,
+			1: __ccgo_ts + 6692,
+			2: __ccgo_ts + 6697,
+			3: __ccgo_ts + 6702,
 		},
 		15: {
-			0: __ccgo_ts + 6658,
-			1: __ccgo_ts + 6662,
-			2: __ccgo_ts + 6666,
-			3: __ccgo_ts + 6669,
+			0: __ccgo_ts + 6707,
+			1: __ccgo_ts + 6711,
+			2: __ccgo_ts + 6715,
+			3: __ccgo_ts + 6718,
 		},
 		16: {
-			0: __ccgo_ts + 6673,
-			1: __ccgo_ts + 6677,
-			2: __ccgo_ts + 6681,
-			3: __ccgo_ts + 6684,
+			0: __ccgo_ts + 6722,
+			1: __ccgo_ts + 6726,
+			2: __ccgo_ts + 6730,
+			3: __ccgo_ts + 6733,
 		},
 	}
 	qbe.s_rname2 = [64]uintptr{
-		1:  __ccgo_ts + 11040,
-		2:  __ccgo_ts + 11043,
-		3:  __ccgo_ts + 11046,
-		4:  __ccgo_ts + 11049,
-		5:  __ccgo_ts + 11052,
-		6:  __ccgo_ts + 11055,
-		7:  __ccgo_ts + 11058,
-		8:  __ccgo_ts + 11061,
-		9:  __ccgo_ts + 11064,
-		10: __ccgo_ts + 11067,
-		11: __ccgo_ts + 11070,
-		12: __ccgo_ts + 11073,
-		13: __ccgo_ts + 11076,
-		14: __ccgo_ts + 11079,
-		15: __ccgo_ts + 11082,
-		16: __ccgo_ts + 11085,
-		17: __ccgo_ts + 11088,
-		18: __ccgo_ts + 11091,
-		19: __ccgo_ts + 11094,
-		20: __ccgo_ts + 11097,
-		21: __ccgo_ts + 11100,
-		22: __ccgo_ts + 11103,
-		23: __ccgo_ts + 11106,
-		24: __ccgo_ts + 11109,
-		25: __ccgo_ts + 11113,
-		26: __ccgo_ts + 11117,
-		27: __ccgo_ts + 6681,
-		28: __ccgo_ts + 11120,
-		29: __ccgo_ts + 11123,
-		30: __ccgo_ts + 11126,
-		31: __ccgo_ts + 11129,
-		32: __ccgo_ts + 11133,
-		33: __ccgo_ts + 11137,
-		34: __ccgo_ts + 11141,
-		35: __ccgo_ts + 11145,
-		36: __ccgo_ts + 11149,
-		37: __ccgo_ts + 11153,
-		38: __ccgo_ts + 11157,
-		39: __ccgo_ts + 11161,
-		40: __ccgo_ts + 11165,
-		41: __ccgo_ts + 11169,
-		42: __ccgo_ts + 11174,
-		43: __ccgo_ts + 11178,
-		44: __ccgo_ts + 11182,
-		45: __ccgo_ts + 11186,
-		46: __ccgo_ts + 11190,
-		47: __ccgo_ts + 11194,
-		48: __ccgo_ts + 11198,
-		49: __ccgo_ts + 11202,
-		50: __ccgo_ts + 11206,
-		51: __ccgo_ts + 11210,
-		52: __ccgo_ts + 11214,
-		53: __ccgo_ts + 11218,
-		54: __ccgo_ts + 11222,
-		55: __ccgo_ts + 11226,
-		56: __ccgo_ts + 11230,
-		57: __ccgo_ts + 11234,
-		58: __ccgo_ts + 11238,
-		59: __ccgo_ts + 11242,
-		60: __ccgo_ts + 11246,
-		61: __ccgo_ts + 11251,
-		62: __ccgo_ts + 11256,
-		63: __ccgo_ts + 11259,
+		1:  __ccgo_ts + 11089,
+		2:  __ccgo_ts + 11092,
+		3:  __ccgo_ts + 11095,
+		4:  __ccgo_ts + 11098,
+		5:  __ccgo_ts + 11101,
+		6:  __ccgo_ts + 11104,
+		7:  __ccgo_ts + 11107,
+		8:  __ccgo_ts + 11110,
+		9:  __ccgo_ts + 11113,
+		10: __ccgo_ts + 11116,
+		11: __ccgo_ts + 11119,
+		12: __ccgo_ts + 11122,
+		13: __ccgo_ts + 11125,
+		14: __ccgo_ts + 11128,
+		15: __ccgo_ts + 11131,
+		16: __ccgo_ts + 11134,
+		17: __ccgo_ts + 11137,
+		18: __ccgo_ts + 11140,
+		19: __ccgo_ts + 11143,
+		20: __ccgo_ts + 11146,
+		21: __ccgo_ts + 11149,
+		22: __ccgo_ts + 11152,
+		23: __ccgo_ts + 11155,
+		24: __ccgo_ts + 11158,
+		25: __ccgo_ts + 11162,
+		26: __ccgo_ts + 11166,
+		27: __ccgo_ts + 6730,
+		28: __ccgo_ts + 11169,
+		29: __ccgo_ts + 11172,
+		30: __ccgo_ts + 11175,
+		31: __ccgo_ts + 11178,
+		32: __ccgo_ts + 11182,
+		33: __ccgo_ts + 11186,
+		34: __ccgo_ts + 11190,
+		35: __ccgo_ts + 11194,
+		36: __ccgo_ts + 11198,
+		37: __ccgo_ts + 11202,
+		38: __ccgo_ts + 11206,
+		39: __ccgo_ts + 11210,
+		40: __ccgo_ts + 11214,
+		41: __ccgo_ts + 11218,
+		42: __ccgo_ts + 11223,
+		43: __ccgo_ts + 11227,
+		44: __ccgo_ts + 11231,
+		45: __ccgo_ts + 11235,
+		46: __ccgo_ts + 11239,
+		47: __ccgo_ts + 11243,
+		48: __ccgo_ts + 11247,
+		49: __ccgo_ts + 11251,
+		50: __ccgo_ts + 11255,
+		51: __ccgo_ts + 11259,
+		52: __ccgo_ts + 11263,
+		53: __ccgo_ts + 11267,
+		54: __ccgo_ts + 11271,
+		55: __ccgo_ts + 11275,
+		56: __ccgo_ts + 11279,
+		57: __ccgo_ts + 11283,
+		58: __ccgo_ts + 11287,
+		59: __ccgo_ts + 11291,
+		60: __ccgo_ts + 11295,
+		61: __ccgo_ts + 11300,
+		62: __ccgo_ts + 11305,
+		63: __ccgo_ts + 11308,
 	}
 	qbe.s_sec = [2][3]uintptr{
 		0: {
-			0: __ccgo_ts + 4378,
-			1: __ccgo_ts + 4384,
-			2: __ccgo_ts + 4390,
+			0: __ccgo_ts + 4427,
+			1: __ccgo_ts + 4433,
+			2: __ccgo_ts + 4439,
 		},
 		1: {
-			0: __ccgo_ts + 4395,
-			1: __ccgo_ts + 4416,
-			2: __ccgo_ts + 4438,
+			0: __ccgo_ts + 4444,
+			1: __ccgo_ts + 4465,
+			2: __ccgo_ts + 4487,
 		},
 	}
 	qbe.s_sec1 = [3]uintptr{
-		0: __ccgo_ts + 4935,
-		1: __ccgo_ts + 4935,
-		2: __ccgo_ts + 4935,
+		0: __ccgo_ts + 4984,
+		1: __ccgo_ts + 4984,
+		2: __ccgo_ts + 4984,
 	}
 	qbe.s_sec2 = [3]uintptr{
-		0: __ccgo_ts + 5019,
-		1: __ccgo_ts + 5052,
-		2: __ccgo_ts + 4395,
+		0: __ccgo_ts + 5068,
+		1: __ccgo_ts + 5101,
+		2: __ccgo_ts + 4444,
 	}
 	qbe.s_st = [4]int32{
 		0: int32(_Ostorew),
@@ -25140,15 +23310,15 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 		3: uintptr(unsafe.Pointer(&qbe.x_T_arm64_apple)),
 		4: uintptr(unsafe.Pointer(&qbe.x_T_rv64)),
 	}
-	qbe.s_ttoa = [139]uintptr{
-		125: __ccgo_ts + 1328,
-		130: __ccgo_ts + 1334,
-		131: __ccgo_ts + 1336,
-		132: __ccgo_ts + 1338,
-		133: __ccgo_ts + 1340,
-		134: __ccgo_ts + 1342,
-		135: __ccgo_ts + 1344,
-		136: __ccgo_ts + 1346,
+	qbe.s_ttoa = [140]uintptr{
+		126: __ccgo_ts + 1335,
+		131: __ccgo_ts + 1341,
+		132: __ccgo_ts + 1343,
+		133: __ccgo_ts + 1345,
+		134: __ccgo_ts + 1347,
+		135: __ccgo_ts + 1349,
+		136: __ccgo_ts + 1351,
+		137: __ccgo_ts + 1353,
 	}
 	qbe.s_ulog2_tab64 = [64]int32{
 		0:  int32(63),
@@ -25772,6 +23942,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Kd),
 				},
 			},
+			F__ccgo24: uint8(1)&0x1<<0 | uint8(1)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		2: {
 			Fname: __ccgo_ts + 274,
@@ -25787,6 +23958,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Kd),
 				},
 			},
+			F__ccgo24: uint8(1)&0x1<<0 | uint8(1)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		3: {
 			Fname: __ccgo_ts + 278,
@@ -25803,6 +23975,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Kx),
 				},
 			},
+			F__ccgo24: uint8(1)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		4: {
 			Fname: __ccgo_ts + 282,
@@ -25818,6 +23991,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Kd),
 				},
 			},
+			F__ccgo24: uint8(1)&0x1<<0 | uint8(1)&0x1<<1 | uint8(1)&0x1<<2,
 		},
 		5: {
 			Fname: __ccgo_ts + 286,
@@ -25833,6 +24007,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Ke),
 				},
 			},
+			F__ccgo24: uint8(1)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		6: {
 			Fname: __ccgo_ts + 290,
@@ -25848,6 +24023,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Ke),
 				},
 			},
+			F__ccgo24: uint8(1)&0x1<<0 | uint8(1)&0x1<<1 | uint8(1)&0x1<<2,
 		},
 		7: {
 			Fname: __ccgo_ts + 295,
@@ -25863,6 +24039,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Ke),
 				},
 			},
+			F__ccgo24: uint8(1)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		8: {
 			Fname: __ccgo_ts + 300,
@@ -25878,6 +24055,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Kd),
 				},
 			},
+			F__ccgo24: uint8(1)&0x1<<0 | uint8(1)&0x1<<1 | uint8(1)&0x1<<2,
 		},
 		9: {
 			Fname: __ccgo_ts + 304,
@@ -25893,6 +24071,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Ke),
 				},
 			},
+			F__ccgo24: uint8(1)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		10: {
 			Fname: __ccgo_ts + 308,
@@ -25908,6 +24087,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Ke),
 				},
 			},
+			F__ccgo24: uint8(1)&0x1<<0 | uint8(1)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		11: {
 			Fname: __ccgo_ts + 311,
@@ -25923,6 +24103,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Ke),
 				},
 			},
+			F__ccgo24: uint8(1)&0x1<<0 | uint8(1)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		12: {
 			Fname: __ccgo_ts + 315,
@@ -25937,6 +24118,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Ke),
 				},
 			},
+			F__ccgo24: uint8(1)&0x1<<0 | uint8(1)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		13: {
 			Fname: __ccgo_ts + 319,
@@ -25951,6 +24133,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Ke),
 				},
 			},
+			F__ccgo24: uint8(1)&0x1<<0 | uint8(1)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		14: {
 			Fname: __ccgo_ts + 323,
@@ -25965,6 +24148,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Ke),
 				},
 			},
+			F__ccgo24: uint8(1)&0x1<<0 | uint8(1)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		15: {
 			Fname: __ccgo_ts + 327,
@@ -25978,6 +24162,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Ke),
 				},
 			},
+			F__ccgo24: uint8(1)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		16: {
 			Fname: __ccgo_ts + 332,
@@ -25991,6 +24176,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Ke),
 				},
 			},
+			F__ccgo24: uint8(1)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		17: {
 			Fname: __ccgo_ts + 337,
@@ -26004,6 +24190,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Ke),
 				},
 			},
+			F__ccgo24: uint8(1)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		18: {
 			Fname: __ccgo_ts + 343,
@@ -26017,6 +24204,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Ke),
 				},
 			},
+			F__ccgo24: uint8(1)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		19: {
 			Fname: __ccgo_ts + 349,
@@ -26030,6 +24218,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Ke),
 				},
 			},
+			F__ccgo24: uint8(1)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		20: {
 			Fname: __ccgo_ts + 355,
@@ -26043,6 +24232,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Ke),
 				},
 			},
+			F__ccgo24: uint8(1)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		21: {
 			Fname: __ccgo_ts + 361,
@@ -26056,6 +24246,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Ke),
 				},
 			},
+			F__ccgo24: uint8(1)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		22: {
 			Fname: __ccgo_ts + 367,
@@ -26069,6 +24260,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Ke),
 				},
 			},
+			F__ccgo24: uint8(1)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		23: {
 			Fname: __ccgo_ts + 373,
@@ -26082,6 +24274,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Ke),
 				},
 			},
+			F__ccgo24: uint8(1)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		24: {
 			Fname: __ccgo_ts + 379,
@@ -26095,6 +24288,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Ke),
 				},
 			},
+			F__ccgo24: uint8(1)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		25: {
 			Fname: __ccgo_ts + 385,
@@ -26112,6 +24306,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Ke),
 				},
 			},
+			F__ccgo24: uint8(1)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		26: {
 			Fname: __ccgo_ts + 390,
@@ -26129,6 +24324,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Ke),
 				},
 			},
+			F__ccgo24: uint8(1)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		27: {
 			Fname: __ccgo_ts + 395,
@@ -26146,6 +24342,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Ke),
 				},
 			},
+			F__ccgo24: uint8(1)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		28: {
 			Fname: __ccgo_ts + 401,
@@ -26163,6 +24360,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Ke),
 				},
 			},
+			F__ccgo24: uint8(1)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		29: {
 			Fname: __ccgo_ts + 407,
@@ -26180,6 +24378,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Ke),
 				},
 			},
+			F__ccgo24: uint8(1)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		30: {
 			Fname: __ccgo_ts + 413,
@@ -26197,6 +24396,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Ke),
 				},
 			},
+			F__ccgo24: uint8(1)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		31: {
 			Fname: __ccgo_ts + 419,
@@ -26214,6 +24414,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Ke),
 				},
 			},
+			F__ccgo24: uint8(1)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		32: {
 			Fname: __ccgo_ts + 425,
@@ -26231,6 +24432,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Ke),
 				},
 			},
+			F__ccgo24: uint8(1)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		33: {
 			Fname: __ccgo_ts + 431,
@@ -26248,6 +24450,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Ke),
 				},
 			},
+			F__ccgo24: uint8(1)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		34: {
 			Fname: __ccgo_ts + 437,
@@ -26265,6 +24468,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Ke),
 				},
 			},
+			F__ccgo24: uint8(1)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		35: {
 			Fname: __ccgo_ts + 443,
@@ -26282,6 +24486,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Ke),
 				},
 			},
+			F__ccgo24: uint8(1)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		36: {
 			Fname: __ccgo_ts + 448,
@@ -26299,6 +24504,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Ke),
 				},
 			},
+			F__ccgo24: uint8(1)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		37: {
 			Fname: __ccgo_ts + 453,
@@ -26316,6 +24522,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Ke),
 				},
 			},
+			F__ccgo24: uint8(1)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		38: {
 			Fname: __ccgo_ts + 458,
@@ -26333,6 +24540,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Ke),
 				},
 			},
+			F__ccgo24: uint8(1)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		39: {
 			Fname: __ccgo_ts + 463,
@@ -26350,6 +24558,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Ke),
 				},
 			},
+			F__ccgo24: uint8(1)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		40: {
 			Fname: __ccgo_ts + 468,
@@ -26367,6 +24576,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Ke),
 				},
 			},
+			F__ccgo24: uint8(1)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		41: {
 			Fname: __ccgo_ts + 473,
@@ -26384,6 +24594,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Ke),
 				},
 			},
+			F__ccgo24: uint8(1)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		42: {
 			Fname: __ccgo_ts + 477,
@@ -26401,6 +24612,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Ke),
 				},
 			},
+			F__ccgo24: uint8(1)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		43: {
 			Fname: __ccgo_ts + 482,
@@ -26418,6 +24630,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Ke),
 				},
 			},
+			F__ccgo24: uint8(1)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		44: {
 			Fname: __ccgo_ts + 487,
@@ -26435,6 +24648,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Ke),
 				},
 			},
+			F__ccgo24: uint8(1)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		45: {
 			Fname: __ccgo_ts + 492,
@@ -26452,6 +24666,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Ke),
 				},
 			},
+			F__ccgo24: uint8(1)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		46: {
 			Fname: __ccgo_ts + 497,
@@ -26469,6 +24684,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Ke),
 				},
 			},
+			F__ccgo24: uint8(1)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		47: {
 			Fname: __ccgo_ts + 502,
@@ -26486,6 +24702,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Ke),
 				},
 			},
+			F__ccgo24: uint8(1)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		48: {
 			Fname: __ccgo_ts + 507,
@@ -26503,6 +24720,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Ke),
 				},
 			},
+			F__ccgo24: uint8(1)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		49: {
 			Fname: __ccgo_ts + 512,
@@ -26520,6 +24738,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Ke),
 				},
 			},
+			F__ccgo24: uint8(1)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		50: {
 			Fname: __ccgo_ts + 516,
@@ -26537,6 +24756,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Ke),
 				},
 			},
+			F__ccgo24: uint8(1)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		51: {
 			Fname: __ccgo_ts + 521,
@@ -26553,6 +24773,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Ke),
 				},
 			},
+			F__ccgo24: uint8(0)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		52: {
 			Fname: __ccgo_ts + 528,
@@ -26569,6 +24790,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Ke),
 				},
 			},
+			F__ccgo24: uint8(0)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		53: {
 			Fname: __ccgo_ts + 535,
@@ -26585,6 +24807,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Ke),
 				},
 			},
+			F__ccgo24: uint8(0)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		54: {
 			Fname: __ccgo_ts + 542,
@@ -26602,6 +24825,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Ke),
 				},
 			},
+			F__ccgo24: uint8(0)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		55: {
 			Fname: __ccgo_ts + 549,
@@ -26619,6 +24843,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Ke),
 				},
 			},
+			F__ccgo24: uint8(0)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		56: {
 			Fname: __ccgo_ts + 556,
@@ -26636,6 +24861,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Ke),
 				},
 			},
+			F__ccgo24: uint8(0)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		57: {
 			Fname: __ccgo_ts + 563,
@@ -26653,6 +24879,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Ke),
 				},
 			},
+			F__ccgo24: uint8(0)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		58: {
 			Fname: __ccgo_ts + 570,
@@ -26670,6 +24897,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Ke),
 				},
 			},
+			F__ccgo24: uint8(0)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		59: {
 			Fname: __ccgo_ts + 577,
@@ -26687,6 +24915,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Ke),
 				},
 			},
+			F__ccgo24: uint8(0)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		60: {
 			Fname: __ccgo_ts + 584,
@@ -26704,6 +24933,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Ke),
 				},
 			},
+			F__ccgo24: uint8(0)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		61: {
 			Fname: __ccgo_ts + 591,
@@ -26721,6 +24951,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Ke),
 				},
 			},
+			F__ccgo24: uint8(0)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		62: {
 			Fname: __ccgo_ts + 598,
@@ -26738,6 +24969,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Ke),
 				},
 			},
+			F__ccgo24: uint8(0)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		63: {
 			Fname: __ccgo_ts + 605,
@@ -26755,6 +24987,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Kx),
 				},
 			},
+			F__ccgo24: uint8(0)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		64: {
 			Fname: __ccgo_ts + 610,
@@ -26770,6 +25003,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Ke),
 				},
 			},
+			F__ccgo24: uint8(1)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		65: {
 			Fname: __ccgo_ts + 616,
@@ -26785,6 +25019,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Ke),
 				},
 			},
+			F__ccgo24: uint8(1)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		66: {
 			Fname: __ccgo_ts + 622,
@@ -26800,6 +25035,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Ke),
 				},
 			},
+			F__ccgo24: uint8(1)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		67: {
 			Fname: __ccgo_ts + 628,
@@ -26815,6 +25051,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Ke),
 				},
 			},
+			F__ccgo24: uint8(1)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		68: {
 			Fname: __ccgo_ts + 634,
@@ -26831,6 +25068,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Ke),
 				},
 			},
+			F__ccgo24: uint8(1)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		69: {
 			Fname: __ccgo_ts + 640,
@@ -26847,6 +25085,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Ke),
 				},
 			},
+			F__ccgo24: uint8(1)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		70: {
 			Fname: __ccgo_ts + 646,
@@ -26864,6 +25103,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Kx),
 				},
 			},
+			F__ccgo24: uint8(1)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		71: {
 			Fname: __ccgo_ts + 651,
@@ -26881,6 +25121,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Ke),
 				},
 			},
+			F__ccgo24: uint8(1)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		72: {
 			Fname: __ccgo_ts + 658,
@@ -26898,6 +25139,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Ke),
 				},
 			},
+			F__ccgo24: uint8(1)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		73: {
 			Fname: __ccgo_ts + 664,
@@ -26915,6 +25157,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Ke),
 				},
 			},
+			F__ccgo24: uint8(1)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		74: {
 			Fname: __ccgo_ts + 670,
@@ -26932,6 +25175,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Ke),
 				},
 			},
+			F__ccgo24: uint8(1)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		75: {
 			Fname: __ccgo_ts + 676,
@@ -26949,6 +25193,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Ke),
 				},
 			},
+			F__ccgo24: uint8(1)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		76: {
 			Fname: __ccgo_ts + 682,
@@ -26964,6 +25209,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Kx),
 				},
 			},
+			F__ccgo24: uint8(1)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		77: {
 			Fname: __ccgo_ts + 688,
@@ -26979,6 +25225,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Kx),
 				},
 			},
+			F__ccgo24: uint8(1)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		78: {
 			Fname: __ccgo_ts + 694,
@@ -26996,6 +25243,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Kx),
 				},
 			},
+			F__ccgo24: uint8(1)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		79: {
 			Fname: __ccgo_ts + 700,
@@ -27013,6 +25261,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Kx),
 				},
 			},
+			F__ccgo24: uint8(1)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		80: {
 			Fname: __ccgo_ts + 706,
@@ -27029,6 +25278,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Kx),
 				},
 			},
+			F__ccgo24: uint8(1)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		81: {
 			Fname: __ccgo_ts + 711,
@@ -27046,6 +25296,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Ke),
 				},
 			},
+			F__ccgo24: uint8(0)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		82: {
 			Fname: __ccgo_ts + 718,
@@ -27063,6 +25314,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Ke),
 				},
 			},
+			F__ccgo24: uint8(0)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		83: {
 			Fname: __ccgo_ts + 725,
@@ -27080,6 +25332,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Ke),
 				},
 			},
+			F__ccgo24: uint8(0)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		84: {
 			Fname: __ccgo_ts + 733,
@@ -27097,6 +25350,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Kx),
 				},
 			},
+			F__ccgo24: uint8(0)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		85: {
 			Fname: __ccgo_ts + 739,
@@ -27114,6 +25368,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Ke),
 				},
 			},
+			F__ccgo24: uint8(0)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		86: {
 			Fname: __ccgo_ts + 747,
@@ -27130,6 +25385,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Kx),
 				},
 			},
+			F__ccgo24: uint8(0)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		87: {
 			Fname: __ccgo_ts + 752,
@@ -27145,6 +25401,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Ke),
 				},
 			},
+			F__ccgo24: uint8(0)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		88: {
 			Fname: __ccgo_ts + 759,
@@ -27162,6 +25419,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Kx),
 				},
 			},
+			F__ccgo24: uint8(0)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		89: {
 			Fname: __ccgo_ts + 763,
@@ -27179,6 +25437,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Ke),
 				},
 			},
+			F__ccgo24: uint8(0)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		90: {
 			Fname: __ccgo_ts + 768,
@@ -27196,6 +25455,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Ke),
 				},
 			},
+			F__ccgo24: uint8(0)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		91: {
 			Fname: __ccgo_ts + 774,
@@ -27212,6 +25472,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Ke),
 				},
 			},
+			F__ccgo24: uint8(0)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		92: {
 			Fname: __ccgo_ts + 780,
@@ -27227,6 +25488,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Kd),
 				},
 			},
+			F__ccgo24: uint8(0)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		93: {
 			Fname: __ccgo_ts + 785,
@@ -27243,6 +25505,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Ke),
 				},
 			},
+			F__ccgo24: uint8(0)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		94: {
 			Fname: __ccgo_ts + 790,
@@ -27260,6 +25523,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Ke),
 				},
 			},
+			F__ccgo24: uint8(0)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		95: {
 			Fname: __ccgo_ts + 797,
@@ -27276,6 +25540,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Ke),
 				},
 			},
+			F__ccgo24: uint8(0)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		96: {
 			Fname: __ccgo_ts + 803,
@@ -27292,6 +25557,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Ke),
 				},
 			},
+			F__ccgo24: uint8(0)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		97: {
 			Fname: __ccgo_ts + 808,
@@ -27307,6 +25573,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Kd),
 				},
 			},
+			F__ccgo24: uint8(0)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		98: {
 			Fname: __ccgo_ts + 813,
@@ -27322,6 +25589,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Ke),
 				},
 			},
+			F__ccgo24: uint8(0)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		99: {
 			Fname: __ccgo_ts + 819,
@@ -27337,6 +25605,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Ke),
 				},
 			},
+			F__ccgo24: uint8(0)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		100: {
 			Fname: __ccgo_ts + 824,
@@ -27352,6 +25621,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Ke),
 				},
 			},
+			F__ccgo24: uint8(0)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		101: {
 			Fname: __ccgo_ts + 829,
@@ -27369,6 +25639,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Kd),
 				},
 			},
+			F__ccgo24: uint8(0)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		102: {
 			Fname: __ccgo_ts + 835,
@@ -27385,6 +25656,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Ke),
 				},
 			},
+			F__ccgo24: uint8(0)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		103: {
 			Fname: __ccgo_ts + 840,
@@ -27401,6 +25673,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Ke),
 				},
 			},
+			F__ccgo24: uint8(0)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		104: {
 			Fname: __ccgo_ts + 845,
@@ -27418,6 +25691,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Kx),
 				},
 			},
+			F__ccgo24: uint8(0)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		105: {
 			Fname: __ccgo_ts + 849,
@@ -27435,6 +25709,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Kx),
 				},
 			},
+			F__ccgo24: uint8(0)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		106: {
 			Fname: __ccgo_ts + 855,
@@ -27452,6 +25727,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Kx),
 				},
 			},
+			F__ccgo24: uint8(0)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		107: {
 			Fname: __ccgo_ts + 861,
@@ -27469,6 +25745,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Kx),
 				},
 			},
+			F__ccgo24: uint8(0)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		108: {
 			Fname: __ccgo_ts + 867,
@@ -27486,6 +25763,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Kx),
 				},
 			},
+			F__ccgo24: uint8(0)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		109: {
 			Fname: __ccgo_ts + 873,
@@ -27503,6 +25781,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Ke),
 				},
 			},
+			F__ccgo24: uint8(0)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		110: {
 			Fname: __ccgo_ts + 878,
@@ -27520,6 +25799,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Ke),
 				},
 			},
+			F__ccgo24: uint8(0)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		111: {
 			Fname: __ccgo_ts + 883,
@@ -27536,6 +25816,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Kx),
 				},
 			},
+			F__ccgo24: uint8(0)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		112: {
 			Fname: __ccgo_ts + 887,
@@ -27552,6 +25833,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Kx),
 				},
 			},
+			F__ccgo24: uint8(0)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		113: {
 			Fname: __ccgo_ts + 893,
@@ -27568,6 +25850,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Kx),
 				},
 			},
+			F__ccgo24: uint8(0)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		114: {
 			Fname: __ccgo_ts + 899,
@@ -27584,6 +25867,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Kx),
 				},
 			},
+			F__ccgo24: uint8(0)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		115: {
 			Fname: __ccgo_ts + 905,
@@ -27600,6 +25884,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Kx),
 				},
 			},
+			F__ccgo24: uint8(0)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		116: {
 			Fname: __ccgo_ts + 911,
@@ -27617,6 +25902,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Ke),
 				},
 			},
+			F__ccgo24: uint8(0)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		117: {
 			Fname: __ccgo_ts + 916,
@@ -27634,6 +25920,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Ke),
 				},
 			},
+			F__ccgo24: uint8(0)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		118: {
 			Fname: __ccgo_ts + 921,
@@ -27651,6 +25938,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Kx),
 				},
 			},
+			F__ccgo24: uint8(0)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		119: {
 			Fname: __ccgo_ts + 926,
@@ -27668,6 +25956,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Kx),
 				},
 			},
+			F__ccgo24: uint8(0)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		120: {
 			Fname: __ccgo_ts + 931,
@@ -27685,6 +25974,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Ke),
 				},
 			},
+			F__ccgo24: uint8(0)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		121: {
 			Fname: __ccgo_ts + 939,
@@ -27702,6 +25992,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Ke),
 				},
 			},
+			F__ccgo24: uint8(0)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		122: {
 			Fname: __ccgo_ts + 947,
@@ -27719,6 +26010,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Ke),
 				},
 			},
+			F__ccgo24: uint8(0)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		123: {
 			Fname: __ccgo_ts + 956,
@@ -27736,6 +26028,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Ke),
 				},
 			},
+			F__ccgo24: uint8(0)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		124: {
 			Fname: __ccgo_ts + 965,
@@ -27753,6 +26046,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Ke),
 				},
 			},
+			F__ccgo24: uint8(0)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		125: {
 			Fname: __ccgo_ts + 974,
@@ -27770,6 +26064,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Ke),
 				},
 			},
+			F__ccgo24: uint8(0)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		126: {
 			Fname: __ccgo_ts + 983,
@@ -27787,6 +26082,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Ke),
 				},
 			},
+			F__ccgo24: uint8(0)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		127: {
 			Fname: __ccgo_ts + 992,
@@ -27804,6 +26100,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Ke),
 				},
 			},
+			F__ccgo24: uint8(0)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		128: {
 			Fname: __ccgo_ts + 1001,
@@ -27821,6 +26118,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Ke),
 				},
 			},
+			F__ccgo24: uint8(0)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		129: {
 			Fname: __ccgo_ts + 1010,
@@ -27838,6 +26136,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Ke),
 				},
 			},
+			F__ccgo24: uint8(0)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		130: {
 			Fname: __ccgo_ts + 1019,
@@ -27855,6 +26154,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Ke),
 				},
 			},
+			F__ccgo24: uint8(0)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		131: {
 			Fname: __ccgo_ts + 1027,
@@ -27872,6 +26172,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Ke),
 				},
 			},
+			F__ccgo24: uint8(0)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		132: {
 			Fname: __ccgo_ts + 1035,
@@ -27889,6 +26190,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Ke),
 				},
 			},
+			F__ccgo24: uint8(0)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		133: {
 			Fname: __ccgo_ts + 1043,
@@ -27906,6 +26208,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Ke),
 				},
 			},
+			F__ccgo24: uint8(0)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		134: {
 			Fname: __ccgo_ts + 1051,
@@ -27923,6 +26226,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Ke),
 				},
 			},
+			F__ccgo24: uint8(0)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		135: {
 			Fname: __ccgo_ts + 1059,
@@ -27940,6 +26244,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Ke),
 				},
 			},
+			F__ccgo24: uint8(0)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		136: {
 			Fname: __ccgo_ts + 1067,
@@ -27957,6 +26262,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Ke),
 				},
 			},
+			F__ccgo24: uint8(0)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 		137: {
 			Fname: __ccgo_ts + 1074,
@@ -27974,6 +26280,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 					3: int16(_Ke),
 				},
 			},
+			F__ccgo24: uint8(0)&0x1<<0 | uint8(0)&0x1<<1 | uint8(0)&0x1<<2,
 		},
 	}
 	qbe.x_rv64_op = [138]_Rv64Op{

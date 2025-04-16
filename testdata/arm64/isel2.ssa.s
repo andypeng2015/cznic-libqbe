@@ -1,4 +1,5 @@
 .text
+.balign 16
 .globl lt
 lt:
 	hint	#34
@@ -13,6 +14,7 @@ lt:
 /* end function lt */
 
 .text
+.balign 16
 .globl le
 le:
 	hint	#34
@@ -27,6 +29,7 @@ le:
 /* end function le */
 
 .text
+.balign 16
 .globl gt
 gt:
 	hint	#34
@@ -41,6 +44,7 @@ gt:
 /* end function gt */
 
 .text
+.balign 16
 .globl ge
 ge:
 	hint	#34
@@ -55,6 +59,7 @@ ge:
 /* end function ge */
 
 .text
+.balign 16
 .globl eq1
 eq1:
 	hint	#34
@@ -69,6 +74,7 @@ eq1:
 /* end function eq1 */
 
 .text
+.balign 16
 .globl eq2
 eq2:
 	hint	#34
@@ -88,6 +94,7 @@ eq2:
 /* end function eq2 */
 
 .text
+.balign 16
 .globl eq3
 eq3:
 	hint	#34
@@ -106,6 +113,7 @@ eq3:
 /* end function eq3 */
 
 .text
+.balign 16
 .globl ne1
 ne1:
 	hint	#34
@@ -120,6 +128,7 @@ ne1:
 /* end function ne1 */
 
 .text
+.balign 16
 .globl ne2
 ne2:
 	hint	#34
@@ -139,6 +148,7 @@ ne2:
 /* end function ne2 */
 
 .text
+.balign 16
 .globl ne3
 ne3:
 	hint	#34
@@ -157,6 +167,7 @@ ne3:
 /* end function ne3 */
 
 .text
+.balign 16
 .globl o
 o:
 	hint	#34
@@ -171,6 +182,7 @@ o:
 /* end function o */
 
 .text
+.balign 16
 .globl uo
 uo:
 	hint	#34

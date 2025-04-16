@@ -1,4 +1,5 @@
 .text
+.balign 16
 rand:
 	sd fp, -16(sp)
 	sd ra, -8(sp)
@@ -14,6 +15,7 @@ rand:
 /* end function rand */
 
 .text
+.balign 16
 chk:
 	sd fp, -16(sp)
 	sd ra, -8(sp)
@@ -34,6 +36,7 @@ chk:
 /* end function chk */
 
 .text
+.balign 16
 .globl main
 main:
 	sd fp, -16(sp)

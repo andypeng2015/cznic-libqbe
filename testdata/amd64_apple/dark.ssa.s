@@ -5,6 +5,7 @@ _ret:
 /* end data */
 
 .text
+.balign 16
 .globl _test
 _test:
 	endbr64

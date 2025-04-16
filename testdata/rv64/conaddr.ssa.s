@@ -1,4 +1,5 @@
 .text
+.balign 16
 .globl f0
 f0:
 	sd fp, -16(sp)
@@ -17,16 +18,15 @@ f0:
 /* end function f0 */
 
 .text
+.balign 16
 .globl f1
 f1:
 	sd fp, -16(sp)
 	sd ra, -8(sp)
 	add fp, sp, -16
 	add sp, sp, -16
-	li t0, 1
-	mul t1, a0, t0
 	li t0, 10
-	add t0, t0, t1
+	add t0, t0, a0
 	lbu a0, 0(t0)
 	add sp, fp, 16
 	ld ra, 8(fp)
@@ -37,6 +37,7 @@ f1:
 /* end function f1 */
 
 .text
+.balign 16
 .globl f2
 f2:
 	sd fp, -16(sp)
@@ -58,6 +59,7 @@ f2:
 /* end function f2 */
 
 .text
+.balign 16
 .globl f3
 f3:
 	sd fp, -16(sp)
@@ -75,6 +77,7 @@ f3:
 /* end function f3 */
 
 .text
+.balign 16
 .globl f4
 f4:
 	sd fp, -16(sp)
@@ -92,6 +95,7 @@ f4:
 /* end function f4 */
 
 .text
+.balign 16
 .globl writeto0
 writeto0:
 	sd fp, -16(sp)

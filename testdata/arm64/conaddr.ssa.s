@@ -1,4 +1,5 @@
 .text
+.balign 16
 .globl f0
 f0:
 	hint	#34
@@ -15,15 +16,14 @@ f0:
 /* end function f0 */
 
 .text
+.balign 16
 .globl f1
 f1:
 	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
-	mov	x1, #1
-	mul	x1, x0, x1
-	mov	x0, #10
-	add	x0, x0, x1
+	mov	x1, #10
+	add	x0, x1, x0
 	ldrb	w0, [x0]
 	ldp	x29, x30, [sp], 16
 	ret
@@ -32,6 +32,7 @@ f1:
 /* end function f1 */
 
 .text
+.balign 16
 .globl f2
 f2:
 	hint	#34
@@ -51,6 +52,7 @@ f2:
 /* end function f2 */
 
 .text
+.balign 16
 .globl f3
 f3:
 	hint	#34
@@ -66,6 +68,7 @@ f3:
 /* end function f3 */
 
 .text
+.balign 16
 .globl f4
 f4:
 	hint	#34
@@ -83,6 +86,7 @@ f4:
 /* end function f4 */
 
 .text
+.balign 16
 .globl writeto0
 writeto0:
 	hint	#34

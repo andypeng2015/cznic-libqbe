@@ -1,4 +1,5 @@
 .text
+.balign 16
 .globl qbeprint0
 qbeprint0:
 	hint	#34
@@ -137,6 +138,7 @@ qbeprint0:
 /* end function qbeprint0 */
 
 .text
+.balign 16
 .globl qbecall0
 qbecall0:
 	hint	#34
@@ -190,6 +192,7 @@ qbecall0:
 /* end function qbecall0 */
 
 .text
+.balign 16
 .globl qbeprint1
 qbeprint1:
 	hint	#34
@@ -328,6 +331,7 @@ qbeprint1:
 /* end function qbeprint1 */
 
 .text
+.balign 16
 .globl qbecall1
 qbecall1:
 	hint	#34
@@ -382,6 +386,7 @@ qbecall1:
 /* end function qbecall1 */
 
 .text
+.balign 16
 .globl qbeprint2
 qbeprint2:
 	hint	#34
@@ -520,6 +525,7 @@ qbeprint2:
 /* end function qbeprint2 */
 
 .text
+.balign 16
 .globl qbecall2
 qbecall2:
 	hint	#34
@@ -573,6 +579,7 @@ qbecall2:
 /* end function qbecall2 */
 
 .text
+.balign 16
 .globl qbeprint3
 qbeprint3:
 	hint	#34
@@ -711,6 +718,7 @@ qbeprint3:
 /* end function qbeprint3 */
 
 .text
+.balign 16
 .globl qbecall3
 qbecall3:
 	hint	#34
@@ -765,6 +773,7 @@ qbecall3:
 /* end function qbecall3 */
 
 .text
+.balign 16
 .globl qbeprint4
 qbeprint4:
 	hint	#34
@@ -903,6 +912,7 @@ qbeprint4:
 /* end function qbeprint4 */
 
 .text
+.balign 16
 .globl qbecall4
 qbecall4:
 	hint	#34
@@ -956,6 +966,7 @@ qbecall4:
 /* end function qbecall4 */
 
 .text
+.balign 16
 .globl qbeprint5
 qbeprint5:
 	hint	#34
@@ -1094,6 +1105,7 @@ qbeprint5:
 /* end function qbeprint5 */
 
 .text
+.balign 16
 .globl qbecall5
 qbecall5:
 	hint	#34
@@ -1148,6 +1160,7 @@ qbecall5:
 /* end function qbecall5 */
 
 .text
+.balign 16
 .globl qbeprint6
 qbeprint6:
 	hint	#34
@@ -1287,6 +1300,7 @@ qbeprint6:
 /* end function qbeprint6 */
 
 .text
+.balign 16
 .globl qbecall6
 qbecall6:
 	hint	#34
@@ -1342,6 +1356,7 @@ qbecall6:
 /* end function qbecall6 */
 
 .text
+.balign 16
 .globl qbeprint7
 qbeprint7:
 	hint	#34
@@ -1481,6 +1496,7 @@ qbeprint7:
 /* end function qbeprint7 */
 
 .text
+.balign 16
 .globl qbecall7
 qbecall7:
 	hint	#34

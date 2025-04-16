@@ -1,4 +1,5 @@
 .text
+.balign 16
 .globl t0
 t0:
 	sd fp, -16(sp)
@@ -27,6 +28,7 @@ t0:
 /* end function t0 */
 
 .text
+.balign 16
 .globl t1
 t1:
 	sd fp, -16(sp)

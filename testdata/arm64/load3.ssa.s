@@ -1,4 +1,5 @@
 .text
+.balign 16
 rand:
 	hint	#34
 	stp	x29, x30, [sp, -16]!
@@ -11,6 +12,7 @@ rand:
 /* end function rand */
 
 .text
+.balign 16
 chk:
 	hint	#34
 	stp	x29, x30, [sp, -16]!
@@ -29,6 +31,7 @@ chk:
 /* end function chk */
 
 .text
+.balign 16
 .globl main
 main:
 	hint	#34

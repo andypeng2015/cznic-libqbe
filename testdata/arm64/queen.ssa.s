@@ -1,4 +1,5 @@
 .text
+.balign 16
 .globl chk
 chk:
 	hint	#34
@@ -141,6 +142,7 @@ chk:
 /* end function chk */
 
 .text
+.balign 16
 .globl go
 go:
 	hint	#34
@@ -232,6 +234,7 @@ go:
 /* end function go */
 
 .text
+.balign 16
 .globl main
 main:
 	hint	#34

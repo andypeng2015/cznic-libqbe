@@ -76,6 +76,7 @@ fmtb:
 /* end data */
 
 .text
+.balign 16
 .globl test
 test:
 	sd fp, -16(sp)

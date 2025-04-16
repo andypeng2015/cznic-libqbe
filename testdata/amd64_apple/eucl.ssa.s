@@ -1,9 +1,8 @@
 .text
+.balign 16
 .globl _test
 _test:
 	endbr64
-	pushq %rbp
-	movq %rsp, %rbp
 	movl $747, %esi
 	movl $380, %ecx
 Lbb2:
@@ -17,7 +16,6 @@ Lbb2:
 	jmp Lbb2
 Lbb4:
 	movl %ecx, _a(%rip)
-	leave
 	ret
 /* end function test */
 

@@ -1,4 +1,5 @@
 .text
+.balign 16
 .globl fneg
 fneg:
 	sd fp, -16(sp)
@@ -18,6 +19,7 @@ fneg:
 /* end function fneg */
 
 .text
+.balign 16
 .globl ftrunc
 ftrunc:
 	sd fp, -16(sp)
@@ -35,6 +37,7 @@ ftrunc:
 /* end function ftrunc */
 
 .text
+.balign 16
 .globl wtos
 wtos:
 	sd fp, -16(sp)
@@ -51,6 +54,7 @@ wtos:
 /* end function wtos */
 
 .text
+.balign 16
 .globl wtod
 wtod:
 	sd fp, -16(sp)
@@ -67,6 +71,7 @@ wtod:
 /* end function wtod */
 
 .text
+.balign 16
 .globl ltos
 ltos:
 	sd fp, -16(sp)
@@ -83,6 +88,7 @@ ltos:
 /* end function ltos */
 
 .text
+.balign 16
 .globl ltod
 ltod:
 	sd fp, -16(sp)
@@ -99,6 +105,7 @@ ltod:
 /* end function ltod */
 
 .text
+.balign 16
 .globl stow
 stow:
 	sd fp, -16(sp)
@@ -115,6 +122,7 @@ stow:
 /* end function stow */
 
 .text
+.balign 16
 .globl dtow
 dtow:
 	sd fp, -16(sp)
@@ -131,6 +139,7 @@ dtow:
 /* end function dtow */
 
 .text
+.balign 16
 .globl stol
 stol:
 	sd fp, -16(sp)
@@ -147,6 +156,7 @@ stol:
 /* end function stol */
 
 .text
+.balign 16
 .globl dtol
 dtol:
 	sd fp, -16(sp)

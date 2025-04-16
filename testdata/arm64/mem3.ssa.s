@@ -1,4 +1,5 @@
 .text
+.balign 16
 func:
 	hint	#34
 	stp	x29, x30, [sp, -48]!
@@ -56,6 +57,7 @@ func:
 /* end function func */
 
 .text
+.balign 16
 .globl main
 main:
 	hint	#34

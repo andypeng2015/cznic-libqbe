@@ -1,19 +1,18 @@
 .text
+.balign 16
 .globl test
 test:
 	endbr64
-	pushq %rbp
-	movq %rsp, %rbp
-	subq $16, %rsp
-	leaq -16(%rbp), %rax
+	subq $24, %rsp
+	leaq 0(%rsp), %rax
 	addq $8, %rax
 	movl $16, %ecx
 	cltd
 	idivl %ecx
 	movl %edx, %eax
-	movl %eax, -8(%rbp)
+	movl %eax, 8(%rsp)
 	movl %eax, a(%rip)
-	leave
+	addq $24, %rsp
 	ret
 .type test, @function
 .size test, .-test

@@ -1,8 +1,7 @@
 .text
+.balign 16
 _alpha:
 	endbr64
-	pushq %rbp
-	movq %rsp, %rbp
 	movq %rdi, %rax
 	addq %rdx, %rax
 Lbb1:
@@ -13,11 +12,11 @@ Lbb1:
 	cmpq %rax, %rcx
 	jnz Lbb1
 	movb $0, (%rax)
-	leave
 	ret
 /* end function alpha */
 
 .text
+.balign 16
 .globl _test
 _test:
 	endbr64

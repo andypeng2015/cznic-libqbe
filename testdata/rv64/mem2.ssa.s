@@ -1,4 +1,5 @@
 .text
+.balign 16
 func:
 	sd fp, -16(sp)
 	sd ra, -8(sp)
@@ -27,6 +28,7 @@ func:
 /* end function func */
 
 .text
+.balign 16
 .globl main
 main:
 	sd fp, -16(sp)

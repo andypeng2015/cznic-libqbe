@@ -12,6 +12,7 @@ emptystr:
 /* end data */
 
 .text
+.balign 16
 .globl qfn0
 qfn0:
 	hint	#34
@@ -36,6 +37,7 @@ qfn0:
 /* end function qfn0 */
 
 .text
+.balign 16
 .globl qfn1
 qfn1:
 	hint	#34
@@ -71,6 +73,7 @@ qfn1:
 /* end function qfn1 */
 
 .text
+.balign 16
 .globl qfn2
 qfn2:
 	hint	#34
@@ -106,6 +109,7 @@ qfn2:
 /* end function qfn2 */
 
 .text
+.balign 16
 .globl qfn3
 qfn3:
 	hint	#34
@@ -141,6 +145,7 @@ qfn3:
 /* end function qfn3 */
 
 .text
+.balign 16
 .globl qfn4
 qfn4:
 	hint	#34
@@ -170,6 +175,7 @@ qfn4:
 /* end function qfn4 */
 
 .text
+.balign 16
 .globl qfn5
 qfn5:
 	hint	#34
@@ -203,6 +209,7 @@ qfn5:
 /* end function qfn5 */
 
 .text
+.balign 16
 .globl qfn6
 qfn6:
 	hint	#34
@@ -232,6 +239,7 @@ qfn6:
 /* end function qfn6 */
 
 .text
+.balign 16
 .globl qfn7
 qfn7:
 	hint	#34
@@ -253,6 +261,7 @@ qfn7:
 /* end function qfn7 */
 
 .text
+.balign 16
 .globl qfn8
 qfn8:
 	hint	#34
@@ -274,6 +283,7 @@ qfn8:
 /* end function qfn8 */
 
 .text
+.balign 16
 .globl qfn9
 qfn9:
 	hint	#34
@@ -298,6 +308,7 @@ qfn9:
 /* end function qfn9 */
 
 .text
+.balign 16
 .globl qfn10
 qfn10:
 	hint	#34
@@ -334,6 +345,41 @@ qfn10:
 /* end function qfn10 */
 
 .text
+.balign 16
+.globl qfn11
+qfn11:
+	hint	#34
+	stp	x29, x30, [sp, -48]!
+	mov	x29, sp
+	mov	x1, #16
+	add	x0, x29, #24
+	add	x0, x0, x1
+	str	d2, [x0]
+	mov	x1, #8
+	add	x0, x29, #24
+	add	x0, x0, x1
+	str	d1, [x0]
+	mov	x1, #0
+	add	x0, x29, #24
+	add	x0, x0, x1
+	str	d0, [x0]
+	mov	w1, #11
+	adrp	x0, ctoqbestr
+	add	x0, x0, #:lo12:ctoqbestr
+	bl	printf
+	add	x0, x29, #24
+	bl	pddd
+	adrp	x0, emptystr
+	add	x0, x0, #:lo12:emptystr
+	bl	puts
+	ldp	x29, x30, [sp], 48
+	ret
+.type qfn11, @function
+.size qfn11, .-qfn11
+/* end function qfn11 */
+
+.text
+.balign 16
 .globl main
 main:
 	hint	#34
@@ -610,6 +656,22 @@ main:
 	bl	cfn10
 	mov	x0, #16
 	add	sp, sp, x0
+	mov	x1, #16
+	adrp	x0, ddd
+	add	x0, x0, #:lo12:ddd
+	add	x0, x0, x1
+	ldr	d2, [x0]
+	mov	x1, #8
+	adrp	x0, ddd
+	add	x0, x0, #:lo12:ddd
+	add	x0, x0, x1
+	ldr	d1, [x0]
+	mov	x1, #0
+	adrp	x0, ddd
+	add	x0, x0, #:lo12:ddd
+	add	x0, x0, x1
+	ldr	d0, [x0]
+	bl	cfn11
 	mov	w0, #0
 	ldp	x29, x30, [sp], 64
 	ret

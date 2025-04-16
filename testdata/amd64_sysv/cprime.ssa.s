@@ -1,9 +1,8 @@
 .text
+.balign 16
 .globl main
 main:
 	endbr64
-	pushq %rbp
-	movq %rsp, %rbp
 	movl $5, %r8d
 	movl $11, %ecx
 	movl $12, %esi
@@ -61,7 +60,6 @@ main:
 .Lbb20:
 	movl $1, %eax
 .Lbb21:
-	leave
 	ret
 .type main, @function
 .size main, .-main

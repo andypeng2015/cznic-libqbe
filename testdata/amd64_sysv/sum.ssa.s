@@ -1,9 +1,8 @@
 .text
+.balign 16
 .globl sum
 sum:
 	endbr64
-	pushq %rbp
-	movq %rsp, %rbp
 	movl $0, %eax
 .Lbb2:
 	movl %esi, %ecx
@@ -15,7 +14,6 @@ sum:
 	addl %ecx, %eax
 	jmp .Lbb2
 .Lbb4:
-	leave
 	ret
 .type sum, @function
 .size sum, .-sum

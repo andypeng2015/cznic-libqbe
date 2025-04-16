@@ -1,9 +1,8 @@
 .text
+.balign 16
 .globl _t0
 _t0:
 	endbr64
-	pushq %rbp
-	movq %rsp, %rbp
 	movl $128, %edx
 	movl $256, %eax
 Lbb2:
@@ -14,16 +13,14 @@ Lbb2:
 	movl %ecx, %eax
 	jmp Lbb2
 Lbb4:
-	leave
 	ret
 /* end function t0 */
 
 .text
+.balign 16
 .globl _t1
 _t1:
 	endbr64
-	pushq %rbp
-	movq %rsp, %rbp
 	movl $256, %eax
 	movl $128, %edx
 Lbb7:
@@ -34,7 +31,6 @@ Lbb7:
 	movl %ecx, %eax
 	jmp Lbb7
 Lbb9:
-	leave
 	ret
 /* end function t1 */
 
