@@ -7628,7 +7628,7 @@ func s_phisimpl(tls *libc.TLS, qbe *_QBE, p uintptr, r1 _Ref, cpy uintptr, pstk 
 		}
 		u = (*(*_Tmp)(unsafe.Pointer((*_Fn)(unsafe.Pointer(fn)).Ftmp + uintptr(*(*int32)(unsafe.Pointer(bp + 48)))*172))).Fuse
 		u1 = u + uintptr((*(*_Tmp)(unsafe.Pointer((*_Fn)(unsafe.Pointer(fn)).Ftmp + uintptr(*(*int32)(unsafe.Pointer(bp + 48)))*172))).Fnuse)*12
-		x_vgrow(tls, qbe, pstk, nstk+libc.Uint32FromInt32((int32(u1)-int32(u))/12))
+		x_vgrow(tls, qbe, pstk, uint32(nstk+libc.Uint32FromInt32((int32(u1)-int32(u))/12)))
 		stk = *(*uintptr)(unsafe.Pointer(pstk))
 		for {
 			if !(u < u1) {
@@ -8884,7 +8884,7 @@ func s_foldflt(tls *libc.TLS, qbe *_QBE, res uintptr, op int32, w int32, cl uint
 		case int32(_Odiv):
 			xd = ld / rd
 		case int32(_Omul):
-			xd = ld * rd
+			xd = float64(ld * rd)
 		case int32(_Oswtof):
 			xd = float64(int32(*(*_int64_t)(unsafe.Pointer(cl + 12))))
 		case int32(_Ouwtof):
@@ -8915,7 +8915,7 @@ func s_foldflt(tls *libc.TLS, qbe *_QBE, res uintptr, op int32, w int32, cl uint
 		case int32(_Odiv):
 			xs = ls / rs
 		case int32(_Omul):
-			xs = ls * rs
+			xs = float32(ls * rs)
 		case int32(_Oswtof):
 			xs = float32(int32(*(*_int64_t)(unsafe.Pointer(cl + 12))))
 		case int32(_Ouwtof):
@@ -11824,7 +11824,7 @@ func x_rega(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 		qbe.s_stmov += libc.Uint32FromInt32(j)
 		*(*_uint)(unsafe.Pointer(s + 8)) += libc.Uint32FromInt32(j)
 		i = x_alloc(tls, qbe, (*_Blk)(unsafe.Pointer(s)).Fnins*uint32(16))
-		x_icpy(tls, qbe, x_icpy(tls, qbe, i, qbe.x_curi, libc.Uint32FromInt32(j)), (*_Blk)(unsafe.Pointer(s)).Fins, (*_Blk)(unsafe.Pointer(s)).Fnins-libc.Uint32FromInt32(j))
+		x_icpy(tls, qbe, x_icpy(tls, qbe, i, qbe.x_curi, libc.Uint32FromInt32(j)), (*_Blk)(unsafe.Pointer(s)).Fins, uint32((*_Blk)(unsafe.Pointer(s)).Fnins-libc.Uint32FromInt32(j)))
 		(*_Blk)(unsafe.Pointer(s)).Fins = i
 		goto _22
 	_22:
