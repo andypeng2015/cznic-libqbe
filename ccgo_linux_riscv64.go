@@ -8886,7 +8886,7 @@ func s_foldflt(tls *libc.TLS, qbe *_QBE, res uintptr, op int32, w int32, cl uint
 		case int32(_Odiv):
 			xd = ld / rd
 		case int32(_Omul):
-			xd = ld * rd
+			xd = float64(ld * rd)
 		case int32(_Oswtof):
 			xd = float64(int32(*(*_int64_t)(unsafe.Pointer(cl + 16))))
 		case int32(_Ouwtof):
@@ -8917,7 +8917,7 @@ func s_foldflt(tls *libc.TLS, qbe *_QBE, res uintptr, op int32, w int32, cl uint
 		case int32(_Odiv):
 			xs = ls / rs
 		case int32(_Omul):
-			xs = ls * rs
+			xs = float32(ls * rs)
 		case int32(_Oswtof):
 			xs = float32(int32(*(*_int64_t)(unsafe.Pointer(cl + 16))))
 		case int32(_Ouwtof):
