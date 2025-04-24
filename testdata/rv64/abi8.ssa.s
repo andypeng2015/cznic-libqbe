@@ -598,8 +598,7 @@ main:
 .section .rodata
 .p2align 3
 .Lfp1:
-	.int 0
-	.int 0 /* 0.000000 */
+	.quad 0 /* 0.000000 */
 
 .section .rodata
 .p2align 2

@@ -5,11 +5,13 @@ _test:
 	endbr64
 	movl $13, %r8d
 	movl $5, %edi
+.p2align 4
 Lbb2:
 	movl %r8d, %esi
 	movl %esi, %r8d
 	addl $2, %r8d
 	movl $3, %ecx
+.p2align 4
 Lbb4:
 	movl %esi, %eax
 	cltd

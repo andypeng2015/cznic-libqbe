@@ -135,8 +135,7 @@ _dtol:
 .section __TEXT,__literal8,8byte_literals
 .p2align 3
 Lfp1:
-	.int 0
-	.int -1008730112 /* -9223372036854775808.000000 */
+	.quad -4332462841530417152 /* -9223372036854775808.000000 */
 
 .section __TEXT,__literal4,4byte_literals
 .p2align 2

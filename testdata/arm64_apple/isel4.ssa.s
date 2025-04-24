@@ -22,13 +22,11 @@ _f1:
 	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
-	mov	x2, #1
-	add	x1, x2, x1
-	mov	x2, #1
+	mov	x2, #2
 	add	x1, x1, x2
 	mov	x2, #4
 	mul	x1, x1, x2
-	add	x0, x1, x0
+	add	x0, x0, x1
 	ldrsw	x0, [x0]
 	ldp	x29, x30, [sp], 16
 	ret
@@ -42,8 +40,8 @@ _f2:
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	mov	x2, #4
-	mul	x2, x1, x2
-	mov	x1, #8
+	mul	x1, x1, x2
+	mov	x2, #8
 	add	x1, x1, x2
 	add	x0, x0, x1
 	ldrsw	x0, [x0]
@@ -59,10 +57,8 @@ _f3:
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	mov	x2, #4
-	mul	x2, x1, x2
-	mov	x1, #4
-	add	x2, x1, x2
-	mov	x1, #4
+	mul	x1, x1, x2
+	mov	x2, #8
 	add	x1, x1, x2
 	add	x0, x0, x1
 	ldrsw	x0, [x0]
@@ -78,12 +74,12 @@ _f4:
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	mov	x2, #1
-	add	x1, x2, x1
-	mov	x2, #4
-	mul	x2, x1, x2
-	mov	x1, #4
 	add	x1, x1, x2
-	add	x0, x1, x0
+	mov	x2, #4
+	mul	x1, x1, x2
+	mov	x2, #4
+	add	x1, x1, x2
+	add	x0, x0, x1
 	ldrsw	x0, [x0]
 	ldp	x29, x30, [sp], 16
 	ret

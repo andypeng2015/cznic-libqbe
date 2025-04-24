@@ -22,11 +22,8 @@ test:
 	j .L3
 .L4:
 	li t1, 10
-	subw t1, t0, t1
-	beqz t1, .L6
-	mv t0, t1
-	j .L2
-.L6:
+	subw t0, t0, t1
+	bnez t0, .L2
 	add sp, fp, 16
 	ld ra, 8(fp)
 	ld fp, 0(fp)

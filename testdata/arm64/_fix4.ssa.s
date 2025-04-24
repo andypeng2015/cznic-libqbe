@@ -17,8 +17,8 @@ test:
 	mul	w3, w2, w2
 	cmp	w3, w0
 	bgt	.L8
-	sdiv	w18, w0, w2
-	msub	w3, w18, w2, w0
+	sdiv	w17, w0, w2
+	msub	w3, w17, w2, w0
 	cmp	w3, #0
 	beq	.L2
 	mov	w3, #2

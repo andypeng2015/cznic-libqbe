@@ -25,6 +25,5 @@ _fmt:
 .section __TEXT,__literal8,8byte_literals
 .p2align 3
 Lfp0:
-	.int 858993459
-	.int 1072902963 /* 1.200000 */
+	.quad 4608083138725491507 /* 1.200000 */
 

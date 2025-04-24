@@ -27,43 +27,26 @@ f:
 	li t1, 0
 	li t0, 0
 .L1:
-	li s4, 1
-	addw t0, s4, t0
-	li s4, 2
-	addw t1, s4, t1
-	li s4, 3
-	addw t2, s4, t2
-	li s4, 4
-	addw t3, s4, t3
-	li s4, 5
-	addw t4, s4, t4
-	li s4, 6
-	addw t5, s4, t5
-	li s4, 7
-	addw a1, s4, a1
-	li s4, 8
-	addw a2, s4, a2
-	li s4, 9
-	addw a3, s4, a3
-	li s4, 10
-	addw a4, s4, a4
-	li s4, 11
-	addw a5, s4, a5
-	li s4, 12
-	addw a6, s4, a6
-	li s4, 13
-	addw a7, s4, a7
-	li s4, 14
-	addw s1, s4, s1
-	li s4, 15
-	addw s2, s4, s2
-	li s4, 16
-	addw s3, s4, s3
+	addw t0, t0, 1
+	addw t1, t1, 2
+	addw t2, t2, 3
+	addw t3, t3, 4
+	addw t4, t4, 5
+	addw t5, t5, 6
+	addw a1, a1, 7
+	addw a2, a2, 8
+	addw a3, a3, 9
+	addw a4, a4, 10
+	addw a5, a5, 11
+	addw a6, a6, 12
+	addw a7, a7, 13
+	addw s1, s1, 14
+	addw s2, s2, 15
+	addw s3, s3, 16
 	li s4, 1
 	subw a0, a0, s4
 	bnez a0, .L1
-	addw t0, t0, 0
-	addw t0, t1, t0
+	addw t0, t0, t1
 	addw t0, t2, t0
 	addw t0, t3, t0
 	addw t0, t4, t0

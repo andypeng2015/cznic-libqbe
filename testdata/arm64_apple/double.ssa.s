@@ -29,12 +29,10 @@ L2:
 .section __TEXT,__literal8,8byte_literals
 .p2align 3
 Lfp0:
-	.int 0
-	.int 1016070144 /* 0.000000 */
+	.quad 4363988038922010624 /* 0.000000 */
 
 .section __TEXT,__literal8,8byte_literals
 .p2align 3
 Lfp1:
-	.int 0
-	.int 1072693248 /* 1.000000 */
+	.quad 4607182418800017408 /* 1.000000 */
 

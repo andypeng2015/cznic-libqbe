@@ -45,9 +45,8 @@ main:
 	add sp, sp, -32
 	li t0, 1
 	sw t0, -8(fp)
-	add t1, fp, -8
-	li t0, 4
-	add t1, t0, t1
+	add t0, fp, -8
+	add t1, t0, 4
 	li t0, 0
 	sw t0, 0(t1)
 	call rand

@@ -159,7 +159,7 @@ xaddroff:
 	lui t0, %tprel_hi(x)
 	add t0, t0, tp, %tprel_add(x)
 	addi t0, t0, %tprel_lo(x)
-	add a0, t0, a0
+	add a0, a0, t0
 	add sp, fp, 16
 	ld ra, 8(fp)
 	ld fp, 0(fp)
@@ -176,10 +176,10 @@ xvalcnt:
 	add fp, sp, -16
 	add sp, sp, -16
 	li t0, 4
-	mul t1, t0, a0
-	lui t0, %tprel_hi(x)
-	add t0, t0, tp, %tprel_add(x)
-	addi t0, t0, %tprel_lo(x)
+	mul t0, a0, t0
+	lui t1, %tprel_hi(x)
+	add t1, t1, tp, %tprel_add(x)
+	addi t1, t1, %tprel_lo(x)
 	add t0, t0, t1
 	lw a0, 0(t0)
 	add sp, fp, 16

@@ -23,9 +23,8 @@ _f1:
 _f2:
 	endbr64
 	imulq $2, %rsi, %rax
-	movq %rdi, %rcx
-	addq %rax, %rcx
-	leaq _a(%rip), %rax
+	addq %rdi, %rax
+	leaq _a(%rip), %rcx
 	addq %rcx, %rax
 	movzbl (%rax), %eax
 	ret
