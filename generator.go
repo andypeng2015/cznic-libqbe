@@ -171,13 +171,13 @@ func main() {
 
 		switch fmt.Sprintf("%s/%s", goos, goarch) {
 		case
-			"darwin/amd64",
-			"darwin/arm64",
-			"freebsd/amd64",
-			"freebsd/arm64",
-			"linux/amd64",
-			"linux/arm64",
-			"linux/riscv64":
+			// "darwin/amd64",
+			// "darwin/arm64",
+			// "freebsd/amd64",
+			// "freebsd/arm64",
+			"linux/amd64":
+			// "linux/arm64",
+			// "linux/riscv64":
 
 			if err := ccgo.NewTask(goos, goarch, append(args, "-exec", "make", "clean", "check", "-j", j), os.Stdout, os.Stderr, nil).Exec(); err != nil {
 				return err
