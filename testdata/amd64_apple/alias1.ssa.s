@@ -7,6 +7,7 @@ _main:
 	movl $4, 0(%rsp)
 	movl $5, 4(%rsp)
 	leaq 0(%rsp), %rax
+.p2align 4
 Lbb1:
 	movl (%rax), %eax
 	cmpl $5, %eax

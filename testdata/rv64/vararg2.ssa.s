@@ -22,17 +22,15 @@ qbeprint0:
 	sw t0, -44(fp)
 	li t0, 0
 	sw t0, -36(fp)
-	li t0, 1
-	add s1, t0, a0
+	add s1, a0, 1
 	add t0, fp, 24
 	sd t0, -32(fp)
 .L1:
 	lb t0, 0(s1)
-	li t1, 3
-	add s1, t1, s1
 	beqz t0, .L5
 	xor t0, t0, 103
 	seqz t0, t0
+	add s1, s1, 3
 	bnez t0, .L4
 	ld t0, -32(fp)
 	lw a1, 0(t0)
@@ -115,17 +113,15 @@ qbeprint1:
 	sw t0, -44(fp)
 	li t0, 0
 	sw t0, -36(fp)
-	li t0, 1
-	add s1, t0, a1
+	add s1, a1, 1
 	add t0, fp, 32
 	sd t0, -32(fp)
 .L10:
 	lb t0, 0(s1)
-	li t1, 3
-	add s1, t1, s1
 	beqz t0, .L14
 	xor t0, t0, 103
 	seqz t0, t0
+	add s1, s1, 3
 	bnez t0, .L13
 	ld t0, -32(fp)
 	lw a1, 0(t0)
@@ -209,17 +205,15 @@ qbeprint2:
 	sw t0, -44(fp)
 	li t0, 0
 	sw t0, -36(fp)
-	li t0, 1
-	add s1, t0, a0
+	add s1, a0, 1
 	add t0, fp, 24
 	sd t0, -32(fp)
 .L19:
 	lb t0, 0(s1)
-	li t1, 3
-	add s1, t1, s1
 	beqz t0, .L23
 	xor t0, t0, 103
 	seqz t0, t0
+	add s1, s1, 3
 	bnez t0, .L22
 	ld t0, -32(fp)
 	lw a1, 0(t0)
@@ -302,17 +296,15 @@ qbeprint3:
 	sw t0, -44(fp)
 	li t0, 0
 	sw t0, -36(fp)
-	li t0, 1
-	add s1, t0, a4
+	add s1, a4, 1
 	add t0, fp, 56
 	sd t0, -32(fp)
 .L28:
 	lb t0, 0(s1)
-	li t1, 3
-	add s1, t1, s1
 	beqz t0, .L32
 	xor t0, t0, 103
 	seqz t0, t0
+	add s1, s1, 3
 	bnez t0, .L31
 	ld t0, -32(fp)
 	lw a1, 0(t0)
@@ -396,17 +388,15 @@ qbeprint4:
 	sw t0, -44(fp)
 	li t0, 0
 	sw t0, -36(fp)
-	li t0, 1
-	add s1, t0, a0
+	add s1, a0, 1
 	add t0, fp, 24
 	sd t0, -32(fp)
 .L37:
 	lb t0, 0(s1)
-	li t1, 3
-	add s1, t1, s1
 	beqz t0, .L41
 	xor t0, t0, 103
 	seqz t0, t0
+	add s1, s1, 3
 	bnez t0, .L40
 	ld t0, -32(fp)
 	lw a1, 0(t0)
@@ -489,17 +479,15 @@ qbeprint5:
 	sw t0, -44(fp)
 	li t0, 0
 	sw t0, -36(fp)
-	li t0, 1
-	add s1, t0, a5
+	add s1, a5, 1
 	add t0, fp, 64
 	sd t0, -32(fp)
 .L46:
 	lb t0, 0(s1)
-	li t1, 3
-	add s1, t1, s1
 	beqz t0, .L50
 	xor t0, t0, 103
 	seqz t0, t0
+	add s1, s1, 3
 	bnez t0, .L49
 	ld t0, -32(fp)
 	lw a1, 0(t0)
@@ -577,24 +565,22 @@ qbeprint6:
 	add fp, sp, -16
 	add sp, sp, -80
 	sd s1, 0(sp)
-	ld t1, 112(fp)
-	li t0, 2122789
-	sw t0, -40(fp)
-	li t0, 2123557
-	sw t0, -44(fp)
-	li t0, 0
-	sw t0, -36(fp)
-	li t0, 1
-	add s1, t0, t1
+	ld t0, 112(fp)
+	li t1, 2122789
+	sw t1, -40(fp)
+	li t1, 2123557
+	sw t1, -44(fp)
+	li t1, 0
+	sw t1, -36(fp)
+	add s1, t0, 1
 	add t0, fp, 120
 	sd t0, -32(fp)
 .L55:
 	lb t0, 0(s1)
-	li t1, 3
-	add s1, t1, s1
 	beqz t0, .L59
 	xor t0, t0, 103
 	seqz t0, t0
+	add s1, s1, 3
 	bnez t0, .L58
 	ld t0, -32(fp)
 	lw a1, 0(t0)
@@ -673,24 +659,22 @@ qbeprint7:
 	add fp, sp, -16
 	add sp, sp, -80
 	sd s1, 0(sp)
-	ld t1, 88(fp)
-	li t0, 2122789
-	sw t0, -40(fp)
-	li t0, 2123557
-	sw t0, -44(fp)
-	li t0, 0
-	sw t0, -36(fp)
-	li t0, 1
-	add s1, t0, t1
+	ld t0, 88(fp)
+	li t1, 2122789
+	sw t1, -40(fp)
+	li t1, 2123557
+	sw t1, -44(fp)
+	li t1, 0
+	sw t1, -36(fp)
+	add s1, t0, 1
 	add t0, fp, 96
 	sd t0, -32(fp)
 .L64:
 	lb t0, 0(s1)
-	li t1, 3
-	add s1, t1, s1
 	beqz t0, .L68
 	xor t0, t0, 103
 	seqz t0, t0
+	add s1, s1, 3
 	bnez t0, .L67
 	ld t0, -32(fp)
 	lw a1, 0(t0)

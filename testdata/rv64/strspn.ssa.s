@@ -10,9 +10,7 @@ strspn_:
 	li t1, 0
 	mv t2, t1
 .L2:
-	mv t1, a0
-	add a0, a0, 1
-	lb t1, 0(t1)
+	lb t1, 0(a0)
 	xor t3, t1, 0
 	snez t3, t3
 	beqz t3, .L10
@@ -32,6 +30,7 @@ strspn_:
 	snez t1, t1
 	beqz t1, .L9
 	addw t2, t2, 1
+	add a0, a0, 1
 	j .L2
 .L9:
 	mv a0, t2

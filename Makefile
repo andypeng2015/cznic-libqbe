@@ -36,7 +36,6 @@ generate:
 	GO_GENERATE_DIR=$(DIR) go run generator*.go 2> log-generate-errors | tee log-generate
 	cat log-generate-errors
 	go build -v ./...
-	# go install github.com/mdempsky/unconvert@latest
 	grep 'TRC\|TODO\|ERRORF\|FAIL\|# PASS' log-generate || true
 	grep 'TRC\|TODO\|ERRORF\|FAIL' log-generate-errors || true
 	go build -v ./...  | tee -a log-generate

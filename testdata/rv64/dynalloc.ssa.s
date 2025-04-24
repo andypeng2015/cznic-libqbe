@@ -26,11 +26,10 @@ f:
 	mv a0, s1
 	li t0, 16
 	sub sp, sp, t0
-	mv t1, sp
-	li t0, 180388626474
-	sd t0, 0(t1)
-	li t0, 8
-	add t1, t0, t1
+	mv t0, sp
+	li t1, 180388626474
+	sd t1, 0(t0)
+	add t1, t0, 8
 	li t0, 180388626474
 	sd t0, 0(t1)
 	add sp, fp, -16

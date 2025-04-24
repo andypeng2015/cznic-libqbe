@@ -19,7 +19,9 @@ f2:
 	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
-	mov	w0, #-32
+	mov	w1, #8
+	mov	w0, #-256
+	sdiv	w0, w0, w1
 	ldp	x29, x30, [sp], 16
 	ret
 .type f2, @function
@@ -33,7 +35,10 @@ f3:
 	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
-	mov	w0, #-5
+	mov	w1, #7
+	mov	w0, #-12
+	sdiv	w18, w0, w1
+	msub	w0, w18, w1, w0
 	ldp	x29, x30, [sp], 16
 	ret
 .type f3, @function
@@ -61,7 +66,9 @@ f5:
 	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
+	mov	w1, #0
 	mov	w0, #1
+	lsr	w0, w0, w1
 	ldp	x29, x30, [sp], 16
 	ret
 .type f5, @function
@@ -75,7 +82,10 @@ f6:
 	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
+	mov	w1, #7
 	mov	w0, #0
+	udiv	w18, w0, w1
+	msub	w0, w18, w1, w0
 	ldp	x29, x30, [sp], 16
 	ret
 .type f6, @function

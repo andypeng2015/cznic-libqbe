@@ -6,6 +6,7 @@ main:
 	movl $5, %r8d
 	movl $11, %ecx
 	movl $12, %esi
+.p2align 4
 .Lbb2:
 	cmpl $201, %r8d
 	jz .Lbb18
@@ -24,6 +25,7 @@ main:
 .Lbb6:
 	movl %esi, %ecx
 	movl $3, %esi
+.p2align 4
 .Lbb7:
 	cmpl %ecx, %esi
 	jge .Lbb12

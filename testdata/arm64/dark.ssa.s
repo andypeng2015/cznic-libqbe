@@ -14,8 +14,8 @@ test:
 	mov	x1, x0
 	adrp	x0, a
 	add	x0, x0, #:lo12:a
-	ldr	w2, [x0]
-	mov	w0, #1
+	ldr	w0, [x0]
+	mov	w2, #1
 	add	w0, w0, w2
 	adrp	x2, a
 	add	x2, x2, #:lo12:a

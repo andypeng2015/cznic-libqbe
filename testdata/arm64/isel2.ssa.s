@@ -101,11 +101,13 @@ eq3:
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	fcmpe	d0, d1
-	cset	w0, eq
-	cmp	w0, #0
-	bne	.L16
+	beq	.L16
 	mov	w0, #0
+	b	.L17
 .L16:
+	fcmpe	d0, d1
+	cset	w0, eq
+.L17:
 	ldp	x29, x30, [sp], 16
 	ret
 .type eq3, @function
@@ -135,12 +137,12 @@ ne2:
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	fcmpe	d0, d1
-	bne	.L21
+	bne	.L22
 	mov	w0, #0
-	b	.L22
-.L21:
-	mov	w0, #1
+	b	.L23
 .L22:
+	mov	w0, #1
+.L23:
 	ldp	x29, x30, [sp], 16
 	ret
 .type ne2, @function
@@ -155,11 +157,13 @@ ne3:
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	fcmpe	d0, d1
-	cset	w0, ne
-	cmp	w0, #0
-	bne	.L25
+	bne	.L26
 	mov	w0, #0
-.L25:
+	b	.L27
+.L26:
+	fcmpe	d0, d1
+	cset	w0, ne
+.L27:
 	ldp	x29, x30, [sp], 16
 	ret
 .type ne3, @function

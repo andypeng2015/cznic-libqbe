@@ -10,10 +10,10 @@ f:
 	pushq %r14
 	pushq %r15
 	movl %edi, %r14d
+	movl $0, 64(%rsp)
 	movl $0, 68(%rsp)
 	movl $0, 72(%rsp)
 	movl $0, 76(%rsp)
-	movl $0, 80(%rsp)
 	movl $0, %r13d
 	movl $0, %r12d
 	movl $0, %ebx
@@ -26,6 +26,7 @@ f:
 	movl $0, %edx
 	movl $0, %ecx
 	movl $0, %eax
+.p2align 4
 .Lbb2:
 	addl $1, %eax
 	addl $2, %ecx
@@ -39,40 +40,37 @@ f:
 	addl $10, %ebx
 	addl $11, %r12d
 	addl $12, %r13d
-	movl $13, %r15d
-	addl 80(%rsp), %r15d
-	movl %r15d, 64(%rsp)
-	movl $14, %r15d
-	addl 76(%rsp), %r15d
-	movl %r15d, 56(%rsp)
-	movl $15, %r15d
-	addl 72(%rsp), %r15d
+	movl 76(%rsp), %r15d
+	addl $13, %r15d
+	movl %r15d, 60(%rsp)
+	movl 72(%rsp), %r15d
+	addl $14, %r15d
 	movl %r15d, 44(%rsp)
-	movl $16, %r15d
-	addl 68(%rsp), %r15d
+	movl 68(%rsp), %r15d
+	addl $15, %r15d
 	movl %r15d, 48(%rsp)
+	movl 64(%rsp), %r15d
+	addl $16, %r15d
+	movl %r15d, 52(%rsp)
 	subl $1, %r14d
-	movl %r14d, 60(%rsp)
-	movl 56(%rsp), %r15d
-	movl 64(%rsp), %r14d
+	movl %r14d, 56(%rsp)
+	movl 44(%rsp), %r15d
+	movl 60(%rsp), %r14d
 	jz .Lbb4
+	movss 52(%rsp), %xmm15
+	movss %xmm15, 64(%rsp)
 	movss 48(%rsp), %xmm15
 	movss %xmm15, 68(%rsp)
-	movss 44(%rsp), %xmm15
-	movss %xmm15, 72(%rsp)
-	movl %r15d, 76(%rsp)
-	movl %r14d, 80(%rsp)
-	movl 60(%rsp), %r14d
+	movl %r15d, 72(%rsp)
+	movl %r14d, 76(%rsp)
+	movl 56(%rsp), %r14d
 	jmp .Lbb2
 .Lbb4:
-	xchgl %ecx, %eax
-	addl $0, %ecx
-	movl %ecx, 52(%rsp)
-	movl 56(%rsp), %ecx
-	addl 52(%rsp), %eax
+	addl %ecx, %eax
 	movl %eax, 40(%rsp)
-	movl 48(%rsp), %r15d
-	movl 44(%rsp), %eax
+	movl 52(%rsp), %r15d
+	movl 48(%rsp), %eax
+	movl 44(%rsp), %ecx
 	addl 40(%rsp), %edx
 	addl %esi, %edx
 	addl %edi, %edx

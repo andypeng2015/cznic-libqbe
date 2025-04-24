@@ -18,12 +18,12 @@ L4:
 	cmp	w4, #0
 	beq	L2
 	mov	w4, #2
-	add	w0, w4, w0
+	add	w0, w0, w4
 	mul	w4, w0, w0
 	cmp	w4, w1
 	ble	L4
 	mov	w0, #1
-	add	w2, w0, w2
+	add	w2, w2, w0
 	mov	w0, #10001
 	cmp	w2, w0
 	bne	L2

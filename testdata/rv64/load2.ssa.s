@@ -7,9 +7,8 @@ f:
 	add fp, sp, -16
 	add sp, sp, -48
 	sd s1, 0(sp)
-	add t1, fp, -12
-	li t0, 4
-	add s1, t0, t1
+	add t0, fp, -12
+	add s1, t0, 4
 	li t0, 1432778632
 	sw t0, -12(fp)
 	li a0, 287475780
