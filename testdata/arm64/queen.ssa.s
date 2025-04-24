@@ -16,82 +16,88 @@ chk:
 .L2:
 	adrp	x6, glo1
 	add	x6, x6, #:lo12:glo1
-	ldr	w6, [x6]
-	cmp	w3, w6
+	ldr	w12, [x6]
+	cmp	w3, w12
 	bge	.L12
-	adrp	x7, glo3
-	add	x7, x7, #:lo12:glo3
-	ldr	x7, [x7]
-	add	x8, x7, x4
-	ldr	x9, [x8]
-	sxtw	x8, w3
-	mov	x10, #4
-	mul	x10, x8, x10
-	add	x9, x9, x10
-	ldr	w9, [x9]
-	add	w2, w9, w2
-	mov	x9, #8
-	mul	x8, x8, x9
-	add	x8, x7, x8
-	ldr	x8, [x8]
-	add	x8, x8, x5
+	adrp	x6, glo3
+	add	x6, x6, #:lo12:glo3
+	ldr	x7, [x6]
+	add	x6, x7, x4
+	ldr	x8, [x6]
+	sxtw	x6, w3
+	mov	x9, #4
+	mul	x9, x6, x9
+	add	x8, x8, x9
 	ldr	w8, [x8]
-	add	w2, w2, w8
-	add	w8, w0, w3
-	cmp	w8, w6
-	cset	w13, lt
-	add	w10, w1, w3
-	cmp	w10, w6
-	cset	w9, lt
-	and	w6, w13, w9
-	sxtw	x11, w8
+	add	w2, w8, w2
 	mov	x8, #8
-	mul	x8, x11, x8
-	sxtw	x10, w10
-	mov	x12, #4
-	mul	x12, x10, x12
-	cmp	w6, #0
-	beq	.L5
-	add	x6, x7, x8
+	mul	x6, x6, x8
+	add	x6, x7, x6
 	ldr	x6, [x6]
-	add	x6, x6, x12
+	add	x6, x6, x5
 	ldr	w6, [x6]
 	add	w2, w2, w6
+	add	w6, w0, w3
+	add	w11, w1, w3
+	cmp	w6, w12
+	cset	w8, lt
+	cmp	w11, w12
+	cset	w9, lt
+	and	w8, w8, w9
+	sxtw	x9, w6
+	mov	x10, #8
+	mul	x9, x9, x10
+	add	x9, x7, x9
+	sxtw	x10, w11
+	mov	x13, #4
+	mul	x10, x10, x13
+	cmp	w8, #0
+	beq	.L5
+	ldr	x8, [x9]
+	add	x8, x8, x10
+	ldr	w8, [x8]
+	add	w2, w2, w8
 .L5:
-	sub	w6, w1, w3
-	cmp	w6, #0
-	cset	w10, ge
-	and	w13, w13, w10
-	sxtw	x6, w6
+	sub	w8, w1, w3
+	cmp	w6, w12
+	cset	w6, lt
+	cmp	w8, #0
+	cset	w13, ge
+	and	w13, w6, w13
+	sxtw	x6, w8
 	mov	x14, #4
 	mul	x6, x6, x14
 	cmp	w13, #0
 	beq	.L7
-	add	x8, x7, x8
-	ldr	x8, [x8]
-	add	x8, x8, x6
-	ldr	w8, [x8]
-	add	w2, w8, w2
+	ldr	x9, [x9]
+	add	x9, x9, x6
+	ldr	w9, [x9]
+	add	w2, w9, w2
 .L7:
-	sub	w8, w0, w3
-	cmp	w8, #0
-	cset	w11, ge
-	and	w13, w9, w11
-	sxtw	x9, w8
-	mov	x8, #8
-	mul	x8, x9, x8
-	cmp	w13, #0
+	sub	w9, w0, w3
+	cmp	w11, w12
+	cset	w11, lt
+	cmp	w9, #0
+	cset	w12, ge
+	and	w11, w11, w12
+	sxtw	x12, w9
+	mov	x13, #8
+	mul	x12, x12, x13
+	add	x7, x7, x12
+	cmp	w11, #0
 	beq	.L9
-	add	x13, x7, x8
-	ldr	x13, [x13]
-	add	x12, x12, x13
-	ldr	w12, [x12]
-	add	w2, w12, w2
+	ldr	x11, [x7]
+	add	x10, x10, x11
+	ldr	w10, [x10]
+	add	w2, w10, w2
 .L9:
-	and	w10, w10, w11
-	cmp	w10, #0
+	cmp	w8, #0
+	cset	w8, ge
+	cmp	w9, #0
+	cset	w9, ge
+	and	w8, w8, w9
+	cmp	w8, #0
 	beq	.L11
-	add	x7, x7, x8
 	ldr	x7, [x7]
 	add	x6, x6, x7
 	ldr	w6, [x6]

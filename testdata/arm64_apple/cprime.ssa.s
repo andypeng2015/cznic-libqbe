@@ -11,54 +11,49 @@ _main:
 L2:
 	mov	w0, w1
 	cmp	w3, #201
-	beq	L17
+	beq	L15
 	mov	w1, #2
 	sdiv	w18, w0, w1
 	msub	w1, w18, w1, w0
 	cmp	w1, #0
-	beq	L5
-	mov	w2, #1
-	b	L6
-L5:
-	mov	w2, #0
-L6:
+	cset	w2, ne
 	mov	w1, #3
-L7:
+L5:
 	cmp	w1, w0
-	bge	L11
+	bge	L9
 	sdiv	w18, w0, w1
 	msub	w5, w18, w1, w0
 	cmp	w5, #0
-	beq	L10
+	beq	L8
 	mov	w5, #2
 	add	w1, w1, w5
-	b	L7
-L10:
+	b	L5
+L8:
 	mov	w2, #0
-L11:
+L9:
 	cmp	w2, #0
-	bne	L13
+	bne	L11
 	mov	w1, w0
 	mov	w0, w4
-	b	L15
-L13:
+	b	L13
+L11:
 	mov	w1, w0
 	mov	w0, #1
 	add	w3, w3, w0
 	mov	w0, w1
-L15:
+L13:
 	mov	w2, #1
 	add	w1, w1, w2
 	mov	w4, w0
 	b	L2
-L17:
+L15:
 	cmp	w4, #1229
-	bne	L19
+	bne	L17
 	mov	w0, #0
-	b	L20
-L19:
+	b	L18
+L17:
 	mov	w0, #1
-L20:
+L18:
 	ldp	x29, x30, [sp], 16
 	ret
 /* end function main */

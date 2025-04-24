@@ -18,9 +18,6 @@ f:
 	add t0, fp, 24
 	sd t0, -32(fp)
 	ld t0, -32(fp)
-	add t0, t0, 8
-	sd t0, -32(fp)
-	ld t0, -32(fp)
 	fld fa0, 0(t0)
 	add t0, t0, 8
 	sd t0, -32(fp)

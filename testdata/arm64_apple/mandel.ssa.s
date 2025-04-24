@@ -16,16 +16,15 @@ _mandel:
 	ldr	d1, [x0]
 	mov	w0, #0
 L2:
-	mov	w1, w0
-	mov	w0, #1
-	add	w0, w1, w0
+	mov	w1, #1
+	add	w0, w0, w1
 	fmov	d4, d1
 	fmul	d1, d1, d1
 	fmul	d5, d2, d2
 	fadd	d6, d1, d5
-	adrp	x2, "Lfp2"@page
-	add	x2, x2, "Lfp2"@pageoff
-	ldr	d7, [x2]
+	adrp	x1, "Lfp2"@page
+	add	x1, x1, "Lfp2"@pageoff
+	ldr	d7, [x1]
 	fcmpe	d6, d7
 	bgt	L5
 	fsub	d1, d1, d5
@@ -36,12 +35,7 @@ L2:
 	cmp	w0, #1000
 	ble	L2
 	mov	w0, #0
-	b	L7
 L5:
-	mov	w0, w1
-	mov	w1, #1
-	add	w0, w0, w1
-L7:
 	ldp	x29, x30, [sp], 16
 	ret
 /* end function mandel */
@@ -59,24 +53,24 @@ _main:
 	add	x0, x0, "Lfp3"@pageoff
 	ldr	d0, [x0]
 	fmov	d9, d0
-L10:
+L8:
 	adrp	x0, "Lfp3"@page
 	add	x0, x0, "Lfp3"@pageoff
 	ldr	d0, [x0]
 	fmov	d8, d0
-L12:
+L10:
 	fmov	d1, d9
 	fmov	d0, d8
 	bl	_mandel
 	cmp	w0, #0
-	bne	L14
+	bne	L12
 	mov	w0, #42
 	bl	_putchar
-	b	L15
-L14:
+	b	L13
+L12:
 	mov	w0, #32
 	bl	_putchar
-L15:
+L13:
 	adrp	x0, "Lfp5"@page
 	add	x0, x0, "Lfp5"@pageoff
 	ldr	d0, [x0]
@@ -85,7 +79,7 @@ L15:
 	add	x0, x0, "Lfp4"@pageoff
 	ldr	d0, [x0]
 	fcmpe	d8, d0
-	bls	L12
+	bls	L10
 	mov	w0, #10
 	bl	_putchar
 	adrp	x0, "Lfp5"@page
@@ -96,7 +90,7 @@ L15:
 	add	x0, x0, "Lfp4"@pageoff
 	ldr	d0, [x0]
 	fcmpe	d9, d0
-	bls	L10
+	bls	L8
 	mov	w0, #0
 	ldr	d8, [x29, 24]
 	ldr	d9, [x29, 16]

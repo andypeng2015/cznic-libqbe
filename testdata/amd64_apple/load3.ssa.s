@@ -32,7 +32,6 @@ _main:
 	movl $1, -8(%rbp)
 	movl $0, -4(%rbp)
 	callq _rand
-	cmpl $0, %eax
 	movl $0, %esi
 	movl $1, %edi
 	callq _chk

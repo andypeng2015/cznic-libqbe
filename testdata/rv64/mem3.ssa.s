@@ -12,6 +12,8 @@ func:
 	li t0, 2
 	sd t0, 0(t1)
 	add t0, fp, -24
+	add t1, t0, 8
+	add t0, fp, -24
 	add t0, t0, 8
 	ld t0, 0(t0)
 	add t2, t1, 8
@@ -59,9 +61,9 @@ main:
 	ld t0, 0(t0)
 	xor t0, t0, 2
 	seqz t0, t0
-	bnez t0, .L6
+	bnez t0, .L5
 	call abort
-.L6:
+.L5:
 	li a0, 0
 	add sp, fp, 16
 	ld ra, 8(fp)

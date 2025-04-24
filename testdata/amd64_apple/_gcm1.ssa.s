@@ -4,14 +4,14 @@
 _ifmv:
 	endbr64
 	cmpl $0, %edi
-	jnz Lbb3
+	jnz Lbb2
 	movl %esi, %eax
 	subl %edx, %eax
-	jmp Lbb4
-Lbb3:
+	jmp Lbb3
+Lbb2:
 	movl %esi, %eax
 	addl %edx, %eax
-Lbb4:
+Lbb3:
 	ret
 /* end function ifmv */
 
@@ -21,12 +21,11 @@ Lbb4:
 _hoist1:
 	endbr64
 	movl $0, %eax
-.p2align 4
-Lbb7:
+Lbb6:
 	subl $1, %edi
 	addl $1, %eax
 	cmpl $0, %edi
-	jnz Lbb7
+	jnz Lbb6
 	movl %esi, %ecx
 	addl %edx, %ecx
 	addl %ecx, %eax
@@ -41,12 +40,11 @@ _hoist2:
 	movl %esi, %ecx
 	addl %edx, %ecx
 	movl $0, %eax
-.p2align 4
-Lbb13:
+Lbb11:
 	subl $1, %edi
 	addl %ecx, %eax
 	cmpl $0, %edi
-	jnz Lbb13
+	jnz Lbb11
 	addl %ecx, %eax
 	ret
 /* end function hoist2 */

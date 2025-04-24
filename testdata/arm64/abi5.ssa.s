@@ -191,19 +191,19 @@ test:
 	add	x1, x29, #44
 	add	x1, x1, x2
 	str	x0, [x1]
-	mov	x1, #4
 	add	x0, x29, #44
-	add	x2, x0, x1
-	mov	x1, #8
+	ldr	w1, [x0]
+	mov	x2, #4
 	add	x0, x29, #44
-	add	x3, x0, x1
-	mov	x1, #12
+	add	x0, x0, x2
+	ldr	w2, [x0]
+	mov	x3, #8
 	add	x0, x29, #44
-	add	x0, x0, x1
-	add	x1, x29, #44
-	ldr	w1, [x1]
-	ldr	w2, [x2]
-	ldr	w3, [x3]
+	add	x0, x0, x3
+	ldr	w3, [x0]
+	mov	x4, #12
+	add	x0, x29, #44
+	add	x0, x0, x4
 	ldr	w4, [x0]
 	adrp	x0, fmt8
 	add	x0, x0, #:lo12:fmt8
@@ -213,11 +213,11 @@ test:
 	add	x1, x29, #36
 	add	x1, x1, x2
 	str	x0, [x1]
-	mov	x1, #4
 	add	x0, x29, #36
-	add	x0, x0, x1
-	add	x1, x29, #36
-	ldr	w1, [x1]
+	ldr	w1, [x0]
+	mov	x2, #4
+	add	x0, x29, #36
+	add	x0, x0, x2
 	ldr	s0, [x0]
 	fcvt	d0, s0
 	adrp	x0, fmt9
@@ -228,11 +228,11 @@ test:
 	add	x1, x29, #28
 	add	x1, x1, x2
 	str	x0, [x1]
-	mov	x1, #4
 	add	x0, x29, #28
-	add	x0, x0, x1
-	add	x1, x29, #28
-	ldrsb	w1, [x1]
+	ldrsb	w1, [x0]
+	mov	x2, #4
+	add	x0, x29, #28
+	add	x0, x0, x2
 	ldr	s0, [x0]
 	fcvt	d0, s0
 	adrp	x0, fmta
@@ -243,15 +243,15 @@ test:
 	add	x1, x29, #20
 	add	x1, x1, x2
 	str	x0, [x1]
-	mov	x1, #1
 	add	x0, x29, #20
-	add	x2, x0, x1
-	mov	x1, #4
+	ldrsb	w1, [x0]
+	mov	x2, #1
 	add	x0, x29, #20
-	add	x0, x0, x1
-	add	x1, x29, #20
-	ldrsb	w1, [x1]
-	ldrsb	w2, [x2]
+	add	x0, x0, x2
+	ldrsb	w2, [x0]
+	mov	x3, #4
+	add	x0, x29, #20
+	add	x0, x0, x3
 	ldr	s0, [x0]
 	fcvt	d0, s0
 	adrp	x0, fmtb

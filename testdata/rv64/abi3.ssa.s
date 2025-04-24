@@ -16,10 +16,10 @@ test:
 	lw t0, z
 	addw s1, t0, t0
 	sext.w t0, s1
-	add t1, fp, -16
-	add t2, t1, 12
 	li t1, 4
 	sd t1, -16(fp)
+	add t1, fp, -16
+	add t2, t1, 12
 	li t1, 5
 	sw t1, 0(t2)
 	la t1, F

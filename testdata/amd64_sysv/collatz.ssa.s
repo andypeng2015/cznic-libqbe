@@ -6,13 +6,11 @@ test:
 	subq $4000, %rsp
 	movl $0, %esi
 	movl $1, %ecx
-.p2align 4
 .Lbb2:
 	cmpl $1000, %ecx
 	jge .Lbb14
 	movl %ecx, %edx
 	movl $0, %eax
-.p2align 4
 .Lbb4:
 	cmpl $1, %ecx
 	jz .Lbb11

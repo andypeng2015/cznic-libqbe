@@ -7,10 +7,12 @@ test:
 	add fp, sp, -16
 	add sp, sp, -32
 	add t0, fp, -16
-	add t1, t0, 8
-	li t2, 16
-	sext.w t0, t1
-	remw t0, t0, t2
+	add t0, t0, 8
+	li t1, 16
+	sext.w t0, t0
+	remw t0, t0, t1
+	add t1, fp, -16
+	add t1, t1, 8
 	sw t0, 0(t1)
 	sw t0, a, t6
 	add sp, fp, 16

@@ -11,19 +11,15 @@ _f:
 	endbr64
 	pushq %rbp
 	movq %rsp, %rbp
-	subq $8, %rsp
+	subq $24, %rsp
 	pushq %rbx
 	movl %edi, %ebx
 	callq _g
 	movl %ebx, %eax
-	subq $16, %rsp
-	movq %rsp, %rdx
 	movq $180388626474, %rcx
-	movq %rcx, (%rdx)
+	movq %rcx, -16(%rbp)
 	movq $180388626474, %rcx
-	movq %rcx, 8(%rdx)
-	movq %rbp, %rsp
-	subq $16, %rsp
+	movq %rcx, -8(%rbp)
 	popq %rbx
 	leave
 	ret

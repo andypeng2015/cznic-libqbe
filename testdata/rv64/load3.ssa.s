@@ -50,7 +50,6 @@ main:
 	li t0, 0
 	sw t0, 0(t1)
 	call rand
-	mv t0, a0
 	li a1, 0
 	li a0, 1
 	call chk

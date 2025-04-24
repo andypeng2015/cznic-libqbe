@@ -44,7 +44,7 @@ f:
 	add	x0, x0, x1
 	add	x1, x29, #16
 	str	x0, [x1]
-	mov	x1, #24
+	mov	x1, #28
 	add	x0, x29, #16
 	add	x0, x0, x1
 	ldrsw	x1, [x0]
@@ -58,32 +58,6 @@ f:
 	str	x1, [x2]
 	b	.L3
 .L2:
-	mov	x2, #8
-	add	x0, x29, #16
-	add	x0, x0, x2
-	ldr	x0, [x0]
-	add	x0, x0, x1
-	mov	w2, #8
-	add	w1, w1, w2
-	mov	x3, #24
-	add	x2, x29, #16
-	add	x2, x2, x3
-	str	w1, [x2]
-.L3:
-	mov	x1, #28
-	add	x0, x29, #16
-	add	x0, x0, x1
-	ldrsw	x1, [x0]
-	cmp	w1, #0
-	blt	.L5
-	add	x0, x29, #16
-	ldr	x0, [x0]
-	mov	x1, #8
-	add	x1, x0, x1
-	add	x2, x29, #16
-	str	x1, [x2]
-	b	.L6
-.L5:
 	mov	x2, #16
 	add	x0, x29, #16
 	add	x0, x0, x2
@@ -95,7 +69,7 @@ f:
 	add	x2, x29, #16
 	add	x2, x2, x3
 	str	w1, [x2]
-.L6:
+.L3:
 	ldr	d0, [x0]
 	ldp	x29, x30, [sp], 240
 	ret

@@ -13,7 +13,6 @@ _main:
 	addq $8, %rbx
 	movl %edi, %r12d
 	subl $1, %r12d
-.p2align 4
 Lbb1:
 	cmpl $0, %r12d
 	jz Lbb6

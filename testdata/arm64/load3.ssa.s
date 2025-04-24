@@ -46,7 +46,6 @@ main:
 	mov	w0, #0
 	str	w0, [x1]
 	bl	rand
-	cmp	w0, #0
 	mov	w1, #0
 	mov	w0, #1
 	bl	chk

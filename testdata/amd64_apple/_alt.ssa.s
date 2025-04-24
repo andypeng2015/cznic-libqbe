@@ -4,13 +4,11 @@ _test:
 	endbr64
 	movl $100, %eax
 	movl $0, %edx
-.p2align 4
 Lbb2:
 	negl %edx
 	addl $1, %edx
 	jnz Lbb5
 	movl $10, %ecx
-.p2align 4
 Lbb4:
 	movl %ecx, %esi
 	subl $1, %ecx

@@ -9,7 +9,6 @@ main:
 	pushq %rbx
 	movb $0, -3(%rbp)
 	movl $0, %ebx
-.p2align 4
 .Lbb2:
 	movl %ebx, %eax
 	addl $48, %eax

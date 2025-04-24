@@ -17,12 +17,12 @@ _test:
 	ldr	w0, [x0]
 	add	w19, w0, w0
 	sxtw	x0, w19
+	add	x2, x29, #16
+	mov	x1, #4
+	str	x1, [x2]
 	mov	x2, #12
 	add	x1, x29, #16
 	add	x2, x1, x2
-	add	x3, x29, #16
-	mov	x1, #4
-	str	x1, [x3]
 	mov	w1, #5
 	str	w1, [x2]
 	adrp	x1, _F@page
