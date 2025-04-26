@@ -401,16 +401,16 @@ main:
 	sd ra, -8(sp)
 	add fp, sp, -16
 	add sp, sp, -96
-	flw ft0, ".Lfp0", t6
+	flw ft0, ".Lfp2", t6
 	fmv.x.w a0, ft0
-	flw fa7, ".Lfp0", t6
-	flw fa6, ".Lfp0", t6
-	flw fa5, ".Lfp0", t6
-	flw fa4, ".Lfp0", t6
-	flw fa3, ".Lfp0", t6
-	flw fa2, ".Lfp0", t6
-	flw fa1, ".Lfp0", t6
-	flw fa0, ".Lfp0", t6
+	flw fa7, ".Lfp1", t6
+	flw fa6, ".Lfp1", t6
+	flw fa5, ".Lfp1", t6
+	flw fa4, ".Lfp1", t6
+	flw fa3, ".Lfp1", t6
+	flw fa2, ".Lfp1", t6
+	flw fa1, ".Lfp1", t6
+	flw fa0, ".Lfp1", t6
 	call cfn0
 	la t0, fi1
 	add t0, t0, 4
@@ -418,10 +418,10 @@ main:
 	la t0, fi1
 	add t0, t0, 0
 	lw a1, 0(t0)
-	flw fa0, ".Lfp0", t6
+	flw fa0, ".Lfp3", t6
 	li a0, 1
 	call cfn1
-	flw fa1, ".Lfp0", t6
+	flw fa1, ".Lfp4", t6
 	la t0, fi2
 	add t0, t0, 4
 	lw a1, 0(t0)
@@ -433,7 +433,7 @@ main:
 	la t0, fi3
 	add t0, t0, 0
 	ld a1, 0(t0)
-	flw fa0, ".Lfp0", t6
+	flw fa0, ".Lfp3", t6
 	li a0, 1
 	call cfn3
 	la t0, ss
@@ -444,7 +444,7 @@ main:
 	flw fa0, 0(t0)
 	call cfn4
 	li a1, 10
-	flw fa7, ".Lfp0", t6
+	flw fa7, ".Lfp2", t6
 	la t0, ss
 	add t0, t0, 0
 	ld a0, 0(t0)
@@ -603,6 +603,21 @@ main:
 .section .rodata
 .p2align 2
 .Lfp0:
-	.int 0 /* 0.000000 */
+	.int 1092721050 /* 10.100000 */
+
+.section .rodata
+.p2align 2
+.Lfp2:
+	.int 1092511334 /* 9.900000 */
+
+.section .rodata
+.p2align 2
+.Lfp3:
+	.int 1074580685 /* 2.200000 */
+
+.section .rodata
+.p2align 2
+.Lfp4:
+	.int 1079194419 /* 3.300000 */
 
 .section .note.GNU-stack,"",@progbits
