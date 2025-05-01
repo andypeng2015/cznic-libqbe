@@ -389,33 +389,33 @@ main:
 	sub	sp, sp, x0
 	mov	x0, #0
 	add	x0, sp, x0
-	adrp	x1, ".Lfp2"
-	add	x1, x1, #:lo12:".Lfp2"
+	adrp	x1, ".Lfp0"
+	add	x1, x1, #:lo12:".Lfp0"
 	ldr	s0, [x1]
 	str	s0, [x0]
-	adrp	x0, ".Lfp1"
-	add	x0, x0, #:lo12:".Lfp1"
+	adrp	x0, ".Lfp0"
+	add	x0, x0, #:lo12:".Lfp0"
 	ldr	s7, [x0]
-	adrp	x0, ".Lfp1"
-	add	x0, x0, #:lo12:".Lfp1"
+	adrp	x0, ".Lfp0"
+	add	x0, x0, #:lo12:".Lfp0"
 	ldr	s6, [x0]
-	adrp	x0, ".Lfp1"
-	add	x0, x0, #:lo12:".Lfp1"
+	adrp	x0, ".Lfp0"
+	add	x0, x0, #:lo12:".Lfp0"
 	ldr	s5, [x0]
-	adrp	x0, ".Lfp1"
-	add	x0, x0, #:lo12:".Lfp1"
+	adrp	x0, ".Lfp0"
+	add	x0, x0, #:lo12:".Lfp0"
 	ldr	s4, [x0]
-	adrp	x0, ".Lfp1"
-	add	x0, x0, #:lo12:".Lfp1"
+	adrp	x0, ".Lfp0"
+	add	x0, x0, #:lo12:".Lfp0"
 	ldr	s3, [x0]
-	adrp	x0, ".Lfp1"
-	add	x0, x0, #:lo12:".Lfp1"
+	adrp	x0, ".Lfp0"
+	add	x0, x0, #:lo12:".Lfp0"
 	ldr	s2, [x0]
-	adrp	x0, ".Lfp1"
-	add	x0, x0, #:lo12:".Lfp1"
+	adrp	x0, ".Lfp0"
+	add	x0, x0, #:lo12:".Lfp0"
 	ldr	s1, [x0]
-	adrp	x0, ".Lfp1"
-	add	x0, x0, #:lo12:".Lfp1"
+	adrp	x0, ".Lfp0"
+	add	x0, x0, #:lo12:".Lfp0"
 	ldr	s0, [x0]
 	bl	cfn0
 	mov	x0, #16
@@ -425,13 +425,13 @@ main:
 	add	x0, x0, #:lo12:fi1
 	add	x0, x0, x1
 	ldr	x1, [x0]
-	adrp	x0, ".Lfp3"
-	add	x0, x0, #:lo12:".Lfp3"
+	adrp	x0, ".Lfp0"
+	add	x0, x0, #:lo12:".Lfp0"
 	ldr	s0, [x0]
 	mov	w0, #1
 	bl	cfn1
-	adrp	x0, ".Lfp4"
-	add	x0, x0, #:lo12:".Lfp4"
+	adrp	x0, ".Lfp0"
+	add	x0, x0, #:lo12:".Lfp0"
 	ldr	s0, [x0]
 	mov	x1, #0
 	adrp	x0, fi2
@@ -445,8 +445,8 @@ main:
 	add	x0, x0, #:lo12:fi3
 	add	x0, x0, x1
 	ldr	x1, [x0]
-	adrp	x0, ".Lfp3"
-	add	x0, x0, #:lo12:".Lfp3"
+	adrp	x0, ".Lfp0"
+	add	x0, x0, #:lo12:".Lfp0"
 	ldr	s0, [x0]
 	mov	w0, #1
 	bl	cfn3
@@ -465,8 +465,8 @@ main:
 	sub	sp, sp, x0
 	mov	x0, #8
 	add	x0, sp, x0
-	adrp	x1, ".Lfp2"
-	add	x1, x1, #:lo12:".Lfp2"
+	adrp	x1, ".Lfp0"
+	add	x1, x1, #:lo12:".Lfp0"
 	ldr	s0, [x1]
 	str	s0, [x0]
 	mov	x0, #0
@@ -688,21 +688,6 @@ main:
 .section .rodata
 .p2align 2
 .Lfp0:
-	.int 1092721050 /* 10.100000 */
-
-.section .rodata
-.p2align 2
-.Lfp2:
-	.int 1092511334 /* 9.900000 */
-
-.section .rodata
-.p2align 2
-.Lfp3:
-	.int 1074580685 /* 2.200000 */
-
-.section .rodata
-.p2align 2
-.Lfp4:
-	.int 1079194419 /* 3.300000 */
+	.int 0 /* 0.000000 */
 
 .section .note.GNU-stack,"",@progbits
