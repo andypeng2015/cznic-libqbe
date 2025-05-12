@@ -8,7 +8,7 @@ require (
 	modernc.org/ccgo/v3 v3.17.0
 	modernc.org/ccgo/v4 v4.28.0
 	modernc.org/gc/v3 v3.1.0
-	modernc.org/libc v1.65.4
+	modernc.org/libc v1.65.6
 )
 
 require (
