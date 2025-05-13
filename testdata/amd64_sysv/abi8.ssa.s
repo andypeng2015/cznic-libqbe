@@ -337,34 +337,34 @@ main:
 	movq %rsp, %rbp
 	subq $16, %rsp
 	movq %rsp, %rax
-	movq $1092511334, 0(%rax)
-	movss ".Lfp1"(%rip), %xmm7
-	movss ".Lfp1"(%rip), %xmm6
-	movss ".Lfp1"(%rip), %xmm5
-	movss ".Lfp1"(%rip), %xmm4
-	movss ".Lfp1"(%rip), %xmm3
-	movss ".Lfp1"(%rip), %xmm2
-	movss ".Lfp1"(%rip), %xmm1
-	movss ".Lfp1"(%rip), %xmm0
+	movq $0, 0(%rax)
+	movss ".Lfp0"(%rip), %xmm7
+	movss ".Lfp0"(%rip), %xmm6
+	movss ".Lfp0"(%rip), %xmm5
+	movss ".Lfp0"(%rip), %xmm4
+	movss ".Lfp0"(%rip), %xmm3
+	movss ".Lfp0"(%rip), %xmm2
+	movss ".Lfp0"(%rip), %xmm1
+	movss ".Lfp0"(%rip), %xmm0
 	callq cfn0
 	subq $-16, %rsp
 	movq fi1(%rip), %rsi
-	movss ".Lfp2"(%rip), %xmm0
+	movss ".Lfp0"(%rip), %xmm0
 	movl $1, %edi
 	callq cfn1
-	movss ".Lfp3"(%rip), %xmm0
+	movss ".Lfp0"(%rip), %xmm0
 	movq fi2(%rip), %rsi
 	movl $1, %edi
 	callq cfn2
 	movq fi3(%rip), %rsi
-	movss ".Lfp2"(%rip), %xmm0
+	movss ".Lfp0"(%rip), %xmm0
 	movl $1, %edi
 	callq cfn3
 	movsd ss(%rip), %xmm0
 	callq cfn4
 	subq $16, %rsp
 	movq %rsp, %rax
-	movq $1092511334, 0(%rax)
+	movq $0, 0(%rax)
 	movl $10, %edi
 	movsd ss(%rip), %xmm7
 	movsd ".Lfp1"(%rip), %xmm6
@@ -494,16 +494,6 @@ main:
 .section .rodata
 .p2align 2
 .Lfp0:
-	.int 1092721050 /* 10.100000 */
-
-.section .rodata
-.p2align 2
-.Lfp2:
-	.int 1074580685 /* 2.200000 */
-
-.section .rodata
-.p2align 2
-.Lfp3:
-	.int 1079194419 /* 3.300000 */
+	.int 0 /* 0.000000 */
 
 .section .note.GNU-stack,"",@progbits
