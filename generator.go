@@ -35,6 +35,7 @@ var (
 	goos    = runtime.GOOS
 	goarch  = runtime.GOARCH
 	j       = "1" // strconv.Itoa(runtime.GOMAXPROCS(-1))
+	target  = fmt.Sprintf("%s/%s", goos, goarch)
 	targets = []string{
 		"amd64_apple",
 		"amd64_sysv",
@@ -706,6 +707,10 @@ func rename(s string, funcs map[string]struct{}) string {
 }
 
 func genTestData(makeRoot string) {
+	if target != "linux/amd64" {
+		return
+	}
+
 	qbe := filepath.Join(makeRoot, "qbe")
 	for _, target := range targets {
 		oDir := filepath.Join("testdata", target)
