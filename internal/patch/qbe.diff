@@ -1,0 +1,84 @@
+diff --git a/main.c b/main.c
+index 7a97f8a..d290582 100644
+--- a/main.c
++++ b/main.c
+@@ -116,6 +116,34 @@ dbgfile(char *fn)
+ 	emitdbgfile(fn, outf);
+ }
+ 
++#ifdef __CCGO__
++int main(char *f, char *target)
++{
++	Target **t;
++	FILE *inf, *hf;
++	char *sep;
++	int c;
++
++	T = Deftgt;
++	outf = stdout;
++	for (t = tlist;; t++) {
++		if (!*t) {
++			fprintf(stderr, "unknown target '%s'\n",
++				target);
++			return 1;
++		}
++
++		if (strcmp(target, (*t)->name) == 0) {
++			T = **t;
++			break;
++		}
++	}
++	inf = stdin;
++	parse(inf, f, dbgfile, data, func);
++	T.emitfin(outf);
++	return 0;
++}
++#else
+ int
+ main(int ac, char *av[])
+ {
+@@ -199,3 +227,4 @@ main(int ac, char *av[])
+ 
+ 	exit(0);
+ }
++#endif
+diff --git a/spill.c b/spill.c
+index 67c6540..2a9c44b 100644
+--- a/spill.c
++++ b/spill.c
+@@ -109,7 +109,14 @@ tcmp0(const void *pa, const void *pb)
+ 
+ 	ca = tmp[*(int *)pa].cost;
+ 	cb = tmp[*(int *)pb].cost;
+-	return (cb < ca) ? -1 : (cb > ca);
++	// return (cb < ca) ? -1 : (cb > ca);
++    	//(jnml) stabilize qsort
++	int r = (cb < ca) ? -1 : (cb > ca);
++	if (r) {
++		return r;
++	}
++
++	return *(int *)pa - *(int *)pb;
+ }
+ 
+ static int
+diff --git a/test/puts10.ssa b/test/puts10.ssa
+index 8c6ed5e..501c1d8 100644
+--- a/test/puts10.ssa
++++ b/test/puts10.ssa
+@@ -1,5 +1,5 @@
+ export
+-function $main() {
++function w $main() {
+ @start
+ 	%y  =l alloc4 4
+ 	%y1 =l add %y, 1
+@@ -13,7 +13,7 @@ function $main() {
+ 	%cmp =w cslew %n1, 9
+ 	jnz %cmp, @loop, @end
+ @end
+-	ret
++	ret 0
+ }
+ 
+ # >>> output
