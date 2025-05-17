@@ -2239,13 +2239,13 @@ _18:
 	return int32(_Tplus)
 _19:
 	;
-	if _fscanf(tls, qbe.s_inf, __ccgo_ts+1286, libc.VaList(bp+8, uintptr(unsafe.Pointer(&qbe.s_tokval))+16)) != int32(1) {
+	if fscanf(tls, qbe, qbe.s_inf, __ccgo_ts+1286, libc.VaList(bp+8, uintptr(unsafe.Pointer(&qbe.s_tokval))+16)) != int32(1) {
 		goto _27
 	}
 	return int32(_Tflts)
 _20:
 	;
-	if _fscanf(tls, qbe.s_inf, __ccgo_ts+1290, libc.VaList(bp+8, uintptr(unsafe.Pointer(&qbe.s_tokval))+8)) != int32(1) {
+	if fscanf(tls, qbe, qbe.s_inf, __ccgo_ts+1290, libc.VaList(bp+8, uintptr(unsafe.Pointer(&qbe.s_tokval))+8)) != int32(1) {
 		goto _27
 	}
 	return int32(_Tfltd)
