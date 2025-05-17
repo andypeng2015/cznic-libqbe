@@ -155,6 +155,7 @@ func main() {
 		"-e", `s/libc\.Xfputs(tls/fputs(tls, qbe/g`,
 		"-e", `s/libc\.Xfscanf(tls/fscanf(tls, qbe/g`,
 		"-e", `s/libc\.Xungetc(tls/ungetc(tls, qbe/g`,
+		"-e", `s/_fscanf(tls/fscanf(tls, qbe/g`,
 		result)
 	main2lib(result)
 	genTestData(qbe)
