@@ -25,11 +25,6 @@ import (
 	"modernc.org/gc/v3"
 )
 
-const (
-	archivePath = untaredPath + ".tar.gz"
-	untaredPath = "c9x.me"
-)
-
 var (
 	ccArgs = []string{
 		"--prefix-enumerator=_",
@@ -64,7 +59,6 @@ var (
 		"arm64_apple",
 		"rv64",
 	}
-	tmp = "tmp"
 )
 
 func fail(rc int, msg string, args ...any) {
@@ -97,24 +91,17 @@ func main() {
 		fail(1, "%v", err)
 	}
 
-	tmp = filepath.Join(wd, tmp)
-	removeAll(tmp)
-	mkdirAll(tmp)
-	untar(archivePath, tmp)
-	qbe := filepath.Join(tmp, untaredPath, "qbe")
-	shell("sh", "-c", fmt.Sprintf("cp -v %s LICENSE-QBE", filepath.Join(qbe, "LICENSE")))
-	shell("cp", "-v", "internal/patch/qbe.diff", qbe)
-	git("-C", qbe, "init")
-	git("-C", qbe, "apply", "-v", "qbe.diff")
+	qbe := filepath.Join("c9x.me", "qbe")
 	result := fmt.Sprintf("ccgo_%s_%s.go", goos, goarch)
 	if s := cc.LongDouble64Flag(goos, goarch); s != "" {
 		ccArgs = append(ccArgs, s)
 	}
+	shell(gmake, "-C", qbe, "clean")
 	switch fmt.Sprintf("%s/%s", goos, goarch) {
 	case "linux/amd64":
-		ccExec(append(ccArgs, "-exec", "make", "-C", qbe, "clean", "check", "-j", j))
+		ccExec(append(ccArgs, "-exec", gmake, "-C", qbe, "check", "-j", j))
 	default:
-		ccExec(append(ccArgs, "-exec", "make", "-C", qbe, "qbe", "-j", j))
+		ccExec(append(ccArgs, "-exec", gmake, "-C", qbe, "qbe", "-j", j))
 	}
 
 	if leader {
