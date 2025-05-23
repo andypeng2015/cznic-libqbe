@@ -29,15 +29,13 @@ main:
 	beqz t2, .L3
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, 8
-	ld t1, 0(t1)
-	add t1, t1, 2
 	add t2, t0, 8
+	ld t1, 0(t2)
+	add t1, t1, 2
 	sd t1, 0(t2)
-	add t1, t0, 32
-	ld t1, 0(t1)
-	add t1, t1, 5
 	add t2, t0, 32
+	ld t1, 0(t2)
+	add t1, t1, 5
 	sd t1, 0(t2)
 	add t1, t0, 40
 	ld t1, 0(t1)
@@ -51,116 +49,99 @@ main:
 	sd t1, 0(t2)
 	j .L1
 .L3:
-	mv t2, t0
-	add t0, t2, 40
-	ld t0, 0(t0)
-	add t0, t0, 6
-	add t1, t2, 40
-	sd t0, 0(t1)
-	add t0, t2, 48
-	ld t0, 0(t0)
-	add t0, t0, -3
-	add t1, t2, 48
-	sd t0, 0(t1)
-	add t0, t2, 128
-	add t1, t2, 128
+	add t1, t0, 40
 	ld t1, 0(t1)
-	add t1, t1, 15
-	add t2, t2, 128
+	add t1, t1, 6
+	add t2, t0, 40
 	sd t1, 0(t2)
+	add t1, t0, 48
+	ld t1, 0(t1)
+	add t1, t1, -3
+	add t2, t0, 48
+	sd t1, 0(t2)
+	add t0, t0, 128
+	ld t1, 0(t0)
+	add t1, t1, 15
+	sd t1, 0(t0)
+.L4:
+	ld t1, 0(t0)
+	sext.w t2, t1
+	beqz t2, .L11
 .L5:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L12
-.L6:
-	ld t1, 0(t0)
-	sext.w t2, t1
-	beqz t2, .L8
+	beqz t2, .L7
 	add t0, t0, 72
-	j .L6
-.L8:
-	add t1, t1, 1
-	sd t1, 0(t0)
-.L9:
-	ld t1, 0(t0)
-	sext.w t1, t1
-	beqz t1, .L11
-	add t0, t0, -72
-	j .L9
-.L11:
-	mv t2, t0
-	add t0, t0, 72
-	add t1, t2, 72
-	ld t1, 0(t1)
-	add t1, t1, -1
-	add t2, t2, 72
-	sd t1, 0(t2)
 	j .L5
-.L12:
+.L7:
 	add t1, t1, 1
 	sd t1, 0(t0)
-.L13:
+.L8:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	beqz t1, .L17
-.L14:
-	add t1, t0, 64
-	ld t1, 0(t1)
-	sext.w t2, t1
-	beqz t2, .L16
-	add t1, t1, -1
-	add t2, t0, 64
-	sd t1, 0(t2)
-	j .L14
-.L16:
-	add t0, t0, 72
-	j .L13
-.L17:
-	add t1, t0, -72
-	mv t0, t1
-.L19:
-	ld t1, 0(t0)
-	sext.w t1, t1
-	beqz t1, .L21
+	beqz t1, .L10
 	add t0, t0, -72
-	j .L19
-.L21:
-	mv t1, t0
-	mv t0, t1
-.L23:
+	j .L8
+.L10:
+	add t0, t0, 72
+	ld t1, 0(t0)
+	add t1, t1, -1
+	sd t1, 0(t0)
+	j .L4
+.L11:
+	add t1, t1, 1
+	sd t1, 0(t0)
+.L12:
+	ld t1, 0(t0)
+	sext.w t1, t1
+	beqz t1, .L16
+.L13:
 	add t1, t0, 64
 	ld t1, 0(t1)
 	sext.w t2, t1
-	beqz t2, .L25
+	beqz t2, .L15
 	add t1, t1, -1
 	add t2, t0, 64
 	sd t1, 0(t2)
-	j .L23
-.L25:
-	mv t6, t0
-	mv t0, t1
-	mv t1, t6
-	add t0, t0, 1
-	add t2, t1, 64
-	sd t0, 0(t2)
-	add t2, t1, 8
-	add t0, t1, 8
-	ld t0, 0(t0)
+	j .L13
+.L15:
+	add t0, t0, 72
+	j .L12
+.L16:
+	add t0, t0, -72
+.L17:
+	ld t1, 0(t0)
+	sext.w t1, t1
+	bnez t1, .L1890
+.L18:
+	add t1, t0, 64
+	ld t1, 0(t1)
+	sext.w t2, t1
+	beqz t2, .L20
+	add t1, t1, -1
+	add t2, t0, 64
+	sd t1, 0(t2)
+	j .L18
+.L20:
+	add t1, t1, 1
+	add t2, t0, 64
+	sd t1, 0(t2)
+	add t2, t0, 8
+	ld t0, 0(t2)
 	add t0, t0, 5
-	add t1, t1, 8
-	sd t0, 0(t1)
-.L27:
+	sd t0, 0(t2)
+.L21:
 	ld t0, 0(t2)
 	sext.w t1, t0
-	beqz t1, .L32
+	beqz t1, .L26
 	add t0, t0, -1
 	sd t0, 0(t2)
 	mv t0, t2
-.L30:
+.L24:
 	ld t1, 0(t0)
 	add t2, t0, 72
 	sext.w t3, t1
-	beqz t3, .L27
+	beqz t3, .L21
 	add t1, t1, -1
 	sd t1, 0(t0)
 	add t1, t0, 72
@@ -168,113 +149,100 @@ main:
 	add t1, t1, 1
 	add t2, t0, 72
 	sd t1, 0(t2)
-	j .L30
-.L32:
-	add t0, t2, 56
-	ld t0, 0(t0)
-	add t0, t0, 1
+	j .L24
+.L26:
 	add t1, t2, 56
-	sd t0, 0(t1)
-	add t0, t2, 272
-	ld t0, 0(t0)
+	ld t0, 0(t1)
 	add t0, t0, 1
+	sd t0, 0(t1)
 	add t1, t2, 272
+	ld t0, 0(t1)
+	add t0, t0, 1
 	sd t0, 0(t1)
 	add t2, t2, 136
 	mv t1, t2
-.L34:
+.L28:
 	ld t0, 0(t1)
 	sext.w t0, t0
-	beqz t0, .L36
+	beqz t0, .L30
 	add t1, t1, -72
-	j .L34
-.L36:
+	j .L28
+.L30:
 	mv t2, t1
 	add t0, t2, 24
 	mv t1, t2
-.L39:
+.L33:
 	add t2, t1, 24
 	ld t2, 0(t2)
 	sext.w t3, t2
-	beqz t3, .L41
+	beqz t3, .L35
 	add t2, t2, -1
 	add t3, t1, 24
 	sd t2, 0(t3)
-	j .L39
-.L41:
+	j .L33
+.L35:
 	mv t6, t1
 	mv t1, t2
 	mv t2, t6
 	add t1, t1, 1
 	add t2, t2, 24
 	sd t1, 0(t2)
-.L43:
+.L37:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	beqz t1, .L1944
+	beqz t1, .L1888
 	add t0, t0, 48
-.L45:
+.L39:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	beqz t1, .L49
-.L46:
+	beqz t1, .L43
+.L40:
 	add t1, t0, 56
 	ld t1, 0(t1)
 	sext.w t2, t1
-	beqz t2, .L48
+	beqz t2, .L42
 	add t1, t1, -1
 	add t2, t0, 56
 	sd t1, 0(t2)
-	j .L46
-.L48:
+	j .L40
+.L42:
 	add t0, t0, 72
-	j .L45
-.L49:
-	add t1, t0, -72
-	mv t0, t1
-.L51:
+	j .L39
+.L43:
+	add t0, t0, -72
+.L44:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	beqz t1, .L53
-	add t0, t0, -72
-	j .L51
-.L53:
-	mv t1, t0
-	mv t0, t1
-.L55:
+	bnez t1, .L1887
+.L45:
 	add t1, t0, 56
 	ld t1, 0(t1)
 	sext.w t2, t1
-	beqz t2, .L57
+	beqz t2, .L47
 	add t1, t1, -1
 	add t2, t0, 56
 	sd t1, 0(t2)
-	j .L55
-.L57:
-	mv t6, t0
-	mv t0, t1
-	mv t1, t6
-	add t0, t0, 1
-	add t2, t1, 56
-	sd t0, 0(t2)
-	add t2, t1, 8
-	add t0, t1, 8
-	ld t0, 0(t0)
+	j .L45
+.L47:
+	add t1, t1, 1
+	add t2, t0, 56
+	sd t1, 0(t2)
+	add t2, t0, 8
+	ld t0, 0(t2)
 	add t0, t0, 4
-	add t1, t1, 8
-	sd t0, 0(t1)
-.L59:
+	sd t0, 0(t2)
+.L48:
 	ld t0, 0(t2)
 	sext.w t1, t0
-	beqz t1, .L64
+	beqz t1, .L53
 	add t0, t0, -1
 	sd t0, 0(t2)
 	mv t0, t2
-.L62:
+.L51:
 	ld t1, 0(t0)
 	add t2, t0, 72
 	sext.w t3, t1
-	beqz t3, .L59
+	beqz t3, .L48
 	add t1, t1, -1
 	sd t1, 0(t0)
 	add t1, t0, 72
@@ -282,27 +250,26 @@ main:
 	add t1, t1, 1
 	add t2, t0, 72
 	sd t1, 0(t2)
-	j .L62
-.L64:
-	add t1, t2, 48
-	ld t1, 0(t1)
-	add t1, t1, 1
+	j .L51
+.L53:
 	add t3, t2, 48
+	ld t1, 0(t3)
+	add t1, t1, 1
 	sd t1, 0(t3)
 	add t0, t0, 7
 	sd t0, 0(t2)
-.L65:
+.L54:
 	ld t0, 0(t2)
 	sext.w t1, t0
-	beqz t1, .L70
+	beqz t1, .L59
 	add t0, t0, -1
 	sd t0, 0(t2)
 	mv t0, t2
-.L68:
+.L57:
 	ld t1, 0(t0)
 	add t2, t0, 72
 	sext.w t3, t1
-	beqz t3, .L65
+	beqz t3, .L54
 	add t1, t1, -1
 	sd t1, 0(t0)
 	add t1, t0, 72
@@ -310,41 +277,40 @@ main:
 	add t1, t1, 1
 	add t2, t0, 72
 	sd t1, 0(t2)
-	j .L68
-.L70:
-	add t0, t2, 48
-	ld t0, 0(t0)
-	add t0, t0, 1
+	j .L57
+.L59:
 	add t1, t2, 48
+	ld t0, 0(t1)
+	add t0, t0, 1
 	sd t0, 0(t1)
 	li t0, 80
 	sub t0, t2, t0
-.L71:
+.L60:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	beqz t1, .L73
+	beqz t1, .L62
 	add t0, t0, -72
-	j .L71
-.L73:
+	j .L60
+.L62:
 	add t1, t0, 24
-.L74:
+.L63:
 	ld t0, 0(t1)
 	add s1, t1, 48
 	sext.w t2, t0
-	beqz t2, .L1745
-.L75:
+	beqz t2, .L1695
+.L64:
 	sext.w t2, t0
-	bnez t2, .L1744
-.L76:
+	bnez t2, .L1694
+.L65:
 	ld t0, 0(s1)
 	sext.w t0, t0
-	beqz t0, .L84
+	beqz t0, .L73
 	add t0, s1, 56
-.L78:
+.L67:
 	ld t1, 0(t0)
 	add t2, t0, -48
 	sext.w t3, t1
-	beqz t3, .L80
+	beqz t3, .L69
 	add t1, t1, -1
 	sd t1, 0(t0)
 	add t1, t0, -48
@@ -352,54 +318,51 @@ main:
 	add t1, t1, 1
 	add t2, t0, -48
 	sd t1, 0(t2)
-	j .L78
-.L80:
+	j .L67
+.L69:
 	mv t0, t2
-.L81:
+.L70:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L83
+	beqz t2, .L72
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, 48
-	ld t1, 0(t1)
-	add t1, t1, 1
 	add t2, t0, 48
-	sd t1, 0(t2)
-	add t1, t0, 32
-	ld t1, 0(t1)
+	ld t1, 0(t2)
 	add t1, t1, 1
+	sd t1, 0(t2)
 	add t2, t0, 32
-	sd t1, 0(t2)
-	add t1, t0, 8
-	ld t1, 0(t1)
+	ld t1, 0(t2)
 	add t1, t1, 1
-	add t2, t0, 8
 	sd t1, 0(t2)
-	j .L81
-.L83:
+	add t2, t0, 8
+	ld t1, 0(t2)
+	add t1, t1, 1
+	sd t1, 0(t2)
+	j .L70
+.L72:
 	add s1, t0, 64
-	j .L76
-.L84:
+	j .L65
+.L73:
 	add t0, s1, -72
-.L85:
+.L74:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	beqz t1, .L87
+	beqz t1, .L76
 	add t0, t0, -72
-	j .L85
-.L87:
+	j .L74
+.L76:
 	add t0, t0, 72
-.L88:
+.L77:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	beqz t1, .L96
+	beqz t1, .L85
 	add t0, t0, 64
-.L90:
+.L79:
 	ld t1, 0(t0)
 	add t2, t0, -56
 	sext.w t3, t1
-	beqz t3, .L92
+	beqz t3, .L81
 	add t1, t1, -1
 	sd t1, 0(t0)
 	add t1, t0, -56
@@ -407,50 +370,47 @@ main:
 	add t1, t1, 1
 	add t2, t0, -56
 	sd t1, 0(t2)
-	j .L90
-.L92:
+	j .L79
+.L81:
 	mv t0, t2
-.L93:
+.L82:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L95
+	beqz t2, .L84
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, 56
-	ld t1, 0(t1)
-	add t1, t1, 1
 	add t2, t0, 56
-	sd t1, 0(t2)
-	add t1, t0, 40
-	ld t1, 0(t1)
+	ld t1, 0(t2)
 	add t1, t1, 1
+	sd t1, 0(t2)
 	add t2, t0, 40
-	sd t1, 0(t2)
-	add t1, t0, 16
-	ld t1, 0(t1)
+	ld t1, 0(t2)
 	add t1, t1, 1
-	add t2, t0, 16
 	sd t1, 0(t2)
-	j .L93
-.L95:
+	add t2, t0, 16
+	ld t1, 0(t2)
+	add t1, t1, 1
+	sd t1, 0(t2)
+	j .L82
+.L84:
 	add t0, t0, 64
-	j .L88
-.L96:
+	j .L77
+.L85:
 	add t0, t0, -72
-.L97:
+.L86:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	beqz t1, .L99
+	beqz t1, .L88
 	li t1, 72
 	sub t0, t0, t1
-	j .L97
-.L99:
+	j .L86
+.L88:
 	add t0, t0, 56
-.L100:
+.L89:
 	ld t1, 0(t0)
 	add t2, t0, -56
 	sext.w t3, t1
-	beqz t3, .L102
+	beqz t3, .L91
 	add t1, t1, -1
 	sd t1, 0(t0)
 	add t1, t0, -56
@@ -458,192 +418,182 @@ main:
 	add t1, t1, 1
 	add t2, t0, -56
 	sd t1, 0(t2)
-	j .L100
-.L102:
+	j .L89
+.L91:
 	mv t0, t2
-.L103:
+.L92:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L105
+	beqz t2, .L94
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, 56
-	ld t1, 0(t1)
-	add t1, t1, 1
 	add t2, t0, 56
-	sd t1, 0(t2)
-	add t1, t0, 40
-	ld t1, 0(t1)
+	ld t1, 0(t2)
 	add t1, t1, 1
+	sd t1, 0(t2)
 	add t2, t0, 40
+	ld t1, 0(t2)
+	add t1, t1, 1
 	sd t1, 0(t2)
-	j .L103
-.L105:
-	mv t2, t0
-	add t0, t2, 72
-	add t1, t2, 72
-	ld t1, 0(t1)
+	j .L92
+.L94:
+	add t0, t0, 72
+	ld t1, 0(t0)
 	add t1, t1, 15
-	add t2, t2, 72
-	sd t1, 0(t2)
-.L107:
+	sd t1, 0(t0)
+.L95:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L132
-.L108:
+	beqz t2, .L120
+.L96:
 	ld t2, 0(t0)
 	add t1, t0, 72
 	sext.w t3, t2
-	beqz t3, .L110
+	beqz t3, .L98
 	mv t0, t1
-	j .L108
-.L110:
+	j .L96
+.L98:
 	add t1, t2, 1
 	sd t1, 0(t0)
-.L111:
+.L99:
 	add t1, t0, 8
 	ld t1, 0(t1)
 	sext.w t2, t1
-	bnez t2, .L131
-.L112:
+	bnez t2, .L119
+.L100:
 	add t1, t0, 16
 	ld t1, 0(t1)
 	sext.w t2, t1
-	bnez t2, .L130
-.L113:
+	bnez t2, .L118
+.L101:
 	add t1, t0, 24
 	ld t1, 0(t1)
 	sext.w t2, t1
-	bnez t2, .L129
-.L114:
+	bnez t2, .L117
+.L102:
 	add t1, t0, 32
 	ld t1, 0(t1)
 	sext.w t2, t1
-	bnez t2, .L128
-.L115:
+	bnez t2, .L116
+.L103:
 	add t1, t0, 40
 	ld t1, 0(t1)
 	sext.w t2, t1
-	bnez t2, .L127
-.L116:
+	bnez t2, .L115
+.L104:
 	add t1, t0, 48
 	ld t1, 0(t1)
 	sext.w t2, t1
-	bnez t2, .L126
-.L117:
+	bnez t2, .L114
+.L105:
 	add t1, t0, 56
 	ld t1, 0(t1)
 	sext.w t2, t1
-	bnez t2, .L125
-.L118:
+	bnez t2, .L113
+.L106:
 	add t1, t0, 64
 	ld t1, 0(t1)
 	sext.w t2, t1
-	bnez t2, .L124
-.L119:
+	bnez t2, .L112
+.L107:
 	add t1, t0, 72
 	ld t1, 0(t1)
 	sext.w t2, t1
-	bnez t2, .L123
-.L120:
+	bnez t2, .L111
+.L108:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	beqz t1, .L122
+	beqz t1, .L110
 	add t0, t0, -72
-	j .L120
-.L122:
-	mv t2, t0
+	j .L108
+.L110:
 	add t0, t0, 72
-	add t1, t2, 72
-	ld t1, 0(t1)
+	ld t1, 0(t0)
 	add t1, t1, -1
-	add t2, t2, 72
-	sd t1, 0(t2)
-	j .L107
-.L123:
+	sd t1, 0(t0)
+	j .L95
+.L111:
 	add t1, t1, -1
 	add t2, t0, 72
 	sd t1, 0(t2)
-	j .L119
-.L124:
+	j .L107
+.L112:
 	add t1, t1, -1
 	add t2, t0, 64
 	sd t1, 0(t2)
-	j .L118
-.L125:
+	j .L106
+.L113:
 	add t1, t1, -1
 	add t2, t0, 56
 	sd t1, 0(t2)
-	j .L117
-.L126:
+	j .L105
+.L114:
 	add t1, t1, -1
 	add t2, t0, 48
 	sd t1, 0(t2)
-	j .L116
-.L127:
+	j .L104
+.L115:
 	add t1, t1, -1
 	add t2, t0, 40
 	sd t1, 0(t2)
-	j .L115
-.L128:
+	j .L103
+.L116:
 	add t1, t1, -1
 	add t2, t0, 32
 	sd t1, 0(t2)
-	j .L114
-.L129:
+	j .L102
+.L117:
 	add t1, t1, -1
 	add t2, t0, 24
 	sd t1, 0(t2)
-	j .L113
-.L130:
+	j .L101
+.L118:
 	add t1, t1, -1
 	add t2, t0, 16
 	sd t1, 0(t2)
-	j .L112
-.L131:
+	j .L100
+.L119:
 	add t1, t1, -1
 	add t2, t0, 8
 	sd t1, 0(t2)
-	j .L111
-.L132:
+	j .L99
+.L120:
 	add t1, t1, 1
 	sd t1, 0(t0)
-.L133:
+.L121:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	beqz t1, .L135
-	add t1, t0, 8
-	ld t1, 0(t1)
-	add t1, t1, 1
+	beqz t1, .L123
 	add t2, t0, 8
+	ld t1, 0(t2)
+	add t1, t1, 1
 	sd t1, 0(t2)
 	add t0, t0, 72
-	j .L133
-.L135:
+	j .L121
+.L123:
 	add t0, t0, -72
-.L136:
+.L124:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	beqz t1, .L138
+	beqz t1, .L126
 	add t0, t0, -72
-	j .L136
-.L138:
+	j .L124
+.L126:
 	add t0, t0, 72
-.L139:
+.L127:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	beqz t1, .L168
-	add t1, t0, 8
-	ld t1, 0(t1)
-	add t1, t1, -1
+	beqz t1, .L156
 	add t2, t0, 8
+	ld t1, 0(t2)
+	add t1, t1, -1
 	sd t1, 0(t2)
 	add t0, t0, 40
-.L141:
+.L129:
 	ld t1, 0(t0)
 	add t2, t0, -32
 	sext.w t3, t1
-	beqz t3, .L143
+	beqz t3, .L131
 	add t1, t1, -1
 	sd t1, 0(t0)
 	add t1, t0, -32
@@ -651,34 +601,33 @@ main:
 	add t1, t1, 1
 	add t2, t0, -32
 	sd t1, 0(t2)
-	j .L141
-.L143:
+	j .L129
+.L131:
 	mv t0, t2
-.L144:
+.L132:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L157
+	beqz t2, .L145
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, 32
-	ld t1, 0(t1)
-	add t1, t1, 1
 	add t2, t0, 32
+	ld t1, 0(t2)
+	add t1, t1, 1
 	sd t1, 0(t2)
 	li t1, 8
 	sub t0, t0, t1
-.L146:
+.L134:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L154
+	beqz t2, .L142
 	add t1, t1, -1
 	sd t1, 0(t0)
 	add t0, t0, 16
-.L148:
+.L136:
 	ld t1, 0(t0)
 	add t2, t0, -16
 	sext.w t3, t1
-	beqz t3, .L150
+	beqz t3, .L138
 	add t1, t1, -1
 	sd t1, 0(t0)
 	add t1, t0, -16
@@ -686,127 +635,121 @@ main:
 	add t1, t1, 1
 	add t2, t0, -16
 	sd t1, 0(t2)
-	j .L148
-.L150:
+	j .L136
+.L138:
 	mv t0, t2
-.L151:
+.L139:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L153
+	beqz t2, .L141
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, 16
-	ld t1, 0(t1)
-	add t1, t1, 1
 	add t2, t0, 16
-	sd t1, 0(t2)
-	add t1, t0, 32
-	ld t1, 0(t1)
+	ld t1, 0(t2)
 	add t1, t1, 1
-	add t2, t0, 32
 	sd t1, 0(t2)
-	j .L151
-.L153:
+	add t2, t0, 32
+	ld t1, 0(t2)
+	add t1, t1, 1
+	sd t1, 0(t2)
+	j .L139
+.L141:
 	add t1, t1, 1
 	sd t1, 0(t0)
 	add t0, t0, 72
-	j .L146
-.L154:
+	j .L134
+.L142:
 	add t0, t0, -64
-.L155:
+.L143:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	beqz t1, .L144
+	beqz t1, .L132
 	add t0, t0, -72
-	j .L155
-.L157:
+	j .L143
+.L145:
 	add t0, t0, 72
-.L158:
+.L146:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	beqz t1, .L160
+	beqz t1, .L148
 	add t0, t0, 72
-	j .L158
-.L160:
+	j .L146
+.L148:
 	li t1, 72
 	sub t0, t0, t1
-.L161:
+.L149:
 	ld t1, 0(t0)
 	add t0, t0, 8
 	sext.w t1, t1
-	beqz t1, .L165
-.L162:
+	beqz t1, .L153
+.L150:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L164
+	beqz t2, .L152
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, 72
-	ld t1, 0(t1)
-	add t1, t1, 1
 	add t2, t0, 72
+	ld t1, 0(t2)
+	add t1, t1, 1
 	sd t1, 0(t2)
-	j .L162
-.L164:
+	j .L150
+.L152:
 	add t0, t0, -80
-	j .L161
-.L165:
+	j .L149
+.L153:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L167
+	beqz t2, .L155
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, 72
-	ld t1, 0(t1)
-	add t1, t1, 1
 	add t2, t0, 72
-	sd t1, 0(t2)
-	j .L165
-.L167:
-	add t1, t0, -8
-	ld t1, 0(t1)
+	ld t1, 0(t2)
 	add t1, t1, 1
+	sd t1, 0(t2)
+	j .L153
+.L155:
 	add t2, t0, -8
+	ld t1, 0(t2)
+	add t1, t1, 1
 	sd t1, 0(t2)
 	add t0, t0, 56
-	j .L139
-.L168:
+	j .L127
+.L156:
 	add t0, t0, -72
-.L169:
+.L157:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L185
-.L170:
+	beqz t2, .L173
+.L158:
 	add t2, t0, 8
 	ld t2, 0(t2)
 	sext.w t3, t2
-	beqz t3, .L172
+	beqz t3, .L160
 	add t2, t2, -1
 	add t3, t0, 8
 	sd t2, 0(t3)
-	j .L170
-.L172:
+	j .L158
+.L160:
 	add t1, t1, -1
 	sd t1, 0(t0)
 	add t0, t0, 32
-.L173:
+.L161:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L181
+	beqz t2, .L169
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, -32
-	ld t1, 0(t1)
-	add t1, t1, 1
 	add t2, t0, -32
+	ld t1, 0(t2)
+	add t1, t1, 1
 	sd t1, 0(t2)
 	li t1, 24
 	sub t0, t0, t1
-.L175:
+.L163:
 	ld t1, 0(t0)
 	add t2, t0, -8
 	sext.w t3, t1
-	beqz t3, .L177
+	beqz t3, .L165
 	add t2, t0, -8
 	ld t2, 0(t2)
 	add t2, t2, -1
@@ -814,90 +757,84 @@ main:
 	sd t2, 0(t3)
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, -48
-	ld t1, 0(t1)
-	add t1, t1, 1
 	add t2, t0, -48
+	ld t1, 0(t2)
+	add t1, t1, 1
 	sd t1, 0(t2)
-	j .L175
-.L177:
+	j .L163
+.L165:
 	mv t0, t2
-.L178:
+.L166:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L180
+	beqz t2, .L168
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, 8
-	ld t1, 0(t1)
-	add t1, t1, 1
 	add t2, t0, 8
+	ld t1, 0(t2)
+	add t1, t1, 1
 	sd t1, 0(t2)
-	j .L178
-.L180:
+	j .L166
+.L168:
 	add t0, t0, 32
-	j .L173
-.L181:
+	j .L161
+.L169:
 	add t0, t0, -24
-.L182:
+.L170:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L184
+	beqz t2, .L172
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, 24
-	ld t1, 0(t1)
-	add t1, t1, 1
 	add t2, t0, 24
-	sd t1, 0(t2)
-	j .L182
-.L184:
-	add t1, t0, -8
-	ld t1, 0(t1)
+	ld t1, 0(t2)
 	add t1, t1, 1
+	sd t1, 0(t2)
+	j .L170
+.L172:
 	add t2, t0, -8
+	ld t1, 0(t2)
+	add t1, t1, 1
 	sd t1, 0(t2)
 	li t1, 80
 	sub t0, t0, t1
-	j .L169
-.L185:
+	j .L157
+.L173:
 	add t0, t0, 72
-.L186:
+.L174:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	beqz t1, .L188
-	add t1, t0, 8
-	ld t1, 0(t1)
-	add t1, t1, 1
+	beqz t1, .L176
 	add t2, t0, 8
+	ld t1, 0(t2)
+	add t1, t1, 1
 	sd t1, 0(t2)
 	add t0, t0, 72
-	j .L186
-.L188:
+	j .L174
+.L176:
 	add t0, t0, -72
-.L189:
+.L177:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	beqz t1, .L191
+	beqz t1, .L179
 	add t0, t0, -72
-	j .L189
-.L191:
+	j .L177
+.L179:
 	add t0, t0, 72
-.L192:
+.L180:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	beqz t1, .L221
-	add t1, t0, 8
-	ld t1, 0(t1)
-	add t1, t1, -1
+	beqz t1, .L209
 	add t2, t0, 8
+	ld t1, 0(t2)
+	add t1, t1, -1
 	sd t1, 0(t2)
 	add t0, t0, 48
-.L194:
+.L182:
 	ld t1, 0(t0)
 	add t2, t0, -40
 	sext.w t3, t1
-	beqz t3, .L196
+	beqz t3, .L184
 	add t1, t1, -1
 	sd t1, 0(t0)
 	add t1, t0, -40
@@ -905,34 +842,33 @@ main:
 	add t1, t1, 1
 	add t2, t0, -40
 	sd t1, 0(t2)
-	j .L194
-.L196:
+	j .L182
+.L184:
 	mv t0, t2
-.L197:
+.L185:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L210
+	beqz t2, .L198
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, 40
-	ld t1, 0(t1)
-	add t1, t1, 1
 	add t2, t0, 40
+	ld t1, 0(t2)
+	add t1, t1, 1
 	sd t1, 0(t2)
 	li t1, 8
 	sub t0, t0, t1
-.L199:
+.L187:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L207
+	beqz t2, .L195
 	add t1, t1, -1
 	sd t1, 0(t0)
 	add t0, t0, 24
-.L201:
+.L189:
 	ld t1, 0(t0)
 	add t2, t0, -24
 	sext.w t3, t1
-	beqz t3, .L203
+	beqz t3, .L191
 	add t1, t1, -1
 	sd t1, 0(t0)
 	add t1, t0, -24
@@ -940,126 +876,120 @@ main:
 	add t1, t1, 1
 	add t2, t0, -24
 	sd t1, 0(t2)
-	j .L201
-.L203:
+	j .L189
+.L191:
 	mv t0, t2
-.L204:
+.L192:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L206
+	beqz t2, .L194
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, 24
-	ld t1, 0(t1)
-	add t1, t1, 1
 	add t2, t0, 24
-	sd t1, 0(t2)
-	add t1, t0, 32
-	ld t1, 0(t1)
+	ld t1, 0(t2)
 	add t1, t1, 1
-	add t2, t0, 32
 	sd t1, 0(t2)
-	j .L204
-.L206:
+	add t2, t0, 32
+	ld t1, 0(t2)
+	add t1, t1, 1
+	sd t1, 0(t2)
+	j .L192
+.L194:
 	add t1, t1, 1
 	sd t1, 0(t0)
 	add t0, t0, 72
-	j .L199
-.L207:
+	j .L187
+.L195:
 	add t0, t0, -64
-.L208:
+.L196:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	beqz t1, .L197
+	beqz t1, .L185
 	add t0, t0, -72
-	j .L208
-.L210:
+	j .L196
+.L198:
 	add t0, t0, 72
-.L211:
+.L199:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	beqz t1, .L213
+	beqz t1, .L201
 	add t0, t0, 72
-	j .L211
-.L213:
+	j .L199
+.L201:
 	add t0, t0, -72
-.L214:
+.L202:
 	ld t1, 0(t0)
 	add t0, t0, 16
 	sext.w t1, t1
-	beqz t1, .L218
-.L215:
+	beqz t1, .L206
+.L203:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L217
+	beqz t2, .L205
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, 72
-	ld t1, 0(t1)
-	add t1, t1, 1
 	add t2, t0, 72
+	ld t1, 0(t2)
+	add t1, t1, 1
 	sd t1, 0(t2)
-	j .L215
-.L217:
+	j .L203
+.L205:
 	add t0, t0, -88
-	j .L214
-.L218:
+	j .L202
+.L206:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L220
+	beqz t2, .L208
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, 72
-	ld t1, 0(t1)
-	add t1, t1, 1
 	add t2, t0, 72
-	sd t1, 0(t2)
-	j .L218
-.L220:
-	add t1, t0, -16
-	ld t1, 0(t1)
+	ld t1, 0(t2)
 	add t1, t1, 1
+	sd t1, 0(t2)
+	j .L206
+.L208:
 	add t2, t0, -16
+	ld t1, 0(t2)
+	add t1, t1, 1
 	sd t1, 0(t2)
 	add t0, t0, 48
-	j .L192
-.L221:
+	j .L180
+.L209:
 	add t0, t0, -72
-.L222:
+.L210:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L238
-.L223:
+	beqz t2, .L226
+.L211:
 	add t2, t0, 8
 	ld t2, 0(t2)
 	sext.w t3, t2
-	beqz t3, .L225
+	beqz t3, .L213
 	add t2, t2, -1
 	add t3, t0, 8
 	sd t2, 0(t3)
-	j .L223
-.L225:
+	j .L211
+.L213:
 	add t1, t1, -1
 	sd t1, 0(t0)
 	add t0, t0, 32
-.L226:
+.L214:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L234
+	beqz t2, .L222
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, -32
-	ld t1, 0(t1)
-	add t1, t1, 1
 	add t2, t0, -32
+	ld t1, 0(t2)
+	add t1, t1, 1
 	sd t1, 0(t2)
 	li t1, 24
 	sub t0, t0, t1
-.L228:
+.L216:
 	ld t1, 0(t0)
 	add t2, t0, -8
 	sext.w t3, t1
-	beqz t3, .L230
+	beqz t3, .L218
 	add t2, t0, -8
 	ld t2, 0(t2)
 	add t2, t2, -1
@@ -1067,252 +997,231 @@ main:
 	sd t2, 0(t3)
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, -48
-	ld t1, 0(t1)
-	add t1, t1, 1
 	add t2, t0, -48
+	ld t1, 0(t2)
+	add t1, t1, 1
 	sd t1, 0(t2)
-	j .L228
-.L230:
+	j .L216
+.L218:
 	mv t0, t2
-.L231:
+.L219:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L233
+	beqz t2, .L221
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, 8
-	ld t1, 0(t1)
-	add t1, t1, 1
 	add t2, t0, 8
+	ld t1, 0(t2)
+	add t1, t1, 1
 	sd t1, 0(t2)
-	j .L231
-.L233:
+	j .L219
+.L221:
 	add t0, t0, 32
-	j .L226
-.L234:
+	j .L214
+.L222:
 	add t0, t0, -24
-.L235:
+.L223:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L237
+	beqz t2, .L225
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, 24
-	ld t1, 0(t1)
-	add t1, t1, 1
 	add t2, t0, 24
-	sd t1, 0(t2)
-	j .L235
-.L237:
-	add t1, t0, -8
-	ld t1, 0(t1)
+	ld t1, 0(t2)
 	add t1, t1, 1
+	sd t1, 0(t2)
+	j .L223
+.L225:
 	add t2, t0, -8
+	ld t1, 0(t2)
+	add t1, t1, 1
 	sd t1, 0(t2)
 	li t1, 80
 	sub t0, t0, t1
-	j .L222
-.L238:
+	j .L210
+.L226:
 	add t0, t0, 72
-.L239:
+.L227:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	beqz t1, .L244
+	beqz t1, .L232
 	add t0, t0, 32
-.L241:
+.L229:
+	ld t1, 0(t0)
+	sext.w t2, t1
+	beqz t2, .L231
+	add t1, t1, -1
+	sd t1, 0(t0)
+	add t2, t0, -288
+	ld t1, 0(t2)
+	add t1, t1, 1
+	sd t1, 0(t2)
+	j .L229
+.L231:
+	add t0, t0, 40
+	j .L227
+.L232:
+	add t0, t0, -72
+.L233:
+	ld t1, 0(t0)
+	sext.w t1, t1
+	beqz t1, .L235
+	add t0, t0, -72
+	j .L233
+.L235:
+	add t0, t0, 72
+	ld t1, 0(t0)
+	add t1, t1, 15
+	sd t1, 0(t0)
+.L236:
 	ld t1, 0(t0)
 	sext.w t2, t1
 	beqz t2, .L243
-	add t1, t1, -1
-	sd t1, 0(t0)
-	add t1, t0, -288
-	ld t1, 0(t1)
-	add t1, t1, 1
-	add t2, t0, -288
-	sd t1, 0(t2)
-	j .L241
-.L243:
-	add t0, t0, 40
-	j .L239
-.L244:
-	add t2, t0, -72
-	mv t0, t2
-.L246:
+.L237:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	beqz t1, .L248
-	add t0, t0, -72
-	j .L246
-.L248:
-	mv t2, t0
-	add t0, t2, 72
-	add t1, t2, 72
-	ld t1, 0(t1)
-	add t1, t1, 15
-	add t2, t2, 72
-	sd t1, 0(t2)
-.L250:
-	ld t1, 0(t0)
-	sext.w t2, t1
-	beqz t2, .L259
-.L251:
-	ld t1, 0(t0)
-	sext.w t1, t1
-	beqz t1, .L253
+	beqz t1, .L239
 	add t0, t0, 72
-	j .L251
-.L253:
-	add t1, t0, -72
-	ld t1, 0(t1)
-	add t1, t1, -1
+	j .L237
+.L239:
 	add t2, t0, -72
+	ld t1, 0(t2)
+	add t1, t1, -1
 	sd t1, 0(t2)
 	li t1, 144
-	sub t2, t0, t1
-	mv t0, t2
-.L255:
+	sub t0, t0, t1
+.L240:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	beqz t1, .L257
+	beqz t1, .L242
 	add t0, t0, -72
-	j .L255
-.L257:
-	mv t2, t0
-	add t0, t2, 72
-	add t1, t2, 72
-	ld t1, 0(t1)
+	j .L240
+.L242:
+	add t0, t0, 72
+	ld t1, 0(t0)
 	add t1, t1, -1
-	add t2, t2, 72
-	sd t1, 0(t2)
-	j .L250
-.L259:
+	sd t1, 0(t0)
+	j .L236
+.L243:
 	add t1, t1, 1
 	sd t1, 0(t0)
-	add t1, t0, 168
-	ld t1, 0(t1)
-	add t1, t1, 1
 	add t2, t0, 168
+	ld t1, 0(t2)
+	add t1, t1, 1
 	sd t1, 0(t2)
 	add t0, t0, 144
+.L244:
+	ld t1, 0(t0)
+	sext.w t1, t1
+	beqz t1, .L246
+	li t1, 72
+	sub t0, t0, t1
+	j .L244
+.L246:
+	add t0, t0, 72
+.L247:
+	ld t1, 0(t0)
+	sext.w t1, t1
+	beqz t1, .L297
+	add t0, t0, 24
+.L249:
+	ld t1, 0(t0)
+	add t2, t0, -24
+	sext.w t3, t1
+	beqz t3, .L251
+	add t1, t1, -1
+	sd t1, 0(t0)
+	add t1, t0, -24
+	ld t1, 0(t1)
+	add t1, t1, -1
+	add t2, t0, -24
+	sd t1, 0(t2)
+	j .L249
+.L251:
+	add t1, t1, 1
+	sd t1, 0(t0)
+	mv t0, t2
+.L253:
+	ld t2, 0(t0)
+	mv t1, t0
+	add t0, t0, 32
+	sext.w t3, t2
+	beqz t3, .L268
+	add t2, t2, -1
+	sd t2, 0(t1)
+	add t2, t1, 24
+	ld t1, 0(t2)
+	add t1, t1, -1
+	sd t1, 0(t2)
+.L255:
+	ld t1, 0(t0)
+	add t2, t0, -32
+	sext.w t3, t1
+	beqz t3, .L257
+	add t1, t1, -1
+	sd t1, 0(t0)
+	add t1, t0, -32
+	ld t1, 0(t1)
+	add t1, t1, 1
+	add t2, t0, -32
+	sd t1, 0(t2)
+	j .L255
+.L257:
+	mv t0, t2
+.L258:
+	ld t1, 0(t0)
+	sext.w t2, t1
+	beqz t2, .L253
+	add t1, t1, -1
+	sd t1, 0(t0)
+	add t2, t0, 32
+	ld t1, 0(t2)
+	add t1, t1, 1
+	sd t1, 0(t2)
+	li t1, 72
+	sub t0, t0, t1
 .L260:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	beqz t1, .L262
+	bnez t1, .L267
+.L261:
+	add t1, t0, 32
+	ld t1, 0(t1)
+	sext.w t2, t1
+	beqz t2, .L263
+	add t1, t1, -1
+	add t2, t0, 32
+	sd t1, 0(t2)
+	j .L261
+.L263:
+	add t1, t1, 1
+	add t2, t0, 32
+	sd t1, 0(t2)
+	add t0, t0, 72
+.L264:
+	ld t1, 0(t0)
+	sext.w t1, t1
+	beqz t1, .L266
+	add t0, t0, 72
+	j .L264
+.L266:
+	add t2, t0, 8
+	ld t1, 0(t2)
+	add t1, t1, 1
+	sd t1, 0(t2)
+	j .L258
+.L267:
 	li t1, 72
 	sub t0, t0, t1
 	j .L260
-.L262:
-	add t0, t0, 72
-.L263:
-	ld t1, 0(t0)
-	sext.w t1, t1
-	beqz t1, .L314
-	add t0, t0, 24
-.L265:
-	ld t1, 0(t0)
-	add t2, t0, -24
-	sext.w t3, t1
-	beqz t3, .L267
-	add t1, t1, -1
-	sd t1, 0(t0)
-	add t1, t0, -24
-	ld t1, 0(t1)
-	add t1, t1, -1
-	add t2, t0, -24
-	sd t1, 0(t2)
-	j .L265
-.L267:
-	add t1, t1, 1
-	sd t1, 0(t0)
-	mv t0, t2
-.L269:
-	ld t1, 0(t0)
-	mv t2, t0
-	add t0, t0, 32
-	sext.w t3, t1
-	beqz t3, .L284
-	add t1, t1, -1
-	sd t1, 0(t2)
-	add t1, t2, 24
-	ld t1, 0(t1)
-	add t1, t1, -1
-	add t2, t2, 24
-	sd t1, 0(t2)
-.L271:
-	ld t1, 0(t0)
-	add t2, t0, -32
-	sext.w t3, t1
-	beqz t3, .L273
-	add t1, t1, -1
-	sd t1, 0(t0)
-	add t1, t0, -32
-	ld t1, 0(t1)
-	add t1, t1, 1
-	add t2, t0, -32
-	sd t1, 0(t2)
-	j .L271
-.L273:
-	mv t0, t2
-.L274:
-	ld t1, 0(t0)
-	sext.w t2, t1
-	beqz t2, .L269
-	add t1, t1, -1
-	sd t1, 0(t0)
-	add t1, t0, 32
-	ld t1, 0(t1)
-	add t1, t1, 1
-	add t2, t0, 32
-	sd t1, 0(t2)
-	li t1, 72
-	sub t0, t0, t1
-.L276:
-	ld t1, 0(t0)
-	sext.w t1, t1
-	bnez t1, .L283
-.L277:
-	add t1, t0, 32
-	ld t1, 0(t1)
-	sext.w t2, t1
-	beqz t2, .L279
-	add t1, t1, -1
-	add t2, t0, 32
-	sd t1, 0(t2)
-	j .L277
-.L279:
-	add t1, t1, 1
-	add t2, t0, 32
-	sd t1, 0(t2)
-	add t0, t0, 72
-.L280:
-	ld t1, 0(t0)
-	sext.w t1, t1
-	beqz t1, .L282
-	add t0, t0, 72
-	j .L280
-.L282:
-	add t1, t0, 8
-	ld t1, 0(t1)
-	add t1, t1, 1
-	add t2, t0, 8
-	sd t1, 0(t2)
-	j .L274
-.L283:
-	li t1, 72
-	sub t0, t0, t1
-	j .L276
-.L284:
-	mv t6, t2
-	mv t2, t1
-	mv t1, t6
+.L268:
 	add t2, t2, 1
 	sd t2, 0(t1)
-.L286:
+.L269:
 	ld t1, 0(t0)
 	add t2, t0, -32
 	sext.w t3, t1
-	beqz t3, .L288
+	beqz t3, .L271
 	add t1, t1, -1
 	sd t1, 0(t0)
 	add t1, t0, -32
@@ -1320,308 +1229,297 @@ main:
 	add t1, t1, -1
 	add t2, t0, -32
 	sd t1, 0(t2)
-	j .L286
-.L288:
+	j .L269
+.L271:
 	add t1, t1, 1
 	sd t1, 0(t0)
 	mv t0, t2
-.L290:
-	ld t1, 0(t0)
-	sext.w t2, t1
-	beqz t2, .L307
-	add t1, t1, -1
-	sd t1, 0(t0)
-	add t1, t0, 32
-	ld t1, 0(t1)
-	add t1, t1, -1
-	add t2, t0, 32
-	sd t1, 0(t2)
-	add t0, t0, 24
-.L292:
-	ld t1, 0(t0)
-	add t2, t0, -24
-	sext.w t3, t1
-	beqz t3, .L294
-	add t1, t1, -1
-	sd t1, 0(t0)
-	add t1, t0, -24
-	ld t1, 0(t1)
-	add t1, t1, 1
-	add t2, t0, -24
-	sd t1, 0(t2)
-	j .L292
-.L294:
-	mv t0, t2
-.L295:
+.L273:
 	ld t1, 0(t0)
 	sext.w t2, t1
 	beqz t2, .L290
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, 24
+	add t2, t0, 32
+	ld t1, 0(t2)
+	add t1, t1, -1
+	sd t1, 0(t2)
+	add t0, t0, 24
+.L275:
+	ld t1, 0(t0)
+	add t2, t0, -24
+	sext.w t3, t1
+	beqz t3, .L277
+	add t1, t1, -1
+	sd t1, 0(t0)
+	add t1, t0, -24
 	ld t1, 0(t1)
 	add t1, t1, 1
+	add t2, t0, -24
+	sd t1, 0(t2)
+	j .L275
+.L277:
+	mv t0, t2
+.L278:
+	ld t1, 0(t0)
+	sext.w t2, t1
+	beqz t2, .L273
+	add t1, t1, -1
+	sd t1, 0(t0)
 	add t2, t0, 24
+	ld t1, 0(t2)
+	add t1, t1, 1
 	sd t1, 0(t2)
 	li t1, 72
 	sub t0, t0, t1
-.L297:
+.L280:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	bnez t1, .L306
-.L298:
+	bnez t1, .L289
+.L281:
 	add t1, t0, 24
 	ld t1, 0(t1)
 	sext.w t2, t1
-	beqz t2, .L300
+	beqz t2, .L283
 	add t1, t1, -1
 	add t2, t0, 24
 	sd t1, 0(t2)
-	j .L298
-.L300:
+	j .L281
+.L283:
 	add t1, t1, 1
 	add t2, t0, 24
 	sd t1, 0(t2)
 	add t0, t0, 72
-.L301:
+.L284:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	bnez t1, .L305
-.L302:
+	bnez t1, .L288
+.L285:
 	add t1, t0, 8
 	ld t1, 0(t1)
 	sext.w t2, t1
-	beqz t2, .L304
+	beqz t2, .L287
 	add t1, t1, -1
 	add t2, t0, 8
 	sd t1, 0(t2)
-	j .L302
-.L304:
+	j .L285
+.L287:
 	add t1, t1, 1
 	add t2, t0, 8
 	sd t1, 0(t2)
-	j .L295
-.L305:
+	j .L278
+.L288:
 	add t0, t0, 72
-	j .L301
-.L306:
+	j .L284
+.L289:
 	add t0, t0, -72
-	j .L297
-.L307:
+	j .L280
+.L290:
 	add t1, t1, 1
 	sd t1, 0(t0)
 	add t0, t0, 8
-.L308:
+.L291:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L313
+	beqz t2, .L296
 	add t1, t1, -1
 	sd t1, 0(t0)
 	add t0, t0, -8
-.L310:
+.L293:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	beqz t1, .L312
+	beqz t1, .L295
 	add t0, t0, 72
-	j .L310
-.L312:
+	j .L293
+.L295:
 	li t1, 64
 	sub t0, t0, t1
-	j .L308
-.L313:
+	j .L291
+.L296:
 	add t0, t0, 64
-	j .L263
-.L314:
+	j .L247
+.L297:
 	add t0, t0, -72
-.L315:
+.L298:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	beqz t1, .L317
+	beqz t1, .L300
 	add t0, t0, -72
-	j .L315
-.L317:
+	j .L298
+.L300:
 	add t0, t0, -56
+.L301:
+	ld t1, 0(t0)
+	sext.w t2, t1
+	beqz t2, .L303
+	add t1, t1, -1
+	sd t1, 0(t0)
+	add t2, t0, 8
+	ld t1, 0(t2)
+	add t1, t1, 1
+	sd t1, 0(t2)
+	add t2, t0, 32
+	ld t1, 0(t2)
+	add t1, t1, -1
+	sd t1, 0(t2)
+	j .L301
+.L303:
+	add t2, t0, 72
+	ld t1, 0(t2)
+	add t3, t1, 19
+	sd t3, 0(t2)
+	add t1, t1, 26
+	sd t1, 0(t2)
+	add t0, t0, 88
+.L304:
+	ld t1, 0(t0)
+	add t2, t0, -32
+	sext.w t3, t1
+	beqz t3, .L306
+	add t1, t1, -1
+	sd t1, 0(t0)
+	add t1, t0, -32
+	ld t1, 0(t1)
+	add t1, t1, 1
+	add t2, t0, -32
+	sd t1, 0(t2)
+	j .L304
+.L306:
+	mv t0, t2
+.L307:
+	ld t1, 0(t0)
+	add t2, t0, 16
+	sext.w t3, t1
+	bnez t3, .L1691
+.L308:
+	ld t0, 0(t2)
+	sext.w t0, t0
+	beqz t0, .L1461
+	add t1, t2, -56
+	ld t0, 0(t1)
+	add t0, t0, 1
+	sd t0, 0(t1)
+	li t0, 64
+	sub t0, t2, t0
+.L310:
+	ld t2, 0(t0)
+	add t1, t0, 8
+	sext.w t3, t2
+	beqz t3, .L315
+	add t2, t2, -1
+	sd t2, 0(t0)
+	add t3, t0, -8
+	ld t2, 0(t3)
+	add t2, t2, 1
+	sd t2, 0(t3)
+	add t3, t0, 24
+	ld t2, 0(t3)
+	add t2, t2, 1
+	sd t2, 0(t3)
+.L312:
+	add t2, t0, 8
+	ld t2, 0(t2)
+	sext.w t3, t2
+	beqz t3, .L314
+	add t2, t2, -1
+	add t3, t0, 8
+	sd t2, 0(t3)
+	j .L312
+.L314:
+	mv t0, t1
+	j .L310
+.L315:
+	mv t0, t1
+.L316:
+	ld t1, 0(t0)
+	sext.w t2, t1
+	beqz t2, .L321
+	add t1, t1, -1
+	sd t1, 0(t0)
+	add t0, t0, -16
 .L318:
 	ld t1, 0(t0)
 	sext.w t2, t1
 	beqz t2, .L320
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, 8
-	ld t1, 0(t1)
-	add t1, t1, 1
 	add t2, t0, 8
+	ld t1, 0(t2)
+	add t1, t1, 1
 	sd t1, 0(t2)
-	add t1, t0, 32
-	ld t1, 0(t1)
-	add t1, t1, -1
 	add t2, t0, 32
+	ld t1, 0(t2)
+	add t1, t1, -1
 	sd t1, 0(t2)
 	j .L318
 .L320:
-	add t1, t0, 72
-	ld t1, 0(t1)
-	add t2, t1, 19
-	add t3, t0, 72
-	sd t2, 0(t3)
-	add t1, t1, 26
-	add t2, t0, 72
-	sd t1, 0(t2)
-	add t0, t0, 88
-.L321:
-	ld t1, 0(t0)
-	add t2, t0, -32
-	sext.w t3, t1
-	beqz t3, .L323
-	add t1, t1, -1
-	sd t1, 0(t0)
-	add t1, t0, -32
-	ld t1, 0(t1)
-	add t1, t1, 1
-	add t2, t0, -32
-	sd t1, 0(t2)
-	j .L321
-.L323:
-	mv t0, t2
-.L324:
-	ld t1, 0(t0)
-	add t2, t0, 16
-	sext.w t3, t1
-	bnez t3, .L1741
-.L325:
-	ld t0, 0(t2)
-	sext.w t0, t0
-	beqz t0, .L1502
-	add t0, t2, -56
-	ld t0, 0(t0)
-	add t0, t0, 1
-	add t1, t2, -56
-	sd t0, 0(t1)
-	li t0, 64
-	sub t0, t2, t0
-.L327:
-	ld t2, 0(t0)
-	add t1, t0, 8
-	sext.w t3, t2
-	beqz t3, .L332
-	add t2, t2, -1
-	sd t2, 0(t0)
-	add t2, t0, -8
-	ld t2, 0(t2)
-	add t2, t2, 1
-	add t3, t0, -8
-	sd t2, 0(t3)
-	add t2, t0, 24
-	ld t2, 0(t2)
-	add t2, t2, 1
-	add t3, t0, 24
-	sd t2, 0(t3)
-.L329:
-	add t2, t0, 8
-	ld t2, 0(t2)
-	sext.w t3, t2
-	beqz t3, .L331
-	add t2, t2, -1
-	add t3, t0, 8
-	sd t2, 0(t3)
-	j .L329
-.L331:
-	mv t0, t1
-	j .L327
-.L332:
-	mv t0, t1
-.L333:
-	ld t1, 0(t0)
-	sext.w t2, t1
-	beqz t2, .L338
-	add t1, t1, -1
-	sd t1, 0(t0)
-	add t0, t0, -16
-.L335:
-	ld t1, 0(t0)
-	sext.w t2, t1
-	beqz t2, .L337
-	add t1, t1, -1
-	sd t1, 0(t0)
-	add t1, t0, 8
-	ld t1, 0(t1)
-	add t1, t1, 1
-	add t2, t0, 8
-	sd t1, 0(t2)
-	add t1, t0, 32
-	ld t1, 0(t1)
-	add t1, t1, -1
-	add t2, t0, 32
-	sd t1, 0(t2)
-	j .L335
-.L337:
 	add t0, t0, 24
-	j .L333
-.L338:
+	j .L316
+.L321:
 	add t0, t0, 104
-.L339:
+.L322:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	beqz t1, .L347
-.L340:
+	beqz t1, .L330
+.L323:
 	add t1, t0, 16
 	ld t1, 0(t1)
 	sext.w t2, t1
-	bnez t2, .L346
-.L341:
+	bnez t2, .L329
+.L324:
 	add t1, t0, 24
 	ld t1, 0(t1)
 	sext.w t2, t1
-	bnez t2, .L345
-.L342:
+	bnez t2, .L328
+.L325:
 	add t1, t0, 32
 	ld t1, 0(t1)
 	sext.w t2, t1
-	beqz t2, .L344
+	beqz t2, .L327
 	add t1, t1, -1
 	add t2, t0, 32
 	sd t1, 0(t2)
-	j .L342
-.L344:
+	j .L325
+.L327:
 	add t0, t0, 72
-	j .L339
-.L345:
+	j .L322
+.L328:
 	add t1, t1, -1
 	add t2, t0, 24
 	sd t1, 0(t2)
-	j .L341
-.L346:
+	j .L324
+.L329:
 	add t1, t1, -1
 	add t2, t0, 16
 	sd t1, 0(t2)
-	j .L340
-.L347:
+	j .L323
+.L330:
 	add t0, t0, -72
-.L348:
+.L331:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	bnez t1, .L1501
-.L349:
+	bnez t1, .L1460
+.L332:
 	add t1, t0, 24
 	ld t1, 0(t1)
 	sext.w t2, t1
-	beqz t2, .L351
+	beqz t2, .L334
 	add t1, t1, -1
 	add t2, t0, 24
 	sd t1, 0(t2)
-	j .L349
-.L351:
+	j .L332
+.L334:
 	add t0, t0, 72
-.L352:
+.L335:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	beqz t1, .L360
+	beqz t1, .L343
 	add t0, t0, 40
-.L354:
+.L337:
 	ld t1, 0(t0)
 	add t2, t0, -32
 	sext.w t3, t1
-	beqz t3, .L356
+	beqz t3, .L339
 	add t1, t1, -1
 	sd t1, 0(t0)
 	add t1, t0, -32
@@ -1629,48 +1527,46 @@ main:
 	add t1, t1, 1
 	add t2, t0, -32
 	sd t1, 0(t2)
-	j .L354
-.L356:
+	j .L337
+.L339:
 	mv t0, t2
-.L357:
+.L340:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L359
+	beqz t2, .L342
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, 32
-	ld t1, 0(t1)
-	add t1, t1, 1
 	add t2, t0, 32
-	sd t1, 0(t2)
-	add t1, t0, 8
-	ld t1, 0(t1)
+	ld t1, 0(t2)
 	add t1, t1, 1
-	add t2, t0, 8
 	sd t1, 0(t2)
-	j .L357
-.L359:
+	add t2, t0, 8
+	ld t1, 0(t2)
+	add t1, t1, 1
+	sd t1, 0(t2)
+	j .L340
+.L342:
 	add t0, t0, 64
-	j .L352
-.L360:
+	j .L335
+.L343:
 	add t0, t0, -72
-.L361:
+.L344:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	beqz t1, .L363
+	beqz t1, .L346
 	add t0, t0, -72
-	j .L361
-.L363:
+	j .L344
+.L346:
 	add t0, t0, 72
-.L364:
+.L347:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	beqz t1, .L369
+	beqz t1, .L352
 	add t0, t0, 16
-.L366:
+.L349:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L368
+	beqz t2, .L351
 	add t1, t1, -1
 	sd t1, 0(t0)
 	li t1, 72
@@ -1678,167 +1574,246 @@ main:
 	ld t1, 0(t2)
 	add t1, t1, 1
 	sd t1, 0(t2)
-	j .L366
-.L368:
+	j .L349
+.L351:
 	add t0, t0, 56
-	j .L364
-.L369:
-	add t2, t0, -72
-	mv t0, t2
-.L371:
+	j .L347
+.L352:
+	add t0, t0, -72
+.L353:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	beqz t1, .L373
+	beqz t1, .L355
 	add t0, t0, -72
-	j .L371
-.L373:
-	mv t2, t0
-	add t0, t2, 72
-	add t1, t2, 72
-	ld t1, 0(t1)
+	j .L353
+.L355:
+	add t0, t0, 72
+	ld t1, 0(t0)
 	add t1, t1, 15
-	add t2, t2, 72
-	sd t1, 0(t2)
-.L375:
+	sd t1, 0(t0)
+.L356:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L400
-.L376:
+	beqz t2, .L381
+.L357:
 	ld t2, 0(t0)
 	add t1, t0, 72
 	sext.w t3, t2
-	beqz t3, .L378
+	beqz t3, .L359
 	mv t0, t1
-	j .L376
-.L378:
+	j .L357
+.L359:
 	add t1, t2, 1
 	sd t1, 0(t0)
-.L379:
+.L360:
 	add t1, t0, 8
 	ld t1, 0(t1)
 	sext.w t2, t1
-	bnez t2, .L399
-.L380:
+	bnez t2, .L380
+.L361:
 	add t1, t0, 16
 	ld t1, 0(t1)
 	sext.w t2, t1
-	bnez t2, .L398
-.L381:
+	bnez t2, .L379
+.L362:
 	add t1, t0, 24
 	ld t1, 0(t1)
 	sext.w t2, t1
-	bnez t2, .L397
-.L382:
+	bnez t2, .L378
+.L363:
 	add t1, t0, 32
 	ld t1, 0(t1)
 	sext.w t2, t1
-	bnez t2, .L396
-.L383:
+	bnez t2, .L377
+.L364:
 	add t1, t0, 40
 	ld t1, 0(t1)
 	sext.w t2, t1
-	bnez t2, .L395
-.L384:
+	bnez t2, .L376
+.L365:
 	add t1, t0, 48
 	ld t1, 0(t1)
 	sext.w t2, t1
-	bnez t2, .L394
-.L385:
+	bnez t2, .L375
+.L366:
 	add t1, t0, 56
 	ld t1, 0(t1)
 	sext.w t2, t1
-	bnez t2, .L393
-.L386:
+	bnez t2, .L374
+.L367:
 	add t1, t0, 64
 	ld t1, 0(t1)
 	sext.w t2, t1
-	bnez t2, .L392
-.L387:
+	bnez t2, .L373
+.L368:
 	add t1, t0, 72
 	ld t1, 0(t1)
 	sext.w t2, t1
-	bnez t2, .L391
-.L388:
+	bnez t2, .L372
+.L369:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	beqz t1, .L390
+	beqz t1, .L371
 	add t0, t0, -72
-	j .L388
-.L390:
-	mv t2, t0
+	j .L369
+.L371:
 	add t0, t0, 72
-	add t1, t2, 72
-	ld t1, 0(t1)
+	ld t1, 0(t0)
 	add t1, t1, -1
-	add t2, t2, 72
-	sd t1, 0(t2)
-	j .L375
-.L391:
+	sd t1, 0(t0)
+	j .L356
+.L372:
 	add t1, t1, -1
 	add t2, t0, 72
 	sd t1, 0(t2)
-	j .L387
-.L392:
+	j .L368
+.L373:
 	add t1, t1, -1
 	add t2, t0, 64
 	sd t1, 0(t2)
-	j .L386
-.L393:
+	j .L367
+.L374:
 	add t1, t1, -1
 	add t2, t0, 56
 	sd t1, 0(t2)
-	j .L385
-.L394:
+	j .L366
+.L375:
 	add t1, t1, -1
 	add t2, t0, 48
 	sd t1, 0(t2)
-	j .L384
-.L395:
+	j .L365
+.L376:
 	add t1, t1, -1
 	add t2, t0, 40
 	sd t1, 0(t2)
-	j .L383
-.L396:
+	j .L364
+.L377:
 	add t1, t1, -1
 	add t2, t0, 32
 	sd t1, 0(t2)
-	j .L382
-.L397:
+	j .L363
+.L378:
 	add t1, t1, -1
 	add t2, t0, 24
 	sd t1, 0(t2)
-	j .L381
-.L398:
+	j .L362
+.L379:
 	add t1, t1, -1
 	add t2, t0, 16
 	sd t1, 0(t2)
-	j .L380
-.L399:
+	j .L361
+.L380:
 	add t1, t1, -1
 	add t2, t0, 8
 	sd t1, 0(t2)
-	j .L379
-.L400:
+	j .L360
+.L381:
 	add t1, t1, 1
 	sd t1, 0(t0)
-.L401:
+.L382:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	beqz t1, .L403
-	add t1, t0, 8
-	ld t1, 0(t1)
-	add t1, t1, 1
+	beqz t1, .L384
 	add t2, t0, 8
+	ld t1, 0(t2)
+	add t1, t1, 1
 	sd t1, 0(t2)
 	add t0, t0, 72
-	j .L401
-.L403:
+	j .L382
+.L384:
 	li t1, 72
 	sub t0, t0, t1
+.L385:
+	ld t1, 0(t0)
+	sext.w t1, t1
+	beqz t1, .L387
+	add t0, t0, -72
+	j .L385
+.L387:
+	add t0, t0, 72
+.L388:
+	ld t1, 0(t0)
+	sext.w t1, t1
+	beqz t1, .L417
+	add t2, t0, 8
+	ld t1, 0(t2)
+	add t1, t1, -1
+	sd t1, 0(t2)
+	add t0, t0, 48
+.L390:
+	ld t1, 0(t0)
+	add t2, t0, -40
+	sext.w t3, t1
+	beqz t3, .L392
+	add t1, t1, -1
+	sd t1, 0(t0)
+	add t1, t0, -40
+	ld t1, 0(t1)
+	add t1, t1, 1
+	add t2, t0, -40
+	sd t1, 0(t2)
+	j .L390
+.L392:
+	mv t0, t2
+.L393:
+	ld t1, 0(t0)
+	sext.w t2, t1
+	beqz t2, .L406
+	add t1, t1, -1
+	sd t1, 0(t0)
+	add t2, t0, 40
+	ld t1, 0(t2)
+	add t1, t1, 1
+	sd t1, 0(t2)
+	li t1, 8
+	sub t0, t0, t1
+.L395:
+	ld t1, 0(t0)
+	sext.w t2, t1
+	beqz t2, .L403
+	add t1, t1, -1
+	sd t1, 0(t0)
+	add t0, t0, 16
+.L397:
+	ld t1, 0(t0)
+	sext.w t2, t1
+	beqz t2, .L399
+	add t1, t1, -1
+	sd t1, 0(t0)
+	add t2, t0, -16
+	ld t1, 0(t2)
+	add t1, t1, 1
+	sd t1, 0(t2)
+	j .L397
+.L399:
+	li t1, 16
+	sub t0, t0, t1
+.L400:
+	ld t1, 0(t0)
+	sext.w t2, t1
+	beqz t2, .L402
+	add t1, t1, -1
+	sd t1, 0(t0)
+	add t2, t0, 16
+	ld t1, 0(t2)
+	add t1, t1, 1
+	sd t1, 0(t2)
+	add t2, t0, 24
+	ld t1, 0(t2)
+	add t1, t1, 1
+	sd t1, 0(t2)
+	j .L400
+.L402:
+	add t1, t1, 1
+	sd t1, 0(t0)
+	add t0, t0, 72
+	j .L395
+.L403:
+	add t0, t0, -64
 .L404:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	beqz t1, .L406
+	beqz t1, .L393
 	add t0, t0, -72
 	j .L404
 .L406:
@@ -1846,180 +1821,84 @@ main:
 .L407:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	beqz t1, .L436
-	add t1, t0, 8
-	ld t1, 0(t1)
-	add t1, t1, -1
-	add t2, t0, 8
-	sd t1, 0(t2)
-	add t0, t0, 48
+	beqz t1, .L409
+	add t0, t0, 72
+	j .L407
 .L409:
-	ld t1, 0(t0)
-	add t2, t0, -40
-	sext.w t3, t1
-	beqz t3, .L411
-	add t1, t1, -1
-	sd t1, 0(t0)
-	add t1, t0, -40
-	ld t1, 0(t1)
-	add t1, t1, 1
-	add t2, t0, -40
-	sd t1, 0(t2)
-	j .L409
-.L411:
-	mv t0, t2
-.L412:
-	ld t1, 0(t0)
-	sext.w t2, t1
-	beqz t2, .L425
-	add t1, t1, -1
-	sd t1, 0(t0)
-	add t1, t0, 40
-	ld t1, 0(t1)
-	add t1, t1, 1
-	add t2, t0, 40
-	sd t1, 0(t2)
-	li t1, 8
-	sub t0, t0, t1
-.L414:
-	ld t1, 0(t0)
-	sext.w t2, t1
-	beqz t2, .L422
-	add t1, t1, -1
-	sd t1, 0(t0)
-	add t0, t0, 16
-.L416:
-	ld t1, 0(t0)
-	sext.w t2, t1
-	beqz t2, .L418
-	add t1, t1, -1
-	sd t1, 0(t0)
-	add t1, t0, -16
-	ld t1, 0(t1)
-	add t1, t1, 1
-	add t2, t0, -16
-	sd t1, 0(t2)
-	j .L416
-.L418:
-	li t1, 16
-	sub t0, t0, t1
-.L419:
-	ld t1, 0(t0)
-	sext.w t2, t1
-	beqz t2, .L421
-	add t1, t1, -1
-	sd t1, 0(t0)
-	add t1, t0, 16
-	ld t1, 0(t1)
-	add t1, t1, 1
-	add t2, t0, 16
-	sd t1, 0(t2)
-	add t1, t0, 24
-	ld t1, 0(t1)
-	add t1, t1, 1
-	add t2, t0, 24
-	sd t1, 0(t2)
-	j .L419
-.L421:
-	add t1, t1, 1
-	sd t1, 0(t0)
-	add t0, t0, 72
-	j .L414
-.L422:
-	add t0, t0, -64
-.L423:
-	ld t1, 0(t0)
-	sext.w t1, t1
-	beqz t1, .L412
 	add t0, t0, -72
-	j .L423
-.L425:
-	add t0, t0, 72
-.L426:
-	ld t1, 0(t0)
-	sext.w t1, t1
-	beqz t1, .L428
-	add t0, t0, 72
-	j .L426
-.L428:
-	add t0, t0, -72
-.L429:
+.L410:
 	ld t1, 0(t0)
 	add t0, t0, 8
 	sext.w t1, t1
-	beqz t1, .L433
-.L430:
+	beqz t1, .L414
+.L411:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L432
+	beqz t2, .L413
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, 72
-	ld t1, 0(t1)
-	add t1, t1, 1
 	add t2, t0, 72
+	ld t1, 0(t2)
+	add t1, t1, 1
 	sd t1, 0(t2)
-	j .L430
-.L432:
+	j .L411
+.L413:
 	add t0, t0, -80
-	j .L429
-.L433:
+	j .L410
+.L414:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L435
+	beqz t2, .L416
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, 72
-	ld t1, 0(t1)
-	add t1, t1, 1
 	add t2, t0, 72
-	sd t1, 0(t2)
-	j .L433
-.L435:
-	add t1, t0, -8
-	ld t1, 0(t1)
+	ld t1, 0(t2)
 	add t1, t1, 1
+	sd t1, 0(t2)
+	j .L414
+.L416:
 	add t2, t0, -8
+	ld t1, 0(t2)
+	add t1, t1, 1
 	sd t1, 0(t2)
 	add t0, t0, 56
-	j .L407
-.L436:
+	j .L388
+.L417:
 	add t0, t0, -72
-.L437:
+.L418:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L453
-.L438:
+	beqz t2, .L434
+.L419:
 	add t2, t0, 8
 	ld t2, 0(t2)
 	sext.w t3, t2
-	beqz t3, .L440
+	beqz t3, .L421
 	add t2, t2, -1
 	add t3, t0, 8
 	sd t2, 0(t3)
-	j .L438
-.L440:
+	j .L419
+.L421:
 	add t1, t1, -1
 	sd t1, 0(t0)
 	add t0, t0, 24
-.L441:
+.L422:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L449
+	beqz t2, .L430
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, -24
-	ld t1, 0(t1)
-	add t1, t1, 1
 	add t2, t0, -24
+	ld t1, 0(t2)
+	add t1, t1, 1
 	sd t1, 0(t2)
 	li t1, 16
 	sub t0, t0, t1
-.L443:
+.L424:
 	ld t1, 0(t0)
 	add t2, t0, -8
 	sext.w t3, t1
-	beqz t3, .L445
+	beqz t3, .L426
 	add t2, t0, -8
 	ld t2, 0(t2)
 	add t2, t2, -1
@@ -2027,63 +1906,59 @@ main:
 	sd t2, 0(t3)
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, -56
-	ld t1, 0(t1)
-	add t1, t1, 1
 	add t2, t0, -56
+	ld t1, 0(t2)
+	add t1, t1, 1
 	sd t1, 0(t2)
-	j .L443
-.L445:
+	j .L424
+.L426:
 	mv t0, t2
-.L446:
+.L427:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L448
+	beqz t2, .L429
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, 8
-	ld t1, 0(t1)
-	add t1, t1, 1
 	add t2, t0, 8
+	ld t1, 0(t2)
+	add t1, t1, 1
 	sd t1, 0(t2)
-	j .L446
-.L448:
+	j .L427
+.L429:
 	add t0, t0, 24
-	j .L441
-.L449:
+	j .L422
+.L430:
 	add t0, t0, -16
-.L450:
+.L431:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L452
+	beqz t2, .L433
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, 16
-	ld t1, 0(t1)
-	add t1, t1, 1
 	add t2, t0, 16
-	sd t1, 0(t2)
-	j .L450
-.L452:
-	add t1, t0, -8
-	ld t1, 0(t1)
+	ld t1, 0(t2)
 	add t1, t1, 1
+	sd t1, 0(t2)
+	j .L431
+.L433:
 	add t2, t0, -8
+	ld t1, 0(t2)
+	add t1, t1, 1
 	sd t1, 0(t2)
 	li t1, 80
 	sub t0, t0, t1
-	j .L437
-.L453:
+	j .L418
+.L434:
 	add t0, t0, 72
-.L454:
+.L435:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	beqz t1, .L462
+	beqz t1, .L443
 	add t0, t0, 48
-.L456:
+.L437:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L458
+	beqz t2, .L439
 	add t1, t1, -1
 	sd t1, 0(t0)
 	li t1, 40
@@ -2091,75 +1966,71 @@ main:
 	ld t1, 0(t2)
 	add t1, t1, 1
 	sd t1, 0(t2)
-	j .L456
-.L458:
+	j .L437
+.L439:
 	add t0, t0, -40
-.L459:
+.L440:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L461
+	beqz t2, .L442
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, 40
-	ld t1, 0(t1)
-	add t1, t1, 1
 	add t2, t0, 40
-	sd t1, 0(t2)
-	add t1, t0, 8
-	ld t1, 0(t1)
+	ld t1, 0(t2)
 	add t1, t1, 1
-	add t2, t0, 8
 	sd t1, 0(t2)
-	j .L459
-.L461:
+	add t2, t0, 8
+	ld t1, 0(t2)
+	add t1, t1, 1
+	sd t1, 0(t2)
+	j .L440
+.L442:
 	add t0, t0, 64
-	j .L454
-.L462:
+	j .L435
+.L443:
 	add t0, t0, -72
-.L463:
+.L444:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	beqz t1, .L465
+	beqz t1, .L446
 	add t0, t0, -72
-	j .L463
-.L465:
+	j .L444
+.L446:
 	add t0, t0, 72
-.L466:
+.L447:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	beqz t1, .L468
-	add t1, t0, 8
-	ld t1, 0(t1)
-	add t1, t1, 1
+	beqz t1, .L449
 	add t2, t0, 8
+	ld t1, 0(t2)
+	add t1, t1, 1
 	sd t1, 0(t2)
 	add t0, t0, 72
-	j .L466
-.L468:
+	j .L447
+.L449:
 	add t0, t0, -72
-.L469:
+.L450:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	beqz t1, .L471
+	beqz t1, .L452
 	add t0, t0, -72
-	j .L469
-.L471:
+	j .L450
+.L452:
 	add t0, t0, 72
-.L472:
+.L453:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	beqz t1, .L501
-	add t1, t0, 8
-	ld t1, 0(t1)
-	add t1, t1, -1
+	beqz t1, .L482
 	add t2, t0, 8
+	ld t1, 0(t2)
+	add t1, t1, -1
 	sd t1, 0(t2)
 	add t0, t0, 48
-.L474:
+.L455:
 	ld t1, 0(t0)
 	add t2, t0, -40
 	sext.w t3, t1
-	beqz t3, .L476
+	beqz t3, .L457
 	add t1, t1, -1
 	sd t1, 0(t0)
 	add t1, t0, -40
@@ -2167,34 +2038,33 @@ main:
 	add t1, t1, 1
 	add t2, t0, -40
 	sd t1, 0(t2)
-	j .L474
-.L476:
+	j .L455
+.L457:
 	mv t0, t2
-.L477:
+.L458:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L490
+	beqz t2, .L471
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, 40
-	ld t1, 0(t1)
-	add t1, t1, 1
 	add t2, t0, 40
+	ld t1, 0(t2)
+	add t1, t1, 1
 	sd t1, 0(t2)
 	li t1, 8
 	sub t0, t0, t1
-.L479:
+.L460:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L487
+	beqz t2, .L468
 	add t1, t1, -1
 	sd t1, 0(t0)
 	add t0, t0, 16
-.L481:
+.L462:
 	ld t1, 0(t0)
 	add t2, t0, -16
 	sext.w t3, t1
-	beqz t3, .L483
+	beqz t3, .L464
 	add t1, t1, -1
 	sd t1, 0(t0)
 	add t1, t0, -16
@@ -2202,126 +2072,120 @@ main:
 	add t1, t1, 1
 	add t2, t0, -16
 	sd t1, 0(t2)
-	j .L481
-.L483:
+	j .L462
+.L464:
 	mv t0, t2
-.L484:
+.L465:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L486
+	beqz t2, .L467
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, 16
-	ld t1, 0(t1)
-	add t1, t1, 1
 	add t2, t0, 16
-	sd t1, 0(t2)
-	add t1, t0, 32
-	ld t1, 0(t1)
+	ld t1, 0(t2)
 	add t1, t1, 1
-	add t2, t0, 32
 	sd t1, 0(t2)
-	j .L484
-.L486:
+	add t2, t0, 32
+	ld t1, 0(t2)
+	add t1, t1, 1
+	sd t1, 0(t2)
+	j .L465
+.L467:
 	add t1, t1, 1
 	sd t1, 0(t0)
 	add t0, t0, 72
-	j .L479
-.L487:
+	j .L460
+.L468:
 	add t0, t0, -64
-.L488:
+.L469:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	beqz t1, .L477
+	beqz t1, .L458
 	add t0, t0, -72
-	j .L488
-.L490:
+	j .L469
+.L471:
 	add t0, t0, 72
-.L491:
+.L472:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	beqz t1, .L493
+	beqz t1, .L474
 	add t0, t0, 72
-	j .L491
-.L493:
+	j .L472
+.L474:
 	add t0, t0, -72
-.L494:
+.L475:
 	ld t1, 0(t0)
 	add t0, t0, 8
 	sext.w t1, t1
-	beqz t1, .L498
-.L495:
+	beqz t1, .L479
+.L476:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L497
+	beqz t2, .L478
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, 72
-	ld t1, 0(t1)
-	add t1, t1, 1
 	add t2, t0, 72
+	ld t1, 0(t2)
+	add t1, t1, 1
 	sd t1, 0(t2)
-	j .L495
-.L497:
+	j .L476
+.L478:
 	add t0, t0, -80
-	j .L494
-.L498:
+	j .L475
+.L479:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L500
+	beqz t2, .L481
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, 72
-	ld t1, 0(t1)
-	add t1, t1, 1
 	add t2, t0, 72
-	sd t1, 0(t2)
-	j .L498
-.L500:
-	add t1, t0, -8
-	ld t1, 0(t1)
+	ld t1, 0(t2)
 	add t1, t1, 1
+	sd t1, 0(t2)
+	j .L479
+.L481:
 	add t2, t0, -8
+	ld t1, 0(t2)
+	add t1, t1, 1
 	sd t1, 0(t2)
 	add t0, t0, 56
-	j .L472
-.L501:
+	j .L453
+.L482:
 	add t0, t0, -72
-.L502:
+.L483:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L518
-.L503:
+	beqz t2, .L499
+.L484:
 	add t2, t0, 8
 	ld t2, 0(t2)
 	sext.w t3, t2
-	beqz t3, .L505
+	beqz t3, .L486
 	add t2, t2, -1
 	add t3, t0, 8
 	sd t2, 0(t3)
-	j .L503
-.L505:
+	j .L484
+.L486:
 	add t1, t1, -1
 	sd t1, 0(t0)
 	add t0, t0, 32
-.L506:
+.L487:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L514
+	beqz t2, .L495
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, -32
-	ld t1, 0(t1)
-	add t1, t1, 1
 	add t2, t0, -32
+	ld t1, 0(t2)
+	add t1, t1, 1
 	sd t1, 0(t2)
 	li t1, 24
 	sub t0, t0, t1
-.L508:
+.L489:
 	ld t1, 0(t0)
 	add t2, t0, -8
 	sext.w t3, t1
-	beqz t3, .L510
+	beqz t3, .L491
 	add t2, t0, -8
 	ld t2, 0(t2)
 	add t2, t2, -1
@@ -2329,107 +2193,185 @@ main:
 	sd t2, 0(t3)
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, -48
-	ld t1, 0(t1)
-	add t1, t1, 1
 	add t2, t0, -48
+	ld t1, 0(t2)
+	add t1, t1, 1
 	sd t1, 0(t2)
-	j .L508
-.L510:
+	j .L489
+.L491:
 	mv t0, t2
+.L492:
+	ld t1, 0(t0)
+	sext.w t2, t1
+	beqz t2, .L494
+	add t1, t1, -1
+	sd t1, 0(t0)
+	add t2, t0, 8
+	ld t1, 0(t2)
+	add t1, t1, 1
+	sd t1, 0(t2)
+	j .L492
+.L494:
+	add t0, t0, 32
+	j .L487
+.L495:
+	add t0, t0, -24
+.L496:
+	ld t1, 0(t0)
+	sext.w t2, t1
+	beqz t2, .L498
+	add t1, t1, -1
+	sd t1, 0(t0)
+	add t2, t0, 24
+	ld t1, 0(t2)
+	add t1, t1, 1
+	sd t1, 0(t2)
+	j .L496
+.L498:
+	add t2, t0, -8
+	ld t1, 0(t2)
+	add t1, t1, 1
+	sd t1, 0(t2)
+	li t1, 80
+	sub t0, t0, t1
+	j .L483
+.L499:
+	add t0, t0, 72
+.L500:
+	ld t1, 0(t0)
+	sext.w t1, t1
+	beqz t1, .L505
+	add t0, t0, 32
+.L502:
+	ld t1, 0(t0)
+	sext.w t2, t1
+	beqz t2, .L504
+	add t1, t1, -1
+	sd t1, 0(t0)
+	add t2, t0, -288
+	ld t1, 0(t2)
+	add t1, t1, 1
+	sd t1, 0(t2)
+	j .L502
+.L504:
+	add t0, t0, 40
+	j .L500
+.L505:
+	add t0, t0, -72
+.L506:
+	ld t1, 0(t0)
+	sext.w t1, t1
+	beqz t1, .L508
+	add t0, t0, -72
+	j .L506
+.L508:
+	add t0, t0, 72
+.L509:
+	ld t1, 0(t0)
+	sext.w t1, t1
+	beqz t1, .L514
+	add t0, t0, 24
 .L511:
 	ld t1, 0(t0)
 	sext.w t2, t1
 	beqz t2, .L513
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, 8
-	ld t1, 0(t1)
+	add t2, t0, -288
+	ld t1, 0(t2)
 	add t1, t1, 1
-	add t2, t0, 8
 	sd t1, 0(t2)
 	j .L511
 .L513:
-	add t0, t0, 32
-	j .L506
+	add t0, t0, 48
+	j .L509
 .L514:
-	add t0, t0, -24
+	add t0, t0, -72
 .L515:
 	ld t1, 0(t0)
-	sext.w t2, t1
-	beqz t2, .L517
-	add t1, t1, -1
-	sd t1, 0(t0)
-	add t1, t0, 24
-	ld t1, 0(t1)
-	add t1, t1, 1
-	add t2, t0, 24
-	sd t1, 0(t2)
+	sext.w t1, t1
+	beqz t1, .L517
+	add t0, t0, -72
 	j .L515
 .L517:
-	add t1, t0, -8
-	ld t1, 0(t1)
-	add t1, t1, 1
-	add t2, t0, -8
-	sd t1, 0(t2)
-	li t1, 80
-	sub t0, t0, t1
-	j .L502
-.L518:
 	add t0, t0, 72
+	ld t1, 0(t0)
+	add t2, t1, 8
+	sd t2, 0(t0)
+	add t1, t1, 15
+	sd t1, 0(t0)
+.L518:
+	ld t1, 0(t0)
+	sext.w t2, t1
+	beqz t2, .L525
 .L519:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	beqz t1, .L524
-	add t0, t0, 32
-.L521:
-	ld t1, 0(t0)
-	sext.w t2, t1
-	beqz t2, .L523
-	add t1, t1, -1
-	sd t1, 0(t0)
-	add t1, t0, -288
-	ld t1, 0(t1)
-	add t1, t1, 1
-	add t2, t0, -288
-	sd t1, 0(t2)
-	j .L521
-.L523:
-	add t0, t0, 40
+	beqz t1, .L521
+	add t0, t0, 72
 	j .L519
-.L524:
-	add t0, t0, -72
-.L525:
+.L521:
+	add t2, t0, -72
+	ld t1, 0(t2)
+	add t1, t1, -1
+	sd t1, 0(t2)
+	li t1, 144
+	sub t0, t0, t1
+.L522:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	beqz t1, .L527
+	beqz t1, .L524
 	add t0, t0, -72
-	j .L525
-.L527:
+	j .L522
+.L524:
 	add t0, t0, 72
+	ld t1, 0(t0)
+	add t1, t1, -1
+	sd t1, 0(t0)
+	j .L518
+.L525:
+	add t1, t1, 1
+	sd t1, 0(t0)
+.L526:
+	ld t1, 0(t0)
+	sext.w t1, t1
+	beqz t1, .L534
+	add t0, t0, 64
 .L528:
 	ld t1, 0(t0)
-	sext.w t1, t1
-	beqz t1, .L533
-	add t0, t0, 24
-.L530:
-	ld t1, 0(t0)
-	sext.w t2, t1
-	beqz t2, .L532
+	add t2, t0, -56
+	sext.w t3, t1
+	beqz t3, .L530
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, -288
+	add t1, t0, -56
 	ld t1, 0(t1)
 	add t1, t1, 1
-	add t2, t0, -288
+	add t2, t0, -56
 	sd t1, 0(t2)
-	j .L530
-.L532:
-	add t0, t0, 48
 	j .L528
-.L533:
-	add t2, t0, -72
+.L530:
 	mv t0, t2
+.L531:
+	ld t1, 0(t0)
+	sext.w t2, t1
+	beqz t2, .L533
+	add t1, t1, -1
+	sd t1, 0(t0)
+	add t2, t0, 56
+	ld t1, 0(t2)
+	add t1, t1, 1
+	sd t1, 0(t2)
+	add t2, t0, 8
+	ld t1, 0(t2)
+	add t1, t1, 1
+	sd t1, 0(t2)
+	j .L531
+.L533:
+	add t0, t0, 64
+	j .L526
+.L534:
+	add t0, t0, -72
 .L535:
 	ld t1, 0(t0)
 	sext.w t1, t1
@@ -2437,69 +2379,77 @@ main:
 	add t0, t0, -72
 	j .L535
 .L537:
-	mv t2, t0
-	add t0, t2, 72
-	add t1, t2, 72
-	ld t1, 0(t1)
-	add t3, t1, 8
-	add t4, t2, 72
-	sd t3, 0(t4)
-	add t1, t1, 15
-	add t2, t2, 72
-	sd t1, 0(t2)
-.L539:
-	ld t1, 0(t0)
-	sext.w t2, t1
-	beqz t2, .L548
-.L540:
+	add t0, t0, 72
+.L538:
 	ld t1, 0(t0)
 	sext.w t1, t1
 	beqz t1, .L542
-	add t0, t0, 72
-	j .L540
-.L542:
-	add t1, t0, -72
+.L539:
+	add t1, t0, 48
 	ld t1, 0(t1)
+	sext.w t2, t1
+	beqz t2, .L541
 	add t1, t1, -1
-	add t2, t0, -72
-	sd t1, 0(t2)
-	li t1, 144
-	sub t2, t0, t1
-	mv t0, t2
-.L544:
-	ld t1, 0(t0)
-	sext.w t1, t1
-	beqz t1, .L546
-	add t0, t0, -72
-	j .L544
-.L546:
-	mv t2, t0
-	add t0, t2, 72
-	add t1, t2, 72
-	ld t1, 0(t1)
-	add t1, t1, -1
-	add t2, t2, 72
+	add t2, t0, 48
 	sd t1, 0(t2)
 	j .L539
-.L548:
-	add t1, t1, 1
-	sd t1, 0(t0)
-.L549:
+.L541:
+	add t0, t0, 72
+	j .L538
+.L542:
+	add t0, t0, -72
+.L543:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	beqz t1, .L557
-	add t0, t0, 64
+	beqz t1, .L545
+	add t0, t0, -72
+	j .L543
+.L545:
+	add t2, t0, 32
+	ld t1, 0(t2)
+	add t1, t1, 1
+	sd t1, 0(t2)
+	add t0, t0, 40
+.L546:
+	ld t1, 0(t0)
+	sext.w t2, t1
+	beqz t2, .L548
+	add t1, t1, -1
+	sd t1, 0(t0)
+	add t2, t0, -8
+	ld t1, 0(t2)
+	add t1, t1, -1
+	sd t1, 0(t2)
+	li t1, 40
+	sub t2, t0, t1
+	ld t1, 0(t2)
+	add t1, t1, 1
+	sd t1, 0(t2)
+	j .L546
+.L548:
+	add t0, t0, 8
+.L549:
+	ld t1, 0(t0)
+	sext.w t2, t1
+	beqz t2, .L557
+	add t1, t1, -1
+	sd t1, 0(t0)
+	add t0, t0, -48
 .L551:
 	ld t1, 0(t0)
-	add t2, t0, -56
+	add t2, t0, 40
 	sext.w t3, t1
 	beqz t3, .L553
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, -56
+	add t1, t0, 40
 	ld t1, 0(t1)
 	add t1, t1, 1
-	add t2, t0, -56
+	add t2, t0, 40
+	sd t1, 0(t2)
+	add t2, t0, 32
+	ld t1, 0(t2)
+	add t1, t1, 2
 	sd t1, 0(t2)
 	j .L551
 .L553:
@@ -2510,300 +2460,185 @@ main:
 	beqz t2, .L556
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, 56
-	ld t1, 0(t1)
+	li t1, 40
+	sub t2, t0, t1
+	ld t1, 0(t2)
 	add t1, t1, 1
-	add t2, t0, 56
-	sd t1, 0(t2)
-	add t1, t0, 8
-	ld t1, 0(t1)
-	add t1, t1, 1
-	add t2, t0, 8
 	sd t1, 0(t2)
 	j .L554
 .L556:
-	add t0, t0, 64
-	j .L549
-.L557:
-	add t0, t0, -72
-.L558:
-	ld t1, 0(t0)
-	sext.w t1, t1
-	beqz t1, .L560
-	add t0, t0, -72
-	j .L558
-.L560:
-	add t0, t0, 72
-.L561:
-	ld t1, 0(t0)
-	sext.w t1, t1
-	beqz t1, .L565
-.L562:
-	add t1, t0, 48
-	ld t1, 0(t1)
-	sext.w t2, t1
-	beqz t2, .L564
-	add t1, t1, -1
-	add t2, t0, 48
-	sd t1, 0(t2)
-	j .L562
-.L564:
-	add t0, t0, 72
-	j .L561
-.L565:
-	add t0, t0, -72
-.L566:
-	ld t1, 0(t0)
-	sext.w t1, t1
-	beqz t1, .L568
-	add t0, t0, -72
-	j .L566
-.L568:
-	add t1, t0, 32
-	ld t1, 0(t1)
-	add t1, t1, 1
-	add t2, t0, 32
-	sd t1, 0(t2)
-	add t0, t0, 40
-.L569:
-	ld t1, 0(t0)
-	sext.w t2, t1
-	beqz t2, .L571
-	add t1, t1, -1
-	sd t1, 0(t0)
-	add t1, t0, -8
-	ld t1, 0(t1)
-	add t1, t1, -1
-	add t2, t0, -8
-	sd t1, 0(t2)
-	li t1, 40
-	sub t2, t0, t1
-	ld t1, 0(t2)
-	add t1, t1, 1
-	sd t1, 0(t2)
-	j .L569
-.L571:
-	add t0, t0, 8
-.L572:
-	ld t1, 0(t0)
-	sext.w t2, t1
-	beqz t2, .L580
-	add t1, t1, -1
-	sd t1, 0(t0)
-	add t0, t0, -48
-.L574:
-	ld t1, 0(t0)
-	add t2, t0, 40
-	sext.w t3, t1
-	beqz t3, .L576
-	add t1, t1, -1
-	sd t1, 0(t0)
-	add t1, t0, 40
-	ld t1, 0(t1)
-	add t1, t1, 1
-	add t2, t0, 40
-	sd t1, 0(t2)
-	add t1, t0, 32
-	ld t1, 0(t1)
-	add t1, t1, 2
-	add t2, t0, 32
-	sd t1, 0(t2)
-	j .L574
-.L576:
-	mv t0, t2
-.L577:
-	ld t1, 0(t0)
-	sext.w t2, t1
-	beqz t2, .L579
-	add t1, t1, -1
-	sd t1, 0(t0)
-	li t1, 40
-	sub t2, t0, t1
-	ld t1, 0(t2)
-	add t1, t1, 1
-	sd t1, 0(t2)
-	j .L577
-.L579:
-	add t2, t0, -8
-	ld t2, 0(t2)
-	add t2, t2, -1
 	add t3, t0, -8
+	ld t2, 0(t3)
+	add t2, t2, -1
 	sd t2, 0(t3)
 	add t1, t1, 1
 	sd t1, 0(t0)
 	add t0, t0, 8
-	j .L572
-.L580:
+	j .L549
+.L557:
 	add t0, t0, -8
-.L581:
+.L558:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L583
+	beqz t2, .L560
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, 8
-	ld t1, 0(t1)
-	add t1, t1, 1
 	add t2, t0, 8
+	ld t1, 0(t2)
+	add t1, t1, 1
 	sd t1, 0(t2)
-	j .L581
-.L583:
+	j .L558
+.L560:
 	add t0, t0, -40
-.L584:
+.L561:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	bnez t2, .L1500
-.L585:
+	bnez t2, .L1459
+.L562:
 	add t2, t0, 48
 	ld t2, 0(t2)
 	sext.w t3, t2
-	beqz t3, .L587
+	beqz t3, .L564
 	add t2, t2, -1
 	add t3, t0, 48
 	sd t2, 0(t3)
+	j .L562
+.L564:
+	add t1, t1, 1
+	sd t1, 0(t0)
+	add t0, t0, 32
+.L565:
+	ld t1, 0(t0)
+	add t2, t0, -32
+	sext.w t3, t1
+	beqz t3, .L567
+	add t1, t1, -1
+	sd t1, 0(t0)
+	add t1, t0, -32
+	ld t1, 0(t1)
+	add t1, t1, -1
+	add t2, t0, -32
+	sd t1, 0(t2)
+	j .L565
+.L567:
+	add t1, t1, 1
+	sd t1, 0(t0)
+	mv t0, t2
+.L569:
+	ld t1, 0(t0)
+	add t2, t0, 32
+	sext.w t3, t1
+	beqz t3, .L699
+	add t1, t1, -1
+	sd t1, 0(t0)
+	add t1, t0, 32
+	ld t1, 0(t1)
+	add t1, t1, -1
+	add t2, t0, 32
+	sd t1, 0(t2)
+	add t0, t0, 72
+.L571:
+	ld t1, 0(t0)
+	sext.w t1, t1
+	beqz t1, .L621
+	add t0, t0, 16
+.L573:
+	ld t1, 0(t0)
+	add t2, t0, -16
+	sext.w t3, t1
+	beqz t3, .L575
+	add t1, t1, -1
+	sd t1, 0(t0)
+	add t1, t0, -16
+	ld t1, 0(t1)
+	add t1, t1, -1
+	add t2, t0, -16
+	sd t1, 0(t2)
+	j .L573
+.L575:
+	add t1, t1, 1
+	sd t1, 0(t0)
+	mv t0, t2
+.L577:
+	ld t2, 0(t0)
+	mv t1, t0
+	add t0, t0, 24
+	sext.w t3, t2
+	beqz t3, .L592
+	add t2, t2, -1
+	sd t2, 0(t1)
+	add t2, t1, 16
+	ld t1, 0(t2)
+	add t1, t1, -1
+	sd t1, 0(t2)
+.L579:
+	ld t1, 0(t0)
+	add t2, t0, -24
+	sext.w t3, t1
+	beqz t3, .L581
+	add t1, t1, -1
+	sd t1, 0(t0)
+	add t1, t0, -24
+	ld t1, 0(t1)
+	add t1, t1, 1
+	add t2, t0, -24
+	sd t1, 0(t2)
+	j .L579
+.L581:
+	mv t0, t2
+.L582:
+	ld t1, 0(t0)
+	sext.w t2, t1
+	beqz t2, .L577
+	add t1, t1, -1
+	sd t1, 0(t0)
+	add t2, t0, 24
+	ld t1, 0(t2)
+	add t1, t1, 1
+	sd t1, 0(t2)
+	li t1, 72
+	sub t0, t0, t1
+.L584:
+	ld t1, 0(t0)
+	sext.w t1, t1
+	bnez t1, .L591
+.L585:
+	add t1, t0, 24
+	ld t1, 0(t1)
+	sext.w t2, t1
+	beqz t2, .L587
+	add t1, t1, -1
+	add t2, t0, 24
+	sd t1, 0(t2)
 	j .L585
 .L587:
 	add t1, t1, 1
-	sd t1, 0(t0)
-	add t0, t0, 32
+	add t2, t0, 24
+	sd t1, 0(t2)
+	add t0, t0, 72
 .L588:
 	ld t1, 0(t0)
-	add t2, t0, -32
-	sext.w t3, t1
-	beqz t3, .L590
-	add t1, t1, -1
-	sd t1, 0(t0)
-	add t1, t0, -32
-	ld t1, 0(t1)
-	add t1, t1, -1
-	add t2, t0, -32
-	sd t1, 0(t2)
+	sext.w t1, t1
+	beqz t1, .L590
+	add t0, t0, 72
 	j .L588
 .L590:
-	add t1, t1, 1
-	sd t1, 0(t0)
-	mv t0, t2
-.L592:
-	ld t1, 0(t0)
-	add t2, t0, 32
-	sext.w t3, t1
-	beqz t3, .L723
-	add t1, t1, -1
-	sd t1, 0(t0)
-	add t1, t0, 32
-	ld t1, 0(t1)
-	add t1, t1, -1
-	add t2, t0, 32
-	sd t1, 0(t2)
-	add t0, t0, 72
-.L594:
-	ld t1, 0(t0)
-	sext.w t1, t1
-	beqz t1, .L645
-	add t0, t0, 16
-.L596:
-	ld t1, 0(t0)
-	add t2, t0, -16
-	sext.w t3, t1
-	beqz t3, .L598
-	add t1, t1, -1
-	sd t1, 0(t0)
-	add t1, t0, -16
-	ld t1, 0(t1)
-	add t1, t1, -1
-	add t2, t0, -16
-	sd t1, 0(t2)
-	j .L596
-.L598:
-	add t1, t1, 1
-	sd t1, 0(t0)
-	mv t0, t2
-.L600:
-	ld t1, 0(t0)
-	mv t2, t0
-	add t0, t0, 24
-	sext.w t3, t1
-	beqz t3, .L615
-	add t1, t1, -1
-	sd t1, 0(t2)
-	add t1, t2, 16
-	ld t1, 0(t1)
-	add t1, t1, -1
-	add t2, t2, 16
-	sd t1, 0(t2)
-.L602:
-	ld t1, 0(t0)
-	add t2, t0, -24
-	sext.w t3, t1
-	beqz t3, .L604
-	add t1, t1, -1
-	sd t1, 0(t0)
-	add t1, t0, -24
-	ld t1, 0(t1)
-	add t1, t1, 1
-	add t2, t0, -24
-	sd t1, 0(t2)
-	j .L602
-.L604:
-	mv t0, t2
-.L605:
-	ld t1, 0(t0)
-	sext.w t2, t1
-	beqz t2, .L600
-	add t1, t1, -1
-	sd t1, 0(t0)
-	add t1, t0, 24
-	ld t1, 0(t1)
-	add t1, t1, 1
-	add t2, t0, 24
-	sd t1, 0(t2)
-	li t1, 72
-	sub t0, t0, t1
-.L607:
-	ld t1, 0(t0)
-	sext.w t1, t1
-	bnez t1, .L614
-.L608:
-	add t1, t0, 24
-	ld t1, 0(t1)
-	sext.w t2, t1
-	beqz t2, .L610
-	add t1, t1, -1
-	add t2, t0, 24
-	sd t1, 0(t2)
-	j .L608
-.L610:
-	add t1, t1, 1
-	add t2, t0, 24
-	sd t1, 0(t2)
-	add t0, t0, 72
-.L611:
-	ld t1, 0(t0)
-	sext.w t1, t1
-	beqz t1, .L613
-	add t0, t0, 72
-	j .L611
-.L613:
-	add t1, t0, 8
-	ld t1, 0(t1)
-	add t1, t1, 1
 	add t2, t0, 8
+	ld t1, 0(t2)
+	add t1, t1, 1
 	sd t1, 0(t2)
-	j .L605
-.L614:
+	j .L582
+.L591:
 	add t0, t0, -72
-	j .L607
-.L615:
-	mv t6, t2
-	mv t2, t1
-	mv t1, t6
+	j .L584
+.L592:
 	add t2, t2, 1
 	sd t2, 0(t1)
-.L617:
+.L593:
 	ld t1, 0(t0)
 	add t2, t0, -24
 	sext.w t3, t1
-	beqz t3, .L619
+	beqz t3, .L595
 	add t1, t1, -1
 	sd t1, 0(t0)
 	add t1, t0, -24
@@ -2811,28 +2646,27 @@ main:
 	add t1, t1, -1
 	add t2, t0, -24
 	sd t1, 0(t2)
-	j .L617
-.L619:
+	j .L593
+.L595:
 	add t1, t1, 1
 	sd t1, 0(t0)
 	mv t0, t2
-.L621:
+.L597:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L638
+	beqz t2, .L614
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, 24
-	ld t1, 0(t1)
-	add t1, t1, -1
 	add t2, t0, 24
+	ld t1, 0(t2)
+	add t1, t1, -1
 	sd t1, 0(t2)
 	add t0, t0, 16
-.L623:
+.L599:
 	ld t1, 0(t0)
 	add t2, t0, -16
 	sext.w t3, t1
-	beqz t3, .L625
+	beqz t3, .L601
 	add t1, t1, -1
 	sd t1, 0(t0)
 	add t1, t0, -16
@@ -2840,103 +2674,102 @@ main:
 	add t1, t1, 1
 	add t2, t0, -16
 	sd t1, 0(t2)
-	j .L623
-.L625:
+	j .L599
+.L601:
 	mv t0, t2
-.L626:
+.L602:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L621
+	beqz t2, .L597
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, 16
-	ld t1, 0(t1)
-	add t1, t1, 1
 	add t2, t0, 16
+	ld t1, 0(t2)
+	add t1, t1, 1
 	sd t1, 0(t2)
 	li t1, 72
 	sub t0, t0, t1
-.L628:
+.L604:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	bnez t1, .L637
-.L629:
+	bnez t1, .L613
+.L605:
 	add t1, t0, 32
 	ld t1, 0(t1)
 	sext.w t2, t1
-	beqz t2, .L631
+	beqz t2, .L607
 	add t1, t1, -1
 	add t2, t0, 32
 	sd t1, 0(t2)
-	j .L629
-.L631:
+	j .L605
+.L607:
 	add t1, t1, 1
 	add t2, t0, 32
 	sd t1, 0(t2)
 	add t0, t0, 72
-.L632:
+.L608:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	bnez t1, .L636
-.L633:
+	bnez t1, .L612
+.L609:
 	add t1, t0, 8
 	ld t1, 0(t1)
 	sext.w t2, t1
-	beqz t2, .L635
+	beqz t2, .L611
 	add t1, t1, -1
 	add t2, t0, 8
 	sd t1, 0(t2)
-	j .L633
-.L635:
+	j .L609
+.L611:
 	add t1, t1, 1
 	add t2, t0, 8
 	sd t1, 0(t2)
-	j .L626
-.L636:
+	j .L602
+.L612:
 	add t0, t0, 72
-	j .L632
-.L637:
+	j .L608
+.L613:
 	li t1, 72
 	sub t0, t0, t1
-	j .L628
-.L638:
+	j .L604
+.L614:
 	add t1, t1, 1
 	sd t1, 0(t0)
 	add t0, t0, 8
-.L639:
+.L615:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L644
+	beqz t2, .L620
 	add t1, t1, -1
 	sd t1, 0(t0)
 	add t0, t0, -8
-.L641:
+.L617:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	beqz t1, .L643
+	beqz t1, .L619
 	add t0, t0, 72
-	j .L641
-.L643:
+	j .L617
+.L619:
 	add t0, t0, -64
-	j .L639
-.L644:
+	j .L615
+.L620:
 	add t0, t0, 64
-	j .L594
-.L645:
+	j .L571
+.L621:
 	add t0, t0, -72
-.L646:
+.L622:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	beqz t1, .L648
+	beqz t1, .L624
 	add t0, t0, -72
-	j .L646
-.L648:
+	j .L622
+.L624:
 	add t0, t0, 32
-.L649:
+.L625:
 	ld t1, 0(t0)
 	add t2, t0, -32
 	sext.w t3, t1
-	beqz t3, .L651
+	beqz t3, .L627
 	add t1, t1, -1
 	sd t1, 0(t0)
 	add t1, t0, -32
@@ -2944,62 +2777,59 @@ main:
 	add t1, t1, 1
 	add t2, t0, -32
 	sd t1, 0(t2)
-	j .L649
-.L651:
+	j .L625
+.L627:
 	mv t0, t2
-.L652:
-	ld t1, 0(t0)
-	sext.w t2, t1
-	beqz t2, .L685
-	add t1, t1, -1
-	sd t1, 0(t0)
-	add t1, t0, 32
-	ld t1, 0(t1)
-	add t1, t1, 1
-	add t2, t0, 32
-	sd t1, 0(t2)
-	add t0, t0, 72
-.L654:
-	ld t1, 0(t0)
-	sext.w t1, t1
-	beqz t1, .L662
-	add t1, t0, 8
-	ld t1, 0(t1)
-	add t1, t1, 1
-	add t2, t0, 8
-	sd t1, 0(t2)
-	add t0, t0, 24
-.L656:
-	ld t1, 0(t0)
-	add t2, t0, -16
-	sext.w t3, t1
-	beqz t3, .L658
-	add t1, t1, -1
-	sd t1, 0(t0)
-	add t1, t0, -16
-	ld t1, 0(t1)
-	add t1, t1, -1
-	add t2, t0, -16
-	sd t1, 0(t2)
-	j .L656
-.L658:
-	mv t0, t2
-.L659:
+.L628:
 	ld t1, 0(t0)
 	sext.w t2, t1
 	beqz t2, .L661
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, 16
-	ld t1, 0(t1)
+	add t2, t0, 32
+	ld t1, 0(t2)
 	add t1, t1, 1
-	add t2, t0, 16
 	sd t1, 0(t2)
-	j .L659
-.L661:
+	add t0, t0, 72
+.L630:
+	ld t1, 0(t0)
+	sext.w t1, t1
+	beqz t1, .L638
+	add t2, t0, 8
+	ld t1, 0(t2)
+	add t1, t1, 1
+	sd t1, 0(t2)
+	add t0, t0, 24
+.L632:
+	ld t1, 0(t0)
+	add t2, t0, -16
+	sext.w t3, t1
+	beqz t3, .L634
+	add t1, t1, -1
+	sd t1, 0(t0)
+	add t1, t0, -16
+	ld t1, 0(t1)
+	add t1, t1, -1
+	add t2, t0, -16
+	sd t1, 0(t2)
+	j .L632
+.L634:
+	mv t0, t2
+.L635:
+	ld t1, 0(t0)
+	sext.w t2, t1
+	beqz t2, .L637
+	add t1, t1, -1
+	sd t1, 0(t0)
+	add t2, t0, 16
+	ld t1, 0(t2)
+	add t1, t1, 1
+	sd t1, 0(t2)
+	j .L635
+.L637:
 	add t0, t0, 64
-	j .L654
-.L662:
+	j .L630
+.L638:
 	li t1, 64
 	sub t2, t0, t1
 	ld t1, 0(t2)
@@ -3007,146 +2837,139 @@ main:
 	sd t1, 0(t2)
 	li t1, 72
 	sub t0, t0, t1
-.L663:
+.L639:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	bnez t1, .L666
-.L664:
+	bnez t1, .L642
+.L640:
 	add t1, t0, 32
 	ld t1, 0(t1)
 	sext.w t2, t1
-	beqz t2, .L652
+	beqz t2, .L628
 	add t1, t1, -1
 	add t2, t0, 32
 	sd t1, 0(t2)
-	j .L664
-.L666:
+	j .L640
+.L642:
 	add t0, t0, 8
-.L667:
-	ld t1, 0(t0)
-	mv t2, t0
-	add t0, t0, 8
-	sext.w t3, t1
-	bnez t3, .L676
-.L668:
-	ld t1, 0(t0)
-	mv t2, t0
-	add t0, t0, 8
-	sext.w t3, t1
-	bnez t3, .L672
-.L669:
-	ld t1, 0(t0)
-	sext.w t2, t1
-	beqz t2, .L671
-	add t1, t1, -1
-	sd t1, 0(t0)
-	add t1, t0, 24
-	ld t1, 0(t1)
-	add t1, t1, 1
-	add t2, t0, 24
-	sd t1, 0(t2)
-	j .L669
-.L671:
-	li t1, 96
-	sub t0, t0, t1
-	j .L663
-.L672:
-	add t1, t1, -1
-	sd t1, 0(t2)
-	add t1, t2, 32
-	ld t1, 0(t1)
-	add t1, t1, 1
-	add t2, t2, 32
-	sd t1, 0(t2)
-.L673:
-	ld t1, 0(t0)
-	sext.w t2, t1
-	beqz t2, .L675
-	add t1, t1, -1
-	sd t1, 0(t0)
-	add t1, t0, 24
-	ld t1, 0(t1)
-	add t1, t1, -1
-	add t2, t0, 24
-	sd t1, 0(t2)
-	li t1, 88
-	sub t2, t0, t1
-	ld t1, 0(t2)
-	add t1, t1, 1
-	sd t1, 0(t2)
-	j .L673
-.L675:
-	add t0, t0, -8
-	j .L668
-.L676:
-	add t1, t1, -1
-	sd t1, 0(t2)
-	add t1, t2, 40
-	ld t1, 0(t1)
-	add t1, t1, 1
-	add t2, t2, 40
-	sd t1, 0(t2)
-.L677:
+.L643:
 	ld t2, 0(t0)
 	mv t1, t0
 	add t0, t0, 8
 	sext.w t3, t2
-	bnez t3, .L681
-.L678:
+	bnez t3, .L652
+.L644:
+	ld t2, 0(t0)
+	mv t1, t0
+	add t0, t0, 8
+	sext.w t3, t2
+	bnez t3, .L648
+.L645:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L680
+	beqz t2, .L647
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, 24
-	ld t1, 0(t1)
-	add t1, t1, -1
 	add t2, t0, 24
+	ld t1, 0(t2)
+	add t1, t1, 1
+	sd t1, 0(t2)
+	j .L645
+.L647:
+	li t1, 96
+	sub t0, t0, t1
+	j .L639
+.L648:
+	add t2, t2, -1
+	sd t2, 0(t1)
+	add t2, t1, 32
+	ld t1, 0(t2)
+	add t1, t1, 1
+	sd t1, 0(t2)
+.L649:
+	ld t1, 0(t0)
+	sext.w t2, t1
+	beqz t2, .L651
+	add t1, t1, -1
+	sd t1, 0(t0)
+	add t2, t0, 24
+	ld t1, 0(t2)
+	add t1, t1, -1
 	sd t1, 0(t2)
 	li t1, 88
 	sub t2, t0, t1
 	ld t1, 0(t2)
 	add t1, t1, 1
 	sd t1, 0(t2)
-	j .L678
-.L680:
-	add t0, t0, -16
-	j .L667
-.L681:
+	j .L649
+.L651:
+	add t0, t0, -8
+	j .L644
+.L652:
 	add t2, t2, -1
 	sd t2, 0(t1)
-	add t2, t1, 32
-	ld t2, 0(t2)
+	add t2, t1, 40
+	ld t1, 0(t2)
+	add t1, t1, 1
+	sd t1, 0(t2)
+.L653:
+	ld t2, 0(t0)
+	mv t1, t0
+	add t0, t0, 8
+	sext.w t3, t2
+	bnez t3, .L657
+.L654:
+	ld t1, 0(t0)
+	sext.w t2, t1
+	beqz t2, .L656
+	add t1, t1, -1
+	sd t1, 0(t0)
+	add t2, t0, 24
+	ld t1, 0(t2)
+	add t1, t1, -1
+	sd t1, 0(t2)
+	li t1, 88
+	sub t2, t0, t1
+	ld t1, 0(t2)
+	add t1, t1, 1
+	sd t1, 0(t2)
+	j .L654
+.L656:
+	add t0, t0, -16
+	j .L643
+.L657:
 	add t2, t2, -1
+	sd t2, 0(t1)
 	add t3, t1, 32
+	ld t2, 0(t3)
+	add t2, t2, -1
 	sd t2, 0(t3)
 	li t2, 80
 	sub t2, t1, t2
 	ld t1, 0(t2)
 	add t1, t1, 1
 	sd t1, 0(t2)
-.L682:
+.L658:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L684
+	beqz t2, .L660
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, 24
-	ld t1, 0(t1)
-	add t1, t1, 1
 	add t2, t0, 24
+	ld t1, 0(t2)
+	add t1, t1, 1
 	sd t1, 0(t2)
-	j .L682
-.L684:
+	j .L658
+.L660:
 	add t0, t0, -8
-	j .L677
-.L685:
+	j .L653
+.L661:
 	add t0, t0, 24
-.L686:
+.L662:
 	ld t1, 0(t0)
 	add t2, t0, -24
 	sext.w t3, t1
-	beqz t3, .L688
+	beqz t3, .L664
 	add t1, t1, -1
 	sd t1, 0(t0)
 	add t1, t0, -24
@@ -3154,36 +2977,34 @@ main:
 	add t1, t1, 1
 	add t2, t0, -24
 	sd t1, 0(t2)
-	j .L686
-.L688:
+	j .L662
+.L664:
 	mv t0, t2
-.L689:
+.L665:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L592
+	beqz t2, .L569
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, 24
-	ld t1, 0(t1)
-	add t1, t1, 1
 	add t2, t0, 24
+	ld t1, 0(t2)
+	add t1, t1, 1
 	sd t1, 0(t2)
 	add t0, t0, 72
-.L691:
+.L667:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	beqz t1, .L699
-	add t1, t0, 8
-	ld t1, 0(t1)
-	add t1, t1, 1
+	beqz t1, .L675
 	add t2, t0, 8
+	ld t1, 0(t2)
+	add t1, t1, 1
 	sd t1, 0(t2)
 	add t0, t0, 16
-.L693:
+.L669:
 	ld t1, 0(t0)
 	add t2, t0, -8
 	sext.w t3, t1
-	beqz t3, .L695
+	beqz t3, .L671
 	add t1, t1, -1
 	sd t1, 0(t0)
 	add t1, t0, -8
@@ -3191,25 +3012,24 @@ main:
 	add t1, t1, -1
 	add t2, t0, -8
 	sd t1, 0(t2)
-	j .L693
-.L695:
+	j .L669
+.L671:
 	mv t0, t2
-.L696:
+.L672:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L698
+	beqz t2, .L674
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, 8
-	ld t1, 0(t1)
-	add t1, t1, 1
 	add t2, t0, 8
+	ld t1, 0(t2)
+	add t1, t1, 1
 	sd t1, 0(t2)
-	j .L696
-.L698:
+	j .L672
+.L674:
 	add t0, t0, 64
-	j .L691
-.L699:
+	j .L667
+.L675:
 	li t1, 64
 	sub t2, t0, t1
 	ld t1, 0(t2)
@@ -3217,85 +3037,80 @@ main:
 	sd t1, 0(t2)
 	li t1, 72
 	sub t0, t0, t1
-.L700:
+.L676:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	beqz t1, .L722
+	beqz t1, .L698
 	add t0, t0, 8
-.L702:
-	ld t1, 0(t0)
-	mv t2, t0
+.L678:
+	ld t2, 0(t0)
+	mv t1, t0
 	add t0, t0, 16
-	sext.w t3, t1
-	bnez t3, .L712
-.L703:
+	sext.w t3, t2
+	bnez t3, .L688
+.L679:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L708
+	beqz t2, .L684
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, 24
-	ld t1, 0(t1)
-	add t1, t1, 1
 	add t2, t0, 24
+	ld t1, 0(t2)
+	add t1, t1, 1
 	sd t1, 0(t2)
 	li t1, 8
 	sub t0, t0, t1
-.L705:
+.L681:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L707
+	beqz t2, .L683
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, 32
-	ld t1, 0(t1)
-	add t1, t1, -1
 	add t2, t0, 32
+	ld t1, 0(t2)
+	add t1, t1, -1
 	sd t1, 0(t2)
 	li t1, 80
 	sub t2, t0, t1
 	ld t1, 0(t2)
 	add t1, t1, 1
 	sd t1, 0(t2)
-	j .L705
-.L707:
+	j .L681
+.L683:
 	add t0, t0, 8
-	j .L703
-.L708:
+	j .L679
+.L684:
 	add t0, t0, -8
-.L709:
+.L685:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L711
+	beqz t2, .L687
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, 32
-	ld t1, 0(t1)
-	add t1, t1, 1
 	add t2, t0, 32
-	sd t1, 0(t2)
-	j .L709
-.L711:
-	add t0, t0, -88
-	j .L700
-.L712:
-	add t1, t1, -1
-	sd t1, 0(t2)
-	add t1, t2, 40
-	ld t1, 0(t1)
+	ld t1, 0(t2)
 	add t1, t1, 1
-	add t2, t2, 40
 	sd t1, 0(t2)
-.L713:
+	j .L685
+.L687:
+	add t0, t0, -88
+	j .L676
+.L688:
+	add t2, t2, -1
+	sd t2, 0(t1)
+	add t2, t1, 40
+	ld t1, 0(t2)
+	add t1, t1, 1
+	sd t1, 0(t2)
+.L689:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L718
+	beqz t2, .L694
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, 24
-	ld t1, 0(t1)
-	add t1, t1, -1
 	add t2, t0, 24
+	ld t1, 0(t2)
+	add t1, t1, -1
 	sd t1, 0(t2)
 	li t1, 88
 	sub t2, t0, t1
@@ -3304,57 +3119,54 @@ main:
 	sd t1, 0(t2)
 	li t1, 8
 	sub t0, t0, t1
-.L715:
+.L691:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L717
+	beqz t2, .L693
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, 32
-	ld t1, 0(t1)
+	add t2, t0, 32
+	ld t1, 0(t2)
 	add t1, t1, 1
-	add t2, t0, 32
 	sd t1, 0(t2)
-	j .L715
-.L717:
+	j .L691
+.L693:
 	add t0, t0, 8
-	j .L713
-.L718:
+	j .L689
+.L694:
 	add t0, t0, -8
-.L719:
+.L695:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L721
+	beqz t2, .L697
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, 32
-	ld t1, 0(t1)
-	add t1, t1, -1
 	add t2, t0, 32
+	ld t1, 0(t2)
+	add t1, t1, -1
 	sd t1, 0(t2)
 	li t1, 80
 	sub t2, t0, t1
 	ld t1, 0(t2)
 	add t1, t1, 1
 	sd t1, 0(t2)
-	j .L719
-.L721:
+	j .L695
+.L697:
 	add t0, t0, -8
-	j .L702
-.L722:
-	add t1, t0, 48
-	ld t1, 0(t1)
-	add t1, t1, 1
+	j .L678
+.L698:
 	add t2, t0, 48
+	ld t1, 0(t2)
+	add t1, t1, 1
 	sd t1, 0(t2)
-	j .L689
-.L723:
+	j .L665
+.L699:
 	mv t0, t2
-.L724:
+.L700:
 	ld t1, 0(t0)
 	add t2, t0, -32
 	sext.w t3, t1
-	beqz t3, .L726
+	beqz t3, .L702
 	add t1, t1, -1
 	sd t1, 0(t0)
 	add t1, t0, -32
@@ -3362,80 +3174,80 @@ main:
 	add t1, t1, 1
 	add t2, t0, -32
 	sd t1, 0(t2)
-	j .L724
-.L726:
+	j .L700
+.L702:
 	mv t0, t2
-.L727:
+.L703:
 	ld t2, 0(t0)
 	add t1, t0, 72
 	sext.w t3, t2
-	bnez t3, .L1475
-.L728:
+	bnez t3, .L1434
+.L704:
 	add t2, t0, 8
 	ld t2, 0(t2)
 	sext.w t3, t2
-	bnez t3, .L1474
-.L729:
+	bnez t3, .L1433
+.L705:
 	add t2, t0, 24
 	ld t2, 0(t2)
 	sext.w t3, t2
-	bnez t3, .L1473
-.L730:
+	bnez t3, .L1432
+.L706:
 	add t2, t0, 32
 	ld t2, 0(t2)
 	sext.w t3, t2
-	beqz t3, .L732
+	beqz t3, .L708
 	add t2, t2, -1
 	add t3, t0, 32
 	sd t2, 0(t3)
-	j .L730
-.L732:
+	j .L706
+.L708:
 	mv t0, t1
-.L733:
+.L709:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	beqz t1, .L739
-.L734:
+	beqz t1, .L715
+.L710:
 	add t1, t0, 16
 	ld t1, 0(t1)
 	sext.w t2, t1
-	bnez t2, .L738
-.L735:
+	bnez t2, .L714
+.L711:
 	add t1, t0, 24
 	ld t1, 0(t1)
 	sext.w t2, t1
-	beqz t2, .L737
+	beqz t2, .L713
 	add t1, t1, -1
 	add t2, t0, 24
 	sd t1, 0(t2)
-	j .L735
-.L737:
+	j .L711
+.L713:
 	add t0, t0, 72
-	j .L733
-.L738:
+	j .L709
+.L714:
 	add t1, t1, -1
 	add t2, t0, 16
 	sd t1, 0(t2)
-	j .L734
-.L739:
+	j .L710
+.L715:
 	add t0, t0, -72
-.L740:
+.L716:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	beqz t1, .L742
+	beqz t1, .L718
 	add t0, t0, -72
-	j .L740
-.L742:
+	j .L716
+.L718:
 	add t0, t0, 72
-.L743:
+.L719:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	beqz t1, .L751
+	beqz t1, .L727
 	add t0, t0, 40
-.L745:
+.L721:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L747
+	beqz t2, .L723
 	add t1, t1, -1
 	sd t1, 0(t0)
 	li t1, 32
@@ -3443,204 +3255,193 @@ main:
 	ld t1, 0(t2)
 	add t1, t1, 1
 	sd t1, 0(t2)
-	j .L745
-.L747:
+	j .L721
+.L723:
 	add t0, t0, -32
-.L748:
+.L724:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L750
+	beqz t2, .L726
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, 32
-	ld t1, 0(t1)
-	add t1, t1, 1
 	add t2, t0, 32
-	sd t1, 0(t2)
-	add t1, t0, 8
-	ld t1, 0(t1)
+	ld t1, 0(t2)
 	add t1, t1, 1
-	add t2, t0, 8
 	sd t1, 0(t2)
-	j .L748
-.L750:
+	add t2, t0, 8
+	ld t1, 0(t2)
+	add t1, t1, 1
+	sd t1, 0(t2)
+	j .L724
+.L726:
 	add t0, t0, 64
-	j .L743
-.L751:
-	add t2, t0, -72
-	mv t0, t2
-.L753:
+	j .L719
+.L727:
+	add t0, t0, -72
+.L728:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	beqz t1, .L755
+	beqz t1, .L730
 	add t0, t0, -72
-	j .L753
-.L755:
-	mv t2, t0
-	add t0, t2, 72
-	add t1, t2, 72
-	ld t1, 0(t1)
+	j .L728
+.L730:
+	add t0, t0, 72
+	ld t1, 0(t0)
 	add t1, t1, 15
-	add t2, t2, 72
-	sd t1, 0(t2)
-.L757:
+	sd t1, 0(t0)
+.L731:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L782
-.L758:
+	beqz t2, .L756
+.L732:
 	ld t2, 0(t0)
 	add t1, t0, 72
 	sext.w t3, t2
-	beqz t3, .L760
+	beqz t3, .L734
 	mv t0, t1
-	j .L758
-.L760:
+	j .L732
+.L734:
 	add t1, t2, 1
 	sd t1, 0(t0)
-.L761:
+.L735:
 	add t1, t0, 8
 	ld t1, 0(t1)
 	sext.w t2, t1
-	bnez t2, .L781
-.L762:
+	bnez t2, .L755
+.L736:
 	add t1, t0, 16
 	ld t1, 0(t1)
 	sext.w t2, t1
-	bnez t2, .L780
-.L763:
+	bnez t2, .L754
+.L737:
 	add t1, t0, 24
 	ld t1, 0(t1)
 	sext.w t2, t1
-	bnez t2, .L779
-.L764:
+	bnez t2, .L753
+.L738:
 	add t1, t0, 32
 	ld t1, 0(t1)
 	sext.w t2, t1
-	bnez t2, .L778
-.L765:
+	bnez t2, .L752
+.L739:
 	add t1, t0, 40
 	ld t1, 0(t1)
 	sext.w t2, t1
-	bnez t2, .L777
-.L766:
+	bnez t2, .L751
+.L740:
 	add t1, t0, 48
 	ld t1, 0(t1)
 	sext.w t2, t1
-	bnez t2, .L776
-.L767:
+	bnez t2, .L750
+.L741:
 	add t1, t0, 56
 	ld t1, 0(t1)
 	sext.w t2, t1
-	bnez t2, .L775
-.L768:
+	bnez t2, .L749
+.L742:
 	add t1, t0, 64
 	ld t1, 0(t1)
 	sext.w t2, t1
-	bnez t2, .L774
-.L769:
+	bnez t2, .L748
+.L743:
 	add t1, t0, 72
 	ld t1, 0(t1)
 	sext.w t2, t1
-	bnez t2, .L773
-.L770:
+	bnez t2, .L747
+.L744:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	beqz t1, .L772
+	beqz t1, .L746
 	add t0, t0, -72
-	j .L770
-.L772:
-	mv t2, t0
+	j .L744
+.L746:
 	add t0, t0, 72
-	add t1, t2, 72
-	ld t1, 0(t1)
+	ld t1, 0(t0)
 	add t1, t1, -1
-	add t2, t2, 72
-	sd t1, 0(t2)
-	j .L757
-.L773:
+	sd t1, 0(t0)
+	j .L731
+.L747:
 	add t1, t1, -1
 	add t2, t0, 72
 	sd t1, 0(t2)
-	j .L769
-.L774:
+	j .L743
+.L748:
 	add t1, t1, -1
 	add t2, t0, 64
 	sd t1, 0(t2)
-	j .L768
-.L775:
+	j .L742
+.L749:
 	add t1, t1, -1
 	add t2, t0, 56
 	sd t1, 0(t2)
-	j .L767
-.L776:
+	j .L741
+.L750:
 	add t1, t1, -1
 	add t2, t0, 48
 	sd t1, 0(t2)
-	j .L766
-.L777:
+	j .L740
+.L751:
 	add t1, t1, -1
 	add t2, t0, 40
 	sd t1, 0(t2)
-	j .L765
-.L778:
+	j .L739
+.L752:
 	add t1, t1, -1
 	add t2, t0, 32
 	sd t1, 0(t2)
-	j .L764
-.L779:
+	j .L738
+.L753:
 	add t1, t1, -1
 	add t2, t0, 24
 	sd t1, 0(t2)
-	j .L763
-.L780:
+	j .L737
+.L754:
 	add t1, t1, -1
 	add t2, t0, 16
 	sd t1, 0(t2)
-	j .L762
-.L781:
+	j .L736
+.L755:
 	add t1, t1, -1
 	add t2, t0, 8
 	sd t1, 0(t2)
-	j .L761
-.L782:
+	j .L735
+.L756:
 	add t1, t1, 1
 	sd t1, 0(t0)
-.L783:
+.L757:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	beqz t1, .L785
-	add t1, t0, 8
-	ld t1, 0(t1)
-	add t1, t1, 1
+	beqz t1, .L759
 	add t2, t0, 8
+	ld t1, 0(t2)
+	add t1, t1, 1
 	sd t1, 0(t2)
 	add t0, t0, 72
-	j .L783
-.L785:
+	j .L757
+.L759:
 	add t0, t0, -72
-.L786:
+.L760:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	beqz t1, .L788
+	beqz t1, .L762
 	add t0, t0, -72
-	j .L786
-.L788:
+	j .L760
+.L762:
 	add t0, t0, 72
-.L789:
+.L763:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	beqz t1, .L818
-	add t1, t0, 8
-	ld t1, 0(t1)
-	add t1, t1, -1
+	beqz t1, .L792
 	add t2, t0, 8
+	ld t1, 0(t2)
+	add t1, t1, -1
 	sd t1, 0(t2)
 	add t0, t0, 40
-.L791:
+.L765:
 	ld t1, 0(t0)
 	add t2, t0, -32
 	sext.w t3, t1
-	beqz t3, .L793
+	beqz t3, .L767
 	add t1, t1, -1
 	sd t1, 0(t0)
 	add t1, t0, -32
@@ -3648,34 +3449,33 @@ main:
 	add t1, t1, 1
 	add t2, t0, -32
 	sd t1, 0(t2)
-	j .L791
-.L793:
+	j .L765
+.L767:
 	mv t0, t2
-.L794:
+.L768:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L807
+	beqz t2, .L781
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, 32
-	ld t1, 0(t1)
-	add t1, t1, 1
 	add t2, t0, 32
+	ld t1, 0(t2)
+	add t1, t1, 1
 	sd t1, 0(t2)
 	li t1, 8
 	sub t0, t0, t1
-.L796:
+.L770:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L804
+	beqz t2, .L778
 	add t1, t1, -1
 	sd t1, 0(t0)
 	add t0, t0, 16
-.L798:
+.L772:
 	ld t1, 0(t0)
 	add t2, t0, -16
 	sext.w t3, t1
-	beqz t3, .L800
+	beqz t3, .L774
 	add t1, t1, -1
 	sd t1, 0(t0)
 	add t1, t0, -16
@@ -3683,127 +3483,121 @@ main:
 	add t1, t1, 1
 	add t2, t0, -16
 	sd t1, 0(t2)
-	j .L798
-.L800:
+	j .L772
+.L774:
 	mv t0, t2
-.L801:
+.L775:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L803
+	beqz t2, .L777
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, 16
-	ld t1, 0(t1)
-	add t1, t1, 1
 	add t2, t0, 16
-	sd t1, 0(t2)
-	add t1, t0, 24
-	ld t1, 0(t1)
+	ld t1, 0(t2)
 	add t1, t1, 1
-	add t2, t0, 24
 	sd t1, 0(t2)
-	j .L801
-.L803:
+	add t2, t0, 24
+	ld t1, 0(t2)
+	add t1, t1, 1
+	sd t1, 0(t2)
+	j .L775
+.L777:
 	add t1, t1, 1
 	sd t1, 0(t0)
 	add t0, t0, 72
-	j .L796
-.L804:
+	j .L770
+.L778:
 	add t0, t0, -64
-.L805:
+.L779:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	beqz t1, .L794
+	beqz t1, .L768
 	add t0, t0, -72
-	j .L805
-.L807:
+	j .L779
+.L781:
 	add t0, t0, 72
-.L808:
+.L782:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	beqz t1, .L810
+	beqz t1, .L784
 	add t0, t0, 72
-	j .L808
-.L810:
+	j .L782
+.L784:
 	li t1, 72
 	sub t0, t0, t1
-.L811:
+.L785:
 	ld t1, 0(t0)
 	add t0, t0, 8
 	sext.w t1, t1
-	beqz t1, .L815
-.L812:
+	beqz t1, .L789
+.L786:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L814
+	beqz t2, .L788
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, 72
-	ld t1, 0(t1)
-	add t1, t1, 1
 	add t2, t0, 72
+	ld t1, 0(t2)
+	add t1, t1, 1
 	sd t1, 0(t2)
-	j .L812
-.L814:
+	j .L786
+.L788:
 	add t0, t0, -80
-	j .L811
-.L815:
+	j .L785
+.L789:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L817
+	beqz t2, .L791
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, 72
-	ld t1, 0(t1)
-	add t1, t1, 1
 	add t2, t0, 72
-	sd t1, 0(t2)
-	j .L815
-.L817:
-	add t1, t0, -8
-	ld t1, 0(t1)
+	ld t1, 0(t2)
 	add t1, t1, 1
+	sd t1, 0(t2)
+	j .L789
+.L791:
 	add t2, t0, -8
+	ld t1, 0(t2)
+	add t1, t1, 1
 	sd t1, 0(t2)
 	add t0, t0, 56
-	j .L789
-.L818:
+	j .L763
+.L792:
 	add t0, t0, -72
-.L819:
+.L793:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L835
-.L820:
+	beqz t2, .L809
+.L794:
 	add t2, t0, 8
 	ld t2, 0(t2)
 	sext.w t3, t2
-	beqz t3, .L822
+	beqz t3, .L796
 	add t2, t2, -1
 	add t3, t0, 8
 	sd t2, 0(t3)
-	j .L820
-.L822:
+	j .L794
+.L796:
 	add t1, t1, -1
 	sd t1, 0(t0)
 	add t0, t0, 24
-.L823:
+.L797:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L831
+	beqz t2, .L805
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, -24
-	ld t1, 0(t1)
-	add t1, t1, 1
 	add t2, t0, -24
+	ld t1, 0(t2)
+	add t1, t1, 1
 	sd t1, 0(t2)
 	li t1, 16
 	sub t0, t0, t1
-.L825:
+.L799:
 	ld t1, 0(t0)
 	add t2, t0, -8
 	sext.w t3, t1
-	beqz t3, .L827
+	beqz t3, .L801
 	add t2, t0, -8
 	ld t2, 0(t2)
 	add t2, t2, -1
@@ -3811,579 +3605,541 @@ main:
 	sd t2, 0(t3)
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, -56
-	ld t1, 0(t1)
-	add t1, t1, 1
 	add t2, t0, -56
+	ld t1, 0(t2)
+	add t1, t1, 1
 	sd t1, 0(t2)
-	j .L825
-.L827:
+	j .L799
+.L801:
 	mv t0, t2
-.L828:
+.L802:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L830
+	beqz t2, .L804
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, 8
+	add t2, t0, 8
+	ld t1, 0(t2)
+	add t1, t1, 1
+	sd t1, 0(t2)
+	j .L802
+.L804:
+	add t0, t0, 24
+	j .L797
+.L805:
+	add t0, t0, -16
+.L806:
+	ld t1, 0(t0)
+	sext.w t2, t1
+	beqz t2, .L808
+	add t1, t1, -1
+	sd t1, 0(t0)
+	add t2, t0, 16
+	ld t1, 0(t2)
+	add t1, t1, 1
+	sd t1, 0(t2)
+	j .L806
+.L808:
+	add t2, t0, -8
+	ld t1, 0(t2)
+	add t1, t1, 1
+	sd t1, 0(t2)
+	li t1, 80
+	sub t0, t0, t1
+	j .L793
+.L809:
+	add t0, t0, 72
+.L810:
+	ld t1, 0(t0)
+	sext.w t1, t1
+	beqz t1, .L815
+	add t0, t0, 24
+.L812:
+	ld t1, 0(t0)
+	sext.w t2, t1
+	beqz t2, .L814
+	add t1, t1, -1
+	sd t1, 0(t0)
+	add t2, t0, -288
+	ld t1, 0(t2)
+	add t1, t1, 1
+	sd t1, 0(t2)
+	j .L812
+.L814:
+	add t0, t0, 48
+	j .L810
+.L815:
+	add t0, t0, -72
+.L816:
+	ld t1, 0(t0)
+	sext.w t1, t1
+	bnez t1, .L1431
+.L817:
+	add t1, t0, 40
+	ld t1, 0(t1)
+	sext.w t2, t1
+	beqz t2, .L819
+	add t1, t1, -1
+	add t2, t0, 40
+	sd t1, 0(t2)
+	j .L817
+.L819:
+	add t0, t0, 72
+	ld t1, 0(t0)
+	add t1, t1, 15
+	sd t1, 0(t0)
+.L820:
+	ld t1, 0(t0)
+	sext.w t2, t1
+	beqz t2, .L827
+.L821:
+	ld t1, 0(t0)
+	sext.w t1, t1
+	beqz t1, .L823
+	add t0, t0, 72
+	j .L821
+.L823:
+	add t2, t0, -72
+	ld t1, 0(t2)
+	add t1, t1, -1
+	sd t1, 0(t2)
+	li t1, 144
+	sub t0, t0, t1
+.L824:
+	ld t1, 0(t0)
+	sext.w t1, t1
+	beqz t1, .L826
+	add t0, t0, -72
+	j .L824
+.L826:
+	add t0, t0, 72
+	ld t1, 0(t0)
+	add t1, t1, -1
+	sd t1, 0(t0)
+	j .L820
+.L827:
+	add t1, t1, 1
+	sd t1, 0(t0)
+.L828:
+	ld t1, 0(t0)
+	sext.w t1, t1
+	beqz t1, .L878
+	add t0, t0, 24
+.L830:
+	ld t1, 0(t0)
+	add t2, t0, -24
+	sext.w t3, t1
+	beqz t3, .L832
+	add t1, t1, -1
+	sd t1, 0(t0)
+	add t1, t0, -24
+	ld t1, 0(t1)
+	add t1, t1, -1
+	add t2, t0, -24
+	sd t1, 0(t2)
+	j .L830
+.L832:
+	add t1, t1, 1
+	sd t1, 0(t0)
+	mv t0, t2
+.L834:
+	ld t2, 0(t0)
+	mv t1, t0
+	add t0, t0, 32
+	sext.w t3, t2
+	beqz t3, .L849
+	add t2, t2, -1
+	sd t2, 0(t1)
+	add t2, t1, 24
+	ld t1, 0(t2)
+	add t1, t1, -1
+	sd t1, 0(t2)
+.L836:
+	ld t1, 0(t0)
+	add t2, t0, -32
+	sext.w t3, t1
+	beqz t3, .L838
+	add t1, t1, -1
+	sd t1, 0(t0)
+	add t1, t0, -32
 	ld t1, 0(t1)
 	add t1, t1, 1
-	add t2, t0, 8
+	add t2, t0, -32
 	sd t1, 0(t2)
-	j .L828
-.L830:
-	add t0, t0, 24
-	j .L823
-.L831:
-	add t0, t0, -16
-.L832:
+	j .L836
+.L838:
+	mv t0, t2
+.L839:
 	ld t1, 0(t0)
 	sext.w t2, t1
 	beqz t2, .L834
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, 16
-	ld t1, 0(t1)
+	add t2, t0, 32
+	ld t1, 0(t2)
 	add t1, t1, 1
-	add t2, t0, 16
 	sd t1, 0(t2)
-	j .L832
-.L834:
-	add t1, t0, -8
-	ld t1, 0(t1)
-	add t1, t1, 1
-	add t2, t0, -8
-	sd t1, 0(t2)
-	li t1, 80
+	li t1, 72
 	sub t0, t0, t1
-	j .L819
-.L835:
-	add t0, t0, 72
-.L836:
+.L841:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	beqz t1, .L841
-	add t0, t0, 24
-.L838:
-	ld t1, 0(t0)
+	bnez t1, .L848
+.L842:
+	add t1, t0, 32
+	ld t1, 0(t1)
 	sext.w t2, t1
-	beqz t2, .L840
+	beqz t2, .L844
+	add t1, t1, -1
+	add t2, t0, 32
+	sd t1, 0(t2)
+	j .L842
+.L844:
+	add t1, t1, 1
+	add t2, t0, 32
+	sd t1, 0(t2)
+	add t0, t0, 72
+.L845:
+	ld t1, 0(t0)
+	sext.w t1, t1
+	beqz t1, .L847
+	add t0, t0, 72
+	j .L845
+.L847:
+	add t2, t0, 8
+	ld t1, 0(t2)
+	add t1, t1, 1
+	sd t1, 0(t2)
+	j .L839
+.L848:
+	add t0, t0, -72
+	j .L841
+.L849:
+	add t2, t2, 1
+	sd t2, 0(t1)
+.L850:
+	ld t1, 0(t0)
+	add t2, t0, -32
+	sext.w t3, t1
+	beqz t3, .L852
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, -288
+	add t1, t0, -32
 	ld t1, 0(t1)
-	add t1, t1, 1
-	add t2, t0, -288
-	sd t1, 0(t2)
-	j .L838
-.L840:
-	add t0, t0, 48
-	j .L836
-.L841:
-	add t2, t0, -72
-	mv t0, t2
-.L843:
-	ld t1, 0(t0)
-	sext.w t1, t1
-	beqz t1, .L845
-	add t0, t0, -72
-	j .L843
-.L845:
-	mv t2, t0
-	mv t0, t2
-.L847:
-	add t1, t0, 40
-	ld t1, 0(t1)
-	sext.w t2, t1
-	beqz t2, .L849
 	add t1, t1, -1
-	add t2, t0, 40
+	add t2, t0, -32
 	sd t1, 0(t2)
-	j .L847
-.L849:
-	mv t2, t0
-	add t0, t2, 72
-	add t1, t2, 72
-	ld t1, 0(t1)
-	add t1, t1, 15
-	add t2, t2, 72
-	sd t1, 0(t2)
-.L851:
-	ld t1, 0(t0)
-	sext.w t2, t1
-	beqz t2, .L860
+	j .L850
 .L852:
-	ld t1, 0(t0)
-	sext.w t1, t1
-	beqz t1, .L854
-	add t0, t0, 72
-	j .L852
-.L854:
-	add t1, t0, -72
-	ld t1, 0(t1)
-	add t1, t1, -1
-	add t2, t0, -72
-	sd t1, 0(t2)
-	li t1, 144
-	sub t2, t0, t1
+	add t1, t1, 1
+	sd t1, 0(t0)
 	mv t0, t2
+.L854:
+	ld t1, 0(t0)
+	sext.w t2, t1
+	beqz t2, .L871
+	add t1, t1, -1
+	sd t1, 0(t0)
+	add t2, t0, 32
+	ld t1, 0(t2)
+	add t1, t1, -1
+	sd t1, 0(t2)
+	add t0, t0, 24
 .L856:
 	ld t1, 0(t0)
-	sext.w t1, t1
-	beqz t1, .L858
-	add t0, t0, -72
+	add t2, t0, -24
+	sext.w t3, t1
+	beqz t3, .L858
+	add t1, t1, -1
+	sd t1, 0(t0)
+	add t1, t0, -24
+	ld t1, 0(t1)
+	add t1, t1, 1
+	add t2, t0, -24
+	sd t1, 0(t2)
 	j .L856
 .L858:
-	mv t2, t0
-	add t0, t2, 72
-	add t1, t2, 72
-	ld t1, 0(t1)
+	mv t0, t2
+.L859:
+	ld t1, 0(t0)
+	sext.w t2, t1
+	beqz t2, .L854
 	add t1, t1, -1
-	add t2, t2, 72
-	sd t1, 0(t2)
-	j .L851
-.L860:
-	add t1, t1, 1
 	sd t1, 0(t0)
+	add t2, t0, 24
+	ld t1, 0(t2)
+	add t1, t1, 1
+	sd t1, 0(t2)
+	li t1, 72
+	sub t0, t0, t1
 .L861:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	beqz t1, .L912
-	add t0, t0, 24
-.L863:
-	ld t1, 0(t0)
-	add t2, t0, -24
-	sext.w t3, t1
-	beqz t3, .L865
-	add t1, t1, -1
-	sd t1, 0(t0)
-	add t1, t0, -24
+	bnez t1, .L870
+.L862:
+	add t1, t0, 24
 	ld t1, 0(t1)
+	sext.w t2, t1
+	beqz t2, .L864
 	add t1, t1, -1
-	add t2, t0, -24
+	add t2, t0, 24
 	sd t1, 0(t2)
-	j .L863
+	j .L862
+.L864:
+	add t1, t1, 1
+	add t2, t0, 24
+	sd t1, 0(t2)
+	add t0, t0, 72
 .L865:
-	add t1, t1, 1
-	sd t1, 0(t0)
-	mv t0, t2
-.L867:
 	ld t1, 0(t0)
-	mv t2, t0
-	add t0, t0, 32
-	sext.w t3, t1
-	beqz t3, .L882
-	add t1, t1, -1
-	sd t1, 0(t2)
-	add t1, t2, 24
+	sext.w t1, t1
+	bnez t1, .L869
+.L866:
+	add t1, t0, 8
 	ld t1, 0(t1)
+	sext.w t2, t1
+	beqz t2, .L868
 	add t1, t1, -1
-	add t2, t2, 24
+	add t2, t0, 8
 	sd t1, 0(t2)
+	j .L866
+.L868:
+	add t1, t1, 1
+	add t2, t0, 8
+	sd t1, 0(t2)
+	j .L859
 .L869:
-	ld t1, 0(t0)
-	add t2, t0, -32
-	sext.w t3, t1
-	beqz t3, .L871
-	add t1, t1, -1
-	sd t1, 0(t0)
-	add t1, t0, -32
-	ld t1, 0(t1)
-	add t1, t1, 1
-	add t2, t0, -32
-	sd t1, 0(t2)
-	j .L869
+	add t0, t0, 72
+	j .L865
+.L870:
+	add t0, t0, -72
+	j .L861
 .L871:
-	mv t0, t2
-.L872:
-	ld t1, 0(t0)
-	sext.w t2, t1
-	beqz t2, .L867
-	add t1, t1, -1
-	sd t1, 0(t0)
-	add t1, t0, 32
-	ld t1, 0(t1)
-	add t1, t1, 1
-	add t2, t0, 32
-	sd t1, 0(t2)
-	li t1, 72
-	sub t0, t0, t1
-.L874:
-	ld t1, 0(t0)
-	sext.w t1, t1
-	bnez t1, .L881
-.L875:
-	add t1, t0, 32
-	ld t1, 0(t1)
-	sext.w t2, t1
-	beqz t2, .L877
-	add t1, t1, -1
-	add t2, t0, 32
-	sd t1, 0(t2)
-	j .L875
-.L877:
-	add t1, t1, 1
-	add t2, t0, 32
-	sd t1, 0(t2)
-	add t0, t0, 72
-.L878:
-	ld t1, 0(t0)
-	sext.w t1, t1
-	beqz t1, .L880
-	add t0, t0, 72
-	j .L878
-.L880:
-	add t1, t0, 8
-	ld t1, 0(t1)
-	add t1, t1, 1
-	add t2, t0, 8
-	sd t1, 0(t2)
-	j .L872
-.L881:
-	add t0, t0, -72
-	j .L874
-.L882:
-	mv t6, t2
-	mv t2, t1
-	mv t1, t6
-	add t2, t2, 1
-	sd t2, 0(t1)
-.L884:
-	ld t1, 0(t0)
-	add t2, t0, -32
-	sext.w t3, t1
-	beqz t3, .L886
-	add t1, t1, -1
-	sd t1, 0(t0)
-	add t1, t0, -32
-	ld t1, 0(t1)
-	add t1, t1, -1
-	add t2, t0, -32
-	sd t1, 0(t2)
-	j .L884
-.L886:
-	add t1, t1, 1
-	sd t1, 0(t0)
-	mv t0, t2
-.L888:
-	ld t1, 0(t0)
-	sext.w t2, t1
-	beqz t2, .L905
-	add t1, t1, -1
-	sd t1, 0(t0)
-	add t1, t0, 32
-	ld t1, 0(t1)
-	add t1, t1, -1
-	add t2, t0, 32
-	sd t1, 0(t2)
-	add t0, t0, 24
-.L890:
-	ld t1, 0(t0)
-	add t2, t0, -24
-	sext.w t3, t1
-	beqz t3, .L892
-	add t1, t1, -1
-	sd t1, 0(t0)
-	add t1, t0, -24
-	ld t1, 0(t1)
-	add t1, t1, 1
-	add t2, t0, -24
-	sd t1, 0(t2)
-	j .L890
-.L892:
-	mv t0, t2
-.L893:
-	ld t1, 0(t0)
-	sext.w t2, t1
-	beqz t2, .L888
-	add t1, t1, -1
-	sd t1, 0(t0)
-	add t1, t0, 24
-	ld t1, 0(t1)
-	add t1, t1, 1
-	add t2, t0, 24
-	sd t1, 0(t2)
-	li t1, 72
-	sub t0, t0, t1
-.L895:
-	ld t1, 0(t0)
-	sext.w t1, t1
-	bnez t1, .L904
-.L896:
-	add t1, t0, 24
-	ld t1, 0(t1)
-	sext.w t2, t1
-	beqz t2, .L898
-	add t1, t1, -1
-	add t2, t0, 24
-	sd t1, 0(t2)
-	j .L896
-.L898:
-	add t1, t1, 1
-	add t2, t0, 24
-	sd t1, 0(t2)
-	add t0, t0, 72
-.L899:
-	ld t1, 0(t0)
-	sext.w t1, t1
-	bnez t1, .L903
-.L900:
-	add t1, t0, 8
-	ld t1, 0(t1)
-	sext.w t2, t1
-	beqz t2, .L902
-	add t1, t1, -1
-	add t2, t0, 8
-	sd t1, 0(t2)
-	j .L900
-.L902:
-	add t1, t1, 1
-	add t2, t0, 8
-	sd t1, 0(t2)
-	j .L893
-.L903:
-	add t0, t0, 72
-	j .L899
-.L904:
-	add t0, t0, -72
-	j .L895
-.L905:
 	add t1, t1, 1
 	sd t1, 0(t0)
 	add t0, t0, 8
+.L872:
+	ld t1, 0(t0)
+	sext.w t2, t1
+	beqz t2, .L877
+	add t1, t1, -1
+	sd t1, 0(t0)
+	add t0, t0, -8
+.L874:
+	ld t1, 0(t0)
+	sext.w t1, t1
+	beqz t1, .L876
+	add t0, t0, 72
+	j .L874
+.L876:
+	add t0, t0, -64
+	j .L872
+.L877:
+	add t0, t0, 64
+	j .L828
+.L878:
+	add t0, t0, -72
+.L879:
+	ld t1, 0(t0)
+	sext.w t1, t1
+	beqz t1, .L881
+	add t0, t0, -72
+	j .L879
+.L881:
+	add t0, t0, 24
+.L882:
+	ld t1, 0(t0)
+	add t2, t0, -24
+	sext.w t3, t1
+	beqz t3, .L884
+	add t1, t1, -1
+	sd t1, 0(t0)
+	add t1, t0, -24
+	ld t1, 0(t1)
+	add t1, t1, 1
+	add t2, t0, -24
+	sd t1, 0(t2)
+	j .L882
+.L884:
+	mv t0, t2
+.L885:
+	ld t1, 0(t0)
+	sext.w t2, t1
+	beqz t2, .L916
+	add t1, t1, -1
+	sd t1, 0(t0)
+	add t2, t0, 24
+	ld t1, 0(t2)
+	add t1, t1, 1
+	sd t1, 0(t2)
+	add t0, t0, 72
+.L887:
+	ld t1, 0(t0)
+	sext.w t1, t1
+	beqz t1, .L895
+	add t2, t0, 8
+	ld t1, 0(t2)
+	add t1, t1, 1
+	sd t1, 0(t2)
+	add t0, t0, 32
+.L889:
+	ld t1, 0(t0)
+	add t2, t0, -24
+	sext.w t3, t1
+	beqz t3, .L891
+	add t1, t1, -1
+	sd t1, 0(t0)
+	add t1, t0, -24
+	ld t1, 0(t1)
+	add t1, t1, -1
+	add t2, t0, -24
+	sd t1, 0(t2)
+	j .L889
+.L891:
+	mv t0, t2
+.L892:
+	ld t1, 0(t0)
+	sext.w t2, t1
+	beqz t2, .L894
+	add t1, t1, -1
+	sd t1, 0(t0)
+	add t2, t0, 24
+	ld t1, 0(t2)
+	add t1, t1, 1
+	sd t1, 0(t2)
+	j .L892
+.L894:
+	add t0, t0, 64
+	j .L887
+.L895:
+	add t2, t0, -64
+	ld t1, 0(t2)
+	add t1, t1, 1
+	sd t1, 0(t2)
+	li t1, 72
+	sub t0, t0, t1
+.L896:
+	ld t1, 0(t0)
+	sext.w t1, t1
+	beqz t1, .L885
+	add t0, t0, 8
+.L898:
+	ld t2, 0(t0)
+	mv t1, t0
+	add t0, t0, 16
+	sext.w t3, t2
+	bnez t3, .L907
+.L899:
+	ld t2, 0(t0)
+	mv t1, t0
+	add t0, t0, 8
+	sext.w t3, t2
+	bnez t3, .L903
+.L900:
+	ld t1, 0(t0)
+	sext.w t2, t1
+	beqz t2, .L902
+	add t1, t1, -1
+	sd t1, 0(t0)
+	add t2, t0, -16
+	ld t1, 0(t2)
+	add t1, t1, 1
+	sd t1, 0(t2)
+	j .L900
+.L902:
+	add t0, t0, -104
+	j .L896
+.L903:
+	add t2, t2, -1
+	sd t2, 0(t1)
+	add t2, t1, -8
+	ld t1, 0(t2)
+	add t1, t1, 1
+	sd t1, 0(t2)
+.L904:
+	ld t1, 0(t0)
+	sext.w t2, t1
+	beqz t2, .L906
+	add t1, t1, -1
+	sd t1, 0(t0)
+	add t2, t0, -16
+	ld t1, 0(t2)
+	add t1, t1, -1
+	sd t1, 0(t2)
+	li t1, 96
+	sub t2, t0, t1
+	ld t1, 0(t2)
+	add t1, t1, 1
+	sd t1, 0(t2)
+	j .L904
 .L906:
+	add t0, t0, -8
+	j .L899
+.L907:
+	add t2, t2, -1
+	sd t2, 0(t1)
+	add t2, t1, 8
+	ld t1, 0(t2)
+	add t1, t1, 1
+	sd t1, 0(t2)
+.L908:
+	ld t2, 0(t0)
+	mv t1, t0
+	add t0, t0, 8
+	sext.w t3, t2
+	bnez t3, .L912
+.L909:
 	ld t1, 0(t0)
 	sext.w t2, t1
 	beqz t2, .L911
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t0, t0, -8
-.L908:
-	ld t1, 0(t0)
-	sext.w t1, t1
-	beqz t1, .L910
-	add t0, t0, 72
-	j .L908
-.L910:
-	add t0, t0, -64
-	j .L906
+	add t2, t0, -16
+	ld t1, 0(t2)
+	add t1, t1, -1
+	sd t1, 0(t2)
+	li t1, 96
+	sub t2, t0, t1
+	ld t1, 0(t2)
+	add t1, t1, 1
+	sd t1, 0(t2)
+	j .L909
 .L911:
-	add t0, t0, 64
-	j .L861
-.L912:
-	add t0, t0, -72
-.L913:
-	ld t1, 0(t0)
-	sext.w t1, t1
-	beqz t1, .L915
-	add t0, t0, -72
-	j .L913
-.L915:
-	add t0, t0, 24
-.L916:
-	ld t1, 0(t0)
-	add t2, t0, -24
-	sext.w t3, t1
-	beqz t3, .L918
-	add t1, t1, -1
-	sd t1, 0(t0)
-	add t1, t0, -24
-	ld t1, 0(t1)
-	add t1, t1, 1
-	add t2, t0, -24
-	sd t1, 0(t2)
-	j .L916
-.L918:
-	mv t0, t2
-.L919:
-	ld t1, 0(t0)
-	sext.w t2, t1
-	beqz t2, .L950
-	add t1, t1, -1
-	sd t1, 0(t0)
-	add t1, t0, 24
-	ld t1, 0(t1)
-	add t1, t1, 1
-	add t2, t0, 24
-	sd t1, 0(t2)
-	add t0, t0, 72
-.L921:
-	ld t1, 0(t0)
-	sext.w t1, t1
-	beqz t1, .L929
-	add t1, t0, 8
-	ld t1, 0(t1)
-	add t1, t1, 1
-	add t2, t0, 8
-	sd t1, 0(t2)
-	add t0, t0, 32
-.L923:
-	ld t1, 0(t0)
-	add t2, t0, -24
-	sext.w t3, t1
-	beqz t3, .L925
-	add t1, t1, -1
-	sd t1, 0(t0)
-	add t1, t0, -24
-	ld t1, 0(t1)
-	add t1, t1, -1
-	add t2, t0, -24
-	sd t1, 0(t2)
-	j .L923
-.L925:
-	mv t0, t2
-.L926:
-	ld t1, 0(t0)
-	sext.w t2, t1
-	beqz t2, .L928
-	add t1, t1, -1
-	sd t1, 0(t0)
-	add t1, t0, 24
-	ld t1, 0(t1)
-	add t1, t1, 1
-	add t2, t0, 24
-	sd t1, 0(t2)
-	j .L926
-.L928:
-	add t0, t0, 64
-	j .L921
-.L929:
-	add t1, t0, -64
-	ld t1, 0(t1)
-	add t1, t1, 1
-	add t2, t0, -64
-	sd t1, 0(t2)
-	li t1, 72
-	sub t0, t0, t1
-.L930:
-	ld t1, 0(t0)
-	sext.w t1, t1
-	beqz t1, .L919
-	add t0, t0, 8
-.L932:
-	ld t1, 0(t0)
-	mv t2, t0
-	add t0, t0, 16
-	sext.w t3, t1
-	bnez t3, .L941
-.L933:
-	ld t1, 0(t0)
-	mv t2, t0
-	add t0, t0, 8
-	sext.w t3, t1
-	bnez t3, .L937
-.L934:
-	ld t1, 0(t0)
-	sext.w t2, t1
-	beqz t2, .L936
-	add t1, t1, -1
-	sd t1, 0(t0)
-	add t1, t0, -16
-	ld t1, 0(t1)
-	add t1, t1, 1
-	add t2, t0, -16
-	sd t1, 0(t2)
-	j .L934
-.L936:
-	add t0, t0, -104
-	j .L930
-.L937:
-	add t1, t1, -1
-	sd t1, 0(t2)
-	add t1, t2, -8
-	ld t1, 0(t1)
-	add t1, t1, 1
-	add t2, t2, -8
-	sd t1, 0(t2)
-.L938:
-	ld t1, 0(t0)
-	sext.w t2, t1
-	beqz t2, .L940
-	add t1, t1, -1
-	sd t1, 0(t0)
-	add t1, t0, -16
-	ld t1, 0(t1)
-	add t1, t1, -1
-	add t2, t0, -16
-	sd t1, 0(t2)
-	li t1, 96
-	sub t2, t0, t1
-	ld t1, 0(t2)
-	add t1, t1, 1
-	sd t1, 0(t2)
-	j .L938
-.L940:
-	add t0, t0, -8
-	j .L933
-.L941:
-	add t1, t1, -1
-	sd t1, 0(t2)
-	add t1, t2, 8
-	ld t1, 0(t1)
-	add t1, t1, 1
-	add t2, t2, 8
-	sd t1, 0(t2)
-.L942:
-	ld t2, 0(t0)
-	mv t1, t0
-	add t0, t0, 8
-	sext.w t3, t2
-	bnez t3, .L946
-.L943:
-	ld t1, 0(t0)
-	sext.w t2, t1
-	beqz t2, .L945
-	add t1, t1, -1
-	sd t1, 0(t0)
-	add t1, t0, -16
-	ld t1, 0(t1)
-	add t1, t1, -1
-	add t2, t0, -16
-	sd t1, 0(t2)
-	li t1, 96
-	sub t2, t0, t1
-	ld t1, 0(t2)
-	add t1, t1, 1
-	sd t1, 0(t2)
-	j .L943
-.L945:
 	add t0, t0, -24
-	j .L932
-.L946:
+	j .L898
+.L912:
 	add t2, t2, -1
 	sd t2, 0(t1)
-	add t2, t1, -8
-	ld t2, 0(t2)
-	add t2, t2, -1
 	add t3, t1, -8
+	ld t2, 0(t3)
+	add t2, t2, -1
 	sd t2, 0(t3)
 	li t2, 88
 	sub t2, t1, t2
 	ld t1, 0(t2)
 	add t1, t1, 1
 	sd t1, 0(t2)
-.L947:
+.L913:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L949
+	beqz t2, .L915
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, -16
-	ld t1, 0(t1)
-	add t1, t1, 1
 	add t2, t0, -16
+	ld t1, 0(t2)
+	add t1, t1, 1
 	sd t1, 0(t2)
-	j .L947
-.L949:
+	j .L913
+.L915:
 	add t0, t0, -8
-	j .L942
-.L950:
+	j .L908
+.L916:
 	add t0, t0, 32
-.L951:
+.L917:
 	ld t1, 0(t0)
 	add t2, t0, -32
 	sext.w t3, t1
-	beqz t3, .L953
+	beqz t3, .L919
 	add t1, t1, -1
 	sd t1, 0(t0)
 	add t1, t0, -32
@@ -4391,82 +4147,82 @@ main:
 	add t1, t1, 1
 	add t2, t0, -32
 	sd t1, 0(t2)
-	j .L951
-.L953:
+	j .L917
+.L919:
 	mv t0, t2
-.L954:
-	ld t1, 0(t0)
-	mv t2, t0
+.L920:
+	ld t2, 0(t0)
+	mv t1, t0
 	add t0, t0, 72
-	sext.w t3, t1
-	bnez t3, .L1440
-.L955:
+	sext.w t3, t2
+	bnez t3, .L1398
+.L921:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	beqz t1, .L963
-.L956:
+	beqz t1, .L929
+.L922:
 	add t1, t0, 24
 	ld t1, 0(t1)
 	sext.w t2, t1
-	bnez t2, .L962
-.L957:
+	bnez t2, .L928
+.L923:
 	add t1, t0, 32
 	ld t1, 0(t1)
 	sext.w t2, t1
-	bnez t2, .L961
-.L958:
+	bnez t2, .L927
+.L924:
 	add t1, t0, 40
 	ld t1, 0(t1)
 	sext.w t2, t1
-	beqz t2, .L960
+	beqz t2, .L926
 	add t1, t1, -1
 	add t2, t0, 40
 	sd t1, 0(t2)
-	j .L958
-.L960:
+	j .L924
+.L926:
 	add t0, t0, 72
-	j .L955
-.L961:
+	j .L921
+.L927:
 	add t1, t1, -1
 	add t2, t0, 32
 	sd t1, 0(t2)
-	j .L957
-.L962:
+	j .L923
+.L928:
 	add t1, t1, -1
 	add t2, t0, 24
 	sd t1, 0(t2)
-	j .L956
-.L963:
+	j .L922
+.L929:
 	add t0, t0, -72
-.L964:
+.L930:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	bnez t1, .L1439
-.L965:
+	bnez t1, .L1397
+.L931:
 	add t1, t0, 24
 	ld t1, 0(t1)
 	sext.w t2, t1
-	bnez t2, .L1438
-.L966:
+	bnez t2, .L1396
+.L932:
 	add t1, t0, 32
 	ld t1, 0(t1)
 	sext.w t2, t1
-	beqz t2, .L968
+	beqz t2, .L934
 	add t1, t1, -1
 	add t2, t0, 32
 	sd t1, 0(t2)
-	j .L966
-.L968:
+	j .L932
+.L934:
 	add t0, t0, 72
-.L969:
+.L935:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	beqz t1, .L977
+	beqz t1, .L943
 	add t0, t0, 56
-.L971:
+.L937:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L973
+	beqz t2, .L939
 	add t1, t1, -1
 	sd t1, 0(t0)
 	li t1, 48
@@ -4474,75 +4230,71 @@ main:
 	ld t1, 0(t2)
 	add t1, t1, 1
 	sd t1, 0(t2)
-	j .L971
-.L973:
+	j .L937
+.L939:
 	add t0, t0, -48
-.L974:
+.L940:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L976
+	beqz t2, .L942
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, 48
-	ld t1, 0(t1)
-	add t1, t1, 1
 	add t2, t0, 48
-	sd t1, 0(t2)
-	add t1, t0, 16
-	ld t1, 0(t1)
+	ld t1, 0(t2)
 	add t1, t1, 1
-	add t2, t0, 16
 	sd t1, 0(t2)
-	j .L974
-.L976:
+	add t2, t0, 16
+	ld t1, 0(t2)
+	add t1, t1, 1
+	sd t1, 0(t2)
+	j .L940
+.L942:
 	add t0, t0, 64
-	j .L969
-.L977:
+	j .L935
+.L943:
 	add t0, t0, -72
-.L978:
+.L944:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	beqz t1, .L980
+	beqz t1, .L946
 	add t0, t0, -72
-	j .L978
-.L980:
-	add t1, t0, 32
-	ld t1, 0(t1)
-	add t1, t1, 1
+	j .L944
+.L946:
 	add t2, t0, 32
+	ld t1, 0(t2)
+	add t1, t1, 1
 	sd t1, 0(t2)
 	add t0, t0, 40
-.L981:
+.L947:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L983
+	beqz t2, .L949
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, -8
-	ld t1, 0(t1)
-	add t1, t1, -1
 	add t2, t0, -8
+	ld t1, 0(t2)
+	add t1, t1, -1
 	sd t1, 0(t2)
 	li t1, 40
 	sub t2, t0, t1
 	ld t1, 0(t2)
 	add t1, t1, 1
 	sd t1, 0(t2)
-	j .L981
-.L983:
+	j .L947
+.L949:
 	add t0, t0, 16
-.L984:
+.L950:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L992
+	beqz t2, .L958
 	add t1, t1, -1
 	sd t1, 0(t0)
 	add t0, t0, -56
-.L986:
+.L952:
 	ld t1, 0(t0)
 	add t2, t0, 40
 	sext.w t3, t1
-	beqz t3, .L988
+	beqz t3, .L954
 	add t1, t1, -1
 	sd t1, 0(t0)
 	add t1, t0, 40
@@ -4550,73 +4302,68 @@ main:
 	add t1, t1, 1
 	add t2, t0, 40
 	sd t1, 0(t2)
-	add t1, t0, 32
-	ld t1, 0(t1)
-	add t1, t1, 2
 	add t2, t0, 32
+	ld t1, 0(t2)
+	add t1, t1, 2
 	sd t1, 0(t2)
-	j .L986
-.L988:
+	j .L952
+.L954:
 	mv t0, t2
-.L989:
+.L955:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L991
+	beqz t2, .L957
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, -40
-	ld t1, 0(t1)
-	add t1, t1, 1
 	add t2, t0, -40
+	ld t1, 0(t2)
+	add t1, t1, 1
 	sd t1, 0(t2)
-	j .L989
-.L991:
-	add t2, t0, -8
-	ld t2, 0(t2)
-	add t2, t2, -1
+	j .L955
+.L957:
 	add t3, t0, -8
+	ld t2, 0(t3)
+	add t2, t2, -1
 	sd t2, 0(t3)
 	add t1, t1, 1
 	sd t1, 0(t0)
 	add t0, t0, 16
-	j .L984
-.L992:
+	j .L950
+.L958:
 	add t0, t0, -16
-.L993:
+.L959:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L995
+	beqz t2, .L961
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, 16
-	ld t1, 0(t1)
-	add t1, t1, 1
 	add t2, t0, 16
+	ld t1, 0(t2)
+	add t1, t1, 1
 	sd t1, 0(t2)
-	j .L993
-.L995:
+	j .L959
+.L961:
 	add t0, t0, -40
-.L996:
+.L962:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L998
+	beqz t2, .L964
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, 40
-	ld t1, 0(t1)
-	add t1, t1, 1
 	add t2, t0, 40
+	ld t1, 0(t2)
+	add t1, t1, 1
 	sd t1, 0(t2)
-	j .L996
-.L998:
+	j .L962
+.L964:
 	add t1, t1, 1
 	sd t1, 0(t0)
 	add t0, t0, 32
-.L999:
+.L965:
 	ld t1, 0(t0)
 	add t2, t0, -32
 	sext.w t3, t1
-	beqz t3, .L1001
+	beqz t3, .L967
 	add t1, t1, -1
 	sd t1, 0(t0)
 	add t1, t0, -32
@@ -4624,16 +4371,16 @@ main:
 	add t1, t1, -1
 	add t2, t0, -32
 	sd t1, 0(t2)
-	j .L999
-.L1001:
+	j .L965
+.L967:
 	add t1, t1, 1
 	sd t1, 0(t0)
 	mv t0, t2
-.L1003:
+.L969:
 	ld t1, 0(t0)
 	add t2, t0, 32
 	sext.w t3, t1
-	beqz t3, .L1141
+	beqz t3, .L1106
 	add t1, t1, -1
 	sd t1, 0(t0)
 	add t1, t0, 32
@@ -4642,16 +4389,16 @@ main:
 	add t2, t0, 32
 	sd t1, 0(t2)
 	add t0, t0, 72
-.L1005:
+.L971:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	beqz t1, .L1056
+	beqz t1, .L1021
 	add t0, t0, 24
-.L1007:
+.L973:
 	ld t1, 0(t0)
 	add t2, t0, -24
 	sext.w t3, t1
-	beqz t3, .L1009
+	beqz t3, .L975
 	add t1, t1, -1
 	sd t1, 0(t0)
 	add t1, t0, -24
@@ -4659,29 +4406,28 @@ main:
 	add t1, t1, -1
 	add t2, t0, -24
 	sd t1, 0(t2)
-	j .L1007
-.L1009:
+	j .L973
+.L975:
 	add t1, t1, 1
 	sd t1, 0(t0)
 	mv t0, t2
-.L1011:
-	ld t1, 0(t0)
-	mv t2, t0
+.L977:
+	ld t2, 0(t0)
+	mv t1, t0
 	add t0, t0, 16
-	sext.w t3, t1
-	beqz t3, .L1026
+	sext.w t3, t2
+	beqz t3, .L992
+	add t2, t2, -1
+	sd t2, 0(t1)
+	add t2, t1, 24
+	ld t1, 0(t2)
 	add t1, t1, -1
 	sd t1, 0(t2)
-	add t1, t2, 24
-	ld t1, 0(t1)
-	add t1, t1, -1
-	add t2, t2, 24
-	sd t1, 0(t2)
-.L1013:
+.L979:
 	ld t1, 0(t0)
 	add t2, t0, -16
 	sext.w t3, t1
-	beqz t3, .L1015
+	beqz t3, .L981
 	add t1, t1, -1
 	sd t1, 0(t0)
 	add t1, t0, -16
@@ -4689,94 +4435,191 @@ main:
 	add t1, t1, 1
 	add t2, t0, -16
 	sd t1, 0(t2)
-	j .L1013
-.L1015:
+	j .L979
+.L981:
 	mv t0, t2
-.L1016:
+.L982:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L1011
+	beqz t2, .L977
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, 16
-	ld t1, 0(t1)
-	add t1, t1, 1
 	add t2, t0, 16
+	ld t1, 0(t2)
+	add t1, t1, 1
 	sd t1, 0(t2)
 	add t0, t0, -72
-.L1018:
+.L984:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	bnez t1, .L1025
-.L1019:
+	bnez t1, .L991
+.L985:
 	add t1, t0, 32
 	ld t1, 0(t1)
 	sext.w t2, t1
-	beqz t2, .L1021
+	beqz t2, .L987
 	add t1, t1, -1
 	add t2, t0, 32
 	sd t1, 0(t2)
-	j .L1019
-.L1021:
+	j .L985
+.L987:
 	add t1, t1, 1
 	add t2, t0, 32
 	sd t1, 0(t2)
 	add t0, t0, 72
+.L988:
+	ld t1, 0(t0)
+	sext.w t1, t1
+	beqz t1, .L990
+	add t0, t0, 72
+	j .L988
+.L990:
+	add t2, t0, 8
+	ld t1, 0(t2)
+	add t1, t1, 1
+	sd t1, 0(t2)
+	j .L982
+.L991:
+	add t0, t0, -72
+	j .L984
+.L992:
+	add t2, t2, 1
+	sd t2, 0(t1)
+.L993:
+	ld t1, 0(t0)
+	add t2, t0, -16
+	sext.w t3, t1
+	beqz t3, .L995
+	add t1, t1, -1
+	sd t1, 0(t0)
+	add t1, t0, -16
+	ld t1, 0(t1)
+	add t1, t1, -1
+	add t2, t0, -16
+	sd t1, 0(t2)
+	j .L993
+.L995:
+	add t1, t1, 1
+	sd t1, 0(t0)
+	mv t0, t2
+.L997:
+	ld t1, 0(t0)
+	sext.w t2, t1
+	beqz t2, .L1014
+	add t1, t1, -1
+	sd t1, 0(t0)
+	add t2, t0, 16
+	ld t1, 0(t2)
+	add t1, t1, -1
+	sd t1, 0(t2)
+	add t0, t0, 24
+.L999:
+	ld t1, 0(t0)
+	sext.w t2, t1
+	beqz t2, .L1001
+	add t1, t1, -1
+	sd t1, 0(t0)
+	add t2, t0, -24
+	ld t1, 0(t2)
+	add t1, t1, 1
+	sd t1, 0(t2)
+	j .L999
+.L1001:
+	li t1, 24
+	sub t0, t0, t1
+.L1002:
+	ld t1, 0(t0)
+	sext.w t2, t1
+	beqz t2, .L997
+	add t1, t1, -1
+	sd t1, 0(t0)
+	add t2, t0, 24
+	ld t1, 0(t2)
+	add t1, t1, 1
+	sd t1, 0(t2)
+	li t1, 72
+	sub t0, t0, t1
+.L1004:
+	ld t1, 0(t0)
+	sext.w t1, t1
+	bnez t1, .L1013
+.L1005:
+	add t1, t0, 24
+	ld t1, 0(t1)
+	sext.w t2, t1
+	beqz t2, .L1007
+	add t1, t1, -1
+	add t2, t0, 24
+	sd t1, 0(t2)
+	j .L1005
+.L1007:
+	add t1, t1, 1
+	add t2, t0, 24
+	sd t1, 0(t2)
+	add t0, t0, 72
+.L1008:
+	ld t1, 0(t0)
+	sext.w t1, t1
+	bnez t1, .L1012
+.L1009:
+	add t1, t0, 8
+	ld t1, 0(t1)
+	sext.w t2, t1
+	beqz t2, .L1011
+	add t1, t1, -1
+	add t2, t0, 8
+	sd t1, 0(t2)
+	j .L1009
+.L1011:
+	add t1, t1, 1
+	add t2, t0, 8
+	sd t1, 0(t2)
+	j .L1002
+.L1012:
+	add t0, t0, 72
+	j .L1008
+.L1013:
+	add t0, t0, -72
+	j .L1004
+.L1014:
+	add t1, t1, 1
+	sd t1, 0(t0)
+	add t0, t0, 8
+.L1015:
+	ld t1, 0(t0)
+	sext.w t2, t1
+	beqz t2, .L1020
+	add t1, t1, -1
+	sd t1, 0(t0)
+	add t0, t0, -8
+.L1017:
+	ld t1, 0(t0)
+	sext.w t1, t1
+	beqz t1, .L1019
+	add t0, t0, 72
+	j .L1017
+.L1019:
+	li t1, 64
+	sub t0, t0, t1
+	j .L1015
+.L1020:
+	add t0, t0, 64
+	j .L971
+.L1021:
+	add t0, t0, -72
 .L1022:
 	ld t1, 0(t0)
 	sext.w t1, t1
 	beqz t1, .L1024
-	add t0, t0, 72
+	add t0, t0, -72
 	j .L1022
 .L1024:
-	add t1, t0, 8
-	ld t1, 0(t1)
-	add t1, t1, 1
-	add t2, t0, 8
-	sd t1, 0(t2)
-	j .L1016
-.L1025:
-	add t0, t0, -72
-	j .L1018
-.L1026:
-	mv t6, t2
-	mv t2, t1
-	mv t1, t6
-	add t2, t2, 1
-	sd t2, 0(t1)
-.L1028:
-	ld t1, 0(t0)
-	add t2, t0, -16
-	sext.w t3, t1
-	beqz t3, .L1030
-	add t1, t1, -1
-	sd t1, 0(t0)
-	add t1, t0, -16
-	ld t1, 0(t1)
-	add t1, t1, -1
-	add t2, t0, -16
-	sd t1, 0(t2)
-	j .L1028
-.L1030:
-	add t1, t1, 1
-	sd t1, 0(t0)
-	mv t0, t2
-.L1032:
-	ld t1, 0(t0)
-	sext.w t2, t1
-	beqz t2, .L1049
-	add t1, t1, -1
-	sd t1, 0(t0)
-	add t1, t0, 16
-	ld t1, 0(t1)
-	add t1, t1, -1
-	add t2, t0, 16
-	sd t1, 0(t2)
 	add t0, t0, 24
-.L1034:
+.L1025:
 	ld t1, 0(t0)
-	sext.w t2, t1
-	beqz t2, .L1036
+	add t2, t0, -24
+	sext.w t3, t1
+	beqz t3, .L1027
 	add t1, t1, -1
 	sd t1, 0(t0)
 	add t1, t0, -24
@@ -4784,20 +4627,62 @@ main:
 	add t1, t1, 1
 	add t2, t0, -24
 	sd t1, 0(t2)
-	j .L1034
-.L1036:
-	li t1, 24
-	sub t0, t0, t1
-.L1037:
+	j .L1025
+.L1027:
+	mv t0, t2
+.L1028:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L1032
+	beqz t2, .L1069
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, 24
-	ld t1, 0(t1)
-	add t1, t1, 1
 	add t2, t0, 24
+	ld t1, 0(t2)
+	add t1, t1, 1
+	sd t1, 0(t2)
+	add t0, t0, 72
+.L1030:
+	ld t1, 0(t0)
+	sext.w t1, t1
+	beqz t1, .L1038
+	add t2, t0, 8
+	ld t1, 0(t2)
+	add t1, t1, 1
+	sd t1, 0(t2)
+	add t0, t0, 16
+.L1032:
+	ld t1, 0(t0)
+	add t2, t0, -8
+	sext.w t3, t1
+	beqz t3, .L1034
+	add t1, t1, -1
+	sd t1, 0(t0)
+	add t1, t0, -8
+	ld t1, 0(t1)
+	add t1, t1, -1
+	add t2, t0, -8
+	sd t1, 0(t2)
+	j .L1032
+.L1034:
+	mv t0, t2
+.L1035:
+	ld t1, 0(t0)
+	sext.w t2, t1
+	beqz t2, .L1037
+	add t1, t1, -1
+	sd t1, 0(t0)
+	add t2, t0, 8
+	ld t1, 0(t2)
+	add t1, t1, 1
+	sd t1, 0(t2)
+	j .L1035
+.L1037:
+	add t0, t0, 64
+	j .L1030
+.L1038:
+	add t2, t0, -64
+	ld t1, 0(t2)
+	add t1, t1, 1
 	sd t1, 0(t2)
 	li t1, 72
 	sub t0, t0, t1
@@ -4806,275 +4691,117 @@ main:
 	sext.w t1, t1
 	bnez t1, .L1048
 .L1040:
-	add t1, t0, 24
+	add t1, t0, 40
 	ld t1, 0(t1)
 	sext.w t2, t1
 	beqz t2, .L1042
 	add t1, t1, -1
-	add t2, t0, 24
+	add t2, t0, 40
 	sd t1, 0(t2)
 	j .L1040
 .L1042:
-	add t1, t1, 1
-	add t2, t0, 24
-	sd t1, 0(t2)
-	add t0, t0, 72
+	add t0, t0, 56
 .L1043:
 	ld t1, 0(t0)
-	sext.w t1, t1
-	bnez t1, .L1047
-.L1044:
-	add t1, t0, 8
-	ld t1, 0(t1)
-	sext.w t2, t1
-	beqz t2, .L1046
+	add t2, t0, -56
+	sext.w t3, t1
+	beqz t3, .L1045
 	add t1, t1, -1
-	add t2, t0, 8
-	sd t1, 0(t2)
-	j .L1044
-.L1046:
-	add t1, t1, 1
-	add t2, t0, 8
-	sd t1, 0(t2)
-	j .L1037
-.L1047:
-	add t0, t0, 72
-	j .L1043
-.L1048:
-	add t0, t0, -72
-	j .L1039
-.L1049:
-	add t1, t1, 1
 	sd t1, 0(t0)
+	add t1, t0, -56
+	ld t1, 0(t1)
+	add t1, t1, 1
+	add t2, t0, -56
+	sd t1, 0(t2)
+	j .L1043
+.L1045:
+	mv t0, t2
+.L1046:
+	ld t1, 0(t0)
+	sext.w t2, t1
+	beqz t2, .L1028
+	add t1, t1, -1
+	sd t1, 0(t0)
+	add t2, t0, 56
+	ld t1, 0(t2)
+	add t1, t1, 1
+	sd t1, 0(t2)
+	add t2, t0, 40
+	ld t1, 0(t2)
+	add t1, t1, 1
+	sd t1, 0(t2)
+	j .L1046
+.L1048:
 	add t0, t0, 8
+.L1049:
+	ld t2, 0(t0)
+	mv t1, t0
+	add t0, t0, 16
+	sext.w t3, t2
+	bnez t3, .L1059
 .L1050:
 	ld t1, 0(t0)
 	sext.w t2, t1
 	beqz t2, .L1055
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t0, t0, -8
-.L1052:
-	ld t1, 0(t0)
-	sext.w t1, t1
-	beqz t1, .L1054
-	add t0, t0, 72
-	j .L1052
-.L1054:
-	li t1, 64
-	sub t0, t0, t1
-	j .L1050
-.L1055:
-	add t0, t0, 64
-	j .L1005
-.L1056:
-	add t0, t0, -72
-.L1057:
-	ld t1, 0(t0)
-	sext.w t1, t1
-	beqz t1, .L1059
-	add t0, t0, -72
-	j .L1057
-.L1059:
-	add t0, t0, 24
-.L1060:
-	ld t1, 0(t0)
-	add t2, t0, -24
-	sext.w t3, t1
-	beqz t3, .L1062
-	add t1, t1, -1
-	sd t1, 0(t0)
-	add t1, t0, -24
-	ld t1, 0(t1)
-	add t1, t1, 1
-	add t2, t0, -24
-	sd t1, 0(t2)
-	j .L1060
-.L1062:
-	mv t0, t2
-.L1063:
-	ld t1, 0(t0)
-	sext.w t2, t1
-	beqz t2, .L1104
-	add t1, t1, -1
-	sd t1, 0(t0)
-	add t1, t0, 24
-	ld t1, 0(t1)
-	add t1, t1, 1
-	add t2, t0, 24
-	sd t1, 0(t2)
-	add t0, t0, 72
-.L1065:
-	ld t1, 0(t0)
-	sext.w t1, t1
-	beqz t1, .L1073
-	add t1, t0, 8
-	ld t1, 0(t1)
-	add t1, t1, 1
-	add t2, t0, 8
-	sd t1, 0(t2)
-	add t0, t0, 16
-.L1067:
-	ld t1, 0(t0)
-	add t2, t0, -8
-	sext.w t3, t1
-	beqz t3, .L1069
-	add t1, t1, -1
-	sd t1, 0(t0)
-	add t1, t0, -8
-	ld t1, 0(t1)
-	add t1, t1, -1
-	add t2, t0, -8
-	sd t1, 0(t2)
-	j .L1067
-.L1069:
-	mv t0, t2
-.L1070:
-	ld t1, 0(t0)
-	sext.w t2, t1
-	beqz t2, .L1072
-	add t1, t1, -1
-	sd t1, 0(t0)
-	add t1, t0, 8
-	ld t1, 0(t1)
-	add t1, t1, 1
-	add t2, t0, 8
-	sd t1, 0(t2)
-	j .L1070
-.L1072:
-	add t0, t0, 64
-	j .L1065
-.L1073:
-	add t1, t0, -64
-	ld t1, 0(t1)
-	add t1, t1, 1
-	add t2, t0, -64
-	sd t1, 0(t2)
-	li t1, 72
-	sub t0, t0, t1
-.L1074:
-	ld t1, 0(t0)
-	sext.w t1, t1
-	bnez t1, .L1083
-.L1075:
-	add t1, t0, 40
-	ld t1, 0(t1)
-	sext.w t2, t1
-	beqz t2, .L1077
-	add t1, t1, -1
-	add t2, t0, 40
-	sd t1, 0(t2)
-	j .L1075
-.L1077:
-	add t0, t0, 56
-.L1078:
-	ld t1, 0(t0)
-	add t2, t0, -56
-	sext.w t3, t1
-	beqz t3, .L1080
-	add t1, t1, -1
-	sd t1, 0(t0)
-	add t1, t0, -56
-	ld t1, 0(t1)
-	add t1, t1, 1
-	add t2, t0, -56
-	sd t1, 0(t2)
-	j .L1078
-.L1080:
-	mv t0, t2
-.L1081:
-	ld t1, 0(t0)
-	sext.w t2, t1
-	beqz t2, .L1063
-	add t1, t1, -1
-	sd t1, 0(t0)
-	add t1, t0, 56
-	ld t1, 0(t1)
-	add t1, t1, 1
-	add t2, t0, 56
-	sd t1, 0(t2)
-	add t1, t0, 40
-	ld t1, 0(t1)
-	add t1, t1, 1
-	add t2, t0, 40
-	sd t1, 0(t2)
-	j .L1081
-.L1083:
-	add t0, t0, 8
-.L1084:
-	ld t1, 0(t0)
-	mv t2, t0
-	add t0, t0, 16
-	sext.w t3, t1
-	bnez t3, .L1094
-.L1085:
-	ld t1, 0(t0)
-	sext.w t2, t1
-	beqz t2, .L1090
-	add t1, t1, -1
-	sd t1, 0(t0)
-	add t1, t0, 16
-	ld t1, 0(t1)
-	add t1, t1, 1
 	add t2, t0, 16
+	ld t1, 0(t2)
+	add t1, t1, 1
 	sd t1, 0(t2)
 	li t1, 8
 	sub t0, t0, t1
-.L1087:
+.L1052:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L1089
+	beqz t2, .L1054
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, 24
-	ld t1, 0(t1)
-	add t1, t1, -1
 	add t2, t0, 24
+	ld t1, 0(t2)
+	add t1, t1, -1
 	sd t1, 0(t2)
 	li t1, 80
 	sub t2, t0, t1
 	ld t1, 0(t2)
 	add t1, t1, 1
 	sd t1, 0(t2)
-	j .L1087
-.L1089:
+	j .L1052
+.L1054:
 	add t0, t0, 8
-	j .L1085
-.L1090:
+	j .L1050
+.L1055:
 	add t0, t0, -8
-.L1091:
+.L1056:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L1093
+	beqz t2, .L1058
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, 24
-	ld t1, 0(t1)
-	add t1, t1, 1
 	add t2, t0, 24
-	sd t1, 0(t2)
-	j .L1091
-.L1093:
-	add t0, t0, -88
-	j .L1074
-.L1094:
-	add t1, t1, -1
-	sd t1, 0(t2)
-	add t1, t2, 32
-	ld t1, 0(t1)
+	ld t1, 0(t2)
 	add t1, t1, 1
-	add t2, t2, 32
 	sd t1, 0(t2)
-.L1095:
+	j .L1056
+.L1058:
+	add t0, t0, -88
+	j .L1039
+.L1059:
+	add t2, t2, -1
+	sd t2, 0(t1)
+	add t2, t1, 32
+	ld t1, 0(t2)
+	add t1, t1, 1
+	sd t1, 0(t2)
+.L1060:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L1100
+	beqz t2, .L1065
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, 16
-	ld t1, 0(t1)
-	add t1, t1, -1
 	add t2, t0, 16
+	ld t1, 0(t2)
+	add t1, t1, -1
 	sd t1, 0(t2)
 	li t1, 88
 	sub t2, t0, t1
@@ -5083,50 +4810,48 @@ main:
 	sd t1, 0(t2)
 	li t1, 8
 	sub t0, t0, t1
-.L1097:
+.L1062:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L1099
+	beqz t2, .L1064
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, 24
-	ld t1, 0(t1)
+	add t2, t0, 24
+	ld t1, 0(t2)
 	add t1, t1, 1
-	add t2, t0, 24
 	sd t1, 0(t2)
-	j .L1097
-.L1099:
+	j .L1062
+.L1064:
 	add t0, t0, 8
-	j .L1095
-.L1100:
+	j .L1060
+.L1065:
 	add t0, t0, -8
-.L1101:
+.L1066:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L1103
+	beqz t2, .L1068
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, 24
-	ld t1, 0(t1)
-	add t1, t1, -1
 	add t2, t0, 24
+	ld t1, 0(t2)
+	add t1, t1, -1
 	sd t1, 0(t2)
 	li t1, 80
 	sub t2, t0, t1
 	ld t1, 0(t2)
 	add t1, t1, 1
 	sd t1, 0(t2)
-	j .L1101
-.L1103:
+	j .L1066
+.L1068:
 	add t0, t0, -8
-	j .L1084
-.L1104:
+	j .L1049
+.L1069:
 	add t0, t0, 32
-.L1105:
+.L1070:
 	ld t1, 0(t0)
 	add t2, t0, -32
 	sext.w t3, t1
-	beqz t3, .L1107
+	beqz t3, .L1072
 	add t1, t1, -1
 	sd t1, 0(t0)
 	add t1, t0, -32
@@ -5134,23 +4859,23 @@ main:
 	add t1, t1, 1
 	add t2, t0, -32
 	sd t1, 0(t2)
-	j .L1105
-.L1107:
+	j .L1070
+.L1072:
 	mv t0, t2
-.L1108:
+.L1073:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	bnez t2, .L1111
-.L1109:
+	bnez t2, .L1076
+.L1074:
 	add t1, t0, 32
 	ld t1, 0(t1)
 	sext.w t2, t1
-	beqz t2, .L1003
+	beqz t2, .L969
 	add t1, t1, -1
 	add t2, t0, 32
 	sd t1, 0(t2)
-	j .L1109
-.L1111:
+	j .L1074
+.L1076:
 	add t1, t1, -1
 	sd t1, 0(t0)
 	add t1, t0, 32
@@ -5159,21 +4884,20 @@ main:
 	add t2, t0, 32
 	sd t1, 0(t2)
 	add t0, t0, 72
-.L1112:
+.L1077:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	beqz t1, .L1120
-	add t1, t0, 8
-	ld t1, 0(t1)
-	add t1, t1, 1
+	beqz t1, .L1085
 	add t2, t0, 8
+	ld t1, 0(t2)
+	add t1, t1, 1
 	sd t1, 0(t2)
 	add t0, t0, 24
-.L1114:
+.L1079:
 	ld t1, 0(t0)
 	add t2, t0, -16
 	sext.w t3, t1
-	beqz t3, .L1116
+	beqz t3, .L1081
 	add t1, t1, -1
 	sd t1, 0(t0)
 	add t1, t0, -16
@@ -5181,161 +4905,152 @@ main:
 	add t1, t1, -1
 	add t2, t0, -16
 	sd t1, 0(t2)
-	j .L1114
-.L1116:
+	j .L1079
+.L1081:
 	mv t0, t2
-.L1117:
+.L1082:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L1119
+	beqz t2, .L1084
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, 16
-	ld t1, 0(t1)
-	add t1, t1, 1
 	add t2, t0, 16
-	sd t1, 0(t2)
-	j .L1117
-.L1119:
-	add t0, t0, 64
-	j .L1112
-.L1120:
-	add t1, t0, -64
-	ld t1, 0(t1)
-	add t1, t1, 1
-	add t2, t0, -64
-	sd t1, 0(t2)
-	li t1, 72
-	sub t0, t0, t1
-.L1121:
-	ld t1, 0(t0)
-	sext.w t1, t1
-	beqz t1, .L1108
-	add t0, t0, 8
-.L1123:
-	ld t1, 0(t0)
-	mv t2, t0
-	add t0, t0, 8
-	sext.w t3, t1
-	bnez t3, .L1132
-.L1124:
-	ld t1, 0(t0)
-	mv t2, t0
-	add t0, t0, 8
-	sext.w t3, t1
-	bnez t3, .L1128
-.L1125:
-	ld t1, 0(t0)
-	sext.w t2, t1
-	beqz t2, .L1127
-	add t1, t1, -1
-	sd t1, 0(t0)
-	add t1, t0, 16
-	ld t1, 0(t1)
-	add t1, t1, 1
-	add t2, t0, 16
-	sd t1, 0(t2)
-	j .L1125
-.L1127:
-	add t0, t0, -96
-	j .L1121
-.L1128:
-	add t1, t1, -1
-	sd t1, 0(t2)
-	add t1, t2, 24
-	ld t1, 0(t1)
-	add t1, t1, 1
-	add t2, t2, 24
-	sd t1, 0(t2)
-.L1129:
-	ld t1, 0(t0)
-	sext.w t2, t1
-	beqz t2, .L1131
-	add t1, t1, -1
-	sd t1, 0(t0)
-	add t1, t0, 16
-	ld t1, 0(t1)
-	add t1, t1, -1
-	add t2, t0, 16
-	sd t1, 0(t2)
-	li t1, 88
-	sub t2, t0, t1
 	ld t1, 0(t2)
 	add t1, t1, 1
 	sd t1, 0(t2)
-	j .L1129
-.L1131:
-	add t0, t0, -8
-	j .L1124
-.L1132:
-	add t1, t1, -1
-	sd t1, 0(t2)
-	add t1, t2, 32
-	ld t1, 0(t1)
+	j .L1082
+.L1084:
+	add t0, t0, 64
+	j .L1077
+.L1085:
+	add t2, t0, -64
+	ld t1, 0(t2)
 	add t1, t1, 1
-	add t2, t2, 32
 	sd t1, 0(t2)
-.L1133:
+	li t1, 72
+	sub t0, t0, t1
+.L1086:
+	ld t1, 0(t0)
+	sext.w t1, t1
+	beqz t1, .L1073
+	add t0, t0, 8
+.L1088:
 	ld t2, 0(t0)
 	mv t1, t0
 	add t0, t0, 8
 	sext.w t3, t2
-	bnez t3, .L1137
-.L1134:
+	bnez t3, .L1097
+.L1089:
+	ld t2, 0(t0)
+	mv t1, t0
+	add t0, t0, 8
+	sext.w t3, t2
+	bnez t3, .L1093
+.L1090:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L1136
+	beqz t2, .L1092
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, 16
-	ld t1, 0(t1)
-	add t1, t1, -1
 	add t2, t0, 16
+	ld t1, 0(t2)
+	add t1, t1, 1
+	sd t1, 0(t2)
+	j .L1090
+.L1092:
+	add t0, t0, -96
+	j .L1086
+.L1093:
+	add t2, t2, -1
+	sd t2, 0(t1)
+	add t2, t1, 24
+	ld t1, 0(t2)
+	add t1, t1, 1
+	sd t1, 0(t2)
+.L1094:
+	ld t1, 0(t0)
+	sext.w t2, t1
+	beqz t2, .L1096
+	add t1, t1, -1
+	sd t1, 0(t0)
+	add t2, t0, 16
+	ld t1, 0(t2)
+	add t1, t1, -1
 	sd t1, 0(t2)
 	li t1, 88
 	sub t2, t0, t1
 	ld t1, 0(t2)
 	add t1, t1, 1
 	sd t1, 0(t2)
-	j .L1134
-.L1136:
-	add t0, t0, -16
-	j .L1123
-.L1137:
+	j .L1094
+.L1096:
+	add t0, t0, -8
+	j .L1089
+.L1097:
 	add t2, t2, -1
 	sd t2, 0(t1)
-	add t2, t1, 24
-	ld t2, 0(t2)
+	add t2, t1, 32
+	ld t1, 0(t2)
+	add t1, t1, 1
+	sd t1, 0(t2)
+.L1098:
+	ld t2, 0(t0)
+	mv t1, t0
+	add t0, t0, 8
+	sext.w t3, t2
+	bnez t3, .L1102
+.L1099:
+	ld t1, 0(t0)
+	sext.w t2, t1
+	beqz t2, .L1101
+	add t1, t1, -1
+	sd t1, 0(t0)
+	add t2, t0, 16
+	ld t1, 0(t2)
+	add t1, t1, -1
+	sd t1, 0(t2)
+	li t1, 88
+	sub t2, t0, t1
+	ld t1, 0(t2)
+	add t1, t1, 1
+	sd t1, 0(t2)
+	j .L1099
+.L1101:
+	add t0, t0, -16
+	j .L1088
+.L1102:
 	add t2, t2, -1
+	sd t2, 0(t1)
 	add t3, t1, 24
+	ld t2, 0(t3)
+	add t2, t2, -1
 	sd t2, 0(t3)
 	li t2, 80
 	sub t2, t1, t2
 	ld t1, 0(t2)
 	add t1, t1, 1
 	sd t1, 0(t2)
-.L1138:
+.L1103:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L1140
+	beqz t2, .L1105
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, 16
-	ld t1, 0(t1)
-	add t1, t1, 1
 	add t2, t0, 16
+	ld t1, 0(t2)
+	add t1, t1, 1
 	sd t1, 0(t2)
-	j .L1138
-.L1140:
+	j .L1103
+.L1105:
 	add t0, t0, -8
-	j .L1133
-.L1141:
+	j .L1098
+.L1106:
 	mv t0, t2
-.L1142:
+.L1107:
 	ld t1, 0(t0)
 	add t2, t0, -32
 	sext.w t3, t1
-	beqz t3, .L1144
+	beqz t3, .L1109
 	add t1, t1, -1
 	sd t1, 0(t0)
 	add t1, t0, -32
@@ -5343,36 +5058,35 @@ main:
 	add t1, t1, 1
 	add t2, t0, -32
 	sd t1, 0(t2)
-	j .L1142
-.L1144:
+	j .L1107
+.L1109:
 	mv t0, t2
-.L1145:
+.L1110:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L1179
+	beqz t2, .L1144
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, 32
-	ld t1, 0(t1)
-	add t1, t1, 1
 	add t2, t0, 32
+	ld t1, 0(t2)
+	add t1, t1, 1
 	sd t1, 0(t2)
-.L1147:
+.L1112:
 	add t1, t0, 40
 	ld t1, 0(t1)
 	sext.w t2, t1
-	beqz t2, .L1149
+	beqz t2, .L1114
 	add t1, t1, -1
 	add t2, t0, 40
 	sd t1, 0(t2)
-	j .L1147
-.L1149:
+	j .L1112
+.L1114:
 	add t0, t0, 56
-.L1150:
+.L1115:
 	ld t1, 0(t0)
 	add t2, t0, -56
 	sext.w t3, t1
-	beqz t3, .L1152
+	beqz t3, .L1117
 	add t1, t1, -1
 	sd t1, 0(t0)
 	add t1, t0, -56
@@ -5380,219 +5094,210 @@ main:
 	add t1, t1, 1
 	add t2, t0, -56
 	sd t1, 0(t2)
-	j .L1150
-.L1152:
+	j .L1115
+.L1117:
 	mv t0, t2
-.L1153:
+.L1118:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L1155
+	beqz t2, .L1120
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, 56
-	ld t1, 0(t1)
-	add t1, t1, 1
 	add t2, t0, 56
-	sd t1, 0(t2)
-	add t1, t0, 40
-	ld t1, 0(t1)
-	add t1, t1, 1
-	add t2, t0, 40
-	sd t1, 0(t2)
-	j .L1153
-.L1155:
-	add t0, t0, 72
-.L1156:
-	ld t1, 0(t0)
-	sext.w t1, t1
-	beqz t1, .L1158
-	add t0, t0, 72
-	j .L1156
-.L1158:
-	add t0, t0, -72
-.L1159:
-	ld t1, 0(t0)
-	sext.w t1, t1
-	beqz t1, .L1145
-	add t0, t0, 8
-.L1161:
-	ld t1, 0(t0)
-	mv t2, t0
-	add t0, t0, 8
-	sext.w t3, t1
-	bnez t3, .L1170
-.L1162:
-	ld t1, 0(t0)
-	mv t2, t0
-	add t0, t0, 8
-	sext.w t3, t1
-	bnez t3, .L1166
-.L1163:
-	ld t1, 0(t0)
-	sext.w t2, t1
-	beqz t2, .L1165
-	add t1, t1, -1
-	sd t1, 0(t0)
-	add t1, t0, 16
-	ld t1, 0(t1)
-	add t1, t1, 1
-	add t2, t0, 16
-	sd t1, 0(t2)
-	j .L1163
-.L1165:
-	li t1, 96
-	sub t0, t0, t1
-	j .L1159
-.L1166:
-	add t1, t1, -1
-	sd t1, 0(t2)
-	add t1, t2, 24
-	ld t1, 0(t1)
-	add t1, t1, 1
-	add t2, t2, 24
-	sd t1, 0(t2)
-.L1167:
-	ld t1, 0(t0)
-	sext.w t2, t1
-	beqz t2, .L1169
-	add t1, t1, -1
-	sd t1, 0(t0)
-	add t1, t0, 16
-	ld t1, 0(t1)
-	add t1, t1, -1
-	add t2, t0, 16
-	sd t1, 0(t2)
-	li t1, 88
-	sub t2, t0, t1
 	ld t1, 0(t2)
 	add t1, t1, 1
 	sd t1, 0(t2)
-	j .L1167
-.L1169:
-	add t0, t0, -8
-	j .L1162
-.L1170:
-	add t1, t1, -1
-	sd t1, 0(t2)
-	add t1, t2, 32
-	ld t1, 0(t1)
+	add t2, t0, 40
+	ld t1, 0(t2)
 	add t1, t1, 1
-	add t2, t2, 32
 	sd t1, 0(t2)
-.L1171:
+	j .L1118
+.L1120:
+	add t0, t0, 72
+.L1121:
+	ld t1, 0(t0)
+	sext.w t1, t1
+	beqz t1, .L1123
+	add t0, t0, 72
+	j .L1121
+.L1123:
+	add t0, t0, -72
+.L1124:
+	ld t1, 0(t0)
+	sext.w t1, t1
+	beqz t1, .L1110
+	add t0, t0, 8
+.L1126:
 	ld t2, 0(t0)
 	mv t1, t0
 	add t0, t0, 8
 	sext.w t3, t2
-	bnez t3, .L1175
-.L1172:
+	bnez t3, .L1135
+.L1127:
+	ld t2, 0(t0)
+	mv t1, t0
+	add t0, t0, 8
+	sext.w t3, t2
+	bnez t3, .L1131
+.L1128:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L1174
+	beqz t2, .L1130
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, 16
-	ld t1, 0(t1)
-	add t1, t1, -1
 	add t2, t0, 16
+	ld t1, 0(t2)
+	add t1, t1, 1
+	sd t1, 0(t2)
+	j .L1128
+.L1130:
+	li t1, 96
+	sub t0, t0, t1
+	j .L1124
+.L1131:
+	add t2, t2, -1
+	sd t2, 0(t1)
+	add t2, t1, 24
+	ld t1, 0(t2)
+	add t1, t1, 1
+	sd t1, 0(t2)
+.L1132:
+	ld t1, 0(t0)
+	sext.w t2, t1
+	beqz t2, .L1134
+	add t1, t1, -1
+	sd t1, 0(t0)
+	add t2, t0, 16
+	ld t1, 0(t2)
+	add t1, t1, -1
 	sd t1, 0(t2)
 	li t1, 88
 	sub t2, t0, t1
 	ld t1, 0(t2)
 	add t1, t1, 1
 	sd t1, 0(t2)
-	j .L1172
-.L1174:
-	add t0, t0, -16
-	j .L1161
-.L1175:
+	j .L1132
+.L1134:
+	add t0, t0, -8
+	j .L1127
+.L1135:
 	add t2, t2, -1
 	sd t2, 0(t1)
-	add t2, t1, 24
-	ld t2, 0(t2)
+	add t2, t1, 32
+	ld t1, 0(t2)
+	add t1, t1, 1
+	sd t1, 0(t2)
+.L1136:
+	ld t2, 0(t0)
+	mv t1, t0
+	add t0, t0, 8
+	sext.w t3, t2
+	bnez t3, .L1140
+.L1137:
+	ld t1, 0(t0)
+	sext.w t2, t1
+	beqz t2, .L1139
+	add t1, t1, -1
+	sd t1, 0(t0)
+	add t2, t0, 16
+	ld t1, 0(t2)
+	add t1, t1, -1
+	sd t1, 0(t2)
+	li t1, 88
+	sub t2, t0, t1
+	ld t1, 0(t2)
+	add t1, t1, 1
+	sd t1, 0(t2)
+	j .L1137
+.L1139:
+	add t0, t0, -16
+	j .L1126
+.L1140:
 	add t2, t2, -1
+	sd t2, 0(t1)
 	add t3, t1, 24
+	ld t2, 0(t3)
+	add t2, t2, -1
 	sd t2, 0(t3)
 	li t2, 80
 	sub t2, t1, t2
 	ld t1, 0(t2)
 	add t1, t1, 1
 	sd t1, 0(t2)
-.L1176:
+.L1141:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L1178
+	beqz t2, .L1143
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, 16
-	ld t1, 0(t1)
-	add t1, t1, 1
 	add t2, t0, 16
+	ld t1, 0(t2)
+	add t1, t1, 1
 	sd t1, 0(t2)
-	j .L1176
-.L1178:
+	j .L1141
+.L1143:
 	add t0, t0, -8
-	j .L1171
-.L1179:
+	j .L1136
+.L1144:
 	add t0, t0, 72
-.L1180:
+.L1145:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	beqz t1, .L1186
-.L1181:
+	beqz t1, .L1151
+.L1146:
 	add t1, t0, 16
 	ld t1, 0(t1)
 	sext.w t2, t1
-	bnez t2, .L1185
-.L1182:
+	bnez t2, .L1150
+.L1147:
 	add t1, t0, 24
 	ld t1, 0(t1)
 	sext.w t2, t1
-	beqz t2, .L1184
+	beqz t2, .L1149
 	add t1, t1, -1
 	add t2, t0, 24
 	sd t1, 0(t2)
-	j .L1182
-.L1184:
+	j .L1147
+.L1149:
 	add t0, t0, 72
-	j .L1180
-.L1185:
+	j .L1145
+.L1150:
 	add t1, t1, -1
 	add t2, t0, 16
 	sd t1, 0(t2)
-	j .L1181
-.L1186:
+	j .L1146
+.L1151:
 	add t0, t0, -72
-.L1187:
+.L1152:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	bnez t1, .L1437
-.L1188:
+	bnez t1, .L1395
+.L1153:
 	add t1, t0, 24
 	ld t1, 0(t1)
 	sext.w t2, t1
-	bnez t2, .L1436
-.L1189:
+	bnez t2, .L1394
+.L1154:
 	add t1, t0, 32
 	ld t1, 0(t1)
 	sext.w t2, t1
-	beqz t2, .L1191
+	beqz t2, .L1156
 	add t1, t1, -1
 	add t2, t0, 32
 	sd t1, 0(t2)
-	j .L1189
-.L1191:
+	j .L1154
+.L1156:
 	add t0, t0, 72
-.L1192:
+.L1157:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	beqz t1, .L1200
+	beqz t1, .L1165
 	add t0, t0, 40
-.L1194:
+.L1159:
 	ld t1, 0(t0)
 	add t2, t0, -32
 	sext.w t3, t1
-	beqz t3, .L1196
+	beqz t3, .L1161
 	add t1, t1, -1
 	sd t1, 0(t0)
 	add t1, t0, -32
@@ -5600,49 +5305,47 @@ main:
 	add t1, t1, 1
 	add t2, t0, -32
 	sd t1, 0(t2)
-	j .L1194
-.L1196:
+	j .L1159
+.L1161:
 	mv t0, t2
-.L1197:
+.L1162:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L1199
+	beqz t2, .L1164
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, 32
-	ld t1, 0(t1)
-	add t1, t1, 1
 	add t2, t0, 32
-	sd t1, 0(t2)
-	add t1, t0, 8
-	ld t1, 0(t1)
+	ld t1, 0(t2)
 	add t1, t1, 1
-	add t2, t0, 8
 	sd t1, 0(t2)
-	j .L1197
-.L1199:
+	add t2, t0, 8
+	ld t1, 0(t2)
+	add t1, t1, 1
+	sd t1, 0(t2)
+	j .L1162
+.L1164:
 	add t0, t0, 64
-	j .L1192
-.L1200:
+	j .L1157
+.L1165:
 	add t0, t0, -72
-.L1201:
+.L1166:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	beqz t1, .L1203
+	beqz t1, .L1168
 	add t0, t0, -72
-	j .L1201
-.L1203:
+	j .L1166
+.L1168:
 	add t0, t0, 72
-.L1204:
+.L1169:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	beqz t1, .L1212
+	beqz t1, .L1177
 	add t0, t0, 48
-.L1206:
+.L1171:
 	ld t1, 0(t0)
 	add t2, t0, -40
 	sext.w t3, t1
-	beqz t3, .L1208
+	beqz t3, .L1173
 	add t1, t1, -1
 	sd t1, 0(t0)
 	add t1, t0, -40
@@ -5650,204 +5353,193 @@ main:
 	add t1, t1, 1
 	add t2, t0, -40
 	sd t1, 0(t2)
-	j .L1206
-.L1208:
+	j .L1171
+.L1173:
 	mv t0, t2
-.L1209:
+.L1174:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L1211
+	beqz t2, .L1176
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, 40
-	ld t1, 0(t1)
-	add t1, t1, 1
 	add t2, t0, 40
-	sd t1, 0(t2)
-	add t1, t0, 16
-	ld t1, 0(t1)
+	ld t1, 0(t2)
 	add t1, t1, 1
-	add t2, t0, 16
 	sd t1, 0(t2)
-	j .L1209
-.L1211:
+	add t2, t0, 16
+	ld t1, 0(t2)
+	add t1, t1, 1
+	sd t1, 0(t2)
+	j .L1174
+.L1176:
 	add t0, t0, 64
-	j .L1204
-.L1212:
-	add t2, t0, -72
-	mv t0, t2
-.L1214:
+	j .L1169
+.L1177:
+	add t0, t0, -72
+.L1178:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	beqz t1, .L1216
+	beqz t1, .L1180
 	add t0, t0, -72
-	j .L1214
-.L1216:
-	mv t2, t0
-	add t0, t2, 72
-	add t1, t2, 72
-	ld t1, 0(t1)
+	j .L1178
+.L1180:
+	add t0, t0, 72
+	ld t1, 0(t0)
 	add t1, t1, 15
-	add t2, t2, 72
-	sd t1, 0(t2)
-.L1218:
+	sd t1, 0(t0)
+.L1181:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L1243
-.L1219:
+	beqz t2, .L1206
+.L1182:
 	ld t2, 0(t0)
 	add t1, t0, 72
 	sext.w t3, t2
-	beqz t3, .L1221
+	beqz t3, .L1184
 	mv t0, t1
-	j .L1219
-.L1221:
+	j .L1182
+.L1184:
 	add t1, t2, 1
 	sd t1, 0(t0)
-.L1222:
+.L1185:
 	add t1, t0, 8
 	ld t1, 0(t1)
 	sext.w t2, t1
-	bnez t2, .L1242
-.L1223:
+	bnez t2, .L1205
+.L1186:
 	add t1, t0, 16
 	ld t1, 0(t1)
 	sext.w t2, t1
-	bnez t2, .L1241
-.L1224:
+	bnez t2, .L1204
+.L1187:
 	add t1, t0, 24
 	ld t1, 0(t1)
 	sext.w t2, t1
-	bnez t2, .L1240
-.L1225:
+	bnez t2, .L1203
+.L1188:
 	add t1, t0, 32
 	ld t1, 0(t1)
 	sext.w t2, t1
-	bnez t2, .L1239
-.L1226:
+	bnez t2, .L1202
+.L1189:
 	add t1, t0, 40
 	ld t1, 0(t1)
 	sext.w t2, t1
-	bnez t2, .L1238
-.L1227:
+	bnez t2, .L1201
+.L1190:
 	add t1, t0, 48
 	ld t1, 0(t1)
 	sext.w t2, t1
-	bnez t2, .L1237
-.L1228:
+	bnez t2, .L1200
+.L1191:
 	add t1, t0, 56
 	ld t1, 0(t1)
 	sext.w t2, t1
-	bnez t2, .L1236
-.L1229:
+	bnez t2, .L1199
+.L1192:
 	add t1, t0, 64
 	ld t1, 0(t1)
 	sext.w t2, t1
-	bnez t2, .L1235
-.L1230:
+	bnez t2, .L1198
+.L1193:
 	add t1, t0, 72
 	ld t1, 0(t1)
 	sext.w t2, t1
-	bnez t2, .L1234
-.L1231:
+	bnez t2, .L1197
+.L1194:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	beqz t1, .L1233
+	beqz t1, .L1196
 	add t0, t0, -72
-	j .L1231
-.L1233:
-	mv t2, t0
+	j .L1194
+.L1196:
 	add t0, t0, 72
-	add t1, t2, 72
-	ld t1, 0(t1)
+	ld t1, 0(t0)
 	add t1, t1, -1
-	add t2, t2, 72
-	sd t1, 0(t2)
-	j .L1218
-.L1234:
+	sd t1, 0(t0)
+	j .L1181
+.L1197:
 	add t1, t1, -1
 	add t2, t0, 72
 	sd t1, 0(t2)
-	j .L1230
-.L1235:
+	j .L1193
+.L1198:
 	add t1, t1, -1
 	add t2, t0, 64
 	sd t1, 0(t2)
-	j .L1229
-.L1236:
+	j .L1192
+.L1199:
 	add t1, t1, -1
 	add t2, t0, 56
 	sd t1, 0(t2)
-	j .L1228
-.L1237:
+	j .L1191
+.L1200:
 	add t1, t1, -1
 	add t2, t0, 48
 	sd t1, 0(t2)
-	j .L1227
-.L1238:
+	j .L1190
+.L1201:
 	add t1, t1, -1
 	add t2, t0, 40
 	sd t1, 0(t2)
-	j .L1226
-.L1239:
+	j .L1189
+.L1202:
 	add t1, t1, -1
 	add t2, t0, 32
 	sd t1, 0(t2)
-	j .L1225
-.L1240:
+	j .L1188
+.L1203:
 	add t1, t1, -1
 	add t2, t0, 24
 	sd t1, 0(t2)
-	j .L1224
-.L1241:
+	j .L1187
+.L1204:
 	add t1, t1, -1
 	add t2, t0, 16
 	sd t1, 0(t2)
-	j .L1223
-.L1242:
+	j .L1186
+.L1205:
 	add t1, t1, -1
 	add t2, t0, 8
 	sd t1, 0(t2)
-	j .L1222
-.L1243:
+	j .L1185
+.L1206:
 	add t1, t1, 1
 	sd t1, 0(t0)
-.L1244:
+.L1207:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	beqz t1, .L1246
-	add t1, t0, 8
-	ld t1, 0(t1)
-	add t1, t1, 1
+	beqz t1, .L1209
 	add t2, t0, 8
+	ld t1, 0(t2)
+	add t1, t1, 1
 	sd t1, 0(t2)
 	add t0, t0, 72
-	j .L1244
-.L1246:
+	j .L1207
+.L1209:
 	add t0, t0, -72
-.L1247:
+.L1210:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	beqz t1, .L1249
+	beqz t1, .L1212
 	add t0, t0, -72
-	j .L1247
-.L1249:
+	j .L1210
+.L1212:
 	add t0, t0, 72
-.L1250:
+.L1213:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	beqz t1, .L1279
-	add t1, t0, 8
-	ld t1, 0(t1)
-	add t1, t1, -1
+	beqz t1, .L1242
 	add t2, t0, 8
+	ld t1, 0(t2)
+	add t1, t1, -1
 	sd t1, 0(t2)
 	add t0, t0, 40
-.L1252:
+.L1215:
 	ld t1, 0(t0)
 	add t2, t0, -32
 	sext.w t3, t1
-	beqz t3, .L1254
+	beqz t3, .L1217
 	add t1, t1, -1
 	sd t1, 0(t0)
 	add t1, t0, -32
@@ -5855,34 +5547,33 @@ main:
 	add t1, t1, 1
 	add t2, t0, -32
 	sd t1, 0(t2)
-	j .L1252
-.L1254:
+	j .L1215
+.L1217:
 	mv t0, t2
-.L1255:
+.L1218:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L1268
+	beqz t2, .L1231
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, 32
-	ld t1, 0(t1)
-	add t1, t1, 1
 	add t2, t0, 32
+	ld t1, 0(t2)
+	add t1, t1, 1
 	sd t1, 0(t2)
 	li t1, 8
 	sub t0, t0, t1
-.L1257:
+.L1220:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L1265
+	beqz t2, .L1228
 	add t1, t1, -1
 	sd t1, 0(t0)
 	add t0, t0, 16
-.L1259:
+.L1222:
 	ld t1, 0(t0)
 	add t2, t0, -16
 	sext.w t3, t1
-	beqz t3, .L1261
+	beqz t3, .L1224
 	add t1, t1, -1
 	sd t1, 0(t0)
 	add t1, t0, -16
@@ -5890,126 +5581,120 @@ main:
 	add t1, t1, 1
 	add t2, t0, -16
 	sd t1, 0(t2)
-	j .L1259
-.L1261:
+	j .L1222
+.L1224:
 	mv t0, t2
-.L1262:
+.L1225:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L1264
+	beqz t2, .L1227
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, 16
-	ld t1, 0(t1)
-	add t1, t1, 1
 	add t2, t0, 16
-	sd t1, 0(t2)
-	add t1, t0, 32
-	ld t1, 0(t1)
+	ld t1, 0(t2)
 	add t1, t1, 1
-	add t2, t0, 32
 	sd t1, 0(t2)
-	j .L1262
-.L1264:
+	add t2, t0, 32
+	ld t1, 0(t2)
+	add t1, t1, 1
+	sd t1, 0(t2)
+	j .L1225
+.L1227:
 	add t1, t1, 1
 	sd t1, 0(t0)
 	add t0, t0, 72
-	j .L1257
-.L1265:
+	j .L1220
+.L1228:
 	add t0, t0, -64
-.L1266:
+.L1229:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	beqz t1, .L1255
+	beqz t1, .L1218
 	add t0, t0, -72
-	j .L1266
-.L1268:
+	j .L1229
+.L1231:
 	add t0, t0, 72
-.L1269:
+.L1232:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	beqz t1, .L1271
+	beqz t1, .L1234
 	add t0, t0, 72
-	j .L1269
-.L1271:
+	j .L1232
+.L1234:
 	add t0, t0, -72
-.L1272:
+.L1235:
 	ld t1, 0(t0)
 	add t0, t0, 8
 	sext.w t1, t1
-	beqz t1, .L1276
-.L1273:
+	beqz t1, .L1239
+.L1236:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L1275
+	beqz t2, .L1238
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, 72
-	ld t1, 0(t1)
-	add t1, t1, 1
 	add t2, t0, 72
+	ld t1, 0(t2)
+	add t1, t1, 1
 	sd t1, 0(t2)
-	j .L1273
-.L1275:
+	j .L1236
+.L1238:
 	add t0, t0, -80
-	j .L1272
-.L1276:
+	j .L1235
+.L1239:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L1278
+	beqz t2, .L1241
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, 72
-	ld t1, 0(t1)
-	add t1, t1, 1
 	add t2, t0, 72
-	sd t1, 0(t2)
-	j .L1276
-.L1278:
-	add t1, t0, -8
-	ld t1, 0(t1)
+	ld t1, 0(t2)
 	add t1, t1, 1
+	sd t1, 0(t2)
+	j .L1239
+.L1241:
 	add t2, t0, -8
+	ld t1, 0(t2)
+	add t1, t1, 1
 	sd t1, 0(t2)
 	add t0, t0, 56
-	j .L1250
-.L1279:
+	j .L1213
+.L1242:
 	add t0, t0, -72
-.L1280:
+.L1243:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L1296
-.L1281:
+	beqz t2, .L1259
+.L1244:
 	add t2, t0, 8
 	ld t2, 0(t2)
 	sext.w t3, t2
-	beqz t3, .L1283
+	beqz t3, .L1246
 	add t2, t2, -1
 	add t3, t0, 8
 	sd t2, 0(t3)
-	j .L1281
-.L1283:
+	j .L1244
+.L1246:
 	add t1, t1, -1
 	sd t1, 0(t0)
 	add t0, t0, 32
-.L1284:
+.L1247:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L1292
+	beqz t2, .L1255
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, -32
-	ld t1, 0(t1)
-	add t1, t1, 1
 	add t2, t0, -32
+	ld t1, 0(t2)
+	add t1, t1, 1
 	sd t1, 0(t2)
 	li t1, 24
 	sub t0, t0, t1
-.L1286:
+.L1249:
 	ld t1, 0(t0)
 	add t2, t0, -8
 	sext.w t3, t1
-	beqz t3, .L1288
+	beqz t3, .L1251
 	add t2, t0, -8
 	ld t2, 0(t2)
 	add t2, t2, -1
@@ -6017,252 +5702,239 @@ main:
 	sd t2, 0(t3)
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, -48
+	add t2, t0, -48
+	ld t1, 0(t2)
+	add t1, t1, 1
+	sd t1, 0(t2)
+	j .L1249
+.L1251:
+	mv t0, t2
+.L1252:
+	ld t1, 0(t0)
+	sext.w t2, t1
+	beqz t2, .L1254
+	add t1, t1, -1
+	sd t1, 0(t0)
+	add t2, t0, 8
+	ld t1, 0(t2)
+	add t1, t1, 1
+	sd t1, 0(t2)
+	j .L1252
+.L1254:
+	add t0, t0, 32
+	j .L1247
+.L1255:
+	add t0, t0, -24
+.L1256:
+	ld t1, 0(t0)
+	sext.w t2, t1
+	beqz t2, .L1258
+	add t1, t1, -1
+	sd t1, 0(t0)
+	add t2, t0, 24
+	ld t1, 0(t2)
+	add t1, t1, 1
+	sd t1, 0(t2)
+	j .L1256
+.L1258:
+	add t2, t0, -8
+	ld t1, 0(t2)
+	add t1, t1, 1
+	sd t1, 0(t2)
+	li t1, 80
+	sub t0, t0, t1
+	j .L1243
+.L1259:
+	add t0, t0, 72
+.L1260:
+	ld t1, 0(t0)
+	sext.w t1, t1
+	beqz t1, .L1262
+	add t2, t0, 8
+	ld t1, 0(t2)
+	add t1, t1, 1
+	sd t1, 0(t2)
+	add t0, t0, 72
+	j .L1260
+.L1262:
+	add t0, t0, -72
+.L1263:
+	ld t1, 0(t0)
+	sext.w t1, t1
+	beqz t1, .L1265
+	add t0, t0, -72
+	j .L1263
+.L1265:
+	add t0, t0, 72
+.L1266:
+	ld t1, 0(t0)
+	sext.w t1, t1
+	beqz t1, .L1295
+	add t2, t0, 8
+	ld t1, 0(t2)
+	add t1, t1, -1
+	sd t1, 0(t2)
+	add t0, t0, 48
+.L1268:
+	ld t1, 0(t0)
+	add t2, t0, -40
+	sext.w t3, t1
+	beqz t3, .L1270
+	add t1, t1, -1
+	sd t1, 0(t0)
+	add t1, t0, -40
 	ld t1, 0(t1)
 	add t1, t1, 1
-	add t2, t0, -48
+	add t2, t0, -40
 	sd t1, 0(t2)
-	j .L1286
-.L1288:
+	j .L1268
+.L1270:
 	mv t0, t2
+.L1271:
+	ld t1, 0(t0)
+	sext.w t2, t1
+	beqz t2, .L1284
+	add t1, t1, -1
+	sd t1, 0(t0)
+	add t2, t0, 40
+	ld t1, 0(t2)
+	add t1, t1, 1
+	sd t1, 0(t2)
+	li t1, 8
+	sub t0, t0, t1
+.L1273:
+	ld t1, 0(t0)
+	sext.w t2, t1
+	beqz t2, .L1281
+	add t1, t1, -1
+	sd t1, 0(t0)
+	add t0, t0, 24
+.L1275:
+	ld t1, 0(t0)
+	add t2, t0, -24
+	sext.w t3, t1
+	beqz t3, .L1277
+	add t1, t1, -1
+	sd t1, 0(t0)
+	add t1, t0, -24
+	ld t1, 0(t1)
+	add t1, t1, 1
+	add t2, t0, -24
+	sd t1, 0(t2)
+	j .L1275
+.L1277:
+	mv t0, t2
+.L1278:
+	ld t1, 0(t0)
+	sext.w t2, t1
+	beqz t2, .L1280
+	add t1, t1, -1
+	sd t1, 0(t0)
+	add t2, t0, 24
+	ld t1, 0(t2)
+	add t1, t1, 1
+	sd t1, 0(t2)
+	add t2, t0, 32
+	ld t1, 0(t2)
+	add t1, t1, 1
+	sd t1, 0(t2)
+	j .L1278
+.L1280:
+	add t1, t1, 1
+	sd t1, 0(t0)
+	add t0, t0, 72
+	j .L1273
+.L1281:
+	add t0, t0, -64
+.L1282:
+	ld t1, 0(t0)
+	sext.w t1, t1
+	beqz t1, .L1271
+	add t0, t0, -72
+	j .L1282
+.L1284:
+	add t0, t0, 72
+.L1285:
+	ld t1, 0(t0)
+	sext.w t1, t1
+	beqz t1, .L1287
+	add t0, t0, 72
+	j .L1285
+.L1287:
+	add t0, t0, -72
+.L1288:
+	ld t1, 0(t0)
+	add t0, t0, 16
+	sext.w t1, t1
+	beqz t1, .L1292
 .L1289:
 	ld t1, 0(t0)
 	sext.w t2, t1
 	beqz t2, .L1291
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, 8
-	ld t1, 0(t1)
+	add t2, t0, 72
+	ld t1, 0(t2)
 	add t1, t1, 1
-	add t2, t0, 8
 	sd t1, 0(t2)
 	j .L1289
 .L1291:
-	add t0, t0, 32
-	j .L1284
-.L1292:
-	add t0, t0, -24
-.L1293:
-	ld t1, 0(t0)
-	sext.w t2, t1
-	beqz t2, .L1295
-	add t1, t1, -1
-	sd t1, 0(t0)
-	add t1, t0, 24
-	ld t1, 0(t1)
-	add t1, t1, 1
-	add t2, t0, 24
-	sd t1, 0(t2)
-	j .L1293
-.L1295:
-	add t1, t0, -8
-	ld t1, 0(t1)
-	add t1, t1, 1
-	add t2, t0, -8
-	sd t1, 0(t2)
-	li t1, 80
-	sub t0, t0, t1
-	j .L1280
-.L1296:
-	add t0, t0, 72
-.L1297:
-	ld t1, 0(t0)
-	sext.w t1, t1
-	beqz t1, .L1299
-	add t1, t0, 8
-	ld t1, 0(t1)
-	add t1, t1, 1
-	add t2, t0, 8
-	sd t1, 0(t2)
-	add t0, t0, 72
-	j .L1297
-.L1299:
-	add t0, t0, -72
-.L1300:
-	ld t1, 0(t0)
-	sext.w t1, t1
-	beqz t1, .L1302
-	add t0, t0, -72
-	j .L1300
-.L1302:
-	add t0, t0, 72
-.L1303:
-	ld t1, 0(t0)
-	sext.w t1, t1
-	beqz t1, .L1332
-	add t1, t0, 8
-	ld t1, 0(t1)
-	add t1, t1, -1
-	add t2, t0, 8
-	sd t1, 0(t2)
-	add t0, t0, 48
-.L1305:
-	ld t1, 0(t0)
-	add t2, t0, -40
-	sext.w t3, t1
-	beqz t3, .L1307
-	add t1, t1, -1
-	sd t1, 0(t0)
-	add t1, t0, -40
-	ld t1, 0(t1)
-	add t1, t1, 1
-	add t2, t0, -40
-	sd t1, 0(t2)
-	j .L1305
-.L1307:
-	mv t0, t2
-.L1308:
-	ld t1, 0(t0)
-	sext.w t2, t1
-	beqz t2, .L1321
-	add t1, t1, -1
-	sd t1, 0(t0)
-	add t1, t0, 40
-	ld t1, 0(t1)
-	add t1, t1, 1
-	add t2, t0, 40
-	sd t1, 0(t2)
-	li t1, 8
-	sub t0, t0, t1
-.L1310:
-	ld t1, 0(t0)
-	sext.w t2, t1
-	beqz t2, .L1318
-	add t1, t1, -1
-	sd t1, 0(t0)
-	add t0, t0, 24
-.L1312:
-	ld t1, 0(t0)
-	add t2, t0, -24
-	sext.w t3, t1
-	beqz t3, .L1314
-	add t1, t1, -1
-	sd t1, 0(t0)
-	add t1, t0, -24
-	ld t1, 0(t1)
-	add t1, t1, 1
-	add t2, t0, -24
-	sd t1, 0(t2)
-	j .L1312
-.L1314:
-	mv t0, t2
-.L1315:
-	ld t1, 0(t0)
-	sext.w t2, t1
-	beqz t2, .L1317
-	add t1, t1, -1
-	sd t1, 0(t0)
-	add t1, t0, 24
-	ld t1, 0(t1)
-	add t1, t1, 1
-	add t2, t0, 24
-	sd t1, 0(t2)
-	add t1, t0, 32
-	ld t1, 0(t1)
-	add t1, t1, 1
-	add t2, t0, 32
-	sd t1, 0(t2)
-	j .L1315
-.L1317:
-	add t1, t1, 1
-	sd t1, 0(t0)
-	add t0, t0, 72
-	j .L1310
-.L1318:
-	add t0, t0, -64
-.L1319:
-	ld t1, 0(t0)
-	sext.w t1, t1
-	beqz t1, .L1308
-	add t0, t0, -72
-	j .L1319
-.L1321:
-	add t0, t0, 72
-.L1322:
-	ld t1, 0(t0)
-	sext.w t1, t1
-	beqz t1, .L1324
-	add t0, t0, 72
-	j .L1322
-.L1324:
-	add t0, t0, -72
-.L1325:
-	ld t1, 0(t0)
-	add t0, t0, 16
-	sext.w t1, t1
-	beqz t1, .L1329
-.L1326:
-	ld t1, 0(t0)
-	sext.w t2, t1
-	beqz t2, .L1328
-	add t1, t1, -1
-	sd t1, 0(t0)
-	add t1, t0, 72
-	ld t1, 0(t1)
-	add t1, t1, 1
-	add t2, t0, 72
-	sd t1, 0(t2)
-	j .L1326
-.L1328:
 	add t0, t0, -88
-	j .L1325
-.L1329:
+	j .L1288
+.L1292:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L1331
+	beqz t2, .L1294
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, 72
-	ld t1, 0(t1)
-	add t1, t1, 1
 	add t2, t0, 72
-	sd t1, 0(t2)
-	j .L1329
-.L1331:
-	add t1, t0, -16
-	ld t1, 0(t1)
+	ld t1, 0(t2)
 	add t1, t1, 1
+	sd t1, 0(t2)
+	j .L1292
+.L1294:
 	add t2, t0, -16
+	ld t1, 0(t2)
+	add t1, t1, 1
 	sd t1, 0(t2)
 	add t0, t0, 48
-	j .L1303
-.L1332:
+	j .L1266
+.L1295:
 	add t0, t0, -72
-.L1333:
+.L1296:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L1349
-.L1334:
+	beqz t2, .L1312
+.L1297:
 	add t2, t0, 8
 	ld t2, 0(t2)
 	sext.w t3, t2
-	beqz t3, .L1336
+	beqz t3, .L1299
 	add t2, t2, -1
 	add t3, t0, 8
 	sd t2, 0(t3)
-	j .L1334
-.L1336:
+	j .L1297
+.L1299:
 	add t1, t1, -1
 	sd t1, 0(t0)
 	add t0, t0, 32
-.L1337:
+.L1300:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L1345
+	beqz t2, .L1308
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, -32
-	ld t1, 0(t1)
-	add t1, t1, 1
 	add t2, t0, -32
+	ld t1, 0(t2)
+	add t1, t1, 1
 	sd t1, 0(t2)
 	li t1, 24
 	sub t0, t0, t1
-.L1339:
+.L1302:
 	ld t1, 0(t0)
 	add t2, t0, -8
 	sext.w t3, t1
-	beqz t3, .L1341
+	beqz t3, .L1304
 	add t2, t0, -8
 	ld t2, 0(t2)
 	add t2, t2, -1
@@ -6270,182 +5942,363 @@ main:
 	sd t2, 0(t3)
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, -48
-	ld t1, 0(t1)
-	add t1, t1, 1
 	add t2, t0, -48
+	ld t1, 0(t2)
+	add t1, t1, 1
 	sd t1, 0(t2)
-	j .L1339
-.L1341:
+	j .L1302
+.L1304:
 	mv t0, t2
-.L1342:
+.L1305:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L1344
+	beqz t2, .L1307
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, 8
-	ld t1, 0(t1)
-	add t1, t1, 1
 	add t2, t0, 8
+	ld t1, 0(t2)
+	add t1, t1, 1
 	sd t1, 0(t2)
-	j .L1342
-.L1344:
+	j .L1305
+.L1307:
 	add t0, t0, 32
-	j .L1337
-.L1345:
+	j .L1300
+.L1308:
 	add t0, t0, -24
-.L1346:
+.L1309:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L1348
+	beqz t2, .L1311
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, 24
-	ld t1, 0(t1)
-	add t1, t1, 1
 	add t2, t0, 24
-	sd t1, 0(t2)
-	j .L1346
-.L1348:
-	add t1, t0, -8
-	ld t1, 0(t1)
+	ld t1, 0(t2)
 	add t1, t1, 1
+	sd t1, 0(t2)
+	j .L1309
+.L1311:
 	add t2, t0, -8
+	ld t1, 0(t2)
+	add t1, t1, 1
 	sd t1, 0(t2)
 	li t1, 80
 	sub t0, t0, t1
-	j .L1333
+	j .L1296
+.L1312:
+	add t0, t0, 72
+.L1313:
+	ld t1, 0(t0)
+	sext.w t1, t1
+	beqz t1, .L1318
+	add t0, t0, 32
+.L1315:
+	ld t1, 0(t0)
+	sext.w t2, t1
+	beqz t2, .L1317
+	add t1, t1, -1
+	sd t1, 0(t0)
+	add t2, t0, -288
+	ld t1, 0(t2)
+	add t1, t1, 1
+	sd t1, 0(t2)
+	j .L1315
+.L1317:
+	add t0, t0, 40
+	j .L1313
+.L1318:
+	add t0, t0, -72
+.L1319:
+	ld t1, 0(t0)
+	sext.w t1, t1
+	beqz t1, .L1321
+	add t0, t0, -72
+	j .L1319
+.L1321:
+	add t0, t0, 72
+	ld t1, 0(t0)
+	add t1, t1, 15
+	sd t1, 0(t0)
+.L1322:
+	ld t1, 0(t0)
+	sext.w t2, t1
+	beqz t2, .L1329
+.L1323:
+	ld t1, 0(t0)
+	sext.w t1, t1
+	beqz t1, .L1325
+	add t0, t0, 72
+	j .L1323
+.L1325:
+	add t2, t0, -72
+	ld t1, 0(t2)
+	add t1, t1, -1
+	sd t1, 0(t2)
+	li t1, 144
+	sub t0, t0, t1
+.L1326:
+	ld t1, 0(t0)
+	sext.w t1, t1
+	beqz t1, .L1328
+	add t0, t0, -72
+	j .L1326
+.L1328:
+	add t0, t0, 72
+	ld t1, 0(t0)
+	add t1, t1, -1
+	sd t1, 0(t0)
+	j .L1322
+.L1329:
+	add t1, t1, 1
+	sd t1, 0(t0)
+	add t2, t0, 168
+	ld t1, 0(t2)
+	add t1, t1, 1
+	sd t1, 0(t2)
+	add t0, t0, 144
+.L1330:
+	ld t1, 0(t0)
+	sext.w t1, t1
+	beqz t1, .L1332
+	add t0, t0, -72
+	j .L1330
+.L1332:
+	add t0, t0, 72
+.L1333:
+	ld t1, 0(t0)
+	sext.w t1, t1
+	beqz t1, .L1383
+	add t0, t0, 24
+.L1335:
+	ld t1, 0(t0)
+	add t2, t0, -24
+	sext.w t3, t1
+	beqz t3, .L1337
+	add t1, t1, -1
+	sd t1, 0(t0)
+	add t1, t0, -24
+	ld t1, 0(t1)
+	add t1, t1, -1
+	add t2, t0, -24
+	sd t1, 0(t2)
+	j .L1335
+.L1337:
+	add t1, t1, 1
+	sd t1, 0(t0)
+	mv t0, t2
+.L1339:
+	ld t2, 0(t0)
+	mv t1, t0
+	add t0, t0, 32
+	sext.w t3, t2
+	beqz t3, .L1354
+	add t2, t2, -1
+	sd t2, 0(t1)
+	add t2, t1, 24
+	ld t1, 0(t2)
+	add t1, t1, -1
+	sd t1, 0(t2)
+.L1341:
+	ld t1, 0(t0)
+	add t2, t0, -32
+	sext.w t3, t1
+	beqz t3, .L1343
+	add t1, t1, -1
+	sd t1, 0(t0)
+	add t1, t0, -32
+	ld t1, 0(t1)
+	add t1, t1, 1
+	add t2, t0, -32
+	sd t1, 0(t2)
+	j .L1341
+.L1343:
+	mv t0, t2
+.L1344:
+	ld t1, 0(t0)
+	sext.w t2, t1
+	beqz t2, .L1339
+	add t1, t1, -1
+	sd t1, 0(t0)
+	add t2, t0, 32
+	ld t1, 0(t2)
+	add t1, t1, 1
+	sd t1, 0(t2)
+	li t1, 72
+	sub t0, t0, t1
+.L1346:
+	ld t1, 0(t0)
+	sext.w t1, t1
+	bnez t1, .L1353
+.L1347:
+	add t1, t0, 32
+	ld t1, 0(t1)
+	sext.w t2, t1
+	beqz t2, .L1349
+	add t1, t1, -1
+	add t2, t0, 32
+	sd t1, 0(t2)
+	j .L1347
 .L1349:
+	add t1, t1, 1
+	add t2, t0, 32
+	sd t1, 0(t2)
 	add t0, t0, 72
 .L1350:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	beqz t1, .L1355
-	add t0, t0, 32
-.L1352:
-	ld t1, 0(t0)
-	sext.w t2, t1
-	beqz t2, .L1354
-	add t1, t1, -1
-	sd t1, 0(t0)
-	add t1, t0, -288
-	ld t1, 0(t1)
-	add t1, t1, 1
-	add t2, t0, -288
-	sd t1, 0(t2)
-	j .L1352
-.L1354:
-	add t0, t0, 40
+	beqz t1, .L1352
+	add t0, t0, 72
 	j .L1350
+.L1352:
+	add t2, t0, 8
+	ld t1, 0(t2)
+	add t1, t1, 1
+	sd t1, 0(t2)
+	j .L1344
+.L1353:
+	add t0, t0, -72
+	j .L1346
+.L1354:
+	add t2, t2, 1
+	sd t2, 0(t1)
 .L1355:
-	add t2, t0, -72
-	mv t0, t2
+	ld t1, 0(t0)
+	add t2, t0, -32
+	sext.w t3, t1
+	beqz t3, .L1357
+	add t1, t1, -1
+	sd t1, 0(t0)
+	add t1, t0, -32
+	ld t1, 0(t1)
+	add t1, t1, -1
+	add t2, t0, -32
+	sd t1, 0(t2)
+	j .L1355
 .L1357:
-	ld t1, 0(t0)
-	sext.w t1, t1
-	beqz t1, .L1359
-	add t0, t0, -72
-	j .L1357
-.L1359:
-	mv t2, t0
-	add t0, t2, 72
-	add t1, t2, 72
-	ld t1, 0(t1)
-	add t1, t1, 15
-	add t2, t2, 72
-	sd t1, 0(t2)
-.L1361:
-	ld t1, 0(t0)
-	sext.w t2, t1
-	beqz t2, .L1370
-.L1362:
-	ld t1, 0(t0)
-	sext.w t1, t1
-	beqz t1, .L1364
-	add t0, t0, 72
-	j .L1362
-.L1364:
-	add t1, t0, -72
-	ld t1, 0(t1)
-	add t1, t1, -1
-	add t2, t0, -72
-	sd t1, 0(t2)
-	li t1, 144
-	sub t2, t0, t1
-	mv t0, t2
-.L1366:
-	ld t1, 0(t0)
-	sext.w t1, t1
-	beqz t1, .L1368
-	add t0, t0, -72
-	j .L1366
-.L1368:
-	mv t2, t0
-	add t0, t2, 72
-	add t1, t2, 72
-	ld t1, 0(t1)
-	add t1, t1, -1
-	add t2, t2, 72
-	sd t1, 0(t2)
-	j .L1361
-.L1370:
 	add t1, t1, 1
 	sd t1, 0(t0)
-	add t1, t0, 168
-	ld t1, 0(t1)
-	add t1, t1, 1
-	add t2, t0, 168
+	mv t0, t2
+.L1359:
+	ld t1, 0(t0)
+	sext.w t2, t1
+	beqz t2, .L1376
+	add t1, t1, -1
+	sd t1, 0(t0)
+	add t2, t0, 32
+	ld t1, 0(t2)
+	add t1, t1, -1
 	sd t1, 0(t2)
-	add t0, t0, 144
-.L1371:
-	ld t1, 0(t0)
-	sext.w t1, t1
-	beqz t1, .L1373
-	add t0, t0, -72
-	j .L1371
-.L1373:
-	add t0, t0, 72
-.L1374:
-	ld t1, 0(t0)
-	sext.w t1, t1
-	beqz t1, .L1425
 	add t0, t0, 24
-.L1376:
+.L1361:
 	ld t1, 0(t0)
 	add t2, t0, -24
 	sext.w t3, t1
-	beqz t3, .L1378
+	beqz t3, .L1363
 	add t1, t1, -1
 	sd t1, 0(t0)
 	add t1, t0, -24
 	ld t1, 0(t1)
-	add t1, t1, -1
+	add t1, t1, 1
 	add t2, t0, -24
 	sd t1, 0(t2)
-	j .L1376
-.L1378:
+	j .L1361
+.L1363:
+	mv t0, t2
+.L1364:
+	ld t1, 0(t0)
+	sext.w t2, t1
+	beqz t2, .L1359
+	add t1, t1, -1
+	sd t1, 0(t0)
+	add t2, t0, 24
+	ld t1, 0(t2)
+	add t1, t1, 1
+	sd t1, 0(t2)
+	li t1, 72
+	sub t0, t0, t1
+.L1366:
+	ld t1, 0(t0)
+	sext.w t1, t1
+	bnez t1, .L1375
+.L1367:
+	add t1, t0, 24
+	ld t1, 0(t1)
+	sext.w t2, t1
+	beqz t2, .L1369
+	add t1, t1, -1
+	add t2, t0, 24
+	sd t1, 0(t2)
+	j .L1367
+.L1369:
+	add t1, t1, 1
+	add t2, t0, 24
+	sd t1, 0(t2)
+	add t0, t0, 72
+.L1370:
+	ld t1, 0(t0)
+	sext.w t1, t1
+	bnez t1, .L1374
+.L1371:
+	add t1, t0, 8
+	ld t1, 0(t1)
+	sext.w t2, t1
+	beqz t2, .L1373
+	add t1, t1, -1
+	add t2, t0, 8
+	sd t1, 0(t2)
+	j .L1371
+.L1373:
+	add t1, t1, 1
+	add t2, t0, 8
+	sd t1, 0(t2)
+	j .L1364
+.L1374:
+	add t0, t0, 72
+	j .L1370
+.L1375:
+	add t0, t0, -72
+	j .L1366
+.L1376:
 	add t1, t1, 1
 	sd t1, 0(t0)
-	mv t0, t2
-.L1380:
+	add t0, t0, 8
+.L1377:
 	ld t1, 0(t0)
-	mv t2, t0
-	add t0, t0, 32
-	sext.w t3, t1
-	beqz t3, .L1395
+	sext.w t2, t1
+	beqz t2, .L1382
 	add t1, t1, -1
-	sd t1, 0(t2)
-	add t1, t2, 24
-	ld t1, 0(t1)
-	add t1, t1, -1
-	add t2, t2, 24
-	sd t1, 0(t2)
+	sd t1, 0(t0)
+	add t0, t0, -8
+.L1379:
+	ld t1, 0(t0)
+	sext.w t1, t1
+	beqz t1, .L1381
+	add t0, t0, 72
+	j .L1379
+.L1381:
+	add t0, t0, -64
+	j .L1377
 .L1382:
+	add t0, t0, 64
+	j .L1333
+.L1383:
+	add t0, t0, -72
+.L1384:
+	ld t1, 0(t0)
+	sext.w t1, t1
+	beqz t1, .L1386
+	add t0, t0, -72
+	j .L1384
+.L1386:
+	add t2, t0, 16
+	ld t1, 0(t2)
+	add t1, t1, -1
+	sd t1, 0(t2)
+	add t0, t0, 32
+.L1387:
 	ld t1, 0(t0)
 	add t2, t0, -32
 	sext.w t3, t1
-	beqz t3, .L1384
+	beqz t3, .L1389
 	add t1, t1, -1
 	sd t1, 0(t0)
 	add t1, t0, -32
@@ -6453,386 +6306,171 @@ main:
 	add t1, t1, 1
 	add t2, t0, -32
 	sd t1, 0(t2)
-	j .L1382
-.L1384:
+	j .L1387
+.L1389:
 	mv t0, t2
-.L1385:
+.L1390:
 	ld t1, 0(t0)
-	sext.w t2, t1
-	beqz t2, .L1380
+	add t2, t0, 16
+	sext.w t3, t1
+	beqz t3, .L308
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, 32
-	ld t1, 0(t1)
-	add t1, t1, 1
 	add t2, t0, 32
+	ld t1, 0(t2)
+	add t1, t1, 1
 	sd t1, 0(t2)
-	li t1, 72
-	sub t0, t0, t1
-.L1387:
-	ld t1, 0(t0)
-	sext.w t1, t1
-	bnez t1, .L1394
-.L1388:
-	add t1, t0, 32
+.L1392:
+	add t1, t0, 16
 	ld t1, 0(t1)
 	sext.w t2, t1
 	beqz t2, .L1390
 	add t1, t1, -1
-	add t2, t0, 32
+	add t2, t0, 16
 	sd t1, 0(t2)
-	j .L1388
-.L1390:
+	j .L1392
+.L1394:
+	add t1, t1, -1
+	add t2, t0, 24
+	sd t1, 0(t2)
+	j .L1153
+.L1395:
+	add t0, t0, -72
+	j .L1152
+.L1396:
+	add t1, t1, -1
+	add t2, t0, 24
+	sd t1, 0(t2)
+	j .L931
+.L1397:
+	add t0, t0, -72
+	j .L930
+.L1398:
+	add t2, t2, -1
+	sd t2, 0(t1)
+	add t2, t1, 32
+	ld t1, 0(t2)
 	add t1, t1, 1
-	add t2, t0, 32
 	sd t1, 0(t2)
-	add t0, t0, 72
-.L1391:
+.L1399:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	beqz t1, .L1393
-	add t0, t0, 72
-	j .L1391
-.L1393:
-	add t1, t0, 8
-	ld t1, 0(t1)
-	add t1, t1, 1
+	beqz t1, .L1407
 	add t2, t0, 8
-	sd t1, 0(t2)
-	j .L1385
-.L1394:
-	add t0, t0, -72
-	j .L1387
-.L1395:
-	mv t6, t2
-	mv t2, t1
-	mv t1, t6
-	add t2, t2, 1
-	sd t2, 0(t1)
-.L1397:
-	ld t1, 0(t0)
-	add t2, t0, -32
-	sext.w t3, t1
-	beqz t3, .L1399
-	add t1, t1, -1
-	sd t1, 0(t0)
-	add t1, t0, -32
-	ld t1, 0(t1)
-	add t1, t1, -1
-	add t2, t0, -32
-	sd t1, 0(t2)
-	j .L1397
-.L1399:
+	ld t1, 0(t2)
 	add t1, t1, 1
-	sd t1, 0(t0)
-	mv t0, t2
-.L1401:
-	ld t1, 0(t0)
-	sext.w t2, t1
-	beqz t2, .L1418
-	add t1, t1, -1
-	sd t1, 0(t0)
-	add t1, t0, 32
-	ld t1, 0(t1)
-	add t1, t1, -1
-	add t2, t0, 32
 	sd t1, 0(t2)
 	add t0, t0, 24
-.L1403:
+.L1401:
 	ld t1, 0(t0)
-	add t2, t0, -24
+	add t2, t0, -16
 	sext.w t3, t1
-	beqz t3, .L1405
+	beqz t3, .L1403
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, -24
+	add t1, t0, -16
 	ld t1, 0(t1)
-	add t1, t1, 1
-	add t2, t0, -24
+	add t1, t1, -1
+	add t2, t0, -16
 	sd t1, 0(t2)
-	j .L1403
-.L1405:
+	j .L1401
+.L1403:
 	mv t0, t2
-.L1406:
+.L1404:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L1401
+	beqz t2, .L1406
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, 24
-	ld t1, 0(t1)
+	add t2, t0, 16
+	ld t1, 0(t2)
 	add t1, t1, 1
-	add t2, t0, 24
+	sd t1, 0(t2)
+	j .L1404
+.L1406:
+	add t0, t0, 64
+	j .L1399
+.L1407:
+	add t2, t0, -64
+	ld t1, 0(t2)
+	add t1, t1, 1
 	sd t1, 0(t2)
 	li t1, 72
 	sub t0, t0, t1
 .L1408:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	bnez t1, .L1417
-.L1409:
-	add t1, t0, 24
-	ld t1, 0(t1)
-	sext.w t2, t1
-	beqz t2, .L1411
-	add t1, t1, -1
-	add t2, t0, 24
-	sd t1, 0(t2)
-	j .L1409
+	beqz t1, .L1430
+	add t0, t0, 8
+.L1410:
+	ld t2, 0(t0)
+	mv t1, t0
+	add t0, t0, 24
+	sext.w t3, t2
+	bnez t3, .L1420
 .L1411:
-	add t1, t1, 1
-	add t2, t0, 24
-	sd t1, 0(t2)
-	add t0, t0, 72
-.L1412:
-	ld t1, 0(t0)
-	sext.w t1, t1
-	bnez t1, .L1416
-.L1413:
-	add t1, t0, 8
-	ld t1, 0(t1)
-	sext.w t2, t1
-	beqz t2, .L1415
-	add t1, t1, -1
-	add t2, t0, 8
-	sd t1, 0(t2)
-	j .L1413
-.L1415:
-	add t1, t1, 1
-	add t2, t0, 8
-	sd t1, 0(t2)
-	j .L1406
-.L1416:
-	add t0, t0, 72
-	j .L1412
-.L1417:
-	add t0, t0, -72
-	j .L1408
-.L1418:
-	add t1, t1, 1
-	sd t1, 0(t0)
-	add t0, t0, 8
-.L1419:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L1424
+	beqz t2, .L1416
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t0, t0, -8
-.L1421:
-	ld t1, 0(t0)
-	sext.w t1, t1
-	beqz t1, .L1423
-	add t0, t0, 72
-	j .L1421
-.L1423:
-	add t0, t0, -64
-	j .L1419
-.L1424:
-	add t0, t0, 64
-	j .L1374
-.L1425:
-	add t0, t0, -72
-.L1426:
-	ld t1, 0(t0)
-	sext.w t1, t1
-	beqz t1, .L1428
-	add t0, t0, -72
-	j .L1426
-.L1428:
-	add t1, t0, 16
-	ld t1, 0(t1)
-	add t1, t1, -1
-	add t2, t0, 16
-	sd t1, 0(t2)
-	add t0, t0, 32
-.L1429:
-	ld t1, 0(t0)
-	add t2, t0, -32
-	sext.w t3, t1
-	beqz t3, .L1431
-	add t1, t1, -1
-	sd t1, 0(t0)
-	add t1, t0, -32
-	ld t1, 0(t1)
-	add t1, t1, 1
-	add t2, t0, -32
-	sd t1, 0(t2)
-	j .L1429
-.L1431:
-	mv t0, t2
-.L1432:
-	ld t1, 0(t0)
-	add t2, t0, 16
-	sext.w t3, t1
-	beqz t3, .L325
-	add t1, t1, -1
-	sd t1, 0(t0)
-	add t1, t0, 32
-	ld t1, 0(t1)
-	add t1, t1, 1
-	add t2, t0, 32
-	sd t1, 0(t2)
-.L1434:
-	add t1, t0, 16
-	ld t1, 0(t1)
-	sext.w t2, t1
-	beqz t2, .L1432
-	add t1, t1, -1
-	add t2, t0, 16
-	sd t1, 0(t2)
-	j .L1434
-.L1436:
-	add t1, t1, -1
-	add t2, t0, 24
-	sd t1, 0(t2)
-	j .L1188
-.L1437:
-	add t0, t0, -72
-	j .L1187
-.L1438:
-	add t1, t1, -1
-	add t2, t0, 24
-	sd t1, 0(t2)
-	j .L965
-.L1439:
-	add t0, t0, -72
-	j .L964
-.L1440:
-	add t1, t1, -1
-	sd t1, 0(t2)
-	add t1, t2, 32
-	ld t1, 0(t1)
-	add t1, t1, 1
-	add t2, t2, 32
-	sd t1, 0(t2)
-.L1441:
-	ld t1, 0(t0)
-	sext.w t1, t1
-	beqz t1, .L1449
-	add t1, t0, 8
-	ld t1, 0(t1)
-	add t1, t1, 1
-	add t2, t0, 8
-	sd t1, 0(t2)
-	add t0, t0, 24
-.L1443:
-	ld t1, 0(t0)
 	add t2, t0, -16
-	sext.w t3, t1
-	beqz t3, .L1445
-	add t1, t1, -1
-	sd t1, 0(t0)
-	add t1, t0, -16
-	ld t1, 0(t1)
-	add t1, t1, -1
-	add t2, t0, -16
-	sd t1, 0(t2)
-	j .L1443
-.L1445:
-	mv t0, t2
-.L1446:
-	ld t1, 0(t0)
-	sext.w t2, t1
-	beqz t2, .L1448
-	add t1, t1, -1
-	sd t1, 0(t0)
-	add t1, t0, 16
-	ld t1, 0(t1)
+	ld t1, 0(t2)
 	add t1, t1, 1
-	add t2, t0, 16
-	sd t1, 0(t2)
-	j .L1446
-.L1448:
-	add t0, t0, 64
-	j .L1441
-.L1449:
-	add t1, t0, -64
-	ld t1, 0(t1)
-	add t1, t1, 1
-	add t2, t0, -64
-	sd t1, 0(t2)
-	li t1, 72
-	sub t0, t0, t1
-.L1450:
-	ld t1, 0(t0)
-	sext.w t1, t1
-	beqz t1, .L1472
-	add t0, t0, 8
-.L1452:
-	ld t1, 0(t0)
-	mv t2, t0
-	add t0, t0, 24
-	sext.w t3, t1
-	bnez t3, .L1462
-.L1453:
-	ld t1, 0(t0)
-	sext.w t2, t1
-	beqz t2, .L1458
-	add t1, t1, -1
-	sd t1, 0(t0)
-	add t1, t0, -16
-	ld t1, 0(t1)
-	add t1, t1, 1
-	add t2, t0, -16
 	sd t1, 0(t2)
 	li t1, 8
 	sub t0, t0, t1
-.L1455:
+.L1413:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L1457
+	beqz t2, .L1415
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, -8
-	ld t1, 0(t1)
-	add t1, t1, -1
 	add t2, t0, -8
+	ld t1, 0(t2)
+	add t1, t1, -1
 	sd t1, 0(t2)
 	li t1, 88
 	sub t2, t0, t1
 	ld t1, 0(t2)
 	add t1, t1, 1
 	sd t1, 0(t2)
-	j .L1455
-.L1457:
+	j .L1413
+.L1415:
 	add t0, t0, 8
-	j .L1453
-.L1458:
+	j .L1411
+.L1416:
 	add t0, t0, -8
-.L1459:
+.L1417:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L1461
+	beqz t2, .L1419
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, -8
-	ld t1, 0(t1)
-	add t1, t1, 1
 	add t2, t0, -8
-	sd t1, 0(t2)
-	j .L1459
-.L1461:
-	add t0, t0, -96
-	j .L1450
-.L1462:
-	add t1, t1, -1
-	sd t1, 0(t2)
-	add t1, t2, 8
-	ld t1, 0(t1)
+	ld t1, 0(t2)
 	add t1, t1, 1
-	add t2, t2, 8
 	sd t1, 0(t2)
-.L1463:
+	j .L1417
+.L1419:
+	add t0, t0, -96
+	j .L1408
+.L1420:
+	add t2, t2, -1
+	sd t2, 0(t1)
+	add t2, t1, 8
+	ld t1, 0(t2)
+	add t1, t1, 1
+	sd t1, 0(t2)
+.L1421:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L1468
+	beqz t2, .L1426
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, -16
-	ld t1, 0(t1)
-	add t1, t1, -1
 	add t2, t0, -16
+	ld t1, 0(t2)
+	add t1, t1, -1
 	sd t1, 0(t2)
 	li t1, 96
 	sub t2, t0, t1
@@ -6841,61 +6479,61 @@ main:
 	sd t1, 0(t2)
 	li t1, 8
 	sub t0, t0, t1
-.L1465:
+.L1423:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L1467
+	beqz t2, .L1425
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, -8
-	ld t1, 0(t1)
+	add t2, t0, -8
+	ld t1, 0(t2)
 	add t1, t1, 1
-	add t2, t0, -8
 	sd t1, 0(t2)
-	j .L1465
-.L1467:
+	j .L1423
+.L1425:
 	add t0, t0, 8
-	j .L1463
-.L1468:
+	j .L1421
+.L1426:
 	add t0, t0, -8
-.L1469:
+.L1427:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L1471
+	beqz t2, .L1429
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, -8
-	ld t1, 0(t1)
-	add t1, t1, -1
 	add t2, t0, -8
+	ld t1, 0(t2)
+	add t1, t1, -1
 	sd t1, 0(t2)
 	li t1, 88
 	sub t2, t0, t1
 	ld t1, 0(t2)
 	add t1, t1, 1
 	sd t1, 0(t2)
-	j .L1469
-.L1471:
+	j .L1427
+.L1429:
 	add t0, t0, -16
-	j .L1452
-.L1472:
-	add t1, t0, 40
-	ld t1, 0(t1)
-	add t1, t1, 1
+	j .L1410
+.L1430:
 	add t2, t0, 40
+	ld t1, 0(t2)
+	add t1, t1, 1
 	sd t1, 0(t2)
-	j .L954
-.L1473:
+	j .L920
+.L1431:
+	add t0, t0, -72
+	j .L816
+.L1432:
 	add t2, t2, -1
 	add t3, t0, 24
 	sd t2, 0(t3)
-	j .L729
-.L1474:
+	j .L705
+.L1433:
 	add t2, t2, -1
 	add t3, t0, 8
 	sd t2, 0(t3)
-	j .L728
-.L1475:
+	j .L704
+.L1434:
 	add t2, t2, -1
 	sd t2, 0(t0)
 	mv t2, t0
@@ -6905,161 +6543,152 @@ main:
 	add t2, t2, 32
 	sd t0, 0(t2)
 	mv t0, t1
-.L1477:
+.L1436:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	beqz t1, .L1479
+	beqz t1, .L1438
 	add t0, t0, 72
-	j .L1477
-.L1479:
+	j .L1436
+.L1438:
 	add t0, t0, -72
-.L1480:
+.L1439:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	beqz t1, .L727
+	beqz t1, .L703
 	add t0, t0, 8
-.L1482:
-	ld t1, 0(t0)
-	mv t2, t0
-	add t0, t0, 8
-	sext.w t3, t1
-	bnez t3, .L1491
-.L1483:
-	ld t1, 0(t0)
-	mv t2, t0
-	add t0, t0, 8
-	sext.w t3, t1
-	bnez t3, .L1487
-.L1484:
-	ld t1, 0(t0)
-	sext.w t2, t1
-	beqz t2, .L1486
-	add t1, t1, -1
-	sd t1, 0(t0)
-	add t1, t0, 24
-	ld t1, 0(t1)
-	add t1, t1, 1
-	add t2, t0, 24
-	sd t1, 0(t2)
-	j .L1484
-.L1486:
-	li t1, 96
-	sub t0, t0, t1
-	j .L1480
-.L1487:
-	add t1, t1, -1
-	sd t1, 0(t2)
-	add t1, t2, 32
-	ld t1, 0(t1)
-	add t1, t1, 1
-	add t2, t2, 32
-	sd t1, 0(t2)
-.L1488:
-	ld t1, 0(t0)
-	sext.w t2, t1
-	beqz t2, .L1490
-	add t1, t1, -1
-	sd t1, 0(t0)
-	add t1, t0, 24
-	ld t1, 0(t1)
-	add t1, t1, -1
-	add t2, t0, 24
-	sd t1, 0(t2)
-	li t1, 88
-	sub t2, t0, t1
-	ld t1, 0(t2)
-	add t1, t1, 1
-	sd t1, 0(t2)
-	j .L1488
-.L1490:
-	add t0, t0, -8
-	j .L1483
-.L1491:
-	add t1, t1, -1
-	sd t1, 0(t2)
-	add t1, t2, 40
-	ld t1, 0(t1)
-	add t1, t1, 1
-	add t2, t2, 40
-	sd t1, 0(t2)
-.L1492:
+.L1441:
 	ld t2, 0(t0)
 	mv t1, t0
 	add t0, t0, 8
 	sext.w t3, t2
-	bnez t3, .L1496
-.L1493:
+	bnez t3, .L1450
+.L1442:
+	ld t2, 0(t0)
+	mv t1, t0
+	add t0, t0, 8
+	sext.w t3, t2
+	bnez t3, .L1446
+.L1443:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L1495
+	beqz t2, .L1445
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, 24
-	ld t1, 0(t1)
-	add t1, t1, -1
 	add t2, t0, 24
+	ld t1, 0(t2)
+	add t1, t1, 1
+	sd t1, 0(t2)
+	j .L1443
+.L1445:
+	li t1, 96
+	sub t0, t0, t1
+	j .L1439
+.L1446:
+	add t2, t2, -1
+	sd t2, 0(t1)
+	add t2, t1, 32
+	ld t1, 0(t2)
+	add t1, t1, 1
+	sd t1, 0(t2)
+.L1447:
+	ld t1, 0(t0)
+	sext.w t2, t1
+	beqz t2, .L1449
+	add t1, t1, -1
+	sd t1, 0(t0)
+	add t2, t0, 24
+	ld t1, 0(t2)
+	add t1, t1, -1
 	sd t1, 0(t2)
 	li t1, 88
 	sub t2, t0, t1
 	ld t1, 0(t2)
 	add t1, t1, 1
 	sd t1, 0(t2)
-	j .L1493
-.L1495:
-	add t0, t0, -16
-	j .L1482
-.L1496:
+	j .L1447
+.L1449:
+	add t0, t0, -8
+	j .L1442
+.L1450:
 	add t2, t2, -1
 	sd t2, 0(t1)
-	add t2, t1, 32
-	ld t2, 0(t2)
+	add t2, t1, 40
+	ld t1, 0(t2)
+	add t1, t1, 1
+	sd t1, 0(t2)
+.L1451:
+	ld t2, 0(t0)
+	mv t1, t0
+	add t0, t0, 8
+	sext.w t3, t2
+	bnez t3, .L1455
+.L1452:
+	ld t1, 0(t0)
+	sext.w t2, t1
+	beqz t2, .L1454
+	add t1, t1, -1
+	sd t1, 0(t0)
+	add t2, t0, 24
+	ld t1, 0(t2)
+	add t1, t1, -1
+	sd t1, 0(t2)
+	li t1, 88
+	sub t2, t0, t1
+	ld t1, 0(t2)
+	add t1, t1, 1
+	sd t1, 0(t2)
+	j .L1452
+.L1454:
+	add t0, t0, -16
+	j .L1441
+.L1455:
 	add t2, t2, -1
+	sd t2, 0(t1)
 	add t3, t1, 32
+	ld t2, 0(t3)
+	add t2, t2, -1
 	sd t2, 0(t3)
 	li t2, 80
 	sub t2, t1, t2
 	ld t1, 0(t2)
 	add t1, t1, 1
 	sd t1, 0(t2)
-.L1497:
+.L1456:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L1499
+	beqz t2, .L1458
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, 24
-	ld t1, 0(t1)
-	add t1, t1, 1
 	add t2, t0, 24
+	ld t1, 0(t2)
+	add t1, t1, 1
 	sd t1, 0(t2)
-	j .L1497
-.L1499:
+	j .L1456
+.L1458:
 	add t0, t0, -8
-	j .L1492
-.L1500:
+	j .L1451
+.L1459:
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, 40
-	ld t1, 0(t1)
-	add t1, t1, 1
 	add t2, t0, 40
+	ld t1, 0(t2)
+	add t1, t1, 1
 	sd t1, 0(t2)
-	j .L584
-.L1501:
+	j .L561
+.L1460:
 	add t0, t0, -72
-	j .L348
-.L1502:
-	add t0, t2, -16
-	ld t0, 0(t0)
-	add t0, t0, 1
+	j .L331
+.L1461:
 	add t1, t2, -16
+	ld t0, 0(t1)
+	add t0, t0, 1
 	sd t0, 0(t1)
 	add t0, t2, 16
-.L1503:
+.L1462:
 	ld t1, 0(t0)
 	add s1, t0, -32
 	sext.w t2, t1
-	beqz t2, .L1505
+	beqz t2, .L1464
 	add t1, t1, -1
 	sd t1, 0(t0)
 	add t1, t0, -32
@@ -7067,15 +6696,15 @@ main:
 	add t1, t1, -1
 	add t2, t0, -32
 	sd t1, 0(t2)
-	j .L1503
-.L1505:
+	j .L1462
+.L1464:
 	add t1, t1, 1
 	sd t1, 0(t0)
-.L1506:
+.L1465:
 	ld t0, 0(s1)
 	add s2, s1, 32
 	sext.w t1, t0
-	beqz t1, .L1508
+	beqz t1, .L1467
 	add t0, t0, -1
 	sd t0, 0(s1)
 	add t0, s1, 32
@@ -7087,179 +6716,166 @@ main:
 	sub t0, s1, t0
 	ld a0, 0(t0)
 	call putchar
-	j .L1506
-.L1508:
+	j .L1465
+.L1467:
 	mv s1, s2
-.L1509:
+.L1468:
 	ld t0, 0(s1)
 	sext.w t1, t0
-	bnez t1, .L1740
-.L1510:
+	bnez t1, .L1690
+.L1469:
 	add t1, s1, -24
 	ld t1, 0(t1)
 	sext.w t2, t1
-	beqz t2, .L1512
-	add t1, t1, -1
-	add t2, s1, -24
-	sd t1, 0(t2)
-	j .L1510
-.L1512:
+	bnez t2, .L1689
+.L1470:
 	li t1, 16
 	sub t1, s1, t1
-.L1513:
-	ld t2, 0(t1)
-	sext.w t3, t2
-	beqz t3, .L1515
-	add t2, t2, -1
-	sd t2, 0(t1)
-	j .L1513
-.L1515:
+	ld t1, 0(t1)
+	sext.w t2, t1
+	bnez t2, .L1688
+.L1471:
 	li t1, 8
 	sub t1, s1, t1
-.L1516:
-	ld t2, 0(t1)
-	sext.w t3, t2
-	bnez t3, .L1739
-.L1517:
+	ld t1, 0(t1)
+	sext.w t2, t1
+	bnez t2, .L1687
+.L1472:
 	sext.w t1, t0
-	bnez t1, .L1738
-.L1518:
+	bnez t1, .L1686
+.L1473:
 	add t0, s1, 8
 	ld t0, 0(t0)
 	sext.w t1, t0
-	bnez t1, .L1737
-.L1519:
+	bnez t1, .L1685
+.L1474:
 	add t0, s1, 16
 	ld t0, 0(t0)
 	sext.w t1, t0
-	beqz t1, .L1521
+	beqz t1, .L1476
 	add t0, t0, -1
 	add t1, s1, 16
 	sd t0, 0(t1)
-	j .L1519
-.L1521:
+	j .L1474
+.L1476:
 	add t0, s1, 40
-.L1522:
+.L1477:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	beqz t1, .L1536
-.L1523:
+	beqz t1, .L1491
+.L1478:
 	add t1, t0, 8
 	ld t1, 0(t1)
 	sext.w t2, t1
-	bnez t2, .L1535
-.L1524:
+	bnez t2, .L1490
+.L1479:
 	add t1, t0, 16
 	ld t1, 0(t1)
 	sext.w t2, t1
-	bnez t2, .L1534
-.L1525:
+	bnez t2, .L1489
+.L1480:
 	add t1, t0, 24
 	ld t1, 0(t1)
 	sext.w t2, t1
-	bnez t2, .L1533
-.L1526:
+	bnez t2, .L1488
+.L1481:
 	add t1, t0, 32
 	ld t1, 0(t1)
 	sext.w t2, t1
-	bnez t2, .L1532
-.L1527:
+	bnez t2, .L1487
+.L1482:
 	add t1, t0, 40
 	ld t1, 0(t1)
 	sext.w t2, t1
-	bnez t2, .L1531
-.L1528:
+	bnez t2, .L1486
+.L1483:
 	add t1, t0, 48
 	ld t1, 0(t1)
 	sext.w t2, t1
-	beqz t2, .L1530
+	beqz t2, .L1485
 	add t1, t1, -1
 	add t2, t0, 48
 	sd t1, 0(t2)
-	j .L1528
-.L1530:
+	j .L1483
+.L1485:
 	add t0, t0, 72
-	j .L1522
-.L1531:
+	j .L1477
+.L1486:
 	add t1, t1, -1
 	add t2, t0, 40
 	sd t1, 0(t2)
-	j .L1527
-.L1532:
+	j .L1482
+.L1487:
 	add t1, t1, -1
 	add t2, t0, 32
 	sd t1, 0(t2)
-	j .L1526
-.L1533:
+	j .L1481
+.L1488:
 	add t1, t1, -1
 	add t2, t0, 24
 	sd t1, 0(t2)
-	j .L1525
-.L1534:
+	j .L1480
+.L1489:
 	add t1, t1, -1
 	add t2, t0, 16
 	sd t1, 0(t2)
-	j .L1524
-.L1535:
+	j .L1479
+.L1490:
 	add t1, t1, -1
 	add t2, t0, 8
 	sd t1, 0(t2)
-	j .L1523
-.L1536:
+	j .L1478
+.L1491:
 	add t0, t0, -72
-.L1537:
+.L1492:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	beqz t1, .L1539
+	beqz t1, .L1494
 	add t0, t0, -72
-	j .L1537
-.L1539:
+	j .L1492
+.L1494:
 	add t0, t0, 72
-.L1540:
+.L1495:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	beqz t1, .L1544
-.L1541:
+	beqz t1, .L1499
+.L1496:
 	add t1, t0, 40
 	ld t1, 0(t1)
 	sext.w t2, t1
-	beqz t2, .L1543
+	beqz t2, .L1498
 	add t1, t1, -1
 	add t2, t0, 40
 	sd t1, 0(t2)
-	j .L1541
-.L1543:
+	j .L1496
+.L1498:
 	add t0, t0, 72
-	j .L1540
-.L1544:
-	add t1, t0, -72
-	mv t0, t1
-.L1546:
+	j .L1495
+.L1499:
+	add t0, t0, -72
+.L1500:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	beqz t1, .L1548
+	beqz t1, .L1502
 	add t0, t0, -72
-	j .L1546
-.L1548:
-	mv t1, t0
-	add t2, t1, 8
-	add t0, t1, 8
-	ld t0, 0(t0)
+	j .L1500
+.L1502:
+	add t2, t0, 8
+	ld t0, 0(t2)
 	add t0, t0, 11
-	add t1, t1, 8
-	sd t0, 0(t1)
-.L1550:
+	sd t0, 0(t2)
+.L1503:
 	ld t0, 0(t2)
 	sext.w t1, t0
-	beqz t1, .L1555
+	beqz t1, .L1508
 	add t0, t0, -1
 	sd t0, 0(t2)
 	mv t0, t2
-.L1553:
+.L1506:
 	ld t1, 0(t0)
 	add t2, t0, 72
 	sext.w t3, t1
-	beqz t3, .L1550
+	beqz t3, .L1503
 	add t1, t1, -1
 	sd t1, 0(t0)
 	add t1, t0, 72
@@ -7267,33 +6883,31 @@ main:
 	add t1, t1, 1
 	add t2, t0, 72
 	sd t1, 0(t2)
-	j .L1553
-.L1555:
-	add t0, t2, 32
-	ld t0, 0(t0)
-	add t0, t0, 1
+	j .L1506
+.L1508:
 	add t1, t2, 32
-	sd t0, 0(t1)
-	add t0, t2, 104
-	ld t0, 0(t0)
+	ld t0, 0(t1)
 	add t0, t0, 1
+	sd t0, 0(t1)
 	add t1, t2, 104
+	ld t0, 0(t1)
+	add t0, t0, 1
 	sd t0, 0(t1)
 	li t0, 8
 	sub t0, t2, t0
-.L1556:
+.L1509:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	beqz t1, .L1558
+	beqz t1, .L1511
 	add t0, t0, -72
-	j .L1556
-.L1558:
+	j .L1509
+.L1511:
 	add t0, t0, 56
-.L1559:
+.L1512:
 	ld t1, 0(t0)
 	add t2, t0, -56
 	sext.w t3, t1
-	beqz t3, .L1561
+	beqz t3, .L1514
 	add t1, t1, -1
 	sd t1, 0(t0)
 	add t1, t0, -56
@@ -7301,52 +6915,49 @@ main:
 	add t1, t1, 1
 	add t2, t0, -56
 	sd t1, 0(t2)
-	j .L1559
-.L1561:
+	j .L1512
+.L1514:
 	mv t0, t2
-.L1562:
+.L1515:
 	ld t1, 0(t0)
 	add t2, t0, 56
 	sext.w t3, t1
-	beqz t3, .L1583
+	beqz t3, .L1536
 	add t1, t1, -1
 	sd t1, 0(t0)
 	add t1, t0, 56
-	ld t2, 0(t1)
-	add t1, t2, 1
-	add t2, t2, 1
-	add t3, t0, 56
-	sd t2, 0(t3)
-.L1564:
+	ld t1, 0(t1)
+	add t1, t1, 1
+	add t2, t0, 56
+	sd t1, 0(t2)
+.L1517:
 	sext.w t2, t1
-	beqz t2, .L1566
-	mv t2, t1
+	beqz t2, .L1519
 	add t1, t1, -1
-	add t2, t2, -1
-	add t3, t0, 56
-	sd t2, 0(t3)
-	j .L1564
-.L1566:
+	add t2, t0, 56
+	sd t1, 0(t2)
+	j .L1517
+.L1519:
 	add t0, t0, 72
-.L1567:
+.L1520:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	beqz t1, .L1569
+	beqz t1, .L1522
 	add t0, t0, 72
-	j .L1567
-.L1569:
+	j .L1520
+.L1522:
 	li t1, 72
 	sub t0, t0, t1
-.L1570:
+.L1523:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	beqz t1, .L1562
+	beqz t1, .L1515
 	add t0, t0, 56
-.L1572:
+.L1525:
 	ld t1, 0(t0)
 	add t2, t0, -48
 	sext.w t3, t1
-	beqz t3, .L1574
+	beqz t3, .L1527
 	add t1, t1, -1
 	sd t1, 0(t0)
 	add t1, t0, -48
@@ -7354,55 +6965,54 @@ main:
 	add t1, t1, 1
 	add t2, t0, -48
 	sd t1, 0(t2)
-	j .L1572
-.L1574:
+	j .L1525
+.L1527:
 	mv t0, t2
-.L1575:
+.L1528:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L1582
+	beqz t2, .L1535
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, 48
-	ld t1, 0(t1)
-	add t1, t1, 1
 	add t2, t0, 48
+	ld t1, 0(t2)
+	add t1, t1, 1
 	sd t1, 0(t2)
 	li t1, 8
 	sub t0, t0, t1
-.L1577:
+.L1530:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	bnez t1, .L1581
-.L1578:
+	bnez t1, .L1534
+.L1531:
 	add t1, t0, 56
 	ld t1, 0(t1)
 	sext.w t2, t1
-	beqz t2, .L1580
+	beqz t2, .L1533
 	add t1, t1, -1
 	add t2, t0, 56
 	sd t1, 0(t2)
-	j .L1578
-.L1580:
+	j .L1531
+.L1533:
 	add t1, t1, 1
 	add t2, t0, 56
 	sd t1, 0(t2)
 	add t0, t0, 80
-	j .L1575
-.L1581:
+	j .L1528
+.L1534:
 	add t0, t0, -72
-	j .L1577
-.L1582:
+	j .L1530
+.L1535:
 	li t1, 80
 	sub t0, t0, t1
-	j .L1570
-.L1583:
+	j .L1523
+.L1536:
 	mv t0, t2
-.L1584:
+.L1537:
 	ld t1, 0(t0)
 	add t2, t0, -56
 	sext.w t3, t1
-	beqz t3, .L1586
+	beqz t3, .L1539
 	add t1, t1, -1
 	sd t1, 0(t0)
 	add t1, t0, -56
@@ -7410,14 +7020,14 @@ main:
 	add t1, t1, 1
 	add t2, t0, -56
 	sd t1, 0(t2)
-	j .L1584
-.L1586:
+	j .L1537
+.L1539:
 	mv t1, t2
-.L1587:
+.L1540:
 	ld t0, 0(t1)
 	add t2, t1, 56
 	sext.w t3, t0
-	beqz t3, .L1627
+	beqz t3, .L1580
 	add t0, t0, -1
 	sd t0, 0(t1)
 	add t0, t1, 56
@@ -7426,21 +7036,20 @@ main:
 	add t2, t1, 56
 	sd t0, 0(t2)
 	add t0, t1, 72
-.L1589:
+.L1542:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	beqz t1, .L1597
-	add t1, t0, 8
-	ld t1, 0(t1)
-	add t1, t1, 1
+	beqz t1, .L1550
 	add t2, t0, 8
+	ld t1, 0(t2)
+	add t1, t1, 1
 	sd t1, 0(t2)
 	add t0, t0, 40
-.L1591:
+.L1544:
 	ld t1, 0(t0)
 	add t2, t0, -32
 	sext.w t3, t1
-	beqz t3, .L1593
+	beqz t3, .L1546
 	add t1, t1, -1
 	sd t1, 0(t0)
 	add t1, t0, -32
@@ -7448,98 +7057,273 @@ main:
 	add t1, t1, -1
 	add t2, t0, -32
 	sd t1, 0(t2)
-	j .L1591
-.L1593:
+	j .L1544
+.L1546:
 	mv t0, t2
-.L1594:
+.L1547:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L1596
+	beqz t2, .L1549
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, 32
-	ld t1, 0(t1)
-	add t1, t1, 1
 	add t2, t0, 32
-	sd t1, 0(t2)
-	j .L1594
-.L1596:
-	add t0, t0, 64
-	j .L1589
-.L1597:
-	add t1, t0, -16
-	ld t1, 0(t1)
+	ld t1, 0(t2)
 	add t1, t1, 1
+	sd t1, 0(t2)
+	j .L1547
+.L1549:
+	add t0, t0, 64
+	j .L1542
+.L1550:
 	add t2, t0, -16
+	ld t1, 0(t2)
+	add t1, t1, 1
 	sd t1, 0(t2)
 	li t1, 72
 	sub t0, t0, t1
-.L1598:
+.L1551:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	beqz t1, .L1603
+	beqz t1, .L1556
 	add t0, t0, 40
+.L1553:
+	ld t1, 0(t0)
+	sext.w t2, t1
+	beqz t2, .L1555
+	add t1, t1, -1
+	sd t1, 0(t0)
+	add t2, t0, 16
+	ld t1, 0(t2)
+	add t1, t1, 1
+	sd t1, 0(t2)
+	j .L1553
+.L1555:
+	add t0, t0, -112
+	j .L1551
+.L1556:
+	add t0, t0, 72
+.L1557:
+	ld t1, 0(t0)
+	sext.w t1, t1
+	beqz t1, .L1559
+	add t0, t0, 72
+	j .L1557
+.L1559:
+	li t1, 72
+	sub t1, t0, t1
+.L1560:
+	ld t2, 0(t1)
+	add t0, t1, 56
+	sext.w t3, t2
+	beqz t3, .L1576
+.L1561:
+	add t3, t1, 8
+	ld t3, 0(t3)
+	sext.w t4, t3
+	beqz t4, .L1563
+	add t3, t3, -1
+	add t4, t1, 8
+	sd t3, 0(t4)
+	j .L1561
+.L1563:
+	add t2, t2, -1
+	sd t2, 0(t1)
+.L1564:
+	ld t1, 0(t0)
+	sext.w t2, t1
+	beqz t2, .L1572
+	add t1, t1, -1
+	sd t1, 0(t0)
+	add t2, t0, -56
+	ld t1, 0(t2)
+	add t1, t1, 1
+	sd t1, 0(t2)
+	li t1, 48
+	sub t0, t0, t1
+.L1566:
+	ld t1, 0(t0)
+	add t2, t0, -8
+	sext.w t3, t1
+	beqz t3, .L1568
+	add t2, t0, -8
+	ld t2, 0(t2)
+	add t2, t2, -1
+	add t3, t0, -8
+	sd t2, 0(t3)
+	add t1, t1, -1
+	sd t1, 0(t0)
+	add t2, t0, -24
+	ld t1, 0(t2)
+	add t1, t1, 1
+	sd t1, 0(t2)
+	j .L1566
+.L1568:
+	mv t0, t2
+.L1569:
+	ld t1, 0(t0)
+	sext.w t2, t1
+	beqz t2, .L1571
+	add t1, t1, -1
+	sd t1, 0(t0)
+	add t2, t0, 8
+	ld t1, 0(t2)
+	add t1, t1, 1
+	sd t1, 0(t2)
+	j .L1569
+.L1571:
+	add t0, t0, 56
+	j .L1564
+.L1572:
+	add t0, t0, -48
+.L1573:
+	ld t1, 0(t0)
+	sext.w t2, t1
+	beqz t2, .L1575
+	add t1, t1, -1
+	sd t1, 0(t0)
+	add t2, t0, 48
+	ld t1, 0(t2)
+	add t1, t1, 1
+	sd t1, 0(t2)
+	j .L1573
+.L1575:
+	add t2, t0, -8
+	ld t1, 0(t2)
+	add t1, t1, 1
+	sd t1, 0(t2)
+	li t1, 80
+	sub t1, t0, t1
+	j .L1560
+.L1576:
+	add t0, t1, 56
+	ld t0, 0(t0)
+	add t0, t0, -1
+	add t2, t1, 56
+	sd t0, 0(t2)
+.L1577:
+	add t0, t1, 24
+	ld t0, 0(t0)
+	sext.w t2, t0
+	beqz t2, .L1579
+	add t0, t0, -1
+	add t2, t1, 24
+	sd t0, 0(t2)
+	j .L1577
+.L1579:
+	add t0, t0, 1
+	add t2, t1, 24
+	sd t0, 0(t2)
+	j .L1540
+.L1580:
+	add t0, t0, 1
+	sd t0, 0(t1)
+	mv t0, t2
+.L1582:
+	ld t1, 0(t0)
+	add t2, t0, -56
+	sext.w t3, t1
+	beqz t3, .L1584
+	add t1, t1, -1
+	sd t1, 0(t0)
+	add t1, t0, -56
+	ld t1, 0(t1)
+	add t1, t1, -1
+	add t2, t0, -56
+	sd t1, 0(t2)
+	j .L1582
+.L1584:
+	add t1, t1, 1
+	sd t1, 0(t0)
+	mv t0, t2
+.L1586:
+	ld t1, 0(t0)
+	sext.w t2, t1
+	beqz t2, .L1684
+	add t1, t1, -1
+	sd t1, 0(t0)
+	add t2, t0, 56
+	ld t1, 0(t2)
+	add t1, t1, -1
+	sd t1, 0(t2)
+	add t0, t0, 72
+.L1588:
+	ld t1, 0(t0)
+	sext.w t1, t1
+	beqz t1, .L1593
+	add t0, t0, 40
+.L1590:
+	ld t1, 0(t0)
+	sext.w t2, t1
+	beqz t2, .L1592
+	add t1, t1, -1
+	sd t1, 0(t0)
+	add t2, t0, 16
+	ld t1, 0(t2)
+	add t1, t1, 1
+	sd t1, 0(t2)
+	j .L1590
+.L1592:
+	add t0, t0, 32
+	j .L1588
+.L1593:
+	add t1, t0, -72
+	mv t0, t1
+.L1595:
+	ld t1, 0(t0)
+	add t2, t0, 8
+	sext.w t3, t1
+	beqz t3, .L1610
+.L1596:
+	add t2, t0, 8
+	ld t2, 0(t2)
+	sext.w t3, t2
+	beqz t3, .L1598
+	add t2, t2, -1
+	add t3, t0, 8
+	sd t2, 0(t3)
+	j .L1596
+.L1598:
+	add t1, t1, -1
+	sd t1, 0(t0)
+	add t0, t0, 56
+.L1599:
+	ld t2, 0(t0)
+	mv t1, t0
+	li t0, 48
+	sub t0, t1, t0
+	sext.w t3, t2
+	bnez t3, .L1603
 .L1600:
 	ld t1, 0(t0)
 	sext.w t2, t1
 	beqz t2, .L1602
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, 16
-	ld t1, 0(t1)
+	add t2, t0, 48
+	ld t1, 0(t2)
 	add t1, t1, 1
-	add t2, t0, 16
 	sd t1, 0(t2)
 	j .L1600
 .L1602:
-	add t0, t0, -112
-	j .L1598
+	add t2, t0, -8
+	ld t1, 0(t2)
+	add t1, t1, 1
+	sd t1, 0(t2)
+	li t1, 80
+	sub t0, t0, t1
+	j .L1595
 .L1603:
-	add t0, t0, 72
-.L1604:
-	ld t1, 0(t0)
-	sext.w t1, t1
-	beqz t1, .L1606
-	add t0, t0, 72
-	j .L1604
-.L1606:
-	li t1, 72
-	sub t1, t0, t1
-.L1607:
-	ld t2, 0(t1)
-	add t0, t1, 56
-	sext.w t3, t2
-	beqz t3, .L1623
-.L1608:
-	add t3, t1, 8
-	ld t3, 0(t3)
-	sext.w t4, t3
-	beqz t4, .L1610
-	add t3, t3, -1
-	add t4, t1, 8
-	sd t3, 0(t4)
-	j .L1608
-.L1610:
 	add t2, t2, -1
 	sd t2, 0(t1)
-.L1611:
-	ld t1, 0(t0)
-	sext.w t2, t1
-	beqz t2, .L1619
-	add t1, t1, -1
-	sd t1, 0(t0)
-	add t1, t0, -56
-	ld t1, 0(t1)
+	add t2, t1, -56
+	ld t1, 0(t2)
 	add t1, t1, 1
-	add t2, t0, -56
 	sd t1, 0(t2)
-	li t1, 48
-	sub t0, t0, t1
-.L1613:
+.L1604:
 	ld t1, 0(t0)
 	add t2, t0, -8
 	sext.w t3, t1
-	beqz t3, .L1615
+	beqz t3, .L1606
 	add t2, t0, -8
 	ld t2, 0(t2)
 	add t2, t2, -1
@@ -7547,236 +7331,46 @@ main:
 	sd t2, 0(t3)
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, -24
-	ld t1, 0(t1)
-	add t1, t1, 1
 	add t2, t0, -24
+	ld t1, 0(t2)
+	add t1, t1, 1
 	sd t1, 0(t2)
-	j .L1613
-.L1615:
+	j .L1604
+.L1606:
 	mv t0, t2
-.L1616:
+.L1607:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L1618
+	beqz t2, .L1609
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, 8
-	ld t1, 0(t1)
-	add t1, t1, 1
 	add t2, t0, 8
-	sd t1, 0(t2)
-	j .L1616
-.L1618:
-	add t0, t0, 56
-	j .L1611
-.L1619:
-	add t0, t0, -48
-.L1620:
-	ld t1, 0(t0)
-	sext.w t2, t1
-	beqz t2, .L1622
-	add t1, t1, -1
-	sd t1, 0(t0)
-	add t1, t0, 48
-	ld t1, 0(t1)
+	ld t1, 0(t2)
 	add t1, t1, 1
-	add t2, t0, 48
 	sd t1, 0(t2)
-	j .L1620
-.L1622:
-	add t1, t0, -8
-	ld t1, 0(t1)
-	add t1, t1, 1
-	add t2, t0, -8
-	sd t1, 0(t2)
-	li t1, 80
-	sub t1, t0, t1
 	j .L1607
-.L1623:
-	add t0, t1, 56
-	ld t0, 0(t0)
-	add t0, t0, -1
-	add t2, t1, 56
-	sd t0, 0(t2)
-.L1624:
-	add t0, t1, 24
-	ld t0, 0(t0)
-	sext.w t2, t0
-	beqz t2, .L1626
-	add t0, t0, -1
-	add t2, t1, 24
-	sd t0, 0(t2)
-	j .L1624
-.L1626:
-	add t0, t0, 1
-	add t2, t1, 24
-	sd t0, 0(t2)
-	j .L1587
-.L1627:
-	add t0, t0, 1
-	sd t0, 0(t1)
-	mv t0, t2
-.L1629:
-	ld t1, 0(t0)
-	add t2, t0, -56
-	sext.w t3, t1
-	beqz t3, .L1631
-	add t1, t1, -1
-	sd t1, 0(t0)
-	add t1, t0, -56
-	ld t1, 0(t1)
-	add t1, t1, -1
-	add t2, t0, -56
-	sd t1, 0(t2)
-	j .L1629
-.L1631:
-	add t1, t1, 1
-	sd t1, 0(t0)
-	mv t0, t2
-.L1633:
-	ld t1, 0(t0)
-	sext.w t2, t1
-	beqz t2, .L1736
-	add t1, t1, -1
-	sd t1, 0(t0)
-	add t1, t0, 56
-	ld t1, 0(t1)
-	add t1, t1, -1
-	add t2, t0, 56
-	sd t1, 0(t2)
-	add t0, t0, 72
-.L1635:
-	ld t1, 0(t0)
-	sext.w t1, t1
-	beqz t1, .L1640
-	add t0, t0, 40
-.L1637:
-	ld t1, 0(t0)
-	sext.w t2, t1
-	beqz t2, .L1639
-	add t1, t1, -1
-	sd t1, 0(t0)
-	add t1, t0, 16
-	ld t1, 0(t1)
-	add t1, t1, 1
-	add t2, t0, 16
-	sd t1, 0(t2)
-	j .L1637
-.L1639:
-	add t0, t0, 32
-	j .L1635
-.L1640:
-	add t1, t0, -72
-	mv t0, t1
-.L1642:
-	ld t1, 0(t0)
-	add t2, t0, 8
-	sext.w t3, t1
-	beqz t3, .L1657
-.L1643:
-	add t2, t0, 8
-	ld t2, 0(t2)
-	sext.w t3, t2
-	beqz t3, .L1645
-	add t2, t2, -1
-	add t3, t0, 8
-	sd t2, 0(t3)
-	j .L1643
-.L1645:
-	add t1, t1, -1
-	sd t1, 0(t0)
+.L1609:
 	add t0, t0, 56
-.L1646:
-	ld t1, 0(t0)
-	mv t2, t0
-	li t0, 48
-	sub t0, t2, t0
-	sext.w t3, t1
-	bnez t3, .L1650
-.L1647:
-	ld t1, 0(t0)
-	sext.w t2, t1
-	beqz t2, .L1649
-	add t1, t1, -1
-	sd t1, 0(t0)
-	add t1, t0, 48
-	ld t1, 0(t1)
-	add t1, t1, 1
-	add t2, t0, 48
-	sd t1, 0(t2)
-	j .L1647
-.L1649:
-	add t1, t0, -8
-	ld t1, 0(t1)
-	add t1, t1, 1
-	add t2, t0, -8
-	sd t1, 0(t2)
-	li t1, 80
-	sub t0, t0, t1
-	j .L1642
-.L1650:
-	add t1, t1, -1
-	sd t1, 0(t2)
-	add t1, t2, -56
-	ld t1, 0(t1)
-	add t1, t1, 1
-	add t2, t2, -56
-	sd t1, 0(t2)
-.L1651:
-	ld t1, 0(t0)
-	add t2, t0, -8
-	sext.w t3, t1
-	beqz t3, .L1653
-	add t2, t0, -8
-	ld t2, 0(t2)
-	add t2, t2, -1
-	add t3, t0, -8
-	sd t2, 0(t3)
-	add t1, t1, -1
-	sd t1, 0(t0)
-	add t1, t0, -24
-	ld t1, 0(t1)
-	add t1, t1, 1
-	add t2, t0, -24
-	sd t1, 0(t2)
-	j .L1651
-.L1653:
-	mv t0, t2
-.L1654:
-	ld t1, 0(t0)
-	sext.w t2, t1
-	beqz t2, .L1656
-	add t1, t1, -1
-	sd t1, 0(t0)
-	add t1, t0, 8
-	ld t1, 0(t1)
-	add t1, t1, 1
-	add t2, t0, 8
-	sd t1, 0(t2)
-	j .L1654
-.L1656:
-	add t0, t0, 56
-	j .L1646
-.L1657:
+	j .L1599
+.L1610:
 	mv t1, t0
 	add t0, t1, 8
 	ld t0, 0(t0)
 	add t0, t0, 5
 	add t1, t1, 8
 	sd t0, 0(t1)
-.L1659:
+.L1612:
 	ld t0, 0(t2)
 	sext.w t1, t0
-	beqz t1, .L1664
+	beqz t1, .L1617
 	add t0, t0, -1
 	sd t0, 0(t2)
 	mv t0, t2
-.L1662:
+.L1615:
 	ld t1, 0(t0)
 	add t2, t0, 72
 	sext.w t3, t1
-	beqz t3, .L1659
+	beqz t3, .L1612
 	add t1, t1, -1
 	sd t1, 0(t0)
 	add t1, t0, 72
@@ -7784,33 +7378,32 @@ main:
 	add t1, t1, 1
 	add t2, t0, 72
 	sd t1, 0(t2)
-	j .L1662
-.L1664:
-	add t0, t2, 32
-	ld t0, 0(t0)
-	add t0, t0, 1
+	j .L1615
+.L1617:
 	add t1, t2, 32
+	ld t0, 0(t1)
+	add t0, t0, 1
 	sd t0, 0(t1)
 	li t0, 8
 	sub t0, t2, t0
-.L1665:
+.L1618:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	beqz t1, .L1667
+	beqz t1, .L1620
 	add t0, t0, -72
-	j .L1665
-.L1667:
+	j .L1618
+.L1620:
 	add t0, t0, 72
-.L1668:
+.L1621:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	beqz t1, .L1718
+	beqz t1, .L1670
 	add t0, t0, 40
-.L1670:
+.L1623:
 	ld t1, 0(t0)
 	add t2, t0, -40
 	sext.w t3, t1
-	beqz t3, .L1672
+	beqz t3, .L1625
 	add t1, t1, -1
 	sd t1, 0(t0)
 	add t1, t0, -40
@@ -7818,96 +7411,89 @@ main:
 	add t1, t1, -1
 	add t2, t0, -40
 	sd t1, 0(t2)
-	j .L1670
-.L1672:
+	j .L1623
+.L1625:
 	add t1, t1, 1
 	sd t1, 0(t0)
 	mv t0, t2
-.L1674:
-	ld t1, 0(t0)
-	mv t2, t0
+.L1627:
+	ld t2, 0(t0)
+	mv t1, t0
 	add t0, t0, 56
-	sext.w t3, t1
-	beqz t3, .L1689
+	sext.w t3, t2
+	beqz t3, .L1642
+	add t2, t2, -1
+	sd t2, 0(t1)
+	add t2, t1, 40
+	ld t1, 0(t2)
 	add t1, t1, -1
 	sd t1, 0(t2)
-	add t1, t2, 40
-	ld t1, 0(t1)
-	add t1, t1, -1
-	add t2, t2, 40
-	sd t1, 0(t2)
-.L1676:
+.L1629:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L1678
+	beqz t2, .L1631
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, -56
-	ld t1, 0(t1)
-	add t1, t1, 1
 	add t2, t0, -56
+	ld t1, 0(t2)
+	add t1, t1, 1
 	sd t1, 0(t2)
-	j .L1676
-.L1678:
+	j .L1629
+.L1631:
 	li t1, 56
 	sub t0, t0, t1
-.L1679:
+.L1632:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L1674
+	beqz t2, .L1627
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, 56
-	ld t1, 0(t1)
-	add t1, t1, 1
 	add t2, t0, 56
+	ld t1, 0(t2)
+	add t1, t1, 1
 	sd t1, 0(t2)
 	li t1, 72
 	sub t0, t0, t1
-.L1681:
+.L1634:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	bnez t1, .L1688
-.L1682:
+	bnez t1, .L1641
+.L1635:
 	add t1, t0, 32
 	ld t1, 0(t1)
 	sext.w t2, t1
-	beqz t2, .L1684
+	beqz t2, .L1637
 	add t1, t1, -1
 	add t2, t0, 32
 	sd t1, 0(t2)
-	j .L1682
-.L1684:
+	j .L1635
+.L1637:
 	add t1, t1, 1
 	add t2, t0, 32
 	sd t1, 0(t2)
 	add t0, t0, 72
-.L1685:
+.L1638:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	beqz t1, .L1687
+	beqz t1, .L1640
 	add t0, t0, 72
-	j .L1685
-.L1687:
-	add t1, t0, 8
-	ld t1, 0(t1)
-	add t1, t1, 1
+	j .L1638
+.L1640:
 	add t2, t0, 8
+	ld t1, 0(t2)
+	add t1, t1, 1
 	sd t1, 0(t2)
-	j .L1679
-.L1688:
+	j .L1632
+.L1641:
 	add t0, t0, -72
-	j .L1681
-.L1689:
-	mv t6, t2
-	mv t2, t1
-	mv t1, t6
+	j .L1634
+.L1642:
 	add t2, t2, 1
 	sd t2, 0(t1)
-.L1691:
+.L1643:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L1693
+	beqz t2, .L1645
 	add t1, t1, -1
 	sd t1, 0(t0)
 	li t1, 56
@@ -7915,28 +7501,27 @@ main:
 	ld t1, 0(t2)
 	add t1, t1, -1
 	sd t1, 0(t2)
-	j .L1691
-.L1693:
+	j .L1643
+.L1645:
 	add t1, t1, 1
 	sd t1, 0(t0)
 	add t0, t0, -56
-.L1694:
+.L1646:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L1711
+	beqz t2, .L1663
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, 56
-	ld t1, 0(t1)
-	add t1, t1, -1
 	add t2, t0, 56
+	ld t1, 0(t2)
+	add t1, t1, -1
 	sd t1, 0(t2)
 	add t0, t0, 40
-.L1696:
+.L1648:
 	ld t1, 0(t0)
 	add t2, t0, -40
 	sext.w t3, t1
-	beqz t3, .L1698
+	beqz t3, .L1650
 	add t1, t1, -1
 	sd t1, 0(t0)
 	add t1, t0, -40
@@ -7944,130 +7529,120 @@ main:
 	add t1, t1, 1
 	add t2, t0, -40
 	sd t1, 0(t2)
-	j .L1696
-.L1698:
+	j .L1648
+.L1650:
 	mv t0, t2
-.L1699:
+.L1651:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L1694
+	beqz t2, .L1646
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, 40
-	ld t1, 0(t1)
-	add t1, t1, 1
 	add t2, t0, 40
+	ld t1, 0(t2)
+	add t1, t1, 1
 	sd t1, 0(t2)
 	li t1, 72
 	sub t0, t0, t1
-.L1701:
+.L1653:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	bnez t1, .L1710
-.L1702:
+	bnez t1, .L1662
+.L1654:
 	add t1, t0, 24
 	ld t1, 0(t1)
 	sext.w t2, t1
-	beqz t2, .L1704
+	beqz t2, .L1656
 	add t1, t1, -1
 	add t2, t0, 24
 	sd t1, 0(t2)
-	j .L1702
-.L1704:
+	j .L1654
+.L1656:
 	add t1, t1, 1
 	add t2, t0, 24
 	sd t1, 0(t2)
 	add t0, t0, 72
-.L1705:
+.L1657:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	bnez t1, .L1709
-.L1706:
+	bnez t1, .L1661
+.L1658:
 	add t1, t0, 8
 	ld t1, 0(t1)
 	sext.w t2, t1
-	beqz t2, .L1708
+	beqz t2, .L1660
 	add t1, t1, -1
 	add t2, t0, 8
 	sd t1, 0(t2)
-	j .L1706
-.L1708:
+	j .L1658
+.L1660:
 	add t1, t1, 1
 	add t2, t0, 8
 	sd t1, 0(t2)
-	j .L1699
-.L1709:
+	j .L1651
+.L1661:
 	add t0, t0, 72
-	j .L1705
-.L1710:
+	j .L1657
+.L1662:
 	li t1, 72
 	sub t0, t0, t1
-	j .L1701
-.L1711:
+	j .L1653
+.L1663:
 	add t1, t1, 1
 	sd t1, 0(t0)
 	add t0, t0, 8
-.L1712:
+.L1664:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L1717
+	beqz t2, .L1669
 	add t1, t1, -1
 	sd t1, 0(t0)
 	add t0, t0, -8
-.L1714:
+.L1666:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	beqz t1, .L1716
+	beqz t1, .L1668
 	add t0, t0, 72
-	j .L1714
-.L1716:
+	j .L1666
+.L1668:
 	add t0, t0, -64
-	j .L1712
-.L1717:
+	j .L1664
+.L1669:
 	add t0, t0, 64
-	j .L1668
-.L1718:
+	j .L1621
+.L1670:
 	li t1, 72
-	sub t1, t0, t1
-	mv t0, t1
-.L1720:
+	sub t0, t0, t1
+.L1671:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	beqz t1, .L1722
-	add t0, t0, -72
-	j .L1720
-.L1722:
-	mv t1, t0
-	mv t0, t1
-.L1724:
+	bnez t1, .L1683
+.L1672:
 	add t1, t0, 32
 	ld t1, 0(t1)
 	sext.w t2, t1
-	beqz t2, .L1726
+	beqz t2, .L1674
 	add t1, t1, -1
 	add t2, t0, 32
 	sd t1, 0(t2)
-	j .L1724
-.L1726:
-	mv t1, t0
-	add t2, t1, 8
-	add t0, t1, 8
-	ld t0, 0(t0)
+	j .L1672
+.L1674:
+	add t2, t0, 8
+	ld t0, 0(t2)
 	add t0, t0, 5
-	add t1, t1, 8
-	sd t0, 0(t1)
-.L1728:
+	sd t0, 0(t2)
+.L1675:
 	ld t0, 0(t2)
 	sext.w t1, t0
-	beqz t1, .L1733
+	beqz t1, .L1680
 	add t0, t0, -1
 	sd t0, 0(t2)
 	mv t0, t2
-.L1731:
+.L1678:
 	ld t1, 0(t0)
 	add t2, t0, 72
 	sext.w t3, t1
-	beqz t3, .L1728
+	beqz t3, .L1675
 	add t1, t1, -1
 	sd t1, 0(t0)
 	add t1, t0, 72
@@ -8075,119 +7650,125 @@ main:
 	add t1, t1, 1
 	add t2, t0, 72
 	sd t1, 0(t2)
-	j .L1731
-.L1733:
-	add t0, t2, 32
-	ld t0, 0(t0)
-	add t0, t0, -1
+	j .L1678
+.L1680:
 	add t1, t2, 32
+	ld t0, 0(t1)
+	add t0, t0, -1
 	sd t0, 0(t1)
 	li t0, 8
 	sub t0, t2, t0
-.L1734:
+.L1681:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	beqz t1, .L1633
+	beqz t1, .L1586
 	li t1, 72
 	sub t0, t0, t1
-	j .L1734
-.L1736:
+	j .L1681
+.L1683:
+	add t0, t0, -72
+	j .L1671
+.L1684:
 	add t1, t0, 24
-	j .L74
-.L1737:
+	j .L63
+.L1685:
 	add t0, t0, -1
 	add t1, s1, 8
 	sd t0, 0(t1)
-	j .L1518
-.L1738:
-	mv t1, t0
+	j .L1473
+.L1686:
 	add t0, t0, -1
+	sd t0, 0(s1)
+	j .L1472
+.L1687:
 	add t1, t1, -1
-	sd t1, 0(s1)
-	j .L1517
-.L1739:
-	add t2, t2, -1
-	sd t2, 0(t1)
-	j .L1516
-.L1740:
+	li t2, 8
+	sub t2, s1, t2
+	sd t1, 0(t2)
+	j .L1471
+.L1688:
+	add t1, t1, -1
+	li t2, 16
+	sub t2, s1, t2
+	sd t1, 0(t2)
+	j .L1470
+.L1689:
+	add t1, t1, -1
+	add t2, s1, -24
+	sd t1, 0(t2)
+	j .L1469
+.L1690:
 	add t0, t0, -1
 	sd t0, 0(s1)
 	add t0, s1, -56
 	ld a0, 0(t0)
 	call putchar
-	j .L1509
-.L1741:
+	j .L1468
+.L1691:
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, 32
-	ld t1, 0(t1)
-	add t1, t1, 1
 	add t2, t0, 32
+	ld t1, 0(t2)
+	add t1, t1, 1
 	sd t1, 0(t2)
-.L1742:
+.L1692:
 	add t1, t0, 16
 	ld t1, 0(t1)
 	sext.w t2, t1
-	beqz t2, .L324
+	beqz t2, .L307
 	add t1, t1, -1
 	add t2, t0, 16
 	sd t1, 0(t2)
-	j .L1742
-.L1744:
-	mv t2, t0
+	j .L1692
+.L1694:
 	add t0, t0, -1
-	add t2, t2, -1
-	sd t2, 0(t1)
-	j .L75
-.L1745:
+	sd t0, 0(t1)
+	j .L64
+.L1695:
 	add t0, t1, -32
 	ld a0, 0(t0)
 	call putchar
-.L1746:
+.L1696:
 	ld t0, 0(s1)
 	sext.w t0, t0
-	beqz t0, .L1750
-.L1747:
+	beqz t0, .L1700
+.L1697:
 	add t0, s1, 48
 	ld t0, 0(t0)
 	sext.w t1, t0
-	beqz t1, .L1749
+	beqz t1, .L1699
 	add t0, t0, -1
 	add t1, s1, 48
 	sd t0, 0(t1)
-	j .L1747
-.L1749:
+	j .L1697
+.L1699:
 	add s1, s1, 72
-	j .L1746
-.L1750:
-	add t1, s1, -72
-	mv t0, t1
-.L1752:
+	j .L1696
+.L1700:
+	add t0, s1, -72
+.L1701:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	beqz t1, .L1754
+	beqz t1, .L1703
 	add t0, t0, -72
-	j .L1752
-.L1754:
-	mv t1, t0
-	add t2, t1, 8
-	add t0, t1, 8
-	ld t0, 0(t0)
+	j .L1701
+.L1703:
+	add t2, t0, 8
+	ld t0, 0(t2)
 	add t0, t0, 10
-	add t1, t1, 8
-	sd t0, 0(t1)
-.L1756:
+	sd t0, 0(t2)
+.L1704:
 	ld t0, 0(t2)
 	sext.w t1, t0
-	beqz t1, .L1761
+	beqz t1, .L1709
 	add t0, t0, -1
 	sd t0, 0(t2)
 	mv t0, t2
-.L1759:
+.L1707:
 	ld t1, 0(t0)
 	add t2, t0, 72
 	sext.w t3, t1
-	beqz t3, .L1756
+	beqz t3, .L1704
 	add t1, t1, -1
 	sd t1, 0(t0)
 	add t1, t0, 72
@@ -8195,32 +7776,30 @@ main:
 	add t1, t1, 1
 	add t2, t0, 72
 	sd t1, 0(t2)
-	j .L1759
-.L1761:
-	add t0, t2, 40
-	ld t0, 0(t0)
-	add t0, t0, 1
+	j .L1707
+.L1709:
 	add t1, t2, 40
-	sd t0, 0(t1)
-	add t0, t2, 112
-	ld t0, 0(t0)
+	ld t0, 0(t1)
 	add t0, t0, 1
+	sd t0, 0(t1)
 	add t1, t2, 112
+	ld t0, 0(t1)
+	add t0, t0, 1
 	sd t0, 0(t1)
 	li t0, 8
 	sub t0, t2, t0
-.L1762:
+.L1710:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	beqz t1, .L1764
+	beqz t1, .L1712
 	add t0, t0, -72
-	j .L1762
-.L1764:
+	j .L1710
+.L1712:
 	add t0, t0, 64
-.L1765:
+.L1713:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L1767
+	beqz t2, .L1715
 	add t1, t1, -1
 	sd t1, 0(t0)
 	li t1, 64
@@ -8228,51 +7807,48 @@ main:
 	ld t1, 0(t2)
 	add t1, t1, 1
 	sd t1, 0(t2)
-	j .L1765
-.L1767:
+	j .L1713
+.L1715:
 	add t0, t0, -64
-.L1768:
+.L1716:
 	ld t1, 0(t0)
 	add t2, t0, 64
 	sext.w t3, t1
-	beqz t3, .L1789
+	beqz t3, .L1737
 	add t1, t1, -1
 	sd t1, 0(t0)
 	add t1, t0, 64
-	ld t2, 0(t1)
-	add t1, t2, 1
-	add t2, t2, 1
-	add t3, t0, 64
-	sd t2, 0(t3)
-.L1770:
+	ld t1, 0(t1)
+	add t1, t1, 1
+	add t2, t0, 64
+	sd t1, 0(t2)
+.L1718:
 	sext.w t2, t1
-	beqz t2, .L1772
-	mv t2, t1
+	beqz t2, .L1720
 	add t1, t1, -1
-	add t2, t2, -1
-	add t3, t0, 64
-	sd t2, 0(t3)
-	j .L1770
-.L1772:
+	add t2, t0, 64
+	sd t1, 0(t2)
+	j .L1718
+.L1720:
 	add t0, t0, 72
-.L1773:
+.L1721:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	beqz t1, .L1775
+	beqz t1, .L1723
 	add t0, t0, 72
-	j .L1773
-.L1775:
+	j .L1721
+.L1723:
 	add t0, t0, -72
-.L1776:
+.L1724:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	beqz t1, .L1768
+	beqz t1, .L1716
 	add t0, t0, 64
-.L1778:
+.L1726:
 	ld t1, 0(t0)
 	add t2, t0, -56
 	sext.w t3, t1
-	beqz t3, .L1780
+	beqz t3, .L1728
 	add t1, t1, -1
 	sd t1, 0(t0)
 	add t1, t0, -56
@@ -8280,53 +7856,52 @@ main:
 	add t1, t1, 1
 	add t2, t0, -56
 	sd t1, 0(t2)
-	j .L1778
-.L1780:
+	j .L1726
+.L1728:
 	mv t0, t2
-.L1781:
+.L1729:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L1788
+	beqz t2, .L1736
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, 56
-	ld t1, 0(t1)
-	add t1, t1, 1
 	add t2, t0, 56
+	ld t1, 0(t2)
+	add t1, t1, 1
 	sd t1, 0(t2)
 	li t1, 8
 	sub t0, t0, t1
-.L1783:
+.L1731:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	bnez t1, .L1787
-.L1784:
+	bnez t1, .L1735
+.L1732:
 	add t1, t0, 64
 	ld t1, 0(t1)
 	sext.w t2, t1
-	beqz t2, .L1786
+	beqz t2, .L1734
 	add t1, t1, -1
 	add t2, t0, 64
 	sd t1, 0(t2)
-	j .L1784
-.L1786:
+	j .L1732
+.L1734:
 	add t1, t1, 1
 	add t2, t0, 64
 	sd t1, 0(t2)
 	add t0, t0, 80
-	j .L1781
-.L1787:
+	j .L1729
+.L1735:
 	add t0, t0, -72
-	j .L1783
-.L1788:
+	j .L1731
+.L1736:
 	add t0, t0, -80
-	j .L1776
-.L1789:
+	j .L1724
+.L1737:
 	mv t0, t2
-.L1790:
+.L1738:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L1792
+	beqz t2, .L1740
 	add t1, t1, -1
 	sd t1, 0(t0)
 	li t1, 64
@@ -8334,14 +7909,14 @@ main:
 	ld t1, 0(t2)
 	add t1, t1, 1
 	sd t1, 0(t2)
-	j .L1790
-.L1792:
+	j .L1738
+.L1740:
 	add t1, t0, -64
-.L1793:
+.L1741:
 	ld t0, 0(t1)
 	add t2, t1, 64
 	sext.w t3, t0
-	beqz t3, .L1833
+	beqz t3, .L1781
 	add t0, t0, -1
 	sd t0, 0(t1)
 	add t0, t1, 64
@@ -8350,21 +7925,20 @@ main:
 	add t2, t1, 64
 	sd t0, 0(t2)
 	add t0, t1, 72
-.L1795:
+.L1743:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	beqz t1, .L1803
-	add t1, t0, 8
-	ld t1, 0(t1)
-	add t1, t1, 1
+	beqz t1, .L1751
 	add t2, t0, 8
+	ld t1, 0(t2)
+	add t1, t1, 1
 	sd t1, 0(t2)
 	add t0, t0, 48
-.L1797:
+.L1745:
 	ld t1, 0(t0)
 	add t2, t0, -40
 	sext.w t3, t1
-	beqz t3, .L1799
+	beqz t3, .L1747
 	add t1, t1, -1
 	sd t1, 0(t0)
 	add t1, t0, -40
@@ -8372,97 +7946,93 @@ main:
 	add t1, t1, -1
 	add t2, t0, -40
 	sd t1, 0(t2)
-	j .L1797
-.L1799:
+	j .L1745
+.L1747:
 	mv t0, t2
-.L1800:
+.L1748:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L1802
+	beqz t2, .L1750
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, 40
-	ld t1, 0(t1)
-	add t1, t1, 1
 	add t2, t0, 40
-	sd t1, 0(t2)
-	j .L1800
-.L1802:
-	add t0, t0, 64
-	j .L1795
-.L1803:
-	add t1, t0, -8
-	ld t1, 0(t1)
+	ld t1, 0(t2)
 	add t1, t1, 1
+	sd t1, 0(t2)
+	j .L1748
+.L1750:
+	add t0, t0, 64
+	j .L1743
+.L1751:
 	add t2, t0, -8
+	ld t1, 0(t2)
+	add t1, t1, 1
 	sd t1, 0(t2)
 	li t1, 72
 	sub t0, t0, t1
-.L1804:
+.L1752:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	beqz t1, .L1809
+	beqz t1, .L1757
 	add t0, t0, 48
-.L1806:
+.L1754:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L1808
+	beqz t2, .L1756
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, 16
-	ld t1, 0(t1)
-	add t1, t1, 1
 	add t2, t0, 16
+	ld t1, 0(t2)
+	add t1, t1, 1
 	sd t1, 0(t2)
-	j .L1806
-.L1808:
+	j .L1754
+.L1756:
 	add t0, t0, -120
-	j .L1804
-.L1809:
+	j .L1752
+.L1757:
 	add t0, t0, 72
-.L1810:
+.L1758:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	beqz t1, .L1812
+	beqz t1, .L1760
 	add t0, t0, 72
-	j .L1810
-.L1812:
+	j .L1758
+.L1760:
 	add t1, t0, -72
-.L1813:
+.L1761:
 	ld t2, 0(t1)
 	add t0, t1, 64
 	sext.w t3, t2
-	beqz t3, .L1829
-.L1814:
+	beqz t3, .L1777
+.L1762:
 	add t3, t1, 8
 	ld t3, 0(t3)
 	sext.w t4, t3
-	beqz t4, .L1816
+	beqz t4, .L1764
 	add t3, t3, -1
 	add t4, t1, 8
 	sd t3, 0(t4)
-	j .L1814
-.L1816:
+	j .L1762
+.L1764:
 	add t2, t2, -1
 	sd t2, 0(t1)
-.L1817:
+.L1765:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L1825
+	beqz t2, .L1773
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, -64
-	ld t1, 0(t1)
-	add t1, t1, 1
 	add t2, t0, -64
+	ld t1, 0(t2)
+	add t1, t1, 1
 	sd t1, 0(t2)
 	li t1, 56
 	sub t0, t0, t1
-.L1819:
+.L1767:
 	ld t1, 0(t0)
 	add t2, t0, -8
 	sext.w t3, t1
-	beqz t3, .L1821
+	beqz t3, .L1769
 	add t2, t0, -8
 	ld t2, 0(t2)
 	add t2, t2, -1
@@ -8470,81 +8040,77 @@ main:
 	sd t2, 0(t3)
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, -16
-	ld t1, 0(t1)
-	add t1, t1, 1
 	add t2, t0, -16
+	ld t1, 0(t2)
+	add t1, t1, 1
 	sd t1, 0(t2)
-	j .L1819
-.L1821:
+	j .L1767
+.L1769:
 	mv t0, t2
-.L1822:
+.L1770:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L1824
+	beqz t2, .L1772
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, 8
-	ld t1, 0(t1)
-	add t1, t1, 1
 	add t2, t0, 8
+	ld t1, 0(t2)
+	add t1, t1, 1
 	sd t1, 0(t2)
-	j .L1822
-.L1824:
+	j .L1770
+.L1772:
 	add t0, t0, 64
-	j .L1817
-.L1825:
+	j .L1765
+.L1773:
 	add t0, t0, -56
-.L1826:
+.L1774:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L1828
+	beqz t2, .L1776
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, 56
-	ld t1, 0(t1)
-	add t1, t1, 1
 	add t2, t0, 56
-	sd t1, 0(t2)
-	j .L1826
-.L1828:
-	add t1, t0, -8
-	ld t1, 0(t1)
+	ld t1, 0(t2)
 	add t1, t1, 1
+	sd t1, 0(t2)
+	j .L1774
+.L1776:
 	add t2, t0, -8
+	ld t1, 0(t2)
+	add t1, t1, 1
 	sd t1, 0(t2)
 	li t1, 80
 	sub t1, t0, t1
-	j .L1813
-.L1829:
+	j .L1761
+.L1777:
 	add t0, t1, 64
 	ld t0, 0(t0)
 	add t0, t0, -1
 	add t2, t1, 64
 	sd t0, 0(t2)
-.L1830:
+.L1778:
 	add t0, t1, 24
 	ld t0, 0(t0)
 	sext.w t2, t0
-	beqz t2, .L1832
+	beqz t2, .L1780
 	add t0, t0, -1
 	add t2, t1, 24
 	sd t0, 0(t2)
-	j .L1830
-.L1832:
+	j .L1778
+.L1780:
 	add t0, t0, 1
 	add t2, t1, 24
 	sd t0, 0(t2)
-	j .L1793
-.L1833:
+	j .L1741
+.L1781:
 	add t0, t0, 1
 	sd t0, 0(t1)
 	mv t0, t2
-.L1835:
+.L1783:
 	ld t1, 0(t0)
 	add t2, t0, -64
 	sext.w t3, t1
-	beqz t3, .L1837
+	beqz t3, .L1785
 	add t1, t1, -1
 	sd t1, 0(t0)
 	add t1, t0, -64
@@ -8552,105 +8118,100 @@ main:
 	add t1, t1, -1
 	add t2, t0, -64
 	sd t1, 0(t2)
-	j .L1835
-.L1837:
+	j .L1783
+.L1785:
 	add t1, t1, 1
 	sd t1, 0(t0)
 	mv t0, t2
-.L1839:
+.L1787:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L1943
+	beqz t2, .L1886
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, 64
-	ld t1, 0(t1)
-	add t1, t1, -1
 	add t2, t0, 64
+	ld t1, 0(t2)
+	add t1, t1, -1
 	sd t1, 0(t2)
 	add t0, t0, 72
-.L1841:
+.L1789:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	beqz t1, .L1846
+	beqz t1, .L1794
 	add t0, t0, 48
-.L1843:
+.L1791:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L1845
+	beqz t2, .L1793
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, 16
-	ld t1, 0(t1)
-	add t1, t1, 1
 	add t2, t0, 16
+	ld t1, 0(t2)
+	add t1, t1, 1
 	sd t1, 0(t2)
-	j .L1843
-.L1845:
+	j .L1791
+.L1793:
 	add t0, t0, 24
-	j .L1841
-.L1846:
+	j .L1789
+.L1794:
 	add t1, t0, -72
 	mv t0, t1
-.L1848:
+.L1796:
 	ld t1, 0(t0)
 	add t2, t0, 8
 	sext.w t3, t1
-	beqz t3, .L1863
-.L1849:
+	beqz t3, .L1811
+.L1797:
 	add t2, t0, 8
 	ld t2, 0(t2)
 	sext.w t3, t2
-	beqz t3, .L1851
+	beqz t3, .L1799
 	add t2, t2, -1
 	add t3, t0, 8
 	sd t2, 0(t3)
-	j .L1849
-.L1851:
+	j .L1797
+.L1799:
 	add t1, t1, -1
 	sd t1, 0(t0)
 	add t0, t0, 64
-.L1852:
-	ld t1, 0(t0)
-	mv t2, t0
+.L1800:
+	ld t2, 0(t0)
+	mv t1, t0
 	li t0, 56
-	sub t0, t2, t0
-	sext.w t3, t1
-	bnez t3, .L1856
-.L1853:
+	sub t0, t1, t0
+	sext.w t3, t2
+	bnez t3, .L1804
+.L1801:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L1855
+	beqz t2, .L1803
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, 56
-	ld t1, 0(t1)
-	add t1, t1, 1
 	add t2, t0, 56
-	sd t1, 0(t2)
-	j .L1853
-.L1855:
-	add t1, t0, -8
-	ld t1, 0(t1)
+	ld t1, 0(t2)
 	add t1, t1, 1
+	sd t1, 0(t2)
+	j .L1801
+.L1803:
 	add t2, t0, -8
+	ld t1, 0(t2)
+	add t1, t1, 1
 	sd t1, 0(t2)
 	li t1, 80
 	sub t0, t0, t1
-	j .L1848
-.L1856:
-	add t1, t1, -1
-	sd t1, 0(t2)
-	add t1, t2, -64
-	ld t1, 0(t1)
+	j .L1796
+.L1804:
+	add t2, t2, -1
+	sd t2, 0(t1)
+	add t2, t1, -64
+	ld t1, 0(t2)
 	add t1, t1, 1
-	add t2, t2, -64
 	sd t1, 0(t2)
-.L1857:
+.L1805:
 	ld t1, 0(t0)
 	add t2, t0, -8
 	sext.w t3, t1
-	beqz t3, .L1859
+	beqz t3, .L1807
 	add t2, t0, -8
 	ld t2, 0(t2)
 	add t2, t2, -1
@@ -8658,48 +8219,46 @@ main:
 	sd t2, 0(t3)
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, -16
-	ld t1, 0(t1)
-	add t1, t1, 1
 	add t2, t0, -16
+	ld t1, 0(t2)
+	add t1, t1, 1
 	sd t1, 0(t2)
-	j .L1857
-.L1859:
+	j .L1805
+.L1807:
 	mv t0, t2
-.L1860:
+.L1808:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L1862
+	beqz t2, .L1810
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, 8
-	ld t1, 0(t1)
-	add t1, t1, 1
 	add t2, t0, 8
+	ld t1, 0(t2)
+	add t1, t1, 1
 	sd t1, 0(t2)
-	j .L1860
-.L1862:
+	j .L1808
+.L1810:
 	add t0, t0, 64
-	j .L1852
-.L1863:
+	j .L1800
+.L1811:
 	mv t1, t0
 	add t0, t1, 8
 	ld t0, 0(t0)
 	add t0, t0, 5
 	add t1, t1, 8
 	sd t0, 0(t1)
-.L1865:
+.L1813:
 	ld t0, 0(t2)
 	sext.w t1, t0
-	beqz t1, .L1870
+	beqz t1, .L1818
 	add t0, t0, -1
 	sd t0, 0(t2)
 	mv t0, t2
-.L1868:
+.L1816:
 	ld t1, 0(t0)
 	add t2, t0, 72
 	sext.w t3, t1
-	beqz t3, .L1865
+	beqz t3, .L1813
 	add t1, t1, -1
 	sd t1, 0(t0)
 	add t1, t0, 72
@@ -8707,68 +8266,64 @@ main:
 	add t1, t1, 1
 	add t2, t0, 72
 	sd t1, 0(t2)
-	j .L1868
-.L1870:
-	add t0, t2, 40
-	ld t0, 0(t0)
-	add t0, t0, 1
+	j .L1816
+.L1818:
 	add t1, t2, 40
-	sd t0, 0(t1)
-	add t0, t2, 256
-	ld t0, 0(t0)
+	ld t0, 0(t1)
 	add t0, t0, 1
+	sd t0, 0(t1)
 	add t1, t2, 256
+	ld t0, 0(t1)
+	add t0, t0, 1
 	sd t0, 0(t1)
 	add t0, t2, 208
-.L1871:
+.L1819:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	beqz t1, .L1873
+	beqz t1, .L1821
 	add t0, t0, -72
-	j .L1871
-.L1873:
+	j .L1819
+.L1821:
 	add t0, t0, 72
-.L1874:
+.L1822:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	beqz t1, .L1925
+	beqz t1, .L1872
 	add t0, t0, 48
-.L1876:
+.L1824:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L1878
+	beqz t2, .L1826
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, -48
-	ld t1, 0(t1)
-	add t1, t1, -1
 	add t2, t0, -48
+	ld t1, 0(t2)
+	add t1, t1, -1
 	sd t1, 0(t2)
-	j .L1876
-.L1878:
+	j .L1824
+.L1826:
 	add t1, t1, 1
 	sd t1, 0(t0)
 	li t1, 48
 	sub t1, t0, t1
 	mv t0, t1
-.L1880:
-	ld t1, 0(t0)
-	mv t2, t0
+.L1828:
+	ld t2, 0(t0)
+	mv t1, t0
 	add t0, t0, 64
-	sext.w t3, t1
-	beqz t3, .L1895
+	sext.w t3, t2
+	beqz t3, .L1843
+	add t2, t2, -1
+	sd t2, 0(t1)
+	add t2, t1, 48
+	ld t1, 0(t2)
 	add t1, t1, -1
 	sd t1, 0(t2)
-	add t1, t2, 48
-	ld t1, 0(t1)
-	add t1, t1, -1
-	add t2, t2, 48
-	sd t1, 0(t2)
-.L1882:
+.L1830:
 	ld t1, 0(t0)
 	add t2, t0, -64
 	sext.w t3, t1
-	beqz t3, .L1884
+	beqz t3, .L1832
 	add t1, t1, -1
 	sd t1, 0(t0)
 	add t1, t0, -64
@@ -8776,68 +8331,63 @@ main:
 	add t1, t1, 1
 	add t2, t0, -64
 	sd t1, 0(t2)
-	j .L1882
-.L1884:
+	j .L1830
+.L1832:
 	mv t0, t2
-.L1885:
+.L1833:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L1880
+	beqz t2, .L1828
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, 64
-	ld t1, 0(t1)
-	add t1, t1, 1
 	add t2, t0, 64
+	ld t1, 0(t2)
+	add t1, t1, 1
 	sd t1, 0(t2)
 	li t1, 72
 	sub t0, t0, t1
-.L1887:
+.L1835:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	bnez t1, .L1894
-.L1888:
+	bnez t1, .L1842
+.L1836:
 	add t1, t0, 32
 	ld t1, 0(t1)
 	sext.w t2, t1
-	beqz t2, .L1890
+	beqz t2, .L1838
 	add t1, t1, -1
 	add t2, t0, 32
 	sd t1, 0(t2)
-	j .L1888
-.L1890:
+	j .L1836
+.L1838:
 	add t1, t1, 1
 	add t2, t0, 32
 	sd t1, 0(t2)
 	add t0, t0, 72
-.L1891:
+.L1839:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	beqz t1, .L1893
+	beqz t1, .L1841
 	add t0, t0, 72
-	j .L1891
-.L1893:
-	add t1, t0, 8
-	ld t1, 0(t1)
-	add t1, t1, 1
+	j .L1839
+.L1841:
 	add t2, t0, 8
+	ld t1, 0(t2)
+	add t1, t1, 1
 	sd t1, 0(t2)
-	j .L1885
-.L1894:
+	j .L1833
+.L1842:
 	li t1, 72
 	sub t0, t0, t1
-	j .L1887
-.L1895:
-	mv t6, t2
-	mv t2, t1
-	mv t1, t6
+	j .L1835
+.L1843:
 	add t2, t2, 1
 	sd t2, 0(t1)
-.L1897:
+.L1844:
 	ld t1, 0(t0)
 	add t2, t0, -64
 	sext.w t3, t1
-	beqz t3, .L1899
+	beqz t3, .L1846
 	add t1, t1, -1
 	sd t1, 0(t0)
 	add t1, t0, -64
@@ -8845,28 +8395,27 @@ main:
 	add t1, t1, -1
 	add t2, t0, -64
 	sd t1, 0(t2)
-	j .L1897
-.L1899:
+	j .L1844
+.L1846:
 	add t1, t1, 1
 	sd t1, 0(t0)
 	mv t0, t2
-.L1901:
+.L1848:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L1918
+	beqz t2, .L1865
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, 64
-	ld t1, 0(t1)
-	add t1, t1, -1
 	add t2, t0, 64
+	ld t1, 0(t2)
+	add t1, t1, -1
 	sd t1, 0(t2)
 	add t0, t0, 48
-.L1903:
+.L1850:
 	ld t1, 0(t0)
 	add t2, t0, -48
 	sext.w t3, t1
-	beqz t3, .L1905
+	beqz t3, .L1852
 	add t1, t1, -1
 	sd t1, 0(t0)
 	add t1, t0, -48
@@ -8874,131 +8423,120 @@ main:
 	add t1, t1, 1
 	add t2, t0, -48
 	sd t1, 0(t2)
-	j .L1903
-.L1905:
+	j .L1850
+.L1852:
 	mv t0, t2
-.L1906:
+.L1853:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L1901
+	beqz t2, .L1848
 	add t1, t1, -1
 	sd t1, 0(t0)
-	add t1, t0, 48
-	ld t1, 0(t1)
-	add t1, t1, 1
 	add t2, t0, 48
+	ld t1, 0(t2)
+	add t1, t1, 1
 	sd t1, 0(t2)
 	li t1, 72
 	sub t0, t0, t1
-.L1908:
+.L1855:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	bnez t1, .L1917
-.L1909:
+	bnez t1, .L1864
+.L1856:
 	add t1, t0, 24
 	ld t1, 0(t1)
 	sext.w t2, t1
-	beqz t2, .L1911
+	beqz t2, .L1858
 	add t1, t1, -1
 	add t2, t0, 24
 	sd t1, 0(t2)
-	j .L1909
-.L1911:
+	j .L1856
+.L1858:
 	add t1, t1, 1
 	add t2, t0, 24
 	sd t1, 0(t2)
 	add t0, t0, 72
-.L1912:
+.L1859:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	bnez t1, .L1916
-.L1913:
+	bnez t1, .L1863
+.L1860:
 	add t1, t0, 8
 	ld t1, 0(t1)
 	sext.w t2, t1
-	beqz t2, .L1915
+	beqz t2, .L1862
 	add t1, t1, -1
 	add t2, t0, 8
 	sd t1, 0(t2)
-	j .L1913
-.L1915:
+	j .L1860
+.L1862:
 	add t1, t1, 1
 	add t2, t0, 8
 	sd t1, 0(t2)
-	j .L1906
-.L1916:
+	j .L1853
+.L1863:
 	add t0, t0, 72
-	j .L1912
-.L1917:
+	j .L1859
+.L1864:
 	add t0, t0, -72
-	j .L1908
-.L1918:
+	j .L1855
+.L1865:
 	add t1, t1, 1
 	sd t1, 0(t0)
 	add t0, t0, 8
-.L1919:
+.L1866:
 	ld t1, 0(t0)
 	sext.w t2, t1
-	beqz t2, .L1924
+	beqz t2, .L1871
 	add t1, t1, -1
 	sd t1, 0(t0)
 	add t0, t0, -8
-.L1921:
+.L1868:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	beqz t1, .L1923
+	beqz t1, .L1870
 	add t0, t0, 72
-	j .L1921
-.L1923:
+	j .L1868
+.L1870:
 	add t0, t0, -64
-	j .L1919
-.L1924:
+	j .L1866
+.L1871:
 	add t0, t0, 64
-	j .L1874
-.L1925:
-	add t1, t0, -72
-	mv t0, t1
-.L1927:
+	j .L1822
+.L1872:
+	add t0, t0, -72
+.L1873:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	beqz t1, .L1929
-	add t0, t0, -72
-	j .L1927
-.L1929:
-	mv t1, t0
-	mv t0, t1
-.L1931:
+	bnez t1, .L1885
+.L1874:
 	add t1, t0, 32
 	ld t1, 0(t1)
 	sext.w t2, t1
-	beqz t2, .L1933
+	beqz t2, .L1876
 	add t1, t1, -1
 	add t2, t0, 32
 	sd t1, 0(t2)
-	j .L1931
-.L1933:
-	mv t1, t0
-	add t2, t1, 8
-	add t0, t1, 8
-	ld t0, 0(t0)
-	add t3, t0, 4
-	add t4, t1, 8
-	sd t3, 0(t4)
+	j .L1874
+.L1876:
+	add t2, t0, 8
+	ld t0, 0(t2)
+	add t1, t0, 4
+	sd t1, 0(t2)
 	add t0, t0, 5
-	add t1, t1, 8
-	sd t0, 0(t1)
-.L1935:
+	sd t0, 0(t2)
+.L1877:
 	ld t0, 0(t2)
 	sext.w t1, t0
-	beqz t1, .L1940
+	beqz t1, .L1882
 	add t0, t0, -1
 	sd t0, 0(t2)
 	mv t0, t2
-.L1938:
+.L1880:
 	ld t1, 0(t0)
 	add t2, t0, 72
 	sext.w t3, t1
-	beqz t3, .L1935
+	beqz t3, .L1877
 	add t1, t1, -1
 	sd t1, 0(t0)
 	add t1, t0, 72
@@ -9006,30 +8544,34 @@ main:
 	add t1, t1, 1
 	add t2, t0, 72
 	sd t1, 0(t2)
-	j .L1938
-.L1940:
-	add t0, t2, 40
-	ld t0, 0(t0)
-	add t0, t0, -1
+	j .L1880
+.L1882:
 	add t1, t2, 40
-	sd t0, 0(t1)
-	add t0, t2, 256
-	ld t0, 0(t0)
+	ld t0, 0(t1)
 	add t0, t0, -1
+	sd t0, 0(t1)
 	add t1, t2, 256
+	ld t0, 0(t1)
+	add t0, t0, -1
 	sd t0, 0(t1)
 	add t0, t2, 208
-.L1941:
+.L1883:
 	ld t1, 0(t0)
 	sext.w t1, t1
-	beqz t1, .L1839
+	beqz t1, .L1787
 	li t1, 72
 	sub t0, t0, t1
-	j .L1941
-.L1943:
+	j .L1883
+.L1885:
+	add t0, t0, -72
+	j .L1873
+.L1886:
 	add t0, t0, 24
-	j .L43
-.L1944:
+	j .L37
+.L1887:
+	add t0, t0, -72
+	j .L44
+.L1888:
 	li a0, 0
 	ld s1, 0(sp)
 	ld s2, 8(sp)
@@ -9037,6 +8579,9 @@ main:
 	ld ra, 8(fp)
 	ld fp, 0(fp)
 	ret
+.L1890:
+	add t0, t0, -72
+	j .L17
 .type main, @function
 .size main, .-main
 /* end function main */

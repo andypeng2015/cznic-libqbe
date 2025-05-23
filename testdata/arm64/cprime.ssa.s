@@ -11,49 +11,54 @@ main:
 .L2:
 	mov	w0, w1
 	cmp	w3, #201
-	beq	.L15
+	beq	.L17
 	mov	w1, #2
-	sdiv	w18, w0, w1
-	msub	w1, w18, w1, w0
+	sdiv	w17, w0, w1
+	msub	w1, w17, w1, w0
 	cmp	w1, #0
-	cset	w2, ne
-	mov	w1, #3
+	beq	.L5
+	mov	w2, #1
+	b	.L6
 .L5:
+	mov	w2, #0
+.L6:
+	mov	w1, #3
+.L7:
 	cmp	w1, w0
-	bge	.L9
-	sdiv	w18, w0, w1
-	msub	w5, w18, w1, w0
+	bge	.L11
+	sdiv	w17, w0, w1
+	msub	w5, w17, w1, w0
 	cmp	w5, #0
-	beq	.L8
+	beq	.L10
 	mov	w5, #2
 	add	w1, w1, w5
-	b	.L5
-.L8:
+	b	.L7
+.L10:
 	mov	w2, #0
-.L9:
+.L11:
 	cmp	w2, #0
-	bne	.L11
+	bne	.L13
 	mov	w1, w0
 	mov	w0, w4
-	b	.L13
-.L11:
+	b	.L15
+.L13:
 	mov	w1, w0
 	mov	w0, #1
 	add	w3, w3, w0
 	mov	w0, w1
-.L13:
+.L15:
 	mov	w2, #1
 	add	w1, w1, w2
 	mov	w4, w0
 	b	.L2
-.L15:
-	cmp	w4, #1229
-	bne	.L17
-	mov	w0, #0
-	b	.L18
 .L17:
+	cmp	w4, #1229
+	bne	.L19
+	mov	w0, #0
+	b	.L20
+.L19:
 	mov	w0, #1
-.L18:
+.L20:
 	ldp	x29, x30, [sp], 16
 	ret
 .type main, @function

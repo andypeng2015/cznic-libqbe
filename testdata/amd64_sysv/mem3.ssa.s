@@ -34,9 +34,9 @@ main:
 	callq func
 	movq 16(%rax), %rax
 	cmpq $2, %rax
-	jz .Lbb5
+	jz .Lbb6
 	callq abort
-.Lbb5:
+.Lbb6:
 	movl $0, %eax
 	leave
 	ret

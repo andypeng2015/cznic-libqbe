@@ -17,8 +17,8 @@ import (
 	"testing"
 
 	"github.com/pmezard/go-difflib/difflib"
-	_ "modernc.org/ccgo/v3/lib"
 	_ "modernc.org/ccgo/v4/lib"
+	_ "modernc.org/fileutil/ccgo"
 	_ "modernc.org/gc/v3"
 	"modernc.org/libc"
 )

@@ -5,6 +5,7 @@ _test:
 	movl $0, %edx
 	movl $0, %ecx
 	movl $0, %eax
+.p2align 4
 Lbb2:
 	movl %ecx, %esi
 	movl %eax, %ecx

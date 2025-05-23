@@ -12,9 +12,6 @@ _func:
 	add	x1, x0, x1
 	mov	x0, #2
 	str	x0, [x1]
-	mov	x1, #8
-	add	x0, x29, #24
-	add	x1, x0, x1
 	mov	x2, #8
 	add	x0, x29, #24
 	add	x0, x0, x2
@@ -68,9 +65,9 @@ _main:
 	add	x0, x0, x1
 	ldr	x0, [x0]
 	cmp	x0, #2
-	beq	L5
+	beq	L6
 	bl	_abort
-L5:
+L6:
 	mov	w0, #0
 	ldp	x29, x30, [sp], 48
 	ret

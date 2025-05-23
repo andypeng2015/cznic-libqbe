@@ -6,12 +6,12 @@ ifmv:
 	sd ra, -8(sp)
 	add fp, sp, -16
 	add sp, sp, -16
-	bnez a0, .L2
+	bnez a0, .L3
 	subw a0, a1, a2
-	j .L3
-.L2:
-	addw a0, a1, a2
+	j .L4
 .L3:
+	addw a0, a1, a2
+.L4:
 	add sp, fp, 16
 	ld ra, 8(fp)
 	ld fp, 0(fp)
@@ -29,11 +29,11 @@ hoist1:
 	add fp, sp, -16
 	add sp, sp, -16
 	li t0, 0
-.L5:
+.L7:
 	li t1, 1
 	subw a0, a0, t1
 	addw t0, t0, 1
-	bnez a0, .L5
+	bnez a0, .L7
 	addw t1, a1, a2
 	addw a0, t1, t0
 	add sp, fp, 16
@@ -54,11 +54,11 @@ hoist2:
 	add sp, sp, -16
 	addw t1, a1, a2
 	li t0, 0
-.L9:
+.L12:
 	li t2, 1
 	subw a0, a0, t2
 	addw t0, t0, t1
-	bnez a0, .L9
+	bnez a0, .L12
 	addw a0, t1, t0
 	add sp, fp, 16
 	ld ra, 8(fp)

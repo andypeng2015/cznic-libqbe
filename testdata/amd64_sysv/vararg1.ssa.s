@@ -28,8 +28,8 @@ f:
 	movq %rbp, %rax
 	addq $-176, %rax
 	movq %rax, -192(%rbp)
-	movslq -204(%rbp), %rcx
-	cmpl $176, %ecx
+	movslq -208(%rbp), %rcx
+	cmpl $48, %ecx
 	jb .Lbb2
 	movq -200(%rbp), %rax
 	movq %rax, %rcx
@@ -39,9 +39,23 @@ f:
 .Lbb2:
 	movq -192(%rbp), %rax
 	addq %rcx, %rax
+	addl $8, %ecx
+	movl %ecx, -208(%rbp)
+.Lbb3:
+	movslq -204(%rbp), %rcx
+	cmpl $176, %ecx
+	jb .Lbb5
+	movq -200(%rbp), %rax
+	movq %rax, %rcx
+	addq $8, %rcx
+	movq %rcx, -200(%rbp)
+	jmp .Lbb6
+.Lbb5:
+	movq -192(%rbp), %rax
+	addq %rcx, %rax
 	addl $16, %ecx
 	movl %ecx, -204(%rbp)
-.Lbb3:
+.Lbb6:
 	movsd (%rax), %xmm0
 	leave
 	ret

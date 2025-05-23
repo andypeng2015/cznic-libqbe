@@ -8,10 +8,8 @@ test:
 	add sp, sp, -16
 	li t0, -1988
 .L1:
-	mv t1, t0
 	add t0, t0, 1
-	add t1, t1, 1
-	slt t1, t1, 1991
+	slt t1, t0, 1991
 	xor t1, t1, 1
 	beqz t1, .L1
 	add sp, fp, 16

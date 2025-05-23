@@ -23,19 +23,19 @@ _gcm_test2:
 	hint	#34
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
-	mov	w2, #0
-	mov	w3, #1
+	mov	w3, #0
+	mov	w2, #1
 	mov	w1, #0
 L7:
 	cmp	w0, #0
 	beq	L12
-	cmp	w3, #0
-	beq	L10
-	mov	w3, #1
-	add	w1, w1, w3
-L10:
-	add	w2, w2, w1
-	mov	w3, #0
+	cmp	w2, #0
+	beq	L11
+	mov	w2, #1
+	add	w1, w1, w2
+	mov	w2, #0
+L11:
+	add	w3, w3, w1
 	b	L7
 L12:
 	ldp	x29, x30, [sp], 16

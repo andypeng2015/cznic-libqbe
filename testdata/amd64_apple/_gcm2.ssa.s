@@ -5,6 +5,7 @@ _gcm_test:
 	movl %edi, %ecx
 	addl $1, %ecx
 	movl $0, %eax
+.p2align 4
 Lbb2:
 	addl %ecx, %eax
 	cmpl $10, %eax
@@ -17,18 +18,19 @@ Lbb2:
 .balign 16
 _gcm_test2:
 	endbr64
-	movl $0, %ecx
-	movl $1, %edx
+	movl $0, %edx
+	movl $1, %ecx
 	movl $0, %eax
+.p2align 4
 Lbb7:
 	cmpl $0, %edi
 	jz Lbb12
-	cmpl $0, %edx
-	jz Lbb10
+	cmpl $0, %ecx
+	jz Lbb11
 	addl $1, %eax
-Lbb10:
-	addl %eax, %ecx
-	movl $0, %edx
+	movl $0, %ecx
+Lbb11:
+	addl %eax, %edx
 	jmp Lbb7
 Lbb12:
 	ret

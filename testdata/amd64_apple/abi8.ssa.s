@@ -463,8 +463,7 @@ _main:
 .section __TEXT,__literal8,8byte_literals
 .p2align 3
 Lfp1:
-	.int 0
-	.int 0 /* 0.000000 */
+	.quad 0 /* 0.000000 */
 
 .section __TEXT,__literal4,4byte_literals
 .p2align 2

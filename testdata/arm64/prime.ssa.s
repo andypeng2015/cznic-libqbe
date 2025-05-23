@@ -13,8 +13,8 @@ test:
 	add	w3, w1, w0
 	mov	w0, #3
 .L4:
-	sdiv	w18, w1, w0
-	msub	w4, w18, w0, w1
+	sdiv	w17, w1, w0
+	msub	w4, w17, w0, w1
 	cmp	w4, #0
 	beq	.L2
 	mov	w4, #2

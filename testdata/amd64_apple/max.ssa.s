@@ -17,13 +17,17 @@ _test:
 	leaq _arr(%rip), %rax
 	movq %rax, %rcx
 	movl $-1, %eax
+.p2align 4
 Lbb2:
 	movzbl (%rcx), %edx
 	cmpl $0, %edx
 	jz Lbb5
-	addq $1, %rcx
 	cmpl %edx, %eax
-	jg Lbb2
+	setle %sil
+	movzbl %sil, %esi
+	addq $1, %rcx
+	cmpl $0, %esi
+	jz Lbb2
 	movl %edx, %eax
 	jmp Lbb2
 Lbb5:

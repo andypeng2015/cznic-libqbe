@@ -3,10 +3,11 @@
 .globl chacha20_rounds_qbe
 chacha20_rounds_qbe:
 	hint	#34
-	stp	x29, x30, [sp, -32]!
+	stp	x29, x30, [sp, -48]!
 	mov	x29, sp
-	str	x19, [x29, 24]
-	str	x20, [x29, 16]
+	str	x19, [x29, 40]
+	str	x20, [x29, 32]
+	str	x21, [x29, 24]
 	mov	x2, x1
 	ldr	w1, [x2]
 	mov	x3, #4
@@ -20,7 +21,7 @@ chacha20_rounds_qbe:
 	ldr	w10, [x3]
 	mov	x3, #16
 	add	x3, x2, x3
-	ldr	w17, [x3]
+	ldr	w19, [x3]
 	mov	x3, #20
 	add	x3, x2, x3
 	ldr	w14, [x3]
@@ -56,232 +57,232 @@ chacha20_rounds_qbe:
 	ldr	w2, [x2]
 	mov	w13, #10
 .L2:
-	add	w1, w17, w1
-	eor	w19, w5, w1
+	add	w1, w19, w1
+	eor	w20, w5, w1
 	mov	w5, #16
-	lsl	w5, w19, w5
-	mov	w20, #16
-	lsr	w19, w19, w20
-	eor	w5, w5, w19
+	lsl	w5, w20, w5
+	mov	w21, #16
+	lsr	w20, w20, w21
+	eor	w5, w5, w20
 	add	w9, w9, w5
-	eor	w19, w17, w9
-	mov	w17, #12
-	lsl	w17, w19, w17
-	mov	w20, #20
-	lsr	w19, w19, w20
-	eor	w17, w17, w19
-	add	w1, w1, w17
-	eor	w19, w5, w1
+	eor	w20, w19, w9
+	mov	w19, #12
+	lsl	w19, w20, w19
+	mov	w21, #20
+	lsr	w20, w20, w21
+	eor	w19, w19, w20
+	add	w1, w1, w19
+	eor	w20, w5, w1
 	mov	w5, #8
-	lsl	w5, w19, w5
-	mov	w20, #24
-	lsr	w19, w19, w20
-	eor	w5, w5, w19
+	lsl	w5, w20, w5
+	mov	w21, #24
+	lsr	w20, w20, w21
+	eor	w5, w5, w20
 	add	w9, w9, w5
-	eor	w19, w17, w9
-	mov	w17, #7
-	lsl	w17, w19, w17
-	mov	w20, #25
-	lsr	w19, w19, w20
-	eor	w17, w17, w19
+	eor	w20, w19, w9
+	mov	w19, #7
+	lsl	w19, w20, w19
+	mov	w21, #25
+	lsr	w20, w20, w21
+	eor	w19, w19, w20
 	add	w4, w14, w4
-	eor	w19, w8, w4
+	eor	w20, w8, w4
 	mov	w8, #16
-	lsl	w8, w19, w8
-	mov	w20, #16
-	lsr	w19, w19, w20
-	eor	w8, w8, w19
+	lsl	w8, w20, w8
+	mov	w21, #16
+	lsr	w20, w20, w21
+	eor	w8, w8, w20
 	add	w12, w12, w8
-	eor	w19, w14, w12
+	eor	w20, w14, w12
 	mov	w14, #12
-	lsl	w14, w19, w14
-	mov	w20, #20
-	lsr	w19, w19, w20
-	eor	w14, w14, w19
+	lsl	w14, w20, w14
+	mov	w21, #20
+	lsr	w20, w20, w21
+	eor	w14, w14, w20
 	add	w4, w4, w14
-	eor	w19, w8, w4
+	eor	w20, w8, w4
 	mov	w8, #8
-	lsl	w8, w19, w8
-	mov	w20, #24
-	lsr	w19, w19, w20
-	eor	w8, w8, w19
+	lsl	w8, w20, w8
+	mov	w21, #24
+	lsr	w20, w20, w21
+	eor	w8, w8, w20
 	add	w12, w12, w8
-	eor	w19, w14, w12
+	eor	w20, w14, w12
 	mov	w14, #7
-	lsl	w14, w19, w14
-	mov	w20, #25
-	lsr	w19, w19, w20
-	eor	w14, w14, w19
+	lsl	w14, w20, w14
+	mov	w21, #25
+	lsr	w20, w20, w21
+	eor	w14, w14, w20
 	add	w7, w15, w7
-	eor	w19, w11, w7
+	eor	w20, w11, w7
 	mov	w11, #16
-	lsl	w11, w19, w11
-	mov	w20, #16
-	lsr	w19, w19, w20
-	eor	w11, w11, w19
+	lsl	w11, w20, w11
+	mov	w21, #16
+	lsr	w20, w20, w21
+	eor	w11, w11, w20
 	add	w3, w3, w11
-	eor	w19, w15, w3
+	eor	w20, w15, w3
 	mov	w15, #12
-	lsl	w15, w19, w15
-	mov	w20, #20
-	lsr	w19, w19, w20
-	eor	w15, w15, w19
+	lsl	w15, w20, w15
+	mov	w21, #20
+	lsr	w20, w20, w21
+	eor	w15, w15, w20
 	add	w7, w7, w15
-	eor	w19, w11, w7
+	eor	w20, w11, w7
 	mov	w11, #8
-	lsl	w11, w19, w11
-	mov	w20, #24
-	lsr	w19, w19, w20
-	eor	w11, w11, w19
+	lsl	w11, w20, w11
+	mov	w21, #24
+	lsr	w20, w20, w21
+	eor	w11, w11, w20
 	add	w3, w3, w11
-	eor	w19, w15, w3
+	eor	w20, w15, w3
 	mov	w15, #7
-	lsl	w15, w19, w15
-	mov	w20, #25
-	lsr	w19, w19, w20
-	eor	w15, w15, w19
+	lsl	w15, w20, w15
+	mov	w21, #25
+	lsr	w20, w20, w21
+	eor	w15, w15, w20
 	add	w10, w16, w10
-	eor	w19, w2, w10
+	eor	w20, w2, w10
 	mov	w2, #16
-	lsl	w2, w19, w2
-	mov	w20, #16
-	lsr	w19, w19, w20
-	eor	w2, w2, w19
+	lsl	w2, w20, w2
+	mov	w21, #16
+	lsr	w20, w20, w21
+	eor	w2, w2, w20
 	add	w6, w6, w2
-	eor	w19, w16, w6
+	eor	w20, w16, w6
 	mov	w16, #12
-	lsl	w16, w19, w16
-	mov	w20, #20
-	lsr	w19, w19, w20
-	eor	w16, w16, w19
+	lsl	w16, w20, w16
+	mov	w21, #20
+	lsr	w20, w20, w21
+	eor	w16, w16, w20
 	add	w10, w10, w16
-	eor	w19, w2, w10
+	eor	w20, w2, w10
 	mov	w2, #8
-	lsl	w2, w19, w2
-	mov	w20, #24
-	lsr	w19, w19, w20
-	eor	w2, w2, w19
+	lsl	w2, w20, w2
+	mov	w21, #24
+	lsr	w20, w20, w21
+	eor	w2, w2, w20
 	add	w6, w6, w2
-	eor	w19, w16, w6
+	eor	w20, w16, w6
 	mov	w16, #7
-	lsl	w16, w19, w16
-	mov	w20, #25
-	lsr	w19, w19, w20
-	eor	w16, w16, w19
+	lsl	w16, w20, w16
+	mov	w21, #25
+	lsr	w20, w20, w21
+	eor	w16, w16, w20
 	add	w1, w1, w14
-	eor	w19, w2, w1
+	eor	w20, w2, w1
 	mov	w2, #16
-	lsl	w2, w19, w2
-	mov	w20, #16
-	lsr	w19, w19, w20
-	eor	w2, w2, w19
+	lsl	w2, w20, w2
+	mov	w21, #16
+	lsr	w20, w20, w21
+	eor	w2, w2, w20
 	add	w3, w3, w2
-	eor	w19, w14, w3
+	eor	w20, w14, w3
 	mov	w14, #12
-	lsl	w14, w19, w14
-	mov	w20, #20
-	lsr	w19, w19, w20
-	eor	w14, w14, w19
+	lsl	w14, w20, w14
+	mov	w21, #20
+	lsr	w20, w20, w21
+	eor	w14, w14, w20
 	add	w1, w1, w14
-	eor	w19, w2, w1
+	eor	w20, w2, w1
 	mov	w2, #8
-	lsl	w2, w19, w2
-	mov	w20, #24
-	lsr	w19, w19, w20
-	eor	w2, w2, w19
+	lsl	w2, w20, w2
+	mov	w21, #24
+	lsr	w20, w20, w21
+	eor	w2, w2, w20
 	add	w3, w3, w2
-	eor	w19, w14, w3
+	eor	w20, w14, w3
 	mov	w14, #7
-	lsl	w14, w19, w14
-	mov	w20, #25
-	lsr	w19, w19, w20
-	eor	w14, w14, w19
+	lsl	w14, w20, w14
+	mov	w21, #25
+	lsr	w20, w20, w21
+	eor	w14, w14, w20
 	add	w4, w4, w15
-	eor	w19, w5, w4
+	eor	w20, w5, w4
 	mov	w5, #16
-	lsl	w5, w19, w5
-	mov	w20, #16
-	lsr	w19, w19, w20
-	eor	w5, w5, w19
+	lsl	w5, w20, w5
+	mov	w21, #16
+	lsr	w20, w20, w21
+	eor	w5, w5, w20
 	add	w6, w6, w5
-	eor	w19, w15, w6
+	eor	w20, w15, w6
 	mov	w15, #12
-	lsl	w15, w19, w15
-	mov	w20, #20
-	lsr	w19, w19, w20
-	eor	w15, w15, w19
+	lsl	w15, w20, w15
+	mov	w21, #20
+	lsr	w20, w20, w21
+	eor	w15, w15, w20
 	add	w4, w4, w15
-	eor	w19, w5, w4
+	eor	w20, w5, w4
 	mov	w5, #8
-	lsl	w5, w19, w5
-	mov	w20, #24
-	lsr	w19, w19, w20
-	eor	w5, w5, w19
+	lsl	w5, w20, w5
+	mov	w21, #24
+	lsr	w20, w20, w21
+	eor	w5, w5, w20
 	add	w6, w6, w5
-	eor	w19, w15, w6
+	eor	w20, w15, w6
 	mov	w15, #7
-	lsl	w15, w19, w15
-	mov	w20, #25
-	lsr	w19, w19, w20
-	eor	w15, w15, w19
+	lsl	w15, w20, w15
+	mov	w21, #25
+	lsr	w20, w20, w21
+	eor	w15, w15, w20
 	add	w7, w7, w16
-	eor	w19, w8, w7
+	eor	w20, w8, w7
 	mov	w8, #16
-	lsl	w8, w19, w8
-	mov	w20, #16
-	lsr	w19, w19, w20
-	eor	w8, w8, w19
+	lsl	w8, w20, w8
+	mov	w21, #16
+	lsr	w20, w20, w21
+	eor	w8, w8, w20
 	add	w9, w9, w8
-	eor	w19, w16, w9
+	eor	w20, w16, w9
 	mov	w16, #12
-	lsl	w16, w19, w16
-	mov	w20, #20
-	lsr	w19, w19, w20
-	eor	w16, w16, w19
+	lsl	w16, w20, w16
+	mov	w21, #20
+	lsr	w20, w20, w21
+	eor	w16, w16, w20
 	add	w7, w7, w16
-	eor	w19, w8, w7
+	eor	w20, w8, w7
 	mov	w8, #8
-	lsl	w8, w19, w8
-	mov	w20, #24
-	lsr	w19, w19, w20
-	eor	w8, w8, w19
+	lsl	w8, w20, w8
+	mov	w21, #24
+	lsr	w20, w20, w21
+	eor	w8, w8, w20
 	add	w9, w9, w8
-	eor	w19, w16, w9
+	eor	w20, w16, w9
 	mov	w16, #7
-	lsl	w16, w19, w16
-	mov	w20, #25
-	lsr	w19, w19, w20
-	eor	w16, w16, w19
-	add	w10, w17, w10
-	eor	w19, w11, w10
+	lsl	w16, w20, w16
+	mov	w21, #25
+	lsr	w20, w20, w21
+	eor	w16, w16, w20
+	add	w10, w19, w10
+	eor	w20, w11, w10
 	mov	w11, #16
-	lsl	w11, w19, w11
-	mov	w20, #16
-	lsr	w19, w19, w20
-	eor	w11, w11, w19
+	lsl	w11, w20, w11
+	mov	w21, #16
+	lsr	w20, w20, w21
+	eor	w11, w11, w20
 	add	w12, w12, w11
-	eor	w19, w17, w12
-	mov	w17, #12
-	lsl	w17, w19, w17
-	mov	w20, #20
-	lsr	w19, w19, w20
-	eor	w17, w17, w19
-	add	w10, w10, w17
-	eor	w19, w11, w10
+	eor	w20, w19, w12
+	mov	w19, #12
+	lsl	w19, w20, w19
+	mov	w21, #20
+	lsr	w20, w20, w21
+	eor	w19, w19, w20
+	add	w10, w10, w19
+	eor	w20, w11, w10
 	mov	w11, #8
-	lsl	w11, w19, w11
-	mov	w20, #24
-	lsr	w19, w19, w20
-	eor	w11, w11, w19
+	lsl	w11, w20, w11
+	mov	w21, #24
+	lsr	w20, w20, w21
+	eor	w11, w11, w20
 	add	w12, w12, w11
-	eor	w19, w17, w12
-	mov	w17, #7
-	lsl	w17, w19, w17
-	mov	w20, #25
-	lsr	w19, w19, w20
-	eor	w17, w17, w19
-	mov	w19, #10
-	sub	w13, w13, w19
+	eor	w20, w19, w12
+	mov	w19, #7
+	lsl	w19, w20, w19
+	mov	w21, #25
+	lsr	w20, w20, w21
+	eor	w19, w19, w20
+	mov	w20, #10
+	sub	w13, w13, w20
 	cmp	w13, #0
 	bne	.L2
 	str	w1, [x0]
@@ -296,7 +297,7 @@ chacha20_rounds_qbe:
 	str	w10, [x1]
 	mov	x1, #16
 	add	x1, x0, x1
-	str	w17, [x1]
+	str	w19, [x1]
 	mov	x1, #20
 	add	x1, x0, x1
 	str	w14, [x1]
@@ -330,9 +331,10 @@ chacha20_rounds_qbe:
 	mov	x1, #60
 	add	x0, x0, x1
 	str	w2, [x0]
-	ldr	x19, [x29, 24]
-	ldr	x20, [x29, 16]
-	ldp	x29, x30, [sp], 32
+	ldr	x19, [x29, 40]
+	ldr	x20, [x29, 32]
+	ldr	x21, [x29, 24]
+	ldp	x29, x30, [sp], 48
 	ret
 .type chacha20_rounds_qbe, @function
 .size chacha20_rounds_qbe, .-chacha20_rounds_qbe

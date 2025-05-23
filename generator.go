@@ -8,35 +8,52 @@
 package main
 
 import (
-	"bufio"
 	"bytes"
 	"fmt"
-	"io"
 	"io/fs"
 	"os"
 	"path/filepath"
 	"regexp"
 	"runtime"
 	"slices"
-	//"strconv"
+	"strconv"
 	"strings"
 
 	"modernc.org/cc/v4"
-	util "modernc.org/ccgo/v3/lib"
 	ccgo "modernc.org/ccgo/v4/lib"
+	util "modernc.org/fileutil/ccgo"
 	"modernc.org/gc/v3"
 )
 
-const (
-	archivePath = "c9x.me.tar.gz"
-)
-
 var (
+	ccArgs = []string{
+		"--prefix-enumerator=_",
+		"--prefix-external=x_",
+		"--prefix-macro=m_",
+		"--prefix-static-internal=s_",
+		"--prefix-static-none=s_",
+		"--prefix-tagged-enum=_",
+		"--prefix-tagged-struct=_",
+		"--prefix-tagged-union=_",
+		"--prefix-typename=_",
+		"--prefix-undefined=_",
+		"-DNDEBUG",
+		"-D__CCGO__",
+		"-extended-errors",
+		"-ignore-link-errors",
+		"-import", "io,runtime",
+	}
+	dev     = os.Getenv("GO_GENERATE_DEV") != ""
+	gmake   = "make"
 	goos    = runtime.GOOS
 	goarch  = runtime.GOARCH
-	j       = "1" // strconv.Itoa(runtime.GOMAXPROCS(-1))
+	gsed    = "sed"
+	j       = strconv.Itoa(runtime.GOMAXPROCS(-1))
+	leader  = target == "linux/amd64"
+	target  = fmt.Sprintf("%s/%s", goos, goarch)
 	targets = []string{
 		"amd64_apple",
+		//TODO "amd64_goabi0",
 		"amd64_sysv",
 		"arm64",
 		"arm64_apple",
@@ -57,139 +74,41 @@ func main() {
 		return
 	}
 
-	f, err := os.Open(archivePath)
-	if err != nil {
-		fail(1, "cannot open tar file: %v\n", err)
-	}
-
-	f.Close()
-
-	extractedArchivePath := "c9x.me/qbe"
-	tempDir := os.Getenv("GO_GENERATE_DIR")
-	dev := os.Getenv("GO_GENERATE_DEV") != ""
-	switch {
-	case tempDir != "":
-		util.MustShell(true, "sh", "-c", fmt.Sprintf("rm -rf %s", filepath.Join(tempDir, extractedArchivePath)))
-	default:
-		var err error
-		if tempDir, err = os.MkdirTemp("", "libqbe-generate"); err != nil {
-			fail(1, "creating temp dir: %v\n", err)
-		}
-
-		defer func() {
-			switch os.Getenv("GO_GENERATE_KEEP") {
-			case "":
-				os.RemoveAll(tempDir)
-			default:
-				fmt.Printf("%s: temporary directory kept\n", tempDir)
-			}
-		}()
-	}
-	libRoot := filepath.Join(tempDir, extractedArchivePath)
-	makeRoot := libRoot
-	fmt.Fprintf(os.Stderr, "archivePath %s\n", archivePath)
-	fmt.Fprintf(os.Stderr, "extractedArchivePath %s\n", extractedArchivePath)
-	fmt.Fprintf(os.Stderr, "tempDir %s\n", tempDir)
-	fmt.Fprintf(os.Stderr, "libRoot %s\n", libRoot)
-	fmt.Fprintf(os.Stderr, "makeRoot %s\n", makeRoot)
-
-	tests := filepath.Join("internal", "test")
-	os.RemoveAll(tests)
-	os.MkdirAll(tests, 0770)
-	if tests, err = filepath.Abs(tests); err != nil {
-		fail(1, "%s\n", err)
-	}
-
-	util.MustShell(true, "tar", "xzf", archivePath, "-C", tempDir)
-	util.MustShell(true, "find", tempDir, "-name", "*.o", "-delete")
-	util.MustShell(true, "find", tempDir, "-name", "*.go", "-delete")
-	util.MustShell(true, "find", tempDir, "-name", "*.ago", "-delete")
-	util.MustShell(true, "sh", "-c", fmt.Sprintf("cp %s* LICENSE-QBE", filepath.Join(makeRoot, "LICENSE")))
-	mustCopyDir(libRoot, filepath.Join("internal", "overlay", extractedArchivePath, "all"), nil, true)
-	mustCopyDir(libRoot, filepath.Join("internal", "overlay", extractedArchivePath, goarch), nil, true)
-	if err := filepath.WalkDir(libRoot, func(path string, d fs.DirEntry, err error) error {
-		if err != nil {
-			return err
-		}
-
-		if d.IsDir() || filepath.Ext(path) != ".diff" {
-			return nil
-		}
-
-		util.MustShell(true, "patch", "-u", path[:len(path)-len(".diff")], path)
-		return nil
-	}); err != nil {
-		fail(1, "%s\n", err)
-	}
-
-	result := filepath.Join("qbe.go")
-	util.MustInDir(true, makeRoot, func() (err error) {
-		util.MustShell(true, "sh", "-c", "go mod init example.com/libqbe; go get modernc.org/libc@latest")
-		if dev {
-			util.MustShell(true, "sh", "-c", "go work init ; go work use $GOPATH/src/modernc.org/libc")
-		}
-		args := []string{os.Args[0]}
-		if dev {
-			args = append(
-				args,
-				"-absolute-paths",
-				"-keep-object-files",
-				"-positions",
-			)
-		}
-		args = append(args,
-			"--prefix-enumerator=_",
-			"--prefix-external=x_",
-			"--prefix-macro=m_",
-			"--prefix-static-internal=s_",
-			"--prefix-static-none=s_",
-			"--prefix-tagged-enum=_",
-			"--prefix-tagged-struct=_",
-			"--prefix-tagged-union=_",
-			"--prefix-typename=_",
-			"--prefix-undefined=_",
-			"-import", "io,runtime",
-			"-D__CCGO__",
-			"-extended-errors",
+	if dev {
+		ccArgs = append(
+			ccArgs,
+			"-absolute-paths",
+			"-keep-object-files",
+			"-positions",
 		)
-		switch fmt.Sprintf("%s/%s", goos, goarch) {
-		case
-			"freebsd/amd64",
-			"freebsd/arm64":
+	}
+	wd, err := os.Getwd()
+	if err != nil {
+		fail(1, "%v", err)
+	}
 
-			args = append(args, "-D_XLOCALE_INLINE=extern __inline")
-		}
-		switch {
-		case dev:
-			args = append(args, "-UNDEBUG")
-		default:
-			args = append(args, "-DNDEBUG")
-		}
-		if s := cc.LongDouble64Flag(goos, goarch); s != "" {
-			args = append(args, s)
-		}
+	if wd, err = filepath.Abs(wd); err != nil {
+		fail(1, "%v", err)
+	}
 
-		switch fmt.Sprintf("%s/%s", goos, goarch) {
-		case
-			"darwin/amd64",
-			"darwin/arm64",
-			"freebsd/amd64",
-			"freebsd/arm64",
-			"linux/amd64",
-			"linux/arm64",
-			"linux/riscv64":
+	qbe := filepath.Join("c9x.me", "qbe")
+	result := fmt.Sprintf("ccgo_%s_%s.go", goos, goarch)
+	if s := cc.LongDouble64Flag(goos, goarch); s != "" {
+		ccArgs = append(ccArgs, s)
+	}
+	shell(gmake, "-C", qbe, "clean")
+	switch fmt.Sprintf("%s/%s", goos, goarch) {
+	case "linux/amd64":
+		ccExec(append(ccArgs, "-exec", gmake, "-C", qbe, "check", "-j", j))
+	default:
+		ccExec(append(ccArgs, "-exec", gmake, "-C", qbe, "qbe", "-j", j))
+	}
 
-			os.Remove("config.h")
-			if err := ccgo.NewTask(goos, goarch, append(args, "-exec", "make", "clean", "check", "-j", j), os.Stdout, os.Stderr, nil).Exec(); err != nil {
-				return err
-			}
-		default:
-			if err := ccgo.NewTask(goos, goarch, append(args, "-exec", "make", "qbe", "-j", j), os.Stdout, os.Stderr, nil).Exec(); err != nil {
-				return err
-			}
-		}
-
-		filepath.Walk("test", func(path string, info fs.FileInfo, err error) error {
+	if leader {
+		tests := filepath.Join(wd, "internal", "test")
+		removeAll(tests)
+		mkdirAll(tests)
+		filepath.Walk(filepath.Join(qbe, "test"), func(path string, info fs.FileInfo, err error) error {
 			if err != nil {
 				fail(1, "%s\n", err)
 			}
@@ -207,280 +126,92 @@ func main() {
 			util.MustCopyFile(false, filepath.Join(dir, nm), path, nil)
 			return nil
 		})
-
-		util.MustShell(true, "gofmt", "-l", "-s", "-w", ".")
-		// sed meta `$+.*\^`
-		util.MustShell(
-			true, "sed", "-i.bak",
-			"-e", `s/\<T__\([a-zA-Z0-9][a-zA-Z0-9_]\+\)/t__\1/g`,
-			"-e", `s/\<x___\([a-zA-Z0-9][a-zA-Z0-9_]\+\)/X__\1/g`,
-			"-e", `s/package main/package libqbe/`,
-			"-e", `s/libc\.Start/\/\/ libc.Start/`,
-			"-e", `s/(\*(\*func(\*libc\.TLS/(*(*func(*libc.TLS, *_QBE/g`,
-			"-e", `s/libc\.Xqsort(tls/qsort(tls, qbe/g`,
-			"-e", `s/libc\.Xcalloc(tls/calloc(tls, qbe/g`,
-			"-e", `s/libc\.Xfree(tls/free(tls, qbe/g`,
-			"-e", `s/libc\.Xfgetc(tls/fgetc(tls, qbe/g`,
-			"-e", `s/libc\.Xfprintf(tls/fprintf(tls, qbe/g`,
-			"-e", `s/libc\.Xfputc(tls/fputc(tls, qbe/g`,
-			"-e", `s/libc\.Xfputs(tls/fputs(tls, qbe/g`,
-			"-e", `s/libc\.Xfscanf(tls/fscanf(tls, qbe/g`,
-			"-e", `s/libc\.Xungetc(tls/ungetc(tls, qbe/g`,
-			"-e", `s/iqlibc.qbe.x___builtin_vsnprintf(/libc.Xvsnprintf(/g`,
-			"-e", `s/_fscanf(tls/fscanf(tls, qbe/g`,
-
-			result,
-		)
-		return nil
-	})
-
-	fn := fmt.Sprintf("ccgo_%s_%s.go", goos, goarch)
-	util.MustCopyFile(false, fn, filepath.Join(makeRoot, result), nil)
-	util.MustShell(true, "gofmt", "-l", "-s", "-w", ".")
-	if err := main2lib(fn); err != nil {
-		fail(1, "%s\n", err)
 	}
 
-	genTestData(makeRoot)
-	util.Shell("sh", "-c", "rm *.bak")
-	util.MustShell(true, "gofmt", "-l", "-s", "-w", ".")
-	util.MustShell(true, "go", "test", "-run", "@")
-	util.Shell("git", "status")
+	shell("cp", "-v", filepath.Join(qbe, "qbe.go"), result)
+	shell(gsed, "-i.bak",
+		"-e", `s/(\*(\*func(\*libc\.TLS/(*(*func(*libc.TLS, *_QBE/g`,
+		"-e", `s/libc\.Start/\/\/ libc.Start/`,
+		"-e", `s/package main/package libqbe/`,
+		"-e", `s/libc\.Xqsort(tls/qsort(tls, qbe/g`,
+		"-e", `s/libc\.Xcalloc(tls/calloc(tls, qbe/g`,
+		"-e", `s/libc\.Xfree(tls/free(tls, qbe/g`,
+		"-e", `s/libc\.Xfgetc(tls/fgetc(tls, qbe/g`,
+		"-e", `s/libc\.Xfprintf(tls/fprintf(tls, qbe/g`,
+		"-e", `s/libc\.Xfputc(tls/fputc(tls, qbe/g`,
+		"-e", `s/libc\.Xfputs(tls/fputs(tls, qbe/g`,
+		"-e", `s/libc\.Xfscanf(tls/fscanf(tls, qbe/g`,
+		"-e", `s/libc\.Xungetc(tls/ungetc(tls, qbe/g`,
+		"-e", `s/_fscanf(tls/fscanf(tls, qbe/g`,
+		result)
+	main2lib(result)
+	genTestData(qbe)
 }
 
-func mustCopyDir(dst, src string, canOverwrite func(fn string, fi os.FileInfo) bool, srcNotExistsOk bool) (files int, bytes int64) {
-	file, bytes, err := copyDir(dst, src, canOverwrite, srcNotExistsOk)
-	if err != nil {
-		fail(1, "%s\n", err)
+func genTestData(makeRoot string) {
+	if target != "linux/amd64" {
+		return
 	}
 
-	return file, bytes
-}
-
-func copyDir(dst, src string, canOverwrite func(fn string, fi os.FileInfo) bool, srcNotExistsOk bool) (files int, bytes int64, rerr error) {
-	dst = filepath.FromSlash(dst)
-	src = filepath.FromSlash(src)
-	si, err := os.Stat(src)
-	if err != nil {
-		if os.IsNotExist(err) && srcNotExistsOk {
-			err = nil
-		}
-		return 0, 0, err
-	}
-
-	if !si.IsDir() {
-		return 0, 0, fmt.Errorf("cannot copy a file: %s", src)
-	}
-
-	return files, bytes, filepath.Walk(src, func(path string, info os.FileInfo, err error) error {
+	qbe := filepath.Join(makeRoot, "qbe")
+	for _, target := range targets {
+		fmt.Printf("target=%s\n", target)
+		oDir := filepath.Join("testdata", target)
+		removeAll(oDir)
+		mkdirAll(oDir)
+		m, err := filepath.Glob(filepath.Join("internal", "test", "*.ssa"))
 		if err != nil {
-			return err
+			fail(1, "glob *.ssa: err=%v", err)
 		}
 
-		if info.Mode()&os.ModeSymlink != 0 {
-			target, err := filepath.EvalSymlinks(path)
-			if err != nil {
-				return fmt.Errorf("cannot evaluate symlink %s: %v", path, err)
-			}
-
-			if info, err = os.Stat(target); err != nil {
-				return fmt.Errorf("cannot stat %s: %v", target, err)
-			}
-
-			if info.IsDir() {
-				rel, err := filepath.Rel(src, path)
-				if err != nil {
-					return err
-				}
-
-				dst2 := filepath.Join(dst, rel)
-				if err := os.MkdirAll(dst2, 0770); err != nil {
-					return err
-				}
-
-				f, b, err := copyDir(dst2, target, canOverwrite, srcNotExistsOk)
-				files += f
-				bytes += b
-				return err
-			}
-
-			path = target
+		for _, in := range m {
+			out := filepath.Join(oDir, filepath.Base(in)+".s")
+			shell(qbe, "-t", target, "-o", out, in)
 		}
-
-		rel, err := filepath.Rel(src, path)
-		if err != nil {
-			return err
-		}
-
-		if info.IsDir() {
-			return os.MkdirAll(filepath.Join(dst, rel), 0770)
-		}
-
-		n, err := copyFile(filepath.Join(dst, rel), path, canOverwrite)
-		if err != nil {
-			return err
-		}
-
-		files++
-		bytes += n
-		return nil
-	})
+	}
 }
 
-func mustCopyFile(dst, src string, canOverwrite func(fn string, fi os.FileInfo) bool) int64 {
-	n, err := copyFile(dst, src, canOverwrite)
-	if err != nil {
-		fail(1, "%s\n", err)
+func shell(cmd string, args ...string) {
+	if out, err := util.Shell(nil, cmd, args...); err != nil {
+		fail(1, "err=%v out=%s", err, out)
 	}
-
-	return n
 }
 
-func copyFile(dst, src string, canOverwrite func(fn string, fi os.FileInfo) bool) (n int64, rerr error) {
-	src = filepath.FromSlash(src)
-	si, err := os.Stat(src)
-	if err != nil {
-		return 0, err
-	}
-
-	if si.IsDir() {
-		return 0, fmt.Errorf("cannot copy a directory: %s", src)
-	}
-
-	dst = filepath.FromSlash(dst)
-	if si.Size() == 0 {
-		return 0, os.Remove(dst)
-	}
-
-	dstDir := filepath.Dir(dst)
-	di, err := os.Stat(dstDir)
-	switch {
-	case err != nil:
-		if !os.IsNotExist(err) {
-			return 0, err
-		}
-
-		if err := os.MkdirAll(dstDir, 0770); err != nil {
-			return 0, err
-		}
-	case err == nil:
-		if !di.IsDir() {
-			return 0, fmt.Errorf("cannot create directory, file exists: %s", dst)
-		}
-	}
-
-	di, err = os.Stat(dst)
-	switch {
-	case err != nil && !os.IsNotExist(err):
-		return 0, err
-	case err == nil:
-		if di.IsDir() {
-			return 0, fmt.Errorf("cannot overwite a directory: %s", dst)
-		}
-
-		if canOverwrite != nil && !canOverwrite(dst, di) {
-			return 0, fmt.Errorf("cannot overwite: %s", dst)
-		}
-	}
-
-	s, err := os.Open(src)
-	if err != nil {
-		return 0, err
-	}
-
-	defer s.Close()
-	r := bufio.NewReader(s)
-
-	d, err := os.Create(dst)
-
-	defer func() {
-		if err := d.Close(); err != nil && rerr == nil {
-			rerr = err
-			return
-		}
-
-		if err := os.Chmod(dst, si.Mode()); err != nil && rerr == nil {
-			rerr = err
-			return
-		}
-
-		if err := os.Chtimes(dst, si.ModTime(), si.ModTime()); err != nil && rerr == nil {
-			rerr = err
-			return
-		}
-	}()
-
-	w := bufio.NewWriter(d)
-
-	defer func() {
-		if err := w.Flush(); err != nil && rerr == nil {
-			rerr = err
-		}
-	}()
-
-	return io.Copy(w, r)
+func untar(src, dest string) {
+	shell("tar", "xf", src, "-C", dest)
 }
 
-func origin(skip int) string {
-	pc, fn, fl, _ := runtime.Caller(skip)
-	f := runtime.FuncForPC(pc)
-	var fns string
-	if f != nil {
-		fns = f.Name()
-		if x := strings.LastIndex(fns, "."); x > 0 {
-			fns = fns[x+1:]
-		}
-		if strings.HasPrefix(fns, "func") {
-			num := true
-			for _, c := range fns[len("func"):] {
-				if c < '0' || c > '9' {
-					num = false
-					break
-				}
-			}
-			if num {
-				return origin(skip + 2)
-			}
-		}
+func removeAll(path string) {
+	if err := os.RemoveAll(path); err != nil && !os.IsNotExist(err) {
+		fail(1, "%v", err)
 	}
-	return fmt.Sprintf("%s:%d:%s", filepath.Base(fn), fl, fns)
 }
 
-func todo(s string, args ...interface{}) string {
-	switch {
-	case s == "":
-		s = fmt.Sprintf(strings.Repeat("%v ", len(args)), args...)
-	default:
-		s = fmt.Sprintf(s, args...)
+func mkdirAll(path string) {
+	if err := os.MkdirAll(path, 0770); err != nil {
+		fail(1, "%v", err)
 	}
-	r := fmt.Sprintf("%s\n\tTODO %s", origin(2), s)
-	// fmt.Fprintf(os.Stderr, "%s\n", r)
-	// os.Stdout.Sync()
-	return r
 }
 
-func trc(s string, args ...interface{}) string {
-	switch {
-	case s == "":
-		s = fmt.Sprintf(strings.Repeat("%v ", len(args)), args...)
-	default:
-		s = fmt.Sprintf(s, args...)
-	}
-	r := fmt.Sprintf("%s: TRC %s", origin(2), s)
-	fmt.Fprintf(os.Stderr, "%s\n", r)
-	os.Stderr.Sync()
-	return r
+func git(args ...string) {
+	shell("git", args...)
 }
 
-func main2lib(fn string) (err error) {
+func ccExec(args []string) {
+	if err := ccgo.NewTask(goos, goarch, append([]string{"ccgo"}, args...), os.Stdout, os.Stderr, nil).Exec(); err != nil {
+		fail(1, "%v", err)
+	}
+}
+
+func main2lib(fn string) {
 	b, err := os.ReadFile(fn)
 	if err != nil {
-		return err
+		fail(1, "%v", err)
 	}
 
 	ast, err := gc.ParseFile(fn, b)
 	if err != nil {
-		return err
+		fail(1, "%v", err)
 	}
 
 	buf := bytes.NewBuffer(nil)
@@ -515,13 +246,6 @@ func main2lib(fn string) (err error) {
 		}
 	}
 	var a []string
-	// for k := range funcs {
-	// 	a = append(a, k)
-	// }
-	// slices.Sort(a)
-	// for _, k := range a {
-	// 	trc("FUNC %s", k)
-	// }
 	for l := src.TopLevelDeclList; l != nil; l = l.List {
 		switch x := l.TopLevelDecl.(type) {
 		case *gc.VarDeclNode:
@@ -577,7 +301,7 @@ func main2lib(fn string) (err error) {
 
 			}
 		default:
-			panic(todo("%T", x))
+			fail(1, "%T", x)
 		}
 	}
 
@@ -599,7 +323,7 @@ func main2lib(fn string) (err error) {
 		case vs.TypeNode != nil:
 			w("%s %s\n", nm, vs.TypeNode.Source(true))
 			if vs.ExpressionList != nil {
-				panic(todo(""))
+				fail(1, "TODO")
 			}
 		default:
 			switch x := vs.ExpressionList.Expression.(type) {
@@ -617,16 +341,16 @@ func main2lib(fn string) (err error) {
 				}
 
 				if x.TypeArgs != nil {
-					panic(todo("%T\n%s", x, x.Source(true)))
+					fail(1, "%T\n%s", x, x.Source(true))
 				}
 
 				if x.LiteralValue != nil {
-					panic(todo("%T\n%s", x, x.Source(true)))
+					fail(1, "%T\n%s", x, x.Source(true))
 				}
 
-				panic(todo(""))
+				fail(1, "TODO")
 			default:
-				panic(todo("%T\n%s", x, x.Source(true)))
+				fail(1, "%T\n%s", x, x.Source(true))
 			}
 
 		}
@@ -655,33 +379,15 @@ func main2lib(fn string) (err error) {
 	w("}\n")
 
 	if err := os.WriteFile(fn, buf.Bytes(), 0660); err != nil {
-		return err
+		fail(1, "%v", err)
 	}
 
-	if out, err := util.Shell(
-		"sed", "-i.bak",
+	shell(gsed, "-i.bak",
 		"-e", `s/x_err(tls/_err(tls/g`,
 		"-e", `s/func _err(/func x_err(/g`,
 		"-e", `s/x_die_(tls/_die_(tls/g`,
 		"-e", `s/func _die_(/func x_die_(/g`,
-
-		fn,
-	); err != nil {
-		return fmt.Errorf("out=%s FAIL err=%v", out, err)
-	}
-
-	return nil
-}
-
-func primaryExprType(n *gc.PrimaryExprNode) string {
-	if n.Postfix != nil {
-		return n.PrimaryExpr.Source(true)
-	}
-
-	switch x := n.PrimaryExpr.(type) {
-	default:
-		panic(todo("%T", x))
-	}
+		fn)
 }
 
 var (
@@ -706,20 +412,14 @@ func rename(s string, funcs map[string]struct{}) string {
 	})
 }
 
-func genTestData(makeRoot string) {
-	qbe := filepath.Join(makeRoot, "qbe")
-	for _, target := range targets {
-		oDir := filepath.Join("testdata", target)
-		os.RemoveAll(oDir)
-		os.MkdirAll(oDir, 0770)
-		m, err := filepath.Glob(filepath.Join("internal", "test", "*.ssa"))
-		if err != nil {
-			fail(1, "glob *.ssa: err=%v", err)
-		}
-
-		for _, in := range m {
-			out := filepath.Join(oDir, filepath.Base(in)+".s")
-			util.MustShell(true, qbe, "-t", target, "-o", out, in)
-		}
+func primaryExprType(n *gc.PrimaryExprNode) string {
+	if n.Postfix != nil {
+		return n.PrimaryExpr.Source(true)
 	}
+
+	switch x := n.PrimaryExpr.(type) {
+	default:
+		fail(1, "%T", x)
+	}
+	panic("unrechable")
 }

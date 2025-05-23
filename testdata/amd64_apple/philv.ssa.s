@@ -5,6 +5,7 @@ _t0:
 	endbr64
 	movl $128, %edx
 	movl $256, %eax
+.p2align 4
 Lbb2:
 	movl %edx, %ecx
 	movl %eax, %edx
@@ -23,6 +24,7 @@ _t1:
 	endbr64
 	movl $256, %eax
 	movl $128, %edx
+.p2align 4
 Lbb7:
 	movl %edx, %ecx
 	movl %eax, %edx

@@ -12,26 +12,28 @@ _g:
 .balign 4
 _f:
 	hint	#34
-	stp	x29, x30, [sp, -48]!
+	stp	x29, x30, [sp, -32]!
 	mov	x29, sp
-	str	x19, [x29, 40]
+	str	x19, [x29, 24]
 	mov	w19, w0
 	bl	_g
 	mov	w0, w19
-	add	x2, x29, #16
-	mov	x1, #42
-	movk	x1, #0x0, lsl #16
-	movk	x1, #0x2a, lsl #32
-	str	x1, [x2]
+	mov	x1, #16
+	sub	sp, sp, x1
+	mov	x1, sp
+	mov	x2, #42
+	movk	x2, #0x0, lsl #16
+	movk	x2, #0x2a, lsl #32
+	str	x2, [x1]
 	mov	x2, #8
-	add	x1, x29, #16
 	add	x2, x1, x2
 	mov	x1, #42
 	movk	x1, #0x0, lsl #16
 	movk	x1, #0x2a, lsl #32
 	str	x1, [x2]
-	ldr	x19, [x29, 40]
-	ldp	x29, x30, [sp], 48
+	ldr	x19, [x29, 24]
+	mov sp, x29
+	ldp	x29, x30, [sp], 32
 	ret
 /* end function f */
 

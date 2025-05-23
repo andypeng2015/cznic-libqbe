@@ -34,9 +34,9 @@ test:
 	add	w1, w1, w4
 	b	.L4
 .L9:
-	mov	w18, w1
+	mov	w17, w1
 	mov	w1, w2
-	mov	w2, w18
+	mov	w2, w17
 	sxtw	x2, w2
 	mov	x4, #4
 	mul	x4, x2, x4

@@ -31,18 +31,15 @@ gcm_test2:
 	li t2, 0
 	li t1, 1
 	li t0, 0
-	mv t6, t2
-	mv t2, t1
-	mv t1, t6
-.L6:
-	beqz a0, .L10
-	beqz t2, .L9
+.L5:
+	beqz a0, .L9
+	beqz t1, .L8
 	addw t0, t0, 1
+	li t1, 0
+.L8:
+	addw t2, t2, t0
+	j .L5
 .L9:
-	addw t1, t1, t0
-	li t2, 0
-	j .L6
-.L10:
 	add sp, fp, 16
 	ld ra, 8(fp)
 	ld fp, 0(fp)

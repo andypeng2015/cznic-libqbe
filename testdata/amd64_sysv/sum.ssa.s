@@ -4,6 +4,7 @@
 sum:
 	endbr64
 	movl $0, %eax
+.p2align 4
 .Lbb2:
 	cmpl $0, %esi
 	jle .Lbb4

@@ -6,12 +6,12 @@ ifmv:
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	cmp	w0, #0
-	bne	.L2
+	bne	.L3
 	sub	w0, w1, w2
-	b	.L3
-.L2:
-	add	w0, w1, w2
+	b	.L4
 .L3:
+	add	w0, w1, w2
+.L4:
 	ldp	x29, x30, [sp], 16
 	ret
 .type ifmv, @function
@@ -26,13 +26,13 @@ hoist1:
 	stp	x29, x30, [sp, -16]!
 	mov	x29, sp
 	mov	w3, #0
-.L6:
+.L7:
 	mov	w4, #1
 	sub	w0, w0, w4
 	mov	w4, #1
 	add	w3, w3, w4
 	cmp	w0, #0
-	bne	.L6
+	bne	.L7
 	add	w0, w1, w2
 	add	w0, w0, w3
 	ldp	x29, x30, [sp], 16
@@ -50,12 +50,12 @@ hoist2:
 	mov	x29, sp
 	add	w2, w1, w2
 	mov	w1, #0
-.L11:
+.L13:
 	mov	w3, #1
 	sub	w0, w0, w3
 	add	w1, w1, w2
 	cmp	w0, #0
-	bne	.L11
+	bne	.L13
 	add	w0, w2, w1
 	ldp	x29, x30, [sp], 16
 	ret

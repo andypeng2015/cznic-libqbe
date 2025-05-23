@@ -8,13 +8,13 @@ _test:
 	mov	w1, #747
 	mov	w0, #380
 L2:
-	sdiv	w18, w1, w0
-	msub	w1, w18, w0, w1
+	sdiv	w17, w1, w0
+	msub	w1, w17, w0, w1
 	cmp	w1, #0
 	beq	L4
-	mov	w18, w0
+	mov	w17, w0
 	mov	w0, w1
-	mov	w1, w18
+	mov	w1, w17
 	b	L2
 L4:
 	adrp	x1, _a@page

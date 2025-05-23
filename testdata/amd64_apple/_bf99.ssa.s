@@ -22,6 +22,7 @@ _main:
 	addq $10, %rax
 	movq %rax, -4080(%rbp)
 	movq %rcx, %rax
+.p2align 4
 Lbb2:
 	movq (%rax), %rcx
 	cmpl $0, %ecx
@@ -41,6 +42,7 @@ Lbb4:
 	movq 8(%rcx), %rdx
 	addq $10, %rdx
 	movq %rdx, 8(%rcx)
+.p2align 4
 Lbb6:
 	movq (%rax), %rcx
 	cmpl $0, %ecx
@@ -63,6 +65,7 @@ Lbb8:
 	addq $8, %rdx
 	movq %rdx, 24(%rax)
 	movq %rcx, %rax
+.p2align 4
 Lbb10:
 	movq (%rax), %rcx
 	cmpl $0, %ecx
@@ -80,6 +83,7 @@ Lbb12:
 	movq 8(%rcx), %rdx
 	addq $14, %rdx
 	movq %rdx, 8(%rcx)
+.p2align 4
 Lbb14:
 	movq (%rax), %rcx
 	cmpl $0, %ecx
@@ -99,6 +103,7 @@ Lbb16:
 	addq $11, %rdx
 	movq %rdx, 8(%rax)
 	movq %rcx, %rax
+.p2align 4
 Lbb18:
 	movq (%rax), %rcx
 	cmpl $0, %ecx
@@ -118,6 +123,7 @@ Lbb20:
 	movq 8(%rcx), %rdx
 	addq $19, %rdx
 	movq %rdx, 8(%rcx)
+.p2align 4
 Lbb22:
 	movq (%rax), %rcx
 	cmpl $0, %ecx
@@ -137,6 +143,7 @@ Lbb24:
 	addq $19, %rdx
 	movq %rdx, 8(%rax)
 	movq %rcx, %rax
+.p2align 4
 Lbb26:
 	movq (%rax), %rcx
 	cmpl $0, %ecx
@@ -154,6 +161,7 @@ Lbb28:
 	movq 8(%rcx), %rdx
 	addq $12, %rdx
 	movq %rdx, 8(%rcx)
+.p2align 4
 Lbb30:
 	movq (%rax), %rcx
 	cmpl $0, %ecx
@@ -173,6 +181,7 @@ Lbb32:
 	addq $10, %rdx
 	movq %rdx, 8(%rax)
 	movq %rcx, %rax
+.p2align 4
 Lbb34:
 	movq (%rax), %rcx
 	cmpl $0, %ecx
@@ -192,6 +201,7 @@ Lbb36:
 	movq 8(%rcx), %rdx
 	addq $19, %rdx
 	movq %rdx, 8(%rcx)
+.p2align 4
 Lbb38:
 	movq (%rax), %rcx
 	cmpl $0, %ecx
@@ -209,6 +219,7 @@ Lbb40:
 	addq $8, %rdx
 	movq %rdx, 8(%rax)
 	movq %rcx, %rax
+.p2align 4
 Lbb42:
 	movq (%rax), %rcx
 	cmpl $0, %ecx
@@ -228,6 +239,7 @@ Lbb44:
 	movq 8(%rcx), %rdx
 	addq $11, %rdx
 	movq %rdx, 8(%rcx)
+.p2align 4
 Lbb46:
 	movq (%rax), %rcx
 	cmpl $0, %ecx
@@ -247,6 +259,7 @@ Lbb48:
 	addq $10, %rdx
 	movq %rdx, 8(%rax)
 	movq %rcx, %rax
+.p2align 4
 Lbb50:
 	movq (%rax), %rcx
 	cmpl $0, %ecx
@@ -264,6 +277,7 @@ Lbb52:
 	movq 8(%rcx), %rdx
 	addq $8, %rdx
 	movq %rdx, 8(%rcx)
+.p2align 4
 Lbb54:
 	movq (%rax), %rcx
 	cmpl $0, %ecx
@@ -281,6 +295,7 @@ Lbb56:
 	addq $14, %rdx
 	movq %rdx, 8(%rax)
 	movq %rcx, %rax
+.p2align 4
 Lbb58:
 	movq (%rax), %rcx
 	cmpl $0, %ecx
@@ -300,6 +315,7 @@ Lbb60:
 	movq 8(%rcx), %rdx
 	addq $10, %rdx
 	movq %rdx, 8(%rcx)
+.p2align 4
 Lbb62:
 	movq (%rax), %rcx
 	cmpl $0, %ecx
@@ -319,6 +335,7 @@ Lbb64:
 	addq $10, %rdx
 	movq %rdx, 8(%rax)
 	movq %rcx, %rax
+.p2align 4
 Lbb66:
 	movq (%rax), %rcx
 	cmpl $0, %ecx
@@ -336,6 +353,7 @@ Lbb68:
 	movq 8(%rcx), %rdx
 	addq $19, %rdx
 	movq %rdx, 8(%rcx)
+.p2align 4
 Lbb70:
 	movq (%rax), %rcx
 	cmpl $0, %ecx
@@ -353,6 +371,7 @@ Lbb72:
 	addq $8, %rdx
 	movq %rdx, 8(%rax)
 	movq %rcx, %rax
+.p2align 4
 Lbb74:
 	movq (%rax), %rcx
 	cmpl $0, %ecx
@@ -372,6 +391,7 @@ Lbb76:
 	movq 8(%rcx), %rdx
 	addq $11, %rdx
 	movq %rdx, 8(%rcx)
+.p2align 4
 Lbb78:
 	movq (%rax), %rcx
 	cmpl $0, %ecx
@@ -389,6 +409,7 @@ Lbb80:
 	addq $11, %rdx
 	movq %rdx, 8(%rax)
 	movq %rcx, %rax
+.p2align 4
 Lbb82:
 	movq (%rax), %rcx
 	cmpl $0, %ecx
@@ -406,6 +427,7 @@ Lbb84:
 	movq 8(%rcx), %rdx
 	addq $8, %rdx
 	movq %rdx, 8(%rcx)
+.p2align 4
 Lbb86:
 	movq (%rax), %rcx
 	cmpl $0, %ecx
@@ -425,6 +447,7 @@ Lbb88:
 	addq $19, %rdx
 	movq %rdx, 8(%rax)
 	movq %rcx, %rax
+.p2align 4
 Lbb90:
 	movq (%rax), %rcx
 	cmpl $0, %ecx
@@ -444,6 +467,7 @@ Lbb92:
 	movq 8(%rcx), %rdx
 	addq $10, %rdx
 	movq %rdx, 8(%rcx)
+.p2align 4
 Lbb94:
 	movq (%rax), %rcx
 	cmpl $0, %ecx
@@ -463,6 +487,7 @@ Lbb96:
 	addq $10, %rdx
 	movq %rdx, 8(%rax)
 	movq %rcx, %rax
+.p2align 4
 Lbb98:
 	movq (%rax), %rcx
 	cmpl $0, %ecx
@@ -480,6 +505,7 @@ Lbb100:
 	movq 8(%rcx), %rdx
 	addq $8, %rdx
 	movq %rdx, 8(%rcx)
+.p2align 4
 Lbb102:
 	movq (%rax), %rcx
 	cmpl $0, %ecx
@@ -499,6 +525,7 @@ Lbb104:
 	addq $13, %rdx
 	movq %rdx, 8(%rax)
 	movq %rcx, %rax
+.p2align 4
 Lbb106:
 	movq (%rax), %rcx
 	cmpl $0, %ecx
@@ -518,6 +545,7 @@ Lbb108:
 	movq 8(%rcx), %rdx
 	addq $12, %rdx
 	movq %rdx, 8(%rcx)
+.p2align 4
 Lbb110:
 	movq (%rax), %rcx
 	cmpl $0, %ecx
@@ -535,6 +563,7 @@ Lbb112:
 	addq $12, %rdx
 	movq %rdx, 8(%rax)
 	movq %rcx, %rax
+.p2align 4
 Lbb114:
 	movq (%rax), %rcx
 	cmpl $0, %ecx
@@ -552,6 +581,7 @@ Lbb116:
 	movq 8(%rcx), %rdx
 	addq $12, %rdx
 	movq %rdx, 8(%rcx)
+.p2align 4
 Lbb118:
 	movq (%rax), %rcx
 	cmpl $0, %ecx
@@ -569,6 +599,7 @@ Lbb120:
 	addq $5, %rdx
 	movq %rdx, 8(%rax)
 	movq %rcx, %rax
+.p2align 4
 Lbb122:
 	movq (%rax), %rcx
 	cmpl $0, %ecx
@@ -588,6 +619,7 @@ Lbb124:
 	movq 8(%rcx), %rdx
 	addq $19, %rdx
 	movq %rdx, 8(%rcx)
+.p2align 4
 Lbb126:
 	movq (%rax), %rcx
 	cmpl $0, %ecx
@@ -607,6 +639,7 @@ Lbb128:
 	addq $12, %rdx
 	movq %rdx, 8(%rax)
 	movq %rcx, %rax
+.p2align 4
 Lbb130:
 	movq (%rax), %rcx
 	cmpl $0, %ecx
@@ -626,6 +659,7 @@ Lbb132:
 	movq 8(%rcx), %rdx
 	addq $13, %rdx
 	movq %rdx, 8(%rcx)
+.p2align 4
 Lbb134:
 	movq (%rax), %rcx
 	cmpl $0, %ecx
@@ -645,6 +679,7 @@ Lbb136:
 	addq $10, %rdx
 	movq %rdx, 8(%rax)
 	movq %rcx, %rax
+.p2align 4
 Lbb138:
 	movq (%rax), %rcx
 	cmpl $0, %ecx
@@ -662,6 +697,7 @@ Lbb140:
 	movq 8(%rcx), %rdx
 	addq $8, %rdx
 	movq %rdx, 8(%rcx)
+.p2align 4
 Lbb142:
 	movq (%rax), %rcx
 	cmpl $0, %ecx
@@ -681,6 +717,7 @@ Lbb144:
 	addq $11, %rdx
 	movq %rdx, 8(%rax)
 	movq %rcx, %rax
+.p2align 4
 Lbb146:
 	movq (%rax), %rcx
 	cmpl $0, %ecx
@@ -698,6 +735,7 @@ Lbb148:
 	movq 8(%rcx), %rdx
 	addq $11, %rdx
 	movq %rdx, 8(%rcx)
+.p2align 4
 Lbb150:
 	movq (%rax), %rcx
 	cmpl $0, %ecx
@@ -717,6 +755,7 @@ Lbb152:
 	addq $10, %rdx
 	movq %rdx, 8(%rax)
 	movq %rcx, %rax
+.p2align 4
 Lbb154:
 	movq (%rax), %rcx
 	cmpl $0, %ecx
@@ -734,6 +773,7 @@ Lbb156:
 	movq 8(%rcx), %rdx
 	addq $8, %rdx
 	movq %rdx, 8(%rcx)
+.p2align 4
 Lbb158:
 	movq (%rax), %rcx
 	cmpl $0, %ecx
@@ -751,6 +791,7 @@ Lbb160:
 	addq $10, %rdx
 	movq %rdx, 8(%rax)
 	movq %rcx, %rax
+.p2align 4
 Lbb162:
 	movq (%rax), %rcx
 	cmpl $0, %ecx
@@ -770,6 +811,7 @@ Lbb164:
 	movq 8(%rcx), %rdx
 	addq $11, %rdx
 	movq %rdx, 8(%rcx)
+.p2align 4
 Lbb166:
 	movq (%rax), %rcx
 	cmpl $0, %ecx
@@ -789,6 +831,7 @@ Lbb168:
 	addq $13, %rdx
 	movq %rdx, 8(%rax)
 	movq %rcx, %rax
+.p2align 4
 Lbb170:
 	movq (%rax), %rcx
 	cmpl $0, %ecx
@@ -806,6 +849,7 @@ Lbb172:
 	movq 8(%rcx), %rdx
 	addq $11, %rdx
 	movq %rdx, 8(%rcx)
+.p2align 4
 Lbb174:
 	movq (%rax), %rcx
 	cmpl $0, %ecx
@@ -823,6 +867,7 @@ Lbb176:
 	addq $8, %rdx
 	movq %rdx, 8(%rax)
 	movq %rcx, %rax
+.p2align 4
 Lbb178:
 	movq (%rax), %rcx
 	cmpl $0, %ecx
@@ -842,6 +887,7 @@ Lbb180:
 	movq 8(%rcx), %rdx
 	addq $12, %rdx
 	movq %rdx, 8(%rcx)
+.p2align 4
 Lbb182:
 	movq (%rax), %rcx
 	cmpl $0, %ecx
@@ -859,6 +905,7 @@ Lbb184:
 	addq $11, %rdx
 	movq %rdx, 8(%rax)
 	movq %rcx, %rax
+.p2align 4
 Lbb186:
 	movq (%rax), %rcx
 	cmpl $0, %ecx
@@ -876,6 +923,7 @@ Lbb188:
 	movq 8(%rcx), %rdx
 	addq $10, %rdx
 	movq %rdx, 8(%rcx)
+.p2align 4
 Lbb190:
 	movq (%rax), %rcx
 	cmpl $0, %ecx
@@ -893,6 +941,7 @@ Lbb192:
 	addq $8, %rdx
 	movq %rdx, 8(%rax)
 	movq %rcx, %rax
+.p2align 4
 Lbb194:
 	movq (%rax), %rcx
 	cmpl $0, %ecx
@@ -912,6 +961,7 @@ Lbb196:
 	movq 8(%rcx), %rdx
 	addq $11, %rdx
 	movq %rdx, 8(%rcx)
+.p2align 4
 Lbb198:
 	movq (%rax), %rcx
 	cmpl $0, %ecx
@@ -931,6 +981,7 @@ Lbb200:
 	addq $12, %rdx
 	movq %rdx, 8(%rax)
 	movq %rcx, %rax
+.p2align 4
 Lbb202:
 	movq (%rax), %rcx
 	cmpl $0, %ecx
@@ -950,6 +1001,7 @@ Lbb204:
 	movq 8(%rcx), %rdx
 	addq $19, %rdx
 	movq %rdx, 8(%rcx)
+.p2align 4
 Lbb206:
 	movq (%rax), %rcx
 	cmpl $0, %ecx
@@ -969,6 +1021,7 @@ Lbb208:
 	addq $19, %rdx
 	movq %rdx, 8(%rax)
 	movq %rcx, %rax
+.p2align 4
 Lbb210:
 	movq (%rax), %rcx
 	cmpl $0, %ecx
@@ -986,6 +1039,7 @@ Lbb212:
 	movq 8(%rcx), %rdx
 	addq $8, %rdx
 	movq %rdx, 8(%rcx)
+.p2align 4
 Lbb214:
 	movq (%rax), %rcx
 	cmpl $0, %ecx
@@ -1005,6 +1059,7 @@ Lbb216:
 	addq $13, %rdx
 	movq %rdx, 8(%rax)
 	movq %rcx, %rax
+.p2align 4
 Lbb218:
 	movq (%rax), %rcx
 	cmpl $0, %ecx
@@ -1024,6 +1079,7 @@ Lbb220:
 	movq 8(%rcx), %rdx
 	addq $19, %rdx
 	movq %rdx, 8(%rcx)
+.p2align 4
 Lbb222:
 	movq (%rax), %rcx
 	cmpl $0, %ecx
@@ -1041,6 +1097,7 @@ Lbb224:
 	addq $8, %rdx
 	movq %rdx, 8(%rax)
 	movq %rcx, %rax
+.p2align 4
 Lbb226:
 	movq (%rax), %rcx
 	cmpl $0, %ecx
@@ -1060,6 +1117,7 @@ Lbb228:
 	movq 8(%rcx), %rdx
 	addq $12, %rdx
 	movq %rdx, 8(%rcx)
+.p2align 4
 Lbb230:
 	movq (%rax), %rcx
 	cmpl $0, %ecx
@@ -1077,6 +1135,7 @@ Lbb232:
 	addq $19, %rdx
 	movq %rdx, 8(%rax)
 	movq %rcx, %rax
+.p2align 4
 Lbb234:
 	movq (%rax), %rcx
 	cmpl $0, %ecx
@@ -1096,6 +1155,7 @@ Lbb236:
 	movq 8(%rcx), %rdx
 	addq $11, %rdx
 	movq %rdx, 8(%rcx)
+.p2align 4
 Lbb238:
 	movq (%rax), %rcx
 	cmpl $0, %ecx
@@ -1113,6 +1173,7 @@ Lbb240:
 	addq $13, %rdx
 	movq %rdx, 8(%rax)
 	movq %rcx, %rax
+.p2align 4
 Lbb242:
 	movq (%rax), %rcx
 	cmpl $0, %ecx
@@ -1130,6 +1191,7 @@ Lbb244:
 	movq 8(%rcx), %rdx
 	addq $11, %rdx
 	movq %rdx, 8(%rcx)
+.p2align 4
 Lbb246:
 	movq (%rax), %rcx
 	cmpl $0, %ecx
@@ -1147,6 +1209,7 @@ Lbb248:
 	addq $10, %rdx
 	movq %rdx, 8(%rax)
 	movq %rcx, %rax
+.p2align 4
 Lbb250:
 	movq (%rax), %rcx
 	cmpl $0, %ecx
@@ -1164,6 +1227,7 @@ Lbb252:
 	movq 8(%rcx), %rdx
 	addq $5, %rdx
 	movq %rdx, 8(%rcx)
+.p2align 4
 Lbb254:
 	movq (%rax), %rcx
 	cmpl $0, %ecx
@@ -1177,6 +1241,7 @@ Lbb254:
 Lbb256:
 	addq $13, %rcx
 	movq %rcx, (%rax)
+.p2align 4
 Lbb257:
 	movq (%rax), %rcx
 	cmpl $0, %ecx
@@ -1185,16 +1250,19 @@ Lbb257:
 	jmp Lbb257
 Lbb259:
 	addq $32, %rax
+.p2align 4
 Lbb260:
 	movq (%rax), %rcx
 	movq %rax, %rbx
 	addq $-8, %rbx
 	cmpl $0, %ecx
 	jz Lbb293
+.p2align 4
 Lbb261:
 	movq (%rbx), %rax
 	cmpl $0, %eax
 	jz Lbb281
+.p2align 4
 Lbb262:
 	movq (%rbx), %rax
 	cmpl $0, %eax
@@ -1208,6 +1276,7 @@ Lbb264:
 	callq _putchar
 	movq -16(%r12), %rdi
 	callq _putchar
+.p2align 4
 Lbb265:
 	movq (%rbx), %rax
 	cmpl $0, %eax
@@ -1280,6 +1349,7 @@ Lbb267:
 	movq 264(%rbx), %rdi
 	callq _putchar
 	movq %r12, %rbx
+.p2align 4
 Lbb269:
 	movq (%rbx), %rax
 	cmpl $0, %eax
@@ -1394,6 +1464,7 @@ Lbb271:
 	addq $528, %rbx
 	movq 528(%r12), %rdi
 	callq _putchar
+.p2align 4
 Lbb273:
 	movq (%rbx), %rax
 	cmpl $0, %eax
@@ -1467,6 +1538,7 @@ Lbb275:
 	movq 256(%rbx), %rdi
 	callq _putchar
 	movq %r12, %rbx
+.p2align 4
 Lbb277:
 	movq (%rbx), %rax
 	cmpl $0, %eax
@@ -1492,6 +1564,7 @@ Lbb281:
 	movq (%rax), %rcx
 	addq $-1, %rcx
 	movq %rcx, (%rax)
+.p2align 4
 Lbb282:
 	movq (%rax), %rcx
 	cmpl $0, %ecx
@@ -1504,6 +1577,7 @@ Lbb284:
 	movq -8(%rax), %rdi
 	callq _putchar
 	movq %r12, %rbx
+.p2align 4
 Lbb286:
 	movq (%rbx), %rax
 	cmpl $0, %eax
@@ -1574,6 +1648,7 @@ Lbb288:
 	addq $256, %rbx
 	movq 256(%r12), %rdi
 	callq _putchar
+.p2align 4
 Lbb290:
 	movq (%rbx), %rax
 	cmpl $0, %eax
@@ -1593,10 +1668,12 @@ Lbb293:
 	movq -8(%rax), %rcx
 	addq $-2, %rcx
 	movq %rcx, -8(%rax)
+.p2align 4
 Lbb294:
 	movq (%rbx), %rax
 	cmpl $0, %eax
 	jz Lbb314
+.p2align 4
 Lbb295:
 	movq (%rbx), %rax
 	cmpl $0, %eax
@@ -1610,6 +1687,7 @@ Lbb297:
 	callq _putchar
 	movq -16(%r12), %rdi
 	callq _putchar
+.p2align 4
 Lbb298:
 	movq (%rbx), %rax
 	cmpl $0, %eax
@@ -1680,6 +1758,7 @@ Lbb300:
 	movq 264(%rbx), %rdi
 	callq _putchar
 	movq %r12, %rbx
+.p2align 4
 Lbb302:
 	movq (%rbx), %rax
 	cmpl $0, %eax
@@ -1792,6 +1871,7 @@ Lbb304:
 	addq $528, %rbx
 	movq 528(%r12), %rdi
 	callq _putchar
+.p2align 4
 Lbb306:
 	movq (%rbx), %rax
 	cmpl $0, %eax
@@ -1800,11 +1880,9 @@ Lbb306:
 	jmp Lbb306
 Lbb308:
 	movq 16(%rbx), %rax
-	movq %rax, %rcx
-	addq $-1, %rcx
-	movq %rcx, 16(%rbx)
 	movq %rax, %rdi
 	addq $-1, %rdi
+	movq %rdi, 16(%rbx)
 	callq _putchar
 	movq 40(%rbx), %rdi
 	callq _putchar
@@ -1865,6 +1943,7 @@ Lbb308:
 	movq 256(%rbx), %rdi
 	callq _putchar
 	movq %r12, %rbx
+.p2align 4
 Lbb310:
 	movq (%rbx), %rax
 	cmpl $0, %eax
@@ -1882,6 +1961,7 @@ Lbb312:
 Lbb314:
 	addq $1, %rax
 	movq %rax, (%rbx)
+.p2align 4
 Lbb315:
 	movq (%rbx), %rax
 	cmpl $0, %eax
@@ -1894,6 +1974,7 @@ Lbb317:
 	addq $-8, %rbx
 	movq -8(%r12), %rdi
 	callq _putchar
+.p2align 4
 Lbb319:
 	movq (%rbx), %rax
 	cmpl $0, %eax
@@ -1962,6 +2043,7 @@ Lbb321:
 	movq 224(%rbx), %rdi
 	callq _putchar
 	movq %r12, %rbx
+.p2align 4
 Lbb323:
 	movq (%rbx), %rax
 	cmpl $0, %eax
@@ -1976,6 +2058,7 @@ Lbb325:
 	callq _putchar
 	movq -16(%r12), %rdi
 	callq _putchar
+.p2align 4
 Lbb327:
 	movq (%rbx), %rax
 	cmpl $0, %eax
@@ -2044,6 +2127,7 @@ Lbb329:
 	movq 264(%rbx), %rdi
 	callq _putchar
 	movq %r12, %rbx
+.p2align 4
 Lbb331:
 	movq (%rbx), %rax
 	cmpl $0, %eax
@@ -2154,6 +2238,7 @@ Lbb333:
 	addq $528, %rbx
 	movq 528(%r12), %rdi
 	callq _putchar
+.p2align 4
 Lbb335:
 	movq (%rbx), %rax
 	cmpl $0, %eax
@@ -2172,6 +2257,7 @@ Lbb337:
 	subq $72, %rbx
 	movq (%rbx), %rdi
 	callq _putchar
+.p2align 4
 Lbb338:
 	movq (%rbx), %rax
 	cmpl $0, %eax

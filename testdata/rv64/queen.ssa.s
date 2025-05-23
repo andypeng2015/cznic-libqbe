@@ -16,78 +16,74 @@ chk:
 	li t1, 0
 	li t0, 0
 .L1:
-	lw a6, glo1
-	slt t4, t1, a6
-	beqz t4, .L11
+	lw t4, glo1
+	slt t5, t1, t4
+	beqz t5, .L11
 	ld t5, glo3
-	add t4, t5, t2
-	ld a2, 0(t4)
-	sext.w t4, t1
-	li a3, 4
-	mul a3, t4, a3
-	add a2, a2, a3
-	lw a2, 0(a2)
-	addw t0, a2, t0
-	li a2, 8
-	mul t4, t4, a2
-	add t4, t5, t4
-	ld t4, 0(t4)
-	add t4, t4, t3
-	lw t4, 0(t4)
-	addw t0, t0, t4
-	addw t4, a0, t1
-	addw a5, a1, t1
-	slt a2, t4, a6
-	slt a3, a5, a6
-	and a2, a2, a3
-	sext.w a3, t4
-	li a4, 8
-	mul a3, a3, a4
-	add a3, t5, a3
-	sext.w a4, a5
-	li a7, 4
-	mul a4, a4, a7
-	beqz a2, .L4
-	ld a2, 0(a3)
-	add a2, a2, a4
+	add a2, t5, t2
+	ld a3, 0(a2)
+	sext.w a2, t1
+	li a4, 4
+	mul a4, a2, a4
+	add a3, a3, a4
+	lw a3, 0(a3)
+	addw t0, a3, t0
+	li a3, 8
+	mul a2, a2, a3
+	add a2, t5, a2
+	ld a2, 0(a2)
+	add a2, a2, t3
 	lw a2, 0(a2)
 	addw t0, t0, a2
+	addw a2, a0, t1
+	slt a7, a2, t4
+	addw a4, a1, t1
+	slt a3, a4, t4
+	and t4, a7, a3
+	sext.w a5, a2
+	li a2, 8
+	mul a2, a5, a2
+	sext.w a4, a4
+	li a6, 4
+	mul a6, a4, a6
+	beqz t4, .L4
+	add t4, t5, a2
+	ld t4, 0(t4)
+	add t4, t4, a6
+	lw t4, 0(t4)
+	addw t0, t0, t4
 .L4:
-	subw a2, a1, t1
-	slt t4, t4, a6
-	slt a7, a2, 0
-	xor a7, a7, 1
-	and a7, t4, a7
-	sext.w t4, a2
+	subw t4, a1, t1
+	slt a4, t4, 0
+	xor a4, a4, 1
+	and a7, a7, a4
+	sext.w t4, t4
 	li s1, 4
 	mul t4, t4, s1
 	beqz a7, .L6
-	ld a3, 0(a3)
-	add a3, a3, t4
-	lw a3, 0(a3)
-	addw t0, a3, t0
+	add a2, t5, a2
+	ld a2, 0(a2)
+	add a2, a2, t4
+	lw a2, 0(a2)
+	addw t0, a2, t0
 .L6:
-	subw a3, a0, t1
-	slt a5, a5, a6
-	slt a6, a3, 0
-	xor a6, a6, 1
-	and a5, a5, a6
-	sext.w a6, a3
-	li a7, 8
-	mul a6, a6, a7
-	add t5, t5, a6
-	beqz a5, .L8
-	ld a5, 0(t5)
-	add a4, a4, a5
-	lw a4, 0(a4)
-	addw t0, a4, t0
+	subw a2, a0, t1
+	slt a5, a2, 0
+	xor a5, a5, 1
+	and a7, a3, a5
+	sext.w a3, a2
+	li a2, 8
+	mul a2, a3, a2
+	beqz a7, .L8
+	add a7, t5, a2
+	ld a7, 0(a7)
+	add a6, a6, a7
+	lw a6, 0(a6)
+	addw t0, a6, t0
 .L8:
-	slt a2, a2, 0
-	xor a2, a2, 1
-	slt a3, a3, 0
-	xor a3, a3, 1
-	and a2, a2, a3
-	beqz a2, .L10
+	and a4, a4, a5
+	beqz a4, .L10
+	add t5, t5, a2
 	ld t5, 0(t5)
 	add t4, t4, t5
 	lw t4, 0(t4)

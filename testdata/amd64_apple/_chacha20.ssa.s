@@ -45,6 +45,7 @@ _chacha20_rounds_qbe:
 	movss 332(%rsp), %xmm15
 	movss %xmm15, 320(%rsp)
 	movl $10, 76(%rsp)
+.p2align 4
 Lbb2:
 	addl %r11d, %eax
 	movl %edi, %ebx

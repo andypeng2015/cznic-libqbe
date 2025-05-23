@@ -12,6 +12,12 @@ _f:
 	str	x0, [x1]
 	add	x0, x29, #16
 	ldr	x0, [x0]
+	mov	x1, #8
+	add	x0, x0, x1
+	add	x1, x29, #16
+	str	x0, [x1]
+	add	x0, x29, #16
+	ldr	x0, [x0]
 	ldr	d0, [x0]
 	mov	x1, #8
 	add	x0, x0, x1

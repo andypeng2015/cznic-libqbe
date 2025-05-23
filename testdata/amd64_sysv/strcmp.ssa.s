@@ -3,6 +3,7 @@
 .globl strcmp
 strcmp:
 	endbr64
+.p2align 4
 .Lbb1:
 	movsbl (%rdi), %eax
 	cmpl $0, %eax

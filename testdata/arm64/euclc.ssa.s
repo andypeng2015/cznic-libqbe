@@ -10,11 +10,11 @@ test:
 .L2:
 	cmp	w0, #0
 	beq	.L5
-	sdiv	w18, w1, w0
-	msub	w1, w18, w0, w1
-	mov	w18, w0
+	sdiv	w17, w1, w0
+	msub	w1, w17, w0, w1
+	mov	w17, w0
 	mov	w0, w1
-	mov	w1, w18
+	mov	w1, w17
 	b	.L2
 .L5:
 	mov	w0, w1
