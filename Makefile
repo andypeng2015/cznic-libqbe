@@ -2,7 +2,7 @@
 # Use of the source code is governed by a BSD-style
 # license that can be found in the LICENSE file.
 
-.PHONY:	all build_all_targets clean dev edit editor generate nuke test work
+.PHONY:	all build_all_targets clean dev edit editor generate nuke test work install
 
 all: editor
 	golint 2>&1
@@ -13,7 +13,8 @@ build_all_targets:
 	echo done
 
 clean:
-	rm -f log-* cpu.test mem.test *.out go.work*
+	rm -f log-* cpu.test mem.test *.out go.work* ~/bin/qbe
+	make -C c9x.me/qbe/ clean
 	go clean
 
 edit:
@@ -31,6 +32,9 @@ generate:
 	go build -v
 	gofmt -l -s -w *.go
 	git status
+
+install:
+	make -C c9x.me/qbe PREFIX=$$HOME clean install
 
 dev:
 	echo -n > /tmp/ccgo.log

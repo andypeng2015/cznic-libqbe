@@ -162,8 +162,9 @@ rfree(RMap *m, int t)
 	assert(t >= Tmp0 || !(BIT(t) & T.rglob));
 	if (!bshas(m->b, t))
 		return -1;
-	for (i=0; m->t[i] != t; i++)
+	for (i=0; m->t[i] != t; i++) {
 		assert(i+1 < m->n);
+	}
 	r = m->r[i];
 	bsclr(m->b, t);
 	bsclr(m->b, r);

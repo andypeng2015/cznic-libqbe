@@ -6,10 +6,11 @@ BINDIR = $(PREFIX)/bin
 
 COMMOBJ  = main.o util.o parse.o abi.o cfg.o mem.o ssa.o alias.o load.o \
            copy.o fold.o gvn.o gcm.o simpl.o live.o spill.o rega.o emit.o
-AMD64OBJ = amd64/targ.o amd64/sysv.o amd64/isel.o amd64/emit.o
+AMD64OBJ = amd64/targ.o amd64/sysv.o amd64/isel.o amd64/emit.o amd64/goabi0.o
 ARM64OBJ = arm64/targ.o arm64/abi.o arm64/isel.o arm64/emit.o
 RV64OBJ  = rv64/targ.o rv64/abi.o rv64/isel.o rv64/emit.o
-OBJ      = $(COMMOBJ) $(AMD64OBJ) $(ARM64OBJ) $(RV64OBJ)
+VIRTUALOBJ = virtual/virtual.o
+OBJ      = $(COMMOBJ) $(AMD64OBJ) $(ARM64OBJ) $(RV64OBJ) $(VIRTUALOBJ)
 
 SRCALL   = $(OBJ:.o=.c)
 
@@ -57,13 +58,14 @@ config.h:
 
 install: qbe
 	mkdir -p "$(DESTDIR)$(BINDIR)"
-	install -m755 qbe "$(DESTDIR)$(BINDIR)/qbe"
+	install -v -m755 qbe "$(DESTDIR)$(BINDIR)/qbe"
 
 uninstall:
 	rm -f "$(DESTDIR)$(BINDIR)/qbe"
 
 clean:
 	rm -f *.o */*.o qbe
+	find -name \*.go -delete
 
 clean-gen: clean
 	rm -f config.h
