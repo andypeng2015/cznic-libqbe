@@ -545,18 +545,24 @@ parserefl(int arg)
 		else if (k == Kc)
 			if (arg)
 				*curi = (Ins){Oargc, Kl, R, {TYPE(ty), r}};
-			else
+			else {
+				curf->argWords++;
 				*curi = (Ins){Oparc, Kl, r, {TYPE(ty)}};
+			}
 		else if (k >= Ksb)
 			if (arg)
 				*curi = (Ins){Oargsb+(k-Ksb), Kw, R, {r}};
-			else
+			else {
+				curf->argWords++;
 				*curi = (Ins){Oparsb+(k-Ksb), Kw, r, {R}};
+			}
 		else
 			if (arg)
 				*curi = (Ins){Oarg, k, R, {r}};
-			else
+			else {
+				curf->argWords++;
 				*curi = (Ins){Opar, k, r, {R}};
+			}
 		curi++;
 	Next:
 		if (peek() == Trparen)
@@ -926,6 +932,7 @@ parsefn(Lnk *lnk)
 	if (next() != Tglo)
 		err("function name expected");
 	strncpy(curf->name, tokval.str, NString-1);
+	curf->argWords = 0;
 	curf->vararg = parserefl(0);
 	if (nextnl() != Tlbrace)
 		err("function body must start with {");
@@ -1360,8 +1367,9 @@ printfn(Fn *fn, FILE *f)
 					fprintf(f, ", ");
 			}
 		}
+		int ii = 0;
 		for (i=b->ins; i<&b->ins[b->nins]; i++) {
-			fprintf(f, "\t");
+			fprintf(f, "%i:\t", ii++);
 			if (!req(i->to, R)) {
 				printref(i->to, fn, f);
 				fprintf(f, " =%c ", ktoc[i->cls]);

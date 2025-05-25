@@ -486,7 +486,7 @@ loadopt(Fn *fn)
 	}
 	vfree(ib);
 	vfree(ilog);
-	if (debug['M']) {
+	if (debug['M'] || debug['Z']) {
 		fprintf(stderr, "\n> After load elimination:\n");
 		printfn(fn, stderr);
 	}

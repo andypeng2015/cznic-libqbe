@@ -4,6 +4,12 @@
 
 // https://tip.golang.org/doc/asm
 
+#define trc(...) do { \
+	__builtin_fprintf(stderr, "TRC %s:%i: ", __FILE__, __LINE__); \
+	__builtin_fprintf(stderr, __VA_ARGS__); \
+	__builtin_fprintf(stderr, "\n"); \
+	} while(0);
+
 #include "../all.h"
 
 typedef struct E E;
@@ -56,7 +62,8 @@ void amd64goabi0_emitfin(FILE *f);
 void amd64goabi0_emitfn(Fn *fn, FILE *f);
 void amd64goabi0_isel(Fn *fn);
 
-enum Amd64GoABI0Reg {
+// orig
+enum Amd64Reg {
 	RAX = RXX+1, /* caller-save */
 	RCX,
 	RDX,
@@ -101,6 +108,51 @@ enum Amd64GoABI0Reg {
 };
 MAKESURE(reg_not_tmp, XMM15 < (int)Tmp0);
 
+// enum Amd64GoABI0Reg {
+// 	RAX = RXX+1, /* caller-save */
+// 	RCX,
+// 	RDX,
+// 	RSI,
+// 	RDI,
+// 	R8,
+// 	R9,
+// 	R10,
+// 	R11,
+// 	RBX,
+// 	R12,
+// 	R13,
+// 	R14,
+// 	R15,
+// 
+// 	//TODO GO ABI0: BP is caller-save
+// 	RBP, /* globally live */
+// 	RSP,
+// 
+// 	XMM0, /* sse */
+// 	XMM1,
+// 	XMM2,
+// 	XMM3,
+// 	XMM4,
+// 	XMM5,
+// 	XMM6,
+// 	XMM7,
+// 	XMM8,
+// 	XMM9,
+// 	XMM10,
+// 	XMM11,
+// 	XMM12,
+// 	XMM13,
+// 	XMM14,
+// 	XMM15,
+// 
+// 	NFPR = XMM14 - XMM0 + 1, /* reserve XMM15 */
+// 	NGPR = RSP - RAX + 1, // number of general purpose registers
+// 	NGPS = R15 - RAX + 1, // number of caller-save registers
+// 	NFPS = NFPR,
+// 	NCLR = 0, // number of callee-save registers
+// };
+// MAKESURE(reg_not_tmp, XMM15 < (int)Tmp0);
+
 Target T_amd64_goabi0 = {
 	.name = "amd64_goabi0",
 	.emitfin = amd64goabi0_emitfin,
@@ -122,29 +174,28 @@ Target T_amd64_goabi0 = {
 	.emitfn = amd64goabi0_emitfn, 
 };
 
+// orig
 int amd64goabi0_rsave[] = {
 	RDI, RSI, RDX, RCX, R8, R9, R10, R11, RAX,
 	XMM0, XMM1, XMM2, XMM3, XMM4, XMM5, XMM6, XMM7,
 	XMM8, XMM9, XMM10, XMM11, XMM12, XMM13, XMM14, -1
 };
-
+// orig
 int amd64goabi0_rclob[] = {RBX, R12, R13, R14, R15, -1};
 
-MAKESURE(sysv_arrays_ok,
+// int amd64goabi0_rsave[] = {
+// 	RDI, RSI, RDX, RCX, R8, R9, R10, R11, RAX,
+// 	RBX, R12, R13, R14, R15,
+// 	XMM0, XMM1, XMM2, XMM3, XMM4, XMM5, XMM6, XMM7,
+// 	XMM8, XMM9, XMM10, XMM11, XMM12, XMM13, XMM14, -1
+// };
+// 
+// int amd64goabi0_rclob[] = {/* RBX, R12, R13, R14, R15, */ -1};
+
+MAKESURE(amd64goabi0_arrays_ok,
 	sizeof amd64goabi0_rsave == (NGPS+NFPS+1) * sizeof(int) &&
 	sizeof amd64goabi0_rclob == (NCLR+1) * sizeof(int)
 );
-
-/* layout of call's second argument (RCall)
- *
- *  29     12    8    4  3  0
- *  |0...00|x|xxxx|xxxx|xx|xx|                  range
- *          |    |    |  |  ` gp regs returned (0..2)
- *          |    |    |  ` sse regs returned   (0..2)
- *          |    |    ` gp regs passed         (0..6)
- *          |    ` sse regs passed             (0..8)
- *          ` 1 if rax is used to pass data    (0..1)
- */
 
 bits amd64goabi0_retregs(Ref r, int p[2]) {
 	bits b;
@@ -168,6 +219,17 @@ bits amd64goabi0_retregs(Ref r, int p[2]) {
 	}
 	return b;
 }
+
+/* layout of call's second argument (RCall)
+ *
+ *  29     12    8    4  3  0
+ *  |0...00|x|xxxx|xxxx|xx|xx|                  range
+ *          |    |    |  |  ` gp regs returned (0..2)
+ *          |    |    |  ` sse regs returned   (0..2)
+ *          |    |    ` gp regs passed         (0..6)
+ *          |    ` sse regs passed             (0..8)
+ *          ` 1 if rax is used to pass data    (0..1)
+ */
 
 bits amd64goabi0_argregs(Ref r, int p[2]) {
 	bits b;
@@ -226,6 +288,10 @@ void amd64goabi0_abi0(Fn *fn) {
 		}
 		if (isretbh(b->jmp.type))
 			b->jmp.type = Jretw;
+	}
+	if (debug['Z']) {
+		fprintf(stderr, "\n> After amd64goabi0_abi0:\n");
+		printfn(fn, stderr);
 	}
 }
 
@@ -338,8 +404,9 @@ static int argsclass(Ins *i0, Ins *i1, AClass *ac, int op, AClass *aret, Ref *en
 			if (*pn > 0) {
 				--*pn;
 				a->inmem = 0;
-			} else
-				a->inmem = 2;
+			} else {
+				a->inmem = 2; //TODO should be 1?
+			}
 			a->align = 3;
 			a->size = 8;
 			a->cls[0] = i->cls;
@@ -358,8 +425,9 @@ static int argsclass(Ins *i0, Ins *i1, AClass *ac, int op, AClass *aret, Ref *en
 			if (nint >= ni && nsse >= ns) {
 				nint -= ni;
 				nsse -= ns;
-			} else
+			} else {
 				a->inmem = 1;
+			}
 			break;
 		case Oarge:
 			envc = 1;
@@ -788,6 +856,10 @@ static void selvaarg(Fn *fn, Blk *b, Ins *i) {
 }
 
 void amd64goabi0_abi1(Fn *fn) {
+	if (debug['A'] || debug['Z']) {
+		fprintf(stderr, "\n> Before ABI lowering:\n");
+		printfn(fn, stderr);
+	}
 	Blk *b;
 	Ins *i, *i0;
 	RAlloc *ral;
@@ -797,9 +869,10 @@ void amd64goabi0_abi1(Fn *fn) {
 		b->visit = 0;
 
 	/* lower parameters */
-	for (b=fn->start, i=b->ins; i<&b->ins[b->nins]; i++)
+	for (b=fn->start, i=b->ins; i<&b->ins[b->nins]; i++) {
 		if (!ispar(i->op))
 			break;
+	}
 	fa = selpar(fn, b->ins, i);
 	n0 = &insb[NIns] - curi;
 	ioff = i - b->ins;
@@ -825,9 +898,10 @@ void amd64goabi0_abi1(Fn *fn) {
 				emiti(*i);
 				break;
 			case Ocall:
-				for (i0=i; i0>b->ins; i0--)
+				for (i0=i; i0>b->ins; i0--) {
 					if (!isarg((i0-1)->op))
 						break;
+				}
 				selcall(fn, i0, i, &ral);
 				i = i0;
 				break;
@@ -847,7 +921,7 @@ void amd64goabi0_abi1(Fn *fn) {
 		idup(b, curi, &insb[NIns]-curi);
 	} while (b != fn->start);
 
-	if (debug['A']) {
+	if (debug['A'] || debug['Z']) {
 		fprintf(stderr, "\n> After ABI lowering:\n");
 		printfn(fn, stderr);
 	}
@@ -1618,7 +1692,7 @@ void amd64goabi0_isel(Fn *fn) {
 	}
 	free(num);
 
-	if (debug['I']) {
+	if (debug['I'] || debug['Z']) {
 		fprintf(stderr, "\n> After instruction selection:\n");
 		printfn(fn, stderr);
 	}
@@ -2166,7 +2240,13 @@ static void emitins(Ins i, E *e) {
 	}
 }
 
+static char first_emitfn = 1;
+
 void amd64goabi0_emitfn(Fn *fn, FILE *f) {
+	if (first_emitfn) {
+		first_emitfn = 0;
+		fprintf(f, "#include \"textflag.h\"\n\n");
+	}
 	static char *ctoa[] = {
 	#define X(c, s) [c] = s,
 		CMP(X)
@@ -2180,29 +2260,30 @@ void amd64goabi0_emitfn(Fn *fn, FILE *f) {
 	E *e;
 
 	e = &(E){.f = f, .fn = fn};
-	emitfnlnk(fn->name, &fn->lnk, f);
-	fputs("\tendbr64\n", f);
-	if (!fn->leaf || fn->vararg || fn->dynalloc) {
-		e->fp = RBP;
-		fputs("\tpushq %rbp\n\tmovq %rsp, %rbp\n", f);
-	} else
+	// emitfnlnk(fn->name, &fn->lnk, f);
+	// fputs("\t/* endbr64 */\n", f);
+	// if (!fn->leaf || fn->vararg || fn->dynalloc) {
+	// 	e->fp = RBP;
+	// 	fputs("\tpushq %rbp\n\tmovq %rsp, %rbp\n", f);
+	// } else
 		e->fp = RSP;
 	framesz(e);
-	if (e->fsz)
-		fprintf(f, "\tsubq $%"PRIu64", %%rsp\n", e->fsz);
-	if (fn->vararg) {
-		o = -176;
-		for (r=amd64goabi0_rsave; r<&amd64goabi0_rsave[6]; r++, o+=8)
-			fprintf(f, "\tmovq %%%s, %d(%%rbp)\n", rname[*r][0], o);
-		for (n=0; n<8; ++n, o+=16)
-			fprintf(f, "\tmovaps %%xmm%d, %d(%%rbp)\n", n, o);
-	}
-	for (r=amd64goabi0_rclob; r<&amd64goabi0_rclob[NCLR]; r++)
-		if (fn->reg & BIT(*r)) {
-			itmp.arg[0] = TMP(*r);
-			emitf("pushq %L0", &itmp, e);
-			e->nclob++;
-		}
+	fprintf(f, "TEXT ·%s(SB),$%lu-%i\n", fn->name, e->fsz, fn->argWords*8);
+	// if (e->fsz)
+	// 	fprintf(f, "\tsubq $%"PRIu64", %%rsp\n", e->fsz);
+	// if (fn->vararg) {
+	// 	o = -176;
+	// 	for (r=amd64goabi0_rsave; r<&amd64goabi0_rsave[6]; r++, o+=8)
+	// 		fprintf(f, "\tmovq %%%s, %d(%%rbp)\n", rname[*r][0], o);
+	// 	for (n=0; n<8; ++n, o+=16)
+	// 		fprintf(f, "\tmovaps %%xmm%d, %d(%%rbp)\n", n, o);
+	// }
+	// for (r=amd64goabi0_rclob; r<&amd64goabi0_rclob[NCLR]; r++)
+	// 	if (fn->reg & BIT(*r)) {
+	// 		itmp.arg[0] = TMP(*r);
+	// 		emitf("pushq %L0", &itmp, e);
+	// 		e->nclob++;
+	// 	}
 
 	for (lbl=0, b=fn->start; b; b=b->link) {
 		if (lbl || b->npred > 1) {
@@ -2221,23 +2302,23 @@ void amd64goabi0_emitfn(Fn *fn, FILE *f) {
 			fprintf(f, "\tud2\n");
 			break;
 		case Jret0:
-			if (fn->dynalloc)
-				fprintf(f,
-					"\tmovq %%rbp, %%rsp\n"
-					"\tsubq $%"PRIu64", %%rsp\n",
-					e->fsz + e->nclob * 8);
-			for (r=&amd64goabi0_rclob[NCLR]; r>amd64goabi0_rclob;)
-				if (fn->reg & BIT(*--r)) {
-					itmp.arg[0] = TMP(*r);
-					emitf("popq %L0", &itmp, e);
-				}
-			if (e->fp == RBP)
-				fputs("\tleave\n", f);
-			else if (e->fsz)
-				fprintf(f,
-					"\taddq $%"PRIu64", %%rsp\n",
-					e->fsz);
-			fputs("\tret\n", f);
+			// if (fn->dynalloc)
+			// 	fprintf(f,
+			// 		"\tmovq %%rbp, %%rsp\n"
+			// 		"\tsubq $%"PRIu64", %%rsp\n",
+			// 		e->fsz + e->nclob * 8);
+			// for (r=&amd64goabi0_rclob[NCLR]; r>amd64goabi0_rclob;)
+			// 	if (fn->reg & BIT(*--r)) {
+			// 		itmp.arg[0] = TMP(*r);
+			// 		emitf("popq %L0", &itmp, e);
+			// 	}
+			// if (e->fp == RBP)
+			// 	fputs("\t/* leave */\n", f);
+			// else if (e->fsz)
+			// 	fprintf(f,
+			// 		"\taddq $%"PRIu64", %%rsp\n",
+			// 		e->fsz);
+			fputs("\tRET\n", f);
 			break;
 		case Jjmp:
 		Jmp:
@@ -2264,8 +2345,8 @@ void amd64goabi0_emitfn(Fn *fn, FILE *f) {
 		}
 	}
 	id0 += fn->nblk;
-	if (!T.apple)
-		elf_emitfnfin(fn->name, f);
+	// if (!T.apple)
+	// 	elf_emitfnfin(fn->name, f);
 }
 
 typedef struct Asmbits Asmbits;
@@ -2325,5 +2406,5 @@ void amd64goabi0_emitfin(FILE *f) {
 	static char *sec[3] = { ".rodata", ".rodata", ".rodata" };
 
 	emitfin(f ,sec);
-	fprintf(f, ".section .note.GNU-stack,\"\",@progbits\n");
+	// fprintf(f, ".section .note.GNU-stack,\"\",@progbits\n");
 }

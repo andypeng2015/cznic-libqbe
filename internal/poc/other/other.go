@@ -15,7 +15,6 @@ func Xprintf(tls *libc.TLS, s, va uintptr) (ret int32) {
 
 func Wprintf(tls *libc.TLS, s, va uintptr) (ret int32)
 
-
 // '//go:export' directive used at
 //
 //	Xprintf		Wprintf		Outcome

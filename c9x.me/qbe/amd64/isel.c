@@ -832,7 +832,7 @@ amd64_isel(Fn *fn)
 	}
 	free(num);
 
-	if (debug['I']) {
+	if (debug['I'] || debug['Z']) {
 		fprintf(stderr, "\n> After instruction selection:\n");
 		printfn(fn, stderr);
 	}

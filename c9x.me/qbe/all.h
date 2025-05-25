@@ -82,13 +82,13 @@ struct Ref {
 };
 
 enum {
-	RTmp,
-	RCon,
-	RInt,
-	RType, /* last kind to come out of the parser */
-	RSlot,
-	RCall,
-	RMem,
+	RTmp,	// 0
+	RCon,	// 1
+	RInt,	// 2
+	RType,	// 3 last kind to come out of the parser
+	RSlot,	// 4
+	RCall,	// 5
+	RMem,	// 6
 };
 
 #define R        (Ref){RTmp, 0}
@@ -410,6 +410,9 @@ struct Fn {
 	char leaf;
 	char name[NString];
 	Lnk lnk;
+
+	// Go ABI 0
+	int argWords;	// word == machine word size 64/32 bit on 64/32 archs
 };
 
 struct Typ {

@@ -453,7 +453,7 @@ gcm(Fn *fn)
 	filluse(fn);
 	schedblk(fn);
 	
-	if (debug['G']) {
+	if (debug['G'] || debug['Z']) {
 		fprintf(stderr, "\n> After GCM:\n");
 		printfn(fn, stderr);
 	}
