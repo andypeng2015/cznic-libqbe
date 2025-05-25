@@ -12,9 +12,9 @@
 
 #include "../all.h"
 
-typedef struct Amd64Op Amd64Op;
+typedef struct Amd64Goabi0Op Amd64Goabi0Op;
 
-enum Amd64Reg {
+enum Amd64Goabi0Reg {
 	RAX = RXX+1, /* caller-save */
 	RCX,
 	RDX,
@@ -58,30 +58,30 @@ enum Amd64Reg {
 };
 MAKESURE(reg_not_tmp, XMM15 < (int)Tmp0);
 
-struct Amd64Op {
+struct Amd64Goabi0Op {
 	char nmem;
 	char zflag;
 	char lflag;
 };
 
 /* targ.c */
-extern Amd64Op amd64_op[];
+extern Amd64Goabi0Op amd64_op[];
 
-static int amd64_memargs(int op) {
+static int goabi0_memargs(int op) {
 	return amd64_op[op].nmem;
 }
 
-static int amd64_sysv_rsave[] = {
+static int amd64_goabi0_rsave[] = {
 	RDI, RSI, RDX, RCX, R8, R9, R10, R11, RAX,
 	RBX, R12, R13, R14, R15,
 	XMM0, XMM1, XMM2, XMM3, XMM4, XMM5, XMM6, XMM7,
 	XMM8, XMM9, XMM10, XMM11, XMM12, XMM13, XMM14, -1
 };
-static int amd64_sysv_rclob[] = {-1};
+static int amd64_goabi0_rclob[] = {-1};
 
-MAKESURE(sysv_arrays_ok,
-	sizeof amd64_sysv_rsave == (NGPS+NFPS+1) * sizeof(int) &&
-	sizeof amd64_sysv_rclob == (NCLR+1) * sizeof(int)
+MAKESURE(goabi0_arrays_ok,
+	sizeof amd64_goabi0_rsave == (NGPS+NFPS+1) * sizeof(int) &&
+	sizeof amd64_goabi0_rclob == (NCLR+1) * sizeof(int)
 );
 
 /* layout of call's second argument (RCall)
@@ -95,7 +95,7 @@ MAKESURE(sysv_arrays_ok,
  *          ` 1 if rax is used to pass data    (0..1)
  */
 
-static bits amd64_sysv_retregs(Ref r, int p[2]) {
+static bits amd64_goabi0_retregs(Ref r, int p[2]) {
 	bits b;
 	int ni, nf;
 
@@ -118,7 +118,7 @@ static bits amd64_sysv_retregs(Ref r, int p[2]) {
 	return b;
 }
 
-static bits amd64_sysv_argregs(Ref r, int p[2]) {
+static bits amd64_goabi0_argregs(Ref r, int p[2]) {
 	bits b;
 	int j, ni, nf, ra;
 
@@ -128,7 +128,7 @@ static bits amd64_sysv_argregs(Ref r, int p[2]) {
 	nf = (r.val >> 8) & 15;
 	ra = (r.val >> 12) & 1;
 	for (j=0; j<ni; j++)
-		b |= BIT(amd64_sysv_rsave[j]);
+		b |= BIT(amd64_goabi0_rsave[j]);
 	for (j=0; j<nf; j++)
 		b |= BIT(XMM0+j);
 	if (p) {
@@ -285,7 +285,7 @@ static int argsclass(Ins *i0, Ins *i1, AClass *ac, int op, AClass *aret, Ref *en
 		}
 
 	if (varc && envc)
-		err("sysv abi does not support variadic env calls");
+		err("amd64_goabi0 abi does not support variadic env calls");
 
 	return ((varc|envc) << 12) | ((6-nint) << 4) | ((8-nsse) << 8);
 }
@@ -294,7 +294,7 @@ void emit(int op, int k, Ref to, Ref arg0, Ref arg1);
 
 static Ref rarg(int ty, int *ni, int *ns) {
 	if (KBASE(ty) == 0)
-		return TMP(amd64_sysv_rsave[(*ni)++]);
+		return TMP(amd64_goabi0_rsave[(*ni)++]);
 	else
 		return TMP(XMM0 + (*ns)++);
 }
@@ -329,7 +329,7 @@ static int selpar(Fn *fn, Ins *i0, Ins *i1) {
 		fa = argsclass(i0, i1, ac, Opar, &aret, &env);
 	} else
 		fa = argsclass(i0, i1, ac, Opar, 0, &env);
-	fn->reg = amd64_sysv_argregs(CALL(fa), 0);
+	fn->reg = amd64_goabi0_argregs(CALL(fa), 0);
 
 	for (i=i0, a=ac; i<i1; i++, a++) {
 		if (i->op != Oparc || a->inmem)
@@ -357,7 +357,7 @@ static int selpar(Fn *fn, Ins *i0, Ins *i1) {
 		switch (a->inmem) {
 		case 1:
 			if (a->align > 4)
-				err("sysv abi requires alignments of 16 or less");
+				err("amd64_goabi0 abi requires alignments of 16 or less");
 			if (a->align == 4)
 				s = (s+3) & -4;
 			fn->tmp[i->to.val].slot = -s;
@@ -452,7 +452,7 @@ static void selcall(Fn *fn, Ins *i0, Ins *i1, RAlloc **rap) {
 	for (stk=0, a=&ac[i1-i0]; a>ac;)
 		if ((--a)->inmem) {
 			if (a->align > 4)
-				err("sysv abi requires alignments of 16 or less");
+				err("amd64_goabi0 abi requires alignments of 16 or less");
 			stk += a->size;
 			if (a->align == 4)
 				stk += stk & 15;
@@ -698,7 +698,7 @@ static void selvaarg(Fn *fn, Blk *b, Ins *i) {
 	emit(Oadd, Kl, r0, ap, isint ? CON_Z : c4);
 }
 
-static void amd64_sysv_abi(Fn *fn) {
+static void amd64_goabi0_abi(Fn *fn) {
 	Blk *b;
 	Ins *i, *i0;
 	RAlloc *ral;
@@ -1479,7 +1479,7 @@ Emit:
 /* instruction selection
  * requires use counts (as given by parsing)
  */
-static void amd64_isel(Fn *fn) {
+static void goabi0_isel(Fn *fn) {
 	Blk *b, **sb;
 	Ins *i;
 	Phi *p;
@@ -1572,7 +1572,7 @@ static void framesz(E *e) {
 	o = 0;
 	if (!e->fn->leaf) {
 		for (i=0, o=0; i<NCLR; i++)
-			o ^= e->fn->reg >> amd64_sysv_rclob[i];
+			o ^= e->fn->reg >> amd64_goabi0_rclob[i];
 		o &= 1;
 	}
 	f = e->fn->slot;
@@ -2120,7 +2120,7 @@ static void emitins(Ins i, E *e)
 	}
 }
 
-static void amd64_emitfn(Fn *fn, FILE *f) {
+static void goabi0_emitfn(Fn *fn, FILE *f) {
 	static char *ctoa[] = {
 	#define X(c, s) [c] = s,
 		CMP(X)
@@ -2146,12 +2146,12 @@ static void amd64_emitfn(Fn *fn, FILE *f) {
 		fprintf(f, "\tsubq $%"PRIu64", %%rsp\n", e->fsz);
 	if (fn->vararg) {
 		o = -176;
-		for (r=amd64_sysv_rsave; r<&amd64_sysv_rsave[6]; r++, o+=8)
+		for (r=amd64_goabi0_rsave; r<&amd64_goabi0_rsave[6]; r++, o+=8)
 			fprintf(f, "\tmovq %%%s, %d(%%rbp)\n", rname[*r][0], o);
 		for (n=0; n<8; ++n, o+=16)
 			fprintf(f, "\tmovaps %%xmm%d, %d(%%rbp)\n", n, o);
 	}
-	for (r=amd64_sysv_rclob; r<&amd64_sysv_rclob[NCLR]; r++)
+	for (r=amd64_goabi0_rclob; r<&amd64_goabi0_rclob[NCLR]; r++)
 		if (fn->reg & BIT(*r)) {
 			itmp.arg[0] = TMP(*r);
 			emitf("pushq %L0", &itmp, e);
@@ -2180,7 +2180,7 @@ static void amd64_emitfn(Fn *fn, FILE *f) {
 					"\tmovq %%rbp, %%rsp\n"
 					"\tsubq $%"PRIu64", %%rsp\n",
 					e->fsz + e->nclob * 8);
-			for (r=&amd64_sysv_rclob[NCLR]; r>amd64_sysv_rclob;)
+			for (r=&amd64_goabi0_rclob[NCLR]; r>amd64_goabi0_rclob;)
 				if (fn->reg & BIT(*--r)) {
 					itmp.arg[0] = TMP(*r);
 					emitf("popq %L0", &itmp, e);
@@ -2222,6 +2222,28 @@ static void amd64_emitfn(Fn *fn, FILE *f) {
 		elf_emitfnfin(fn->name, f);
 }
 
+/* eliminate sub-word abi op
+ * variants for targets that
+ * treat char/short/... as
+ * words with arbitrary high
+ * bits
+ */
+static void goabi0_elimsb(Fn *fn) {
+	Blk *b;
+	Ins *i;
+
+	for (b=fn->start; b; b=b->link) {
+		for (i=b->ins; i<&b->ins[b->nins]; i++) {
+			if (isargbh(i->op))
+				i->op = Oarg;
+			if (isparbh(i->op))
+				i->op = Opar;
+		}
+		if (isretbh(b->jmp.type))
+			b->jmp.type = Jretw;
+	}
+}
+
 Target T_amd64_goabi0 = {
 	.name = "amd64_goabi0",
 	.emitfin = elf_emitfin,
@@ -2232,13 +2254,13 @@ Target T_amd64_goabi0 = {
 	.nfpr = NFPR,
 	.rglob = BIT(RBP) | BIT(RSP),
 	.nrglob = 2,
-	.rsave = amd64_sysv_rsave,
+	.rsave = amd64_goabi0_rsave,
 	.nrsave = {NGPS, NFPS},
-	.retregs = amd64_sysv_retregs,
-	.argregs = amd64_sysv_argregs,
-	.memargs = amd64_memargs,
-	.abi0 = elimsb,
-	.abi1 = amd64_sysv_abi,
-	.isel = amd64_isel,
-	.emitfn = amd64_emitfn,
+	.retregs = amd64_goabi0_retregs,
+	.argregs = amd64_goabi0_argregs,
+	.memargs = goabi0_memargs,
+	.abi0 = goabi0_elimsb,
+	.abi1 = amd64_goabi0_abi,
+	.isel = goabi0_isel,
+	.emitfn = goabi0_emitfn,
 };
