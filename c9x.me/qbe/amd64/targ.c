@@ -44,24 +44,3 @@ Target T_amd64_apple = {
 	.assym = "_",
 	AMD64_COMMON
 };
-
-Target T_amd64_goabi0 = {
-	.name = "amd64_goabi0",
-	.emitfin = elf_emitfin,		// orig from T_amd64_sysv
-	.asloc = ".L",			// orig from T_amd64_sysv
-	.gpr0 = RAX,			// orig from T_amd64_sysv
-	.ngpr = NGPR,			// orig from T_amd64_sysv
-	.fpr0 = XMM0,			// orig from T_amd64_sysv
-	.nfpr = NFPR,			// orig from T_amd64_sysv
-	.rglob = BIT(RBP) | BIT(RSP),	// orig from T_amd64_sysv
-	.nrglob = 2,			// orig from T_amd64_sysv
-	.rsave = amd64_sysv_rsave,	// orig from T_amd64_sysv
-	.nrsave = {NGPS, NFPS},		// orig from T_amd64_sysv
-	.retregs = amd64_sysv_retregs,	// orig from T_amd64_sysv
-	.argregs = amd64_sysv_argregs,	// orig from T_amd64_sysv
-	.memargs = amd64_memargs,	// orig from T_amd64_sysv
-	.abi0 = elimsb,			// orig from T_amd64_sysv
-	.abi1 = amd64_sysv_abi,		// orig from T_amd64_sysv
-	.isel = amd64_isel,		// orig from T_amd64_sysv
-	.emitfn = amd64_emitfn, 	// orig from T_amd64_sysv
-};

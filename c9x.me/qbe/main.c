@@ -24,7 +24,6 @@ extern Target T_amd64_goabi0;
 extern Target T_arm64;
 extern Target T_arm64_apple;
 extern Target T_rv64;
-extern Target T_virtual;
 
 static Target *tlist[] = {
 	&T_amd64_sysv,
@@ -33,7 +32,6 @@ static Target *tlist[] = {
 	&T_arm64,
 	&T_arm64_apple,
 	&T_rv64,
-	&T_virtual,
 	0
 };
 static FILE *outf;
