@@ -21186,6 +21186,48 @@ _12:
 _13:
 }
 
+func s_goabi0_emitlnk(tls *libc.TLS, qbe *_QBE, n uintptr, l uintptr, s int32, f uintptr) {
+	bp := tls.Alloc(32)
+	defer tls.Free(32)
+	var pfx, sfx, v1 uintptr
+	_, _, _ = pfx, sfx, v1
+	if int32(*(*int8)(unsafe.Pointer(n))) == int32('"') {
+		v1 = __ccgo_ts + 4441
+	} else {
+		v1 = uintptr(unsafe.Pointer(&qbe.x_T)) + 140
+	}
+	pfx = v1
+	sfx = __ccgo_ts + 4441
+	if qbe.x_T.Fapple != 0 && (*_Lnk)(unsafe.Pointer(l)).Fthread != 0 {
+		(*_Lnk)(unsafe.Pointer(l)).Fsec = __ccgo_ts + 4442
+		(*_Lnk)(unsafe.Pointer(l)).Fsecf = __ccgo_ts + 4449
+		sfx = __ccgo_ts + 4484
+		fputs(tls, qbe, __ccgo_ts+4494, f)
+		fprintf(tls, qbe, f, __ccgo_ts+4548, libc.VaList(bp+8, pfx, n))
+		fprintf(tls, qbe, f, __ccgo_ts+4555, libc.VaList(bp+8, pfx, n, sfx))
+	}
+	if (*_Lnk)(unsafe.Pointer(l)).Fsec != 0 {
+		fprintf(tls, qbe, f, __ccgo_ts+4603, libc.VaList(bp+8, (*_Lnk)(unsafe.Pointer(l)).Fsec))
+		if (*_Lnk)(unsafe.Pointer(l)).Fsecf != 0 {
+			fprintf(tls, qbe, f, __ccgo_ts+4615, libc.VaList(bp+8, (*_Lnk)(unsafe.Pointer(l)).Fsecf))
+		}
+	} else {
+		fputs(tls, qbe, *(*uintptr)(unsafe.Pointer(uintptr(unsafe.Pointer(&qbe.s_sec3)) + libc.BoolUintptr(int32((*_Lnk)(unsafe.Pointer(l)).Fthread) != 0)*24 + uintptr(s)*8)), f)
+	}
+	fputc(tls, qbe, int32('\n'), f)
+	if (*_Lnk)(unsafe.Pointer(l)).Falign != 0 {
+		fprintf(tls, qbe, f, __ccgo_ts+4619, libc.VaList(bp+8, int32((*_Lnk)(unsafe.Pointer(l)).Falign)))
+	}
+	if (*_Lnk)(unsafe.Pointer(l)).Fexport != 0 {
+		fprintf(tls, qbe, f, __ccgo_ts+4631, libc.VaList(bp+8, pfx, n))
+	}
+	fprintf(tls, qbe, f, __ccgo_ts+4644, libc.VaList(bp+8, pfx, n, sfx))
+}
+
+func s_goabi0_emitfnlnk(tls *libc.TLS, qbe *_QBE, n uintptr, l uintptr, f uintptr) {
+	s_goabi0_emitlnk(tls, qbe, n, l, int32(_SecText), f)
+}
+
 func s_goabi0_emitfn(tls *libc.TLS, qbe *_QBE, fn uintptr, f uintptr) {
 	bp := tls.Alloc(96)
 	defer tls.Free(96)
@@ -21199,7 +21241,7 @@ func s_goabi0_emitfn(tls *libc.TLS, qbe *_QBE, fn uintptr, f uintptr) {
 		Ffn: fn,
 	}
 	e = bp
-	x_emitfnlnk(tls, qbe, fn+83, fn+168, f)
+	s_goabi0_emitfnlnk(tls, qbe, fn+83, fn+168, f)
 	fputs(tls, qbe, __ccgo_ts+7174, f)
 	if !((*_Fn)(unsafe.Pointer(fn)).Fleaf != 0) || (*_Fn)(unsafe.Pointer(fn)).Fvararg != 0 || (*_Fn)(unsafe.Pointer(fn)).Fdynalloc != 0 {
 		(*_E)(unsafe.Pointer(e)).Ffp = int32(_RBP)
@@ -26684,6 +26726,7 @@ type _QBE struct {
 	s_sec     [2][3]uintptr
 	s_sec1    [3]uintptr
 	s_sec2    [3]uintptr
+	s_sec3    [2][3]uintptr
 	s_slot4   int32
 	s_slot8   int32
 	s_st      [4]int32
@@ -29405,6 +29448,18 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 		0: __ccgo_ts + 5043,
 		1: __ccgo_ts + 5076,
 		2: __ccgo_ts + 4377,
+	}
+	qbe.s_sec3 = [2][3]uintptr{
+		0: {
+			0: __ccgo_ts + 4360,
+			1: __ccgo_ts + 4366,
+			2: __ccgo_ts + 4372,
+		},
+		1: {
+			0: __ccgo_ts + 4377,
+			1: __ccgo_ts + 4398,
+			2: __ccgo_ts + 4420,
+		},
 	}
 	qbe.s_st = [4]int32{
 		0: int32(_Ostorew),

@@ -2120,6 +2120,60 @@ static void emitins(Ins i, E *e)
 	}
 }
 
+enum {
+	SecText,
+	SecData,
+	SecBss,
+};
+
+static void goabi0_emitlnk(char *n, Lnk *l, int s, FILE *f) {
+	static char *sec[2][3] = {
+		[0][SecText] = ".text",
+		[0][SecData] = ".data",
+		[0][SecBss] = ".bss",
+		[1][SecText] = ".abort \"unreachable\"",
+		[1][SecData] = ".section .tdata,\"awT\"",
+		[1][SecBss] = ".section .tbss,\"awT\"",
+	};
+	char *pfx, *sfx;
+
+	pfx = n[0] == '"' ? "" : T.assym;
+	sfx = "";
+	if (T.apple && l->thread) {
+		l->sec = "__DATA";
+		l->secf = "__thread_data,thread_local_regular";
+		sfx = "$tlv$init";
+		fputs(
+			".section __DATA,__thread_vars,"
+			"thread_local_variables\n",
+			f
+		);
+		fprintf(f, "%s%s:\n", pfx, n);
+		fprintf(f,
+			"\t.quad __tlv_bootstrap\n"
+			"\t.quad 0\n"
+			"\t.quad %s%s%s\n\n",
+			pfx, n, sfx
+		);
+	}
+	if (l->sec) {
+		fprintf(f, ".section %s", l->sec);
+		if (l->secf)
+			fprintf(f, ",%s", l->secf);
+	} else
+		fputs(sec[l->thread != 0][s], f);
+	fputc('\n', f);
+	if (l->align)
+		fprintf(f, ".balign %d\n", l->align);
+	if (l->export)
+		fprintf(f, ".globl %s%s\n", pfx, n);
+	fprintf(f, "%s%s%s:\n", pfx, n, sfx);
+}
+
+static void goabi0_emitfnlnk(char *n, Lnk *l, FILE *f) {
+	goabi0_emitlnk(n, l, SecText, f);
+}
+
 static void goabi0_emitfn(Fn *fn, FILE *f) {
 	static char *ctoa[] = {
 	#define X(c, s) [c] = s,
@@ -2134,7 +2188,7 @@ static void goabi0_emitfn(Fn *fn, FILE *f) {
 	E *e;
 
 	e = &(E){.f = f, .fn = fn};
-	emitfnlnk(fn->name, &fn->lnk, f);
+	goabi0_emitfnlnk(fn->name, &fn->lnk, f);
 	fputs("\tendbr64\n", f);
 	if (!fn->leaf || fn->vararg || fn->dynalloc) {
 		e->fp = RBP;
