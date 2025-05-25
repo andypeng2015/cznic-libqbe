@@ -28,6 +28,7 @@ $(ARM64OBJ): arm64/all.h
 $(RV64OBJ): rv64/all.h
 main.o: config.h
 
+#TODO fix Deftgt
 config.h:
 	@case `uname` in                               \
 	*Darwin*)                                      \
@@ -49,7 +50,7 @@ config.h:
 			echo "#define Deftgt T_rv64";  \
 			;;                             \
 		*)                                     \
-			echo "#define Deftgt T_amd64_sysv";\
+			echo "#define Deftgt T_amd64_goabi0";\
 			;;                             \
 		esac                                   \
 		;;                                     \
