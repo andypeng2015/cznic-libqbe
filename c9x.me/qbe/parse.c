@@ -546,21 +546,18 @@ parserefl(int arg)
 			if (arg)
 				*curi = (Ins){Oargc, Kl, R, {TYPE(ty), r}};
 			else {
-				curf->argWords++;
 				*curi = (Ins){Oparc, Kl, r, {TYPE(ty)}};
 			}
 		else if (k >= Ksb)
 			if (arg)
 				*curi = (Ins){Oargsb+(k-Ksb), Kw, R, {r}};
 			else {
-				curf->argWords++;
 				*curi = (Ins){Oparsb+(k-Ksb), Kw, r, {R}};
 			}
 		else
 			if (arg)
 				*curi = (Ins){Oarg, k, R, {r}};
 			else {
-				curf->argWords++;
 				*curi = (Ins){Opar, k, r, {R}};
 			}
 		curi++;
@@ -932,7 +929,6 @@ parsefn(Lnk *lnk)
 	if (next() != Tglo)
 		err("function name expected");
 	strncpy(curf->name, tokval.str, NString-1);
-	curf->argWords = 0;
 	curf->vararg = parserefl(0);
 	if (nextnl() != Tlbrace)
 		err("function body must start with {");

@@ -17688,6 +17688,8 @@ func x_amd64_emitfn(tls *libc.TLS, qbe *_QBE, fn uintptr, f uintptr) {
 	}
 }
 
+const _NGPS1 = 14
+
 func s_amd64_memargs1(tls *libc.TLS, qbe *_QBE, op int32) (r int32) {
 	return int32(qbe.x_amd64_op[op].Fnmem)
 }
@@ -17834,7 +17836,7 @@ const _NFPR1 = 31
 
 const _NGPR1 = 32
 
-const _NGPS1 = 20
+const _NGPS2 = 20
 
 const _NFPS1 = 23
 
@@ -20692,7 +20694,7 @@ const _T6 = 62
 
 const _NGPR2 = 30
 
-const _NGPS2 = 14
+const _NGPS3 = 14
 
 const _NFPS2 = 19
 
@@ -25010,7 +25012,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 		Fnrglob: int32(2),
 		Frsave:  uintptr(unsafe.Pointer(&qbe.x_amd64_sysv_rsave)),
 		Fnrsave: [2]int32{
-			0: int32(_NGPS),
+			0: int32(_NGPS1),
 			1: int32(_NFPS),
 		},
 		Fasloc: [4]int8{'.', 'L'},
@@ -25040,7 +25042,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 		Fnrglob: int32(4),
 		Frsave:  uintptr(unsafe.Pointer(&qbe.x_arm64_rsave)),
 		Fnrsave: [2]int32{
-			0: int32(_NGPS1),
+			0: int32(_NGPS2),
 			1: int32(_NFPS1),
 		},
 		Fasloc: [4]int8{'.', 'L'},
@@ -25056,7 +25058,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 		Fnrglob: int32(4),
 		Frsave:  uintptr(unsafe.Pointer(&qbe.x_arm64_rsave)),
 		Fnrsave: [2]int32{
-			0: int32(_NGPS1),
+			0: int32(_NGPS2),
 			1: int32(_NFPS1),
 		},
 		Fasloc: [4]int8{'L'},
@@ -25072,7 +25074,7 @@ func newQBE(pinner *runtime.Pinner) (qbe *_QBE) {
 		Fnrglob: int32(5),
 		Frsave:  uintptr(unsafe.Pointer(&qbe.x_rv64_rsave)),
 		Fnrsave: [2]int32{
-			0: int32(_NGPS2),
+			0: int32(_NGPS3),
 			1: int32(_NFPS2),
 		},
 		Fasloc: [4]int8{'.', 'L'},

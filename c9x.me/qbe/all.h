@@ -410,9 +410,6 @@ struct Fn {
 	char leaf;
 	char name[NString];
 	Lnk lnk;
-
-	// Go ABI 0
-	int argWords;	// word == machine word size 64/32 bit on 64/32 archs
 };
 
 struct Typ {
