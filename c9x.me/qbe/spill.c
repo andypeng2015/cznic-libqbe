@@ -532,7 +532,7 @@ spill(Fn *fn)
 	slot8 += slot8 & 3;
 	fn->slot += slot8;
 
-	if (debug['S']) {
+	if (debug['S'] || debug['Z']) {
 		fprintf(stderr, "\n> Block information:\n");
 		for (b=fn->start; b; b=b->link) {
 			fprintf(stderr, "\t%-10s (% 5d) ", b->name, b->loop);

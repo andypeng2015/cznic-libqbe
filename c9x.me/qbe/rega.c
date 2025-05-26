@@ -687,7 +687,7 @@ rega(Fn *fn)
 		b->phi = 0;
 	fn->reg = regu;
 
-	if (debug['R']) {
+	if (debug['R'] || debug['Z']) {
 		fprintf(stderr, "\n> Register allocation statistics:\n");
 		fprintf(stderr, "\tnew moves:  %d\n", stmov);
 		fprintf(stderr, "\tnew blocks: %d\n", stblk);

@@ -16,6 +16,7 @@ char debug['Z'+1] = {
 	['L'] = 0, /* liveness */
 	['S'] = 0, /* spilling */
 	['R'] = 0, /* reg. allocation */
+	['Z'] = 0, /* all of the above */
 };
 
 extern Target T_amd64_sysv;
@@ -24,7 +25,6 @@ extern Target T_amd64_goabi0;
 extern Target T_arm64;
 extern Target T_arm64_apple;
 extern Target T_rv64;
-extern Target T_virtual;
 
 static Target *tlist[] = {
 	&T_amd64_sysv,
@@ -33,7 +33,6 @@ static Target *tlist[] = {
 	&T_arm64,
 	&T_arm64_apple,
 	&T_rv64,
-	&T_virtual,
 	0
 };
 static FILE *outf;
@@ -58,7 +57,7 @@ func(Fn *fn)
 
 	if (dbg)
 		fprintf(stderr, "**** Function %s ****", fn->name);
-	if (debug['P']) {
+	if (debug['P'] || debug['Z']) {
 		fprintf(stderr, "\n> After parsing:\n");
 		printfn(fn, stderr);
 	}
@@ -206,7 +205,19 @@ main(int ac, char *av[])
 					fputs(" (default)", hf);
 			}
 			fprintf(hf, "\n");
-			fprintf(hf, "\t%-11s dump debug information\n", "-d <flags>");
+			fprintf(hf, "\t%-11s dump debug information\n", "-d <flags>\n"
+				"\t\tP parsing\n"
+				"\t\tM memory optimization\n"
+				"\t\tN ssa construction\n"
+				"\t\tC copy elimination\n"
+				"\t\tF constant folding\n"
+				"\t\tA abi lowering\n"
+				"\t\tI instruction selection\n"
+				"\t\tL liveness\n"
+				"\t\tS spilling\n"
+				"\t\tR reg. allocation\n"
+				"\t\tZ all of the above\n"
+					);
 			exit(c != 'h');
 		}
 

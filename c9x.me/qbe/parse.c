@@ -545,18 +545,21 @@ parserefl(int arg)
 		else if (k == Kc)
 			if (arg)
 				*curi = (Ins){Oargc, Kl, R, {TYPE(ty), r}};
-			else
+			else {
 				*curi = (Ins){Oparc, Kl, r, {TYPE(ty)}};
+			}
 		else if (k >= Ksb)
 			if (arg)
 				*curi = (Ins){Oargsb+(k-Ksb), Kw, R, {r}};
-			else
+			else {
 				*curi = (Ins){Oparsb+(k-Ksb), Kw, r, {R}};
+			}
 		else
 			if (arg)
 				*curi = (Ins){Oarg, k, R, {r}};
-			else
+			else {
 				*curi = (Ins){Opar, k, r, {R}};
+			}
 		curi++;
 	Next:
 		if (peek() == Trparen)
@@ -1360,8 +1363,9 @@ printfn(Fn *fn, FILE *f)
 					fprintf(f, ", ");
 			}
 		}
+		int ii = 0;
 		for (i=b->ins; i<&b->ins[b->nins]; i++) {
-			fprintf(f, "\t");
+			fprintf(f, "%i:\t", ii++);
 			if (!req(i->to, R)) {
 				printref(i->to, fn, f);
 				fprintf(f, " =%c ", ktoc[i->cls]);

@@ -82,13 +82,13 @@ struct Ref {
 };
 
 enum {
-	RTmp,
-	RCon,
-	RInt,
-	RType, /* last kind to come out of the parser */
-	RSlot,
-	RCall,
-	RMem,
+	RTmp,	// 0
+	RCon,	// 1
+	RInt,	// 2
+	RType,	// 3 last kind to come out of the parser
+	RSlot,	// 4
+	RCall,	// 5
+	RMem,	// 6
 };
 
 #define R        (Ref){RTmp, 0}
@@ -202,10 +202,10 @@ enum {
 
 enum {
 	Kx = -1, /* "top" class (see usecheck() and clsmerge()) */
-	Kw,
-	Kl,
-	Ks,
-	Kd
+	Kw,	// 0
+	Kl,	// 1
+	Ks,	// 2
+	Kd	// 3
 };
 
 #define KWIDE(k) ((k)&1)

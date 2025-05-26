@@ -19,7 +19,7 @@ clean:
 
 edit:
 	@touch log
-	@if [ -f "Session.vim" ]; then gvim -S & else gvim -p Makefile go.mod builder.json all_test.go generator.go libqbe.go & fi
+	@if [ -f "Session.vim" ]; then gvim -S & else gvim -p Makefile c9x.me/qbe/Makefile go.mod builder.json all_test.go generator.go libqbe.go c9x.me/qbe/amd64/goabi0.c & fi
 
 editor:
 	gofmt -l -s -w .
@@ -34,6 +34,7 @@ generate:
 	git status
 
 install:
+	rm -f ~/bin/qbe
 	make -C c9x.me/qbe PREFIX=$$HOME install
 
 dev:

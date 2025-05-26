@@ -497,7 +497,7 @@ gvn(Fn *fn)
 	free(gvntbl);
 	gvntbl = 0;
 
-	if (debug['G']) {
+	if (debug['G'] || debug['Z']) {
 		fprintf(stderr, "\n> After GVN:\n");
 		printfn(fn, stderr);
 	}

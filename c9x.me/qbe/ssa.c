@@ -346,7 +346,7 @@ ssa(Fn *fn)
 		}
 	debug['L'] = d;
 	free(stk);
-	if (debug['N']) {
+	if (debug['N'] || debug['Z']) {
 		fprintf(stderr, "\n> After SSA construction:\n");
 		printfn(fn, stderr);
 	}

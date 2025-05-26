@@ -247,7 +247,7 @@ rv64_isel(Fn *fn)
 		idup(b, curi, &insb[NIns]-curi);
 	}
 
-	if (debug['I']) {
+	if (debug['I'] || debug['Z']) {
 		fprintf(stderr, "\n> After instruction selection:\n");
 		printfn(fn, stderr);
 	}

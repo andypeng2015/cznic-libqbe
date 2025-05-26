@@ -85,7 +85,7 @@ promote(Fn *fn)
 		}
 	Skip:;
 	}
-	if (debug['M']) {
+	if (debug['M'] || debug['Z']) {
 		fprintf(stderr, "\n> After slot promotion:\n");
 		printfn(fn, stderr);
 	}
@@ -460,7 +460,7 @@ coalesce(Fn *fn)
 	}
 	vfree(bl);
 
-	if (debug['M']) {
+	if (debug['M'] || debug['Z']) {
 		for (s0=sl; s0<&sl[nsl]; s0++) {
 			if (s0->s != s0)
 				continue;

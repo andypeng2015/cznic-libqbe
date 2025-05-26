@@ -646,7 +646,7 @@ rv64_abi(Fn *fn)
 		idup(b, curi, &insb[NIns]-curi);
 	} while (b != fn->start);
 
-	if (debug['A']) {
+	if (debug['A'] || debug['Z']) {
 		fprintf(stderr, "\n> After ABI lowering:\n");
 		printfn(fn, stderr);
 	}
