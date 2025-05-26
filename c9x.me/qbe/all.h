@@ -8,6 +8,12 @@
 #define MAKESURE(what, x) typedef char make_sure_##what[(x)?1:-1]
 #define die(...) die_(__FILE__, __VA_ARGS__)
 
+#define trc(...) do { \
+	__builtin_fprintf(stderr, "TRC %s:%s:%i:", __FILE__, __func__, __LINE__); \
+	__builtin_fprintf(stderr, " " __VA_ARGS__); \
+	__builtin_fprintf(stderr, "\n"); \
+	} while(0);
+
 typedef unsigned char uchar;
 typedef unsigned int uint;
 typedef unsigned long ulong;
@@ -410,6 +416,9 @@ struct Fn {
 	char leaf;
 	char name[NString];
 	Lnk lnk;
+
+	// Go ABI0
+	int argBytes;
 };
 
 struct Typ {

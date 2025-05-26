@@ -516,6 +516,8 @@ parserefl(int arg)
 			if (arg) {
 				*curi = (Ins){.op = Oargv};
 				curi++;
+			} else {
+				curf->argBytes += 8;
 			}
 			next();
 			goto Next;
@@ -537,29 +539,31 @@ parserefl(int arg)
 			err("invalid argument");
 		if (!arg && rtype(r) != RTmp)
 			err("invalid function parameter");
-		if (env)
+		if (env) {
 			if (arg)
 				*curi = (Ins){Oarge, k, R, {r}};
 			else
 				*curi = (Ins){Opare, k, r, {R}};
-		else if (k == Kc)
-			if (arg)
+		} else if (k == Kc) {
+			if (arg) {
 				*curi = (Ins){Oargc, Kl, R, {TYPE(ty), r}};
-			else {
+			} else {
 				*curi = (Ins){Oparc, Kl, r, {TYPE(ty)}};
 			}
-		else if (k >= Ksb)
-			if (arg)
+		} else if (k >= Ksb) {
+			if (arg) {
 				*curi = (Ins){Oargsb+(k-Ksb), Kw, R, {r}};
-			else {
+			} else {
 				*curi = (Ins){Oparsb+(k-Ksb), Kw, r, {R}};
 			}
-		else
-			if (arg)
+		} else {
+			if (arg) {
 				*curi = (Ins){Oarg, k, R, {r}};
-			else {
+			} else {
 				*curi = (Ins){Opar, k, r, {R}};
+				curf->argBytes += 8;
 			}
+		}	
 		curi++;
 	Next:
 		if (peek() == Trparen)
@@ -906,6 +910,7 @@ parsefn(Lnk *lnk)
 	nblk = 0;
 	curi = insb;
 	curf = alloc(sizeof *curf);
+	curf->argBytes = 0;
 	curf->ntmp = 0;
 	curf->ncon = 2;
 	curf->tmp = vnew(curf->ntmp, sizeof curf->tmp[0], PFn);

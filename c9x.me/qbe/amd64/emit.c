@@ -84,22 +84,22 @@ static struct {
 	{ Omul,    Ks, "+mulss %1, %=" },
 	{ Omul,    Kd, "+mulsd %1, %=" },
 	{ Odiv,    Ka, "-div%k %1, %=" },
-	{ Ostorel, Ka, "movq %L0, %M1" },
-	{ Ostorew, Ka, "movl %W0, %M1" },
+	{ Ostorel, Ka, "MOVQ %L0, %M1" },
+	{ Ostorew, Ka, "MOVL %W0, %M1" },
 	{ Ostoreh, Ka, "movw %H0, %M1" },
 	{ Ostoreb, Ka, "movb %B0, %M1" },
 	{ Ostores, Ka, "movss %S0, %M1" },
 	{ Ostored, Ka, "movsd %D0, %M1" },
-	{ Oload,   Ka, "mov%k %M0, %=" },
+	{ Oload,   Ka, "MOV%k %M0, %=" },
 	{ Oloadsw, Kl, "movslq %M0, %L=" },
-	{ Oloadsw, Kw, "movl %M0, %W=" },
-	{ Oloaduw, Ki, "movl %M0, %W=" },
+	{ Oloadsw, Kw, "MOVL %M0, %W=" },
+	{ Oloaduw, Ki, "MOVL %M0, %W=" },
 	{ Oloadsh, Ki, "movsw%k %M0, %=" },
 	{ Oloaduh, Ki, "movzw%k %M0, %=" },
 	{ Oloadsb, Ki, "movsb%k %M0, %=" },
 	{ Oloadub, Ki, "movzb%k %M0, %=" },
 	{ Oextsw,  Kl, "movslq %W0, %L=" },
-	{ Oextuw,  Kl, "movl %W0, %W=" },
+	{ Oextuw,  Kl, "MOVL %W0, %W=" },
 	{ Oextsh,  Ki, "movsw%k %H0, %=" },
 	{ Oextuh,  Ki, "movzw%k %H0, %=" },
 	{ Oextsb,  Ki, "movsb%k %B0, %=" },
@@ -111,8 +111,8 @@ static struct {
 	{ Odtosi,  Ki, "cvttsd2si%k %0, %=" },
 	{ Oswtof,  Ka, "cvtsi2%k %W0, %=" },
 	{ Osltof,  Ka, "cvtsi2%k %L0, %=" },
-	{ Ocast,   Ki, "movq %D0, %L=" },
-	{ Ocast,   Ka, "movq %L0, %D=" },
+	{ Ocast,   Ki, "MOVQ %D0, %L=" },
+	{ Ocast,   Ka, "MOVQ %L0, %D=" },
 
 	{ Oaddr,   Ki, "lea%k %M0, %=" },
 	{ Oswap,   Ki, "xchg%k %0, %1" },
@@ -450,7 +450,7 @@ emitins(Ins i, E *e)
 		goto Table;
 	case Oneg:
 		if (!req(i.to, i.arg[0]))
-			emitf("mov%k %0, %=", &i, e);
+			emitf("MOV%k %0, %=", &i, e);
 		if (KBASE(i.cls) == 0)
 			emitf("neg%k %=", &i, e);
 		else
@@ -467,8 +467,8 @@ emitins(Ins i, E *e)
 		 * conversion to 2-address in emitf() would fail */
 		if (req(i.to, i.arg[1])) {
 			i.arg[1] = TMP(XMM0+15);
-			emitf("mov%k %=, %1", &i, e);
-			emitf("mov%k %0, %=", &i, e);
+			emitf("MOV%k %=, %1", &i, e);
+			emitf("MOV%k %0, %=", &i, e);
 			i.arg[0] = i.to;
 		}
 		goto Table;
@@ -488,13 +488,13 @@ emitins(Ins i, E *e)
 			val = e->fn->con[i.arg[0].val].bits.i;
 			if (isreg(i.to))
 			if (val >= 0 && val <= UINT32_MAX) {
-				emitf("movl %W0, %W=", &i, e);
+				emitf("MOVL %W0, %W=", &i, e);
 				break;
 			}
 			if (rtype(i.to) == RSlot)
 			if (val < INT32_MIN || val > INT32_MAX) {
-				emitf("movl %0, %=", &i, e);
-				emitf("movl %0>>32, 4+%=", &i, e);
+				emitf("MOVL %0, %=", &i, e);
+				emitf("MOVL %0>>32, 4+%=", &i, e);
 				break;
 			}
 		}
@@ -508,13 +508,13 @@ emitins(Ins i, E *e)
 		&& (t0 == RSlot || t0 == RMem)) {
 			i.cls = KWIDE(i.cls) ? Kd : Ks;
 			i.arg[1] = TMP(XMM0+15);
-			emitf("mov%k %0, %1", &i, e);
-			emitf("mov%k %1, %=", &i, e);
+			emitf("MOV%k %0, %1", &i, e);
+			emitf("MOV%k %1, %=", &i, e);
 			break;
 		}
 		/* conveniently, the assembler knows if it
 		 * should use movabsq when reading movq */
-		emitf("mov%k %0, %=", &i, e);
+		emitf("MOV%k %0, %=", &i, e);
 		break;
 	case Oaddr:
 		if (!T.apple
@@ -525,7 +525,7 @@ emitins(Ins i, E *e)
 			assert(isreg(i.to));
 			con = &e->fn->con[i.arg[0].val];
 			sym = str(con->sym.id);
-			emitf("movq %%fs:0, %L=", &i, e);
+			emitf("MOVQ %%fs:0, %L=", &i, e);
 			fprintf(e->f, "\tleaq %s%s@tpoff",
 				sym[0] == '"' ? "" : T.assym, sym);
 			if (con->bits.i)
