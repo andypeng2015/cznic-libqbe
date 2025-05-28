@@ -430,12 +430,14 @@ static int selpar(Fn *fn, Ins *i0, Ins *i1) {
 				r = rarg(a->cls[1], &ni, &ns);
 				goabi0_emit(Ocopy, a->cls[1], a->ref[1], r, R);
 			}
-		} else
+		} else {
 			goabi0_emit(Ocopy, i->cls, i->to, r, R);
+		}
 	}
 
-	if (!req(R, env))
+	if (!req(R, env)) {
 		goabi0_emit(Ocopy, Kl, env, TMP(RAX), R);
+	}
 
 	return fa | (s*4)<<12;
 }
@@ -487,13 +489,13 @@ static void selret(Blk *b, Fn *fn) {
 static int spstore(int k) {
 	switch (k) {
 	case Kw:
-		return Ospstorew; //TODO
+		return Ospstorew;
 	case Kl:
-		return Ospstorel; //TODO
+		return Ospstorel;
 	case Ks:
-		return Ospstorew; //TODO
+		return Ospstorew;
 	case Kd:
-		return Ospstorel; //TODO
+		return Ospstorel;
 	default:
 		trc("k=%i", k)
 		die("TODO");
@@ -580,12 +582,16 @@ static void selcall(Fn *fn, Ins *i0, Ins *i1, RAlloc **rap) {
 	}
 
 	goabi0_emit(Ocall, i1->cls, R, i1->arg[0], CALL(ca));
+	int fpoff = 0; // tls argument will be 0(FP), next arg is at 8(FP)
+	//TODO Ref tls = rarg(0, &ni, &ns);
+	//TODO goabi0_emit(spstore(Kl), Kl, R, tls, getcon(fpoff, fn));
+	//TODO //goabi0_emit(Ocopy, Kl, CON_Z, tls, R);
 
 	if (!req(R, env)) {
 		goabi0_emit(Ocopy, Kl, TMP(RAX), env, R);
 	}
 	else if ((ca >> 12) & 1) /* vararg call */ {
-		goabi0_emit(Ocopy, Kw, TMP(RAX), getcon((ca >> 8) & 15, fn), R);
+		goabi0_emit(Ocopy, Kw, TMP(RAX), getcon((ca >> 8) & 15, fn), R); //TODO get rid of this
 	}
 
 	ni = ns = 0;
@@ -593,7 +599,6 @@ static void selcall(Fn *fn, Ins *i0, Ins *i1, RAlloc **rap) {
 		goabi0_emit(Ocopy, Kl, rarg(Kl, &ni, &ns), ra->i.to, R); /* pass hidden argument */
 	}
 
-	int fpoff = 0;
 	for (i=i0, a=ac; i<i1; i++, a++) {
 		if (i->op >= Oarge || a->inmem)
 			continue;
@@ -607,11 +612,8 @@ static void selcall(Fn *fn, Ins *i0, Ins *i1, RAlloc **rap) {
 			}
 			goabi0_emit(Oload, a->cls[0], r1, i->arg[1], R);
 		} else {
-			Con c;
-			c.type = CBits;
-			c.bits.i = fpoff;
 			fpoff += 8; //TODO
-			goabi0_emit(spstore(i->cls), i->cls, R, r1, newcon(&c, fn));
+			goabi0_emit(spstore(i->cls), i->cls, R, r1, getcon(fpoff, fn));
 			goabi0_emit(Ocopy, i->cls, r1, i->arg[0], R);
 		} 
 	}
@@ -1687,7 +1689,7 @@ static void framesz(E *e) {
 	&& e->fp == RSP
 	&& e->fn->salign == 4)
 		f += 2;
-	e->fsz = 4*f + 8*o /* + 176*e->fn->vararg */; 
+	e->fsz = 4*f + 8*o + 176*e->fn->vararg; 
 }
 
 // static char *rname[][4] = {
@@ -2046,7 +2048,7 @@ static struct {
 	{ Ocast,   Ki, "MOVQ %D0, %L=" },
 	{ Ocast,   Ka, "MOVQ %L0, %D=" },
 
-	{ Oaddr,   Ki, "lea%k %M0, %=" },
+	{ Oaddr,   Ki, "LEA%k %M0, %=" },
 	{ Oswap,   Ki, "xchg%k %0, %1" },
 	{ Osign,   Kl, "cqto" },
 	{ Osign,   Kw, "cltd" },
@@ -2182,7 +2184,7 @@ static void emitins(Ins i, E *e)
 		if (isreg(i.to)
 		&& t0 == RCon
 		&& e->fn->con[i.arg[0].val].type == CAddr) {
-			emitf("lea%k %M0, %=", &i, e);
+			emitf("LEA%k %M0, %=", &i, e);
 			break;
 		}
 		if (rtype(i.to) == RSlot
@@ -2207,7 +2209,7 @@ static void emitins(Ins i, E *e)
 			con = &e->fn->con[i.arg[0].val];
 			sym = str(con->sym.id);
 			emitf("MOVQ %%fs:0, %L=", &i, e);
-			fprintf(e->f, "\tleaq %s%s@tpoff",
+			fprintf(e->f, "\tLEAQ %s%s@tpoff",
 				sym[0] == '"' ? "" : T.assym, sym);
 			if (con->bits.i)
 				fprintf(e->f, "%+"PRId64,

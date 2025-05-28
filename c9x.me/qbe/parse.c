@@ -910,7 +910,7 @@ parsefn(Lnk *lnk)
 	nblk = 0;
 	curi = insb;
 	curf = alloc(sizeof *curf);
-	curf->argBytes = 0;
+	curf->argBytes = 8; // func foo(tls *libc.TLS, ...)
 	curf->ntmp = 0;
 	curf->ncon = 2;
 	curf->tmp = vnew(curf->ntmp, sizeof curf->tmp[0], PFn);
