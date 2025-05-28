@@ -2184,6 +2184,9 @@ static void goabi0_emitfn(Fn *fn, FILE *f) {
 	e = &(E){.f = f, .fn = fn};
 	goabi0_emitfnlnk(fn->name, &fn->lnk, f);
 	fputs("\tendbr64\n", f);
+	if (fn->maxVaSlots) {
+		fprintf(f, "\t/* maxVaSlots=%i */\n", fn->maxVaSlots);
+	}
 	if (!fn->leaf || fn->vararg || fn->dynalloc) {
 		e->fp = RBP;
 		fputs("\tpushq %rbp\n\tmovq %rsp, %rbp\n", f);
@@ -2311,4 +2314,5 @@ Target T_amd64_goabi0 = {
 	.abi1 = amd64_goabi0_abi,
 	.isel = goabi0_isel,
 	.emitfn = goabi0_emitfn,
+	.isGoABI0 = 1,
 };

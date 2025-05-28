@@ -494,9 +494,123 @@ parsecls(int *tyn)
 	}
 }
 
+static int parseCallArgs() {
+	int k, ty, vararg, vaSlots = 0;
+	Ref r;
+
+	vararg = 0;
+	expect(Tlparen);
+	while (peek() != Trparen) {
+		if (curi - insb >= NIns)
+			err("too many instructions");
+		switch (peek()) {
+		case Tdots:
+			if (vararg)
+				err("only one '...' allowed");
+			vararg = 1;
+			*curi = (Ins){.op = Oargv};
+			curi++;
+			next();
+			goto Next;
+		case Tenv:
+			err("Go ABI0: env not supported");
+			break;
+		default:
+			k = parsecls(&ty);
+			break;
+		}
+		r = parseref();
+		if (req(r, R))
+			err("invalid argument");
+		if (k == Kc) {
+			// trc("TODO");
+			die("TODO");
+			*curi = (Ins){Oargc, Kl, R, {TYPE(ty), r}};
+		} else {
+			if (vararg) {
+				vaSlots++;
+			}
+			if (k >= Ksb) {
+				*curi = (Ins){Oargsb+(k-Ksb), Kw, R, {r}};
+			} else {
+				*curi = (Ins){Oarg, k, R, {r}};
+			}
+		}
+		curi++;
+	Next:
+		if (peek() == Trparen)
+			break;
+		expect(Tcomma);
+	}
+	expect(Trparen);
+	if (vaSlots > curf->maxVaSlots) {
+		curf->maxVaSlots = vaSlots;
+	}
+	// trc("vaSlots=%i cufr.maxVaSlots=%i", vaSlots, curf->maxVaSlots);
+	return vararg;
+}
+
+static int parseSignatureParams() {
+	int k, ty, vararg;
+	Ref r;
+
+	vararg = 0;
+	expect(Tlparen);
+	while (peek() != Trparen) {
+		if (curi - insb >= NIns)
+			err("too many instructions");
+		if (vararg)
+			err("no parameters allowed after '...'");
+		switch (peek()) {
+		case Tdots:
+			if (vararg)
+				err("only one '...' allowed");
+			vararg = 1;
+			next();
+			goto Next;
+		case Tenv:
+			err("Go ABI0: env not supported");
+			break;
+		default:
+			k = parsecls(&ty);
+			break;
+		}
+		r = parseref();
+		if (req(r, R))
+			err("invalid argument");
+		if (rtype(r) != RTmp)
+			err("invalid function parameter");
+		if (k == Kc) {
+			// trc("TODO");
+			die("TODO");
+			*curi = (Ins){Oparc, Kl, r, {TYPE(ty)}};
+		} else if (k >= Ksb)
+			*curi = (Ins){Oparsb+(k-Ksb), Kw, r, {R}};
+		else
+			*curi = (Ins){Opar, k, r, {R}};
+		curi++;
+	Next:
+		if (peek() == Trparen)
+			break;
+		expect(Tcomma);
+	}
+	expect(Trparen);
+	return vararg;
+}
+
+
+// arg: call, !arg: signature
 static int
 parserefl(int arg)
 {
+	if (T.isGoABI0) {
+		if (arg) {
+			return parseCallArgs();
+		}
+		
+		return parseSignatureParams();
+	}
+
 	int k, ty, env, hasenv, vararg;
 	Ref r;
 
@@ -906,6 +1020,7 @@ parsefn(Lnk *lnk)
 	nblk = 0;
 	curi = insb;
 	curf = alloc(sizeof *curf);
+	curf->maxVaSlots = 0;
 	curf->ntmp = 0;
 	curf->ncon = 2;
 	curf->tmp = vnew(curf->ntmp, sizeof curf->tmp[0], PFn);

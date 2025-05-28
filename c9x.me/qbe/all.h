@@ -68,6 +68,9 @@ struct Target {
 	void (*emitfin)(FILE *);
 	char asloc[4];
 	char assym[4];
+
+	// Go ABI0
+	char isGoABI0;
 };
 
 #define BIT(n) ((bits)1 << (n))
@@ -418,6 +421,9 @@ struct Fn {
 	char leaf;
 	char name[NString];
 	Lnk lnk;
+
+	// Go ABI0
+	int maxVaSlots;
 };
 
 struct Typ {
