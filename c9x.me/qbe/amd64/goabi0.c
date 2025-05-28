@@ -4,12 +4,6 @@
 
 // https://tip.golang.org/doc/asm
 
-#define trc(...) do { \
-	__builtin_fprintf(stderr, "TRC %s:%i: ", __FILE__, __LINE__); \
-	__builtin_fprintf(stderr, __VA_ARGS__); \
-	__builtin_fprintf(stderr, "\n"); \
-	} while(0);
-
 #include "../all.h"
 
 typedef struct Amd64Goabi0Op Amd64Goabi0Op;
@@ -2282,7 +2276,7 @@ static void goabi0_emitfn(Fn *fn, FILE *f) {
  * words with arbitrary high
  * bits
  */
-static void goabi0_elimsb(Fn *fn) {
+static void goabi0_abi0(Fn *fn) {
 	Blk *b;
 	Ins *i;
 
@@ -2313,7 +2307,7 @@ Target T_amd64_goabi0 = {
 	.retregs = amd64_goabi0_retregs,
 	.argregs = amd64_goabi0_argregs,
 	.memargs = goabi0_memargs,
-	.abi0 = goabi0_elimsb,
+	.abi0 = goabi0_abi0,
 	.abi1 = amd64_goabi0_abi,
 	.isel = goabi0_isel,
 	.emitfn = goabi0_emitfn,

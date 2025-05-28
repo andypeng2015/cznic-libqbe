@@ -535,7 +535,7 @@ func Main(target, name string, r io.Reader, w io.Writer, opts *Options) (err err
 	return nil
 }
 
-// DefaultTarget returns the QBE target string for given goos/goarch. It
+// DefaultTarget returns the C ABI QBE target string for given goos/goarch. It
 // defaults to "amd64_sysv" on unsupported goos/goarch combinations.
 func DefaultTarget(goos, goarch string) string {
 	switch fmt.Sprintf("%s/%s", goos, goarch) {

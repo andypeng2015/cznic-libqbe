@@ -8,6 +8,12 @@
 #define MAKESURE(what, x) typedef char make_sure_##what[(x)?1:-1]
 #define die(...) die_(__FILE__, __VA_ARGS__)
 
+#define trc(...) do { \
+	__builtin_fprintf(stderr, "TRC %s:%s:%i:", __FILE__, __func__, __LINE__); \
+	__builtin_fprintf(stderr, " " __VA_ARGS__); \
+	__builtin_fprintf(stderr, "\n"); \
+	} while(0);
+
 typedef unsigned char uchar;
 typedef unsigned int uint;
 typedef unsigned long ulong;
@@ -102,11 +108,13 @@ enum {
 #define MEM(x)   (Ref){RMem, x}
 #define INT(x)   (Ref){RInt, (x)&0x1fffffff}
 
+// Ref equality, a == b
 static inline int req(Ref a, Ref b)
 {
 	return a.type == b.type && a.val == b.val;
 }
 
+// Ref type, -1 if r is R
 static inline int rtype(Ref r)
 {
 	if (req(r, R))
@@ -202,10 +210,10 @@ enum {
 
 enum {
 	Kx = -1, /* "top" class (see usecheck() and clsmerge()) */
-	Kw,
-	Kl,
-	Ks,
-	Kd
+	Kw,	// 0
+	Kl,	// 1
+	Ks,	// 2
+	Kd	// 3
 };
 
 #define KWIDE(k) ((k)&1)
@@ -523,6 +531,7 @@ void bsdiff(BSet *, BSet *);
 int bsequal(BSet *, BSet *);
 int bsiter(BSet *, int *);
 
+// bit set has 'elt'
 static inline int
 bshas(BSet *bs, uint elt)
 {

@@ -216,6 +216,7 @@ main(int ac, char *av[])
 				"\t\tL liveness\n"
 				"\t\tS spilling\n"
 				"\t\tR reg. allocation\n"
+				"\t\tZ all of the above\n"
 					);
 			exit(c != 'h');
 		}
