@@ -64,7 +64,7 @@ uninstall:
 
 clean:
 	rm -f *.o */*.o qbe
-	find -name \*.go -delete
+	find . -name \*.go -delete
 
 clean-gen: clean
 	rm -f config.h

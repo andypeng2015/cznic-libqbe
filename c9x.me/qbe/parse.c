@@ -494,11 +494,87 @@ parsecls(int *tyn)
 	}
 }
 
+int clsSlots(int cls) {
+	switch (cls) {
+	case K0:
+		return 0;
+	case Kw:
+	case Kl:
+	case Ks:
+	case Kd:
+		return 1;
+	default:
+		trc("TODO");
+		die("HARD");
+	}
+}
+
+// Go ABI0
+static int parseSignatureParams() {
+	int k, ty, vararg, fpSlots;
+	Ref r;
+
+	fpSlots = clsSlots(curf->rcls) + 1; // +1: All funcs have the 'tls *libc.TLS' first param
+	vararg = 0;
+	expect(Tlparen);
+	while (peek() != Trparen) {
+		if (curi - insb >= NIns)
+			err("too many instructions");
+		if (vararg)
+			err("no parameters allowed after '...'");
+		switch (peek()) {
+		case Tdots:
+			if (vararg)
+				err("only one '...' allowed");
+			vararg = 1;
+			fpSlots++;
+			next();
+			goto Next;
+		case Tenv:
+			err("Go ABI0: env not supported");
+			break;
+		default:
+			k = parsecls(&ty);
+			break;
+		}
+		r = parseref();
+		if (req(r, R))
+			err("invalid argument");
+		if (rtype(r) != RTmp)
+			err("invalid function parameter");
+		if (k == Kc) {
+			trc("TODO");
+			die("HARD");
+			*curi = (Ins){Oparc, Kl, r, {TYPE(ty)}};
+		} else {
+			fpSlots += clsSlots(k);
+			if (k >= Ksb) {
+				*curi = (Ins){Oparsb+(k-Ksb), Kw, r, {R}};
+			} else {
+				*curi = (Ins){Opar, k, r, {R}};
+			}
+		}
+		curi++;
+	Next:
+		if (peek() == Trparen)
+			break;
+		expect(Tcomma);
+	}
+	expect(Trparen);
+	if (fpSlots > curf->maxFPSlots) {
+		curf->maxFPSlots = fpSlots;
+	}
+	return vararg;
+}
+
+// Go ABI0
 static int parseCallArgs() {
-	int k, ty, vararg, vaSlots = 0;
+	int k, ty, vararg, vaSlots, spSlots;
 	Ref r;
 
 	vararg = 0;
+	vaSlots = 0;
+	spSlots = clsSlots(curf->callRcls) + 1; // +1: All funcs have the 'tls *libc.TLS' first param
 	expect(Tlparen);
 	while (peek() != Trparen) {
 		if (curi - insb >= NIns)
@@ -508,6 +584,7 @@ static int parseCallArgs() {
 			if (vararg)
 				err("only one '...' allowed");
 			vararg = 1;
+			spSlots++;
 			*curi = (Ins){.op = Oargv};
 			curi++;
 			next();
@@ -523,11 +600,13 @@ static int parseCallArgs() {
 		if (req(r, R))
 			err("invalid argument");
 		if (k == Kc) {
-			// trc("TODO");
+			trc("TODO");
 			die("TODO");
 			*curi = (Ins){Oargc, Kl, R, {TYPE(ty), r}};
 		} else {
-			if (vararg) {
+			if (!vararg) {
+				spSlots++;
+			} else {
 				vaSlots++;
 			}
 			if (k >= Ksb) {
@@ -546,58 +625,11 @@ static int parseCallArgs() {
 	if (vaSlots > curf->maxVaSlots) {
 		curf->maxVaSlots = vaSlots;
 	}
-	// trc("vaSlots=%i cufr.maxVaSlots=%i", vaSlots, curf->maxVaSlots);
-	return vararg;
-}
-
-static int parseSignatureParams() {
-	int k, ty, vararg;
-	Ref r;
-
-	vararg = 0;
-	expect(Tlparen);
-	while (peek() != Trparen) {
-		if (curi - insb >= NIns)
-			err("too many instructions");
-		if (vararg)
-			err("no parameters allowed after '...'");
-		switch (peek()) {
-		case Tdots:
-			if (vararg)
-				err("only one '...' allowed");
-			vararg = 1;
-			next();
-			goto Next;
-		case Tenv:
-			err("Go ABI0: env not supported");
-			break;
-		default:
-			k = parsecls(&ty);
-			break;
-		}
-		r = parseref();
-		if (req(r, R))
-			err("invalid argument");
-		if (rtype(r) != RTmp)
-			err("invalid function parameter");
-		if (k == Kc) {
-			// trc("TODO");
-			die("TODO");
-			*curi = (Ins){Oparc, Kl, r, {TYPE(ty)}};
-		} else if (k >= Ksb)
-			*curi = (Ins){Oparsb+(k-Ksb), Kw, r, {R}};
-		else
-			*curi = (Ins){Opar, k, r, {R}};
-		curi++;
-	Next:
-		if (peek() == Trparen)
-			break;
-		expect(Tcomma);
+	if (spSlots > curf->maxSPSlots) {
+		curf->maxSPSlots = spSlots;
 	}
-	expect(Trparen);
 	return vararg;
 }
-
 
 // arg: call, !arg: signature
 static int
@@ -719,7 +751,7 @@ parseline(PState ps)
 	Ref r;
 	Blk *b;
 	Con *c;
-	int t, op, i, k, ty;
+	int t, op, i, k, ty, noCallResult = 0;
 
 	t = nextnl();
 	if (ps == PLbl && t != Tlbl && t != Trbrace)
@@ -740,6 +772,7 @@ parseline(PState ps)
 			r = R;
 			k = Kw;
 			op = t;
+			noCallResult = 1;
 			break;
 		}
 		err("label, instruction or jump expected");
@@ -818,6 +851,10 @@ parseline(PState ps)
 	if (op == Tcall) {
 		curf->leaf = 0;
 		arg[0] = parseref();
+		curf->callRcls = K0;
+		if (!noCallResult) {
+			curf->callRcls = k;
+		}
 		parserefl(1);
 		op = Ocall;
 		expect(Tnl);
@@ -1021,6 +1058,10 @@ parsefn(Lnk *lnk)
 	curi = insb;
 	curf = alloc(sizeof *curf);
 	curf->maxVaSlots = 0;
+	curf->maxFPSlots = 0;
+	curf->maxSPSlots = 0;
+	curf->otherAllocs = 0;
+	curf->callRcls = K0;
 	curf->ntmp = 0;
 	curf->ncon = 2;
 	curf->tmp = vnew(curf->ntmp, sizeof curf->tmp[0], PFn);
@@ -1041,6 +1082,7 @@ parsefn(Lnk *lnk)
 		rcls = parsecls(&curf->retty);
 	else
 		rcls = K0;
+	curf->rcls = rcls;
 	if (next() != Tglo)
 		err("function name expected");
 	strncpy(curf->name, tokval.str, NString-1);

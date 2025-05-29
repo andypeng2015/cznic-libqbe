@@ -9,10 +9,10 @@
 #define die(...) die_(__FILE__, __VA_ARGS__)
 
 #define trc(...) do { \
-	__builtin_fprintf(stderr, "TRC %s:%s:%i:", __FILE__, __func__, __LINE__); \
-	__builtin_fprintf(stderr, " " __VA_ARGS__); \
-	__builtin_fprintf(stderr, "\n"); \
-	} while(0);
+	fprintf(stderr, "TRC %s:%s:%i:", __FILE__, __func__, __LINE__); \
+	fprintf(stderr, " " __VA_ARGS__); \
+	fprintf(stderr, "\n"); \
+} while(0);
 
 typedef unsigned char uchar;
 typedef unsigned int uint;
@@ -423,7 +423,13 @@ struct Fn {
 	Lnk lnk;
 
 	// Go ABI0
-	int maxVaSlots;
+
+	int maxVaSlots; // printf("%i", 0): 1, printf("%i %i", 0, 1): 2, ...
+	int maxFPSlots; // Function parameters. MOV x+0(FP): 1, MOV y+8(FP): 2, ...
+	int maxSPSlots; // Call arguments. MOV 0, 0(SP): 1, MOV 1, 8(SP): 2, ...
+	int otherAllocs; // == 0 (mod 8). For escaped variables, compound literals, alloca, ...
+	int rcls; // Return type class, K0 if none
+	int callRcls; // rathole for Ocall handling
 };
 
 struct Typ {

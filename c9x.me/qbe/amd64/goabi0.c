@@ -21,8 +21,8 @@ enum Amd64Goabi0Reg {
 	RBX,
 	R12,
 	R13,
-	R14,
-	R15,
+	/// R14, // %va
+	/// R15, // %bp
 
 	RBP, /* globally live */
 	RSP,
@@ -46,7 +46,8 @@ enum Amd64Goabi0Reg {
 
 	NFPR = XMM14 - XMM0 + 1, /* reserve XMM15 */
 	NGPR = RSP - RAX + 1,
-	NGPS = R15 - RAX + 1,
+	/// NGPS = R15 - RAX + 1,
+	NGPS = R13 - RAX + 1,
 	NFPS = NFPR,
 	NCLR = 0,
 };
@@ -67,7 +68,7 @@ static int goabi0_memargs(int op) {
 
 static int amd64_goabi0_rsave[] = {
 	RDI, RSI, RDX, RCX, R8, R9, R10, R11, RAX,
-	RBX, R12, R13, R14, R15,
+	RBX, R12, R13, /* R14, R15, */
 	XMM0, XMM1, XMM2, XMM3, XMM4, XMM5, XMM6, XMM7,
 	XMM8, XMM9, XMM10, XMM11, XMM12, XMM13, XMM14, -1
 };
@@ -512,7 +513,22 @@ static void selcall(Fn *fn, Ins *i0, Ins *i1, RAlloc **rap) {
 	if (ra && aret.inmem)
 		emit(Ocopy, Kl, rarg(Kl, &ni, &ns), ra->i.to, R); /* pass hidden argument */
 
-	for (i=i0, a=ac; i<i1; i++, a++) {
+	/// for (i=i0, a=ac; i<i1; i++, a++) {
+	/// 	if (i->op >= Oarge || a->inmem)
+	/// 		continue;
+	/// 	r1 = rarg(a->cls[0], &ni, &ns);
+	/// 	if (i->op == Oargc) {
+	/// 		if (a->size > 8) {
+	/// 			r2 = rarg(a->cls[1], &ni, &ns);
+	/// 			r = newtmp("abi", Kl, fn);
+	/// 			emit(Oload, a->cls[1], r2, r, R);
+	/// 			emit(Oadd, Kl, r, i->arg[1], getcon(8, fn));
+	/// 		}
+	/// 		emit(Oload, a->cls[0], r1, i->arg[1], R);
+	/// 	} else
+	/// 		emit(Ocopy, i->cls, r1, i->arg[0], R);
+	/// }
+	for (i=--i1, a=ac; i>=i0; i--, a++) {
 		if (i->op >= Oarge || a->inmem)
 			continue;
 		r1 = rarg(a->cls[0], &ni, &ns);
@@ -1593,8 +1609,8 @@ static char *rname[][4] = {
 	[R11] = {"r11", "r11d", "r11w", "r11b"},
 	[R12] = {"r12", "r12d", "r12w", "r12b"},
 	[R13] = {"r13", "r13d", "r13w", "r13b"},
-	[R14] = {"r14", "r14d", "r14w", "r14b"},
-	[R15] = {"r15", "r15d", "r15w", "r15b"},
+	/// [R14] = {"r14", "r14d", "r14w", "r14b"},
+	/// [R15] = {"r15", "r15d", "r15w", "r15b"},
 };
 
 static void emitins(Ins i, E *e);
@@ -2120,55 +2136,21 @@ enum {
 	SecBss,
 };
 
-static void goabi0_emitlnk(char *n, Lnk *l, int s, FILE *f) {
-	static char *sec[2][3] = {
-		[0][SecText] = ".text",
-		[0][SecData] = ".data",
-		[0][SecBss] = ".bss",
-		[1][SecText] = ".abort \"unreachable\"",
-		[1][SecData] = ".section .tdata,\"awT\"",
-		[1][SecBss] = ".section .tbss,\"awT\"",
-	};
-	char *pfx, *sfx;
-
-	pfx = n[0] == '"' ? "" : T.assym;
-	sfx = "";
-	if (T.apple && l->thread) {
-		l->sec = "__DATA";
-		l->secf = "__thread_data,thread_local_regular";
-		sfx = "$tlv$init";
-		fputs(
-			".section __DATA,__thread_vars,"
-			"thread_local_variables\n",
-			f
-		);
-		fprintf(f, "%s%s:\n", pfx, n);
-		fprintf(f,
-			"\t.quad __tlv_bootstrap\n"
-			"\t.quad 0\n"
-			"\t.quad %s%s%s\n\n",
-			pfx, n, sfx
-		);
-	}
-	if (l->sec) {
-		fprintf(f, ".section %s", l->sec);
-		if (l->secf)
-			fprintf(f, ",%s", l->secf);
-	} else
-		fputs(sec[l->thread != 0][s], f);
-	fputc('\n', f);
-	if (l->align)
-		fprintf(f, ".balign %d\n", l->align);
-	if (l->export)
-		fprintf(f, ".globl %s%s\n", pfx, n);
-	fprintf(f, "%s%s%s:\n", pfx, n, sfx);
-}
-
-static void goabi0_emitfnlnk(char *n, Lnk *l, FILE *f) {
-	goabi0_emitlnk(n, l, SecText, f);
-}
-
 static void goabi0_emitfn(Fn *fn, FILE *f) {
+
+// On funcion entry, if fn->{otherAllocs,maxVaSlots} != 0:
+//
+//  - %bp = libc.Y__qbe_tlsAlloc(tls, otherAllocs + 8*(maxVaSlots+1))
+//  - Before all RETurns we must call libc.Y__qbe_tlsFree(tls).
+//
+//	R14 ->		| escaped vars, sz=otherAllocs	|
+//			| va_list count, sz=8 		| not used
+//	R15 ->		| va_list[0], sz=8		|
+//			| ...				|
+//			| va_list[maxVaSlots-1], sz=8	|
+//
+//	All slots are 8-aligned and all slots are == 0 (mod 8).
+
 	static char *ctoa[] = {
 	#define X(c, s) [c] = s,
 		CMP(X)
@@ -2182,17 +2164,38 @@ static void goabi0_emitfn(Fn *fn, FILE *f) {
 	E *e;
 
 	e = &(E){.f = f, .fn = fn};
-	goabi0_emitfnlnk(fn->name, &fn->lnk, f);
-	fputs("\tendbr64\n", f);
-	if (fn->maxVaSlots) {
-		fprintf(f, "\t/* maxVaSlots=%i */\n", fn->maxVaSlots);
-	}
-	if (!fn->leaf || fn->vararg || fn->dynalloc) {
-		e->fp = RBP;
-		fputs("\tpushq %rbp\n\tmovq %rsp, %rbp\n", f);
-	} else
-		e->fp = RSP;
+	/// goabi0_emitfnlnk(fn->name, &fn->lnk, f);
+	/// fputs("\tendbr64\n", f);
+	/// if (!fn->leaf || fn->vararg || fn->dynalloc) {
+	/// 	e->fp = RBP;
+	/// 	fputs("\tpushq %rbp\n\tmovq %rsp, %rbp\n", f);
+	/// } else
+	/// 	e->fp = RSP;
 	framesz(e);
+	int tlsAlloc = fn->otherAllocs;
+	if (fn->maxVaSlots) {
+		tlsAlloc += fn->maxVaSlots + 8;
+	}
+	if (tlsAlloc && (fn->maxSPSlots < 5)) {
+		fn->maxSPSlots = 5; // 3 for caling Y__qbe_tlsAlloc, 2 more for for R14, R15 save
+	}
+	fprintf(f, "// .maxVaSlots=%i .maxFPSlots=%i .maxSPSlots=%i .otherAllocs=%i .rcls=%i\n",
+		fn->maxVaSlots, fn->maxFPSlots, fn->maxSPSlots, fn->otherAllocs, fn->rcls);
+	fprintf(f, "TEXT ·%s(SB),$%lu-%i\n", fn->name, e->fsz + 8*fn->maxSPSlots, 8*fn->maxFPSlots);
+	if (tlsAlloc) {
+		fprintf(f, "\tPUSHQ R14\n");
+		if (fn->maxVaSlots) {
+			fprintf(f, "\tPUSHQ R15\n");
+		}
+		fprintf(f, "\tMOVQ tls+0(FP), AX\n");
+		fprintf(f, "\tMOVQ AX, 0(SP)\n");
+		fprintf(f, "\tMOVL $%i, 8(SP)\n", tlsAlloc);
+		fprintf(f, "\tCALL modernc·org∕libqbe∕internal∕dev∕libc·Y__qbe_tlsAlloc(SB)\n");
+		fprintf(f, "\tMOVQ 16(SP), R14\n");
+		if (fn->maxVaSlots) {
+			fprintf(f, "\tLEAQ %i(R14), R15\n", fn->otherAllocs+8);
+		}
+	}
 	if (e->fsz)
 		fprintf(f, "\tsubq $%"PRIu64", %%rsp\n", e->fsz);
 	if (fn->vararg) {
@@ -2236,13 +2239,13 @@ static void goabi0_emitfn(Fn *fn, FILE *f) {
 					itmp.arg[0] = TMP(*r);
 					emitf("popq %L0", &itmp, e);
 				}
-			if (e->fp == RBP)
-				fputs("\tleave\n", f);
-			else if (e->fsz)
-				fprintf(f,
-					"\taddq $%"PRIu64", %%rsp\n",
-					e->fsz);
-			fputs("\tret\n", f);
+			/// if (e->fp == RBP)
+			/// 	fputs("\tleave\n", f);
+			/// else if (e->fsz)
+			/// 	fprintf(f,
+			/// 		"\taddq $%"PRIu64", %%rsp\n",
+			/// 		e->fsz);
+			fputs("\tRET\n", f);
 			break;
 		case Jjmp:
 		Jmp:
@@ -2269,8 +2272,8 @@ static void goabi0_emitfn(Fn *fn, FILE *f) {
 		}
 	}
 	id0 += fn->nblk;
-	if (!T.apple)
-		elf_emitfnfin(fn->name, f);
+	// if (!T.apple)
+	// 	elf_emitfnfin(fn->name, f);
 }
 
 /* eliminate sub-word abi op
