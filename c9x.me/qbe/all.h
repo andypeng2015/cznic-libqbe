@@ -68,9 +68,6 @@ struct Target {
 	void (*emitfin)(FILE *);
 	char asloc[4];
 	char assym[4];
-
-	// Go ABI0
-	char isGoABI0;
 };
 
 #define BIT(n) ((bits)1 << (n))
@@ -421,15 +418,6 @@ struct Fn {
 	char leaf;
 	char name[NString];
 	Lnk lnk;
-
-	// Go ABI0
-
-	int maxVaSlots; // printf("%i", 0): 1, printf("%i %i", 0, 1): 2, ...
-	int maxFPSlots; // Function parameters. MOV x+0(FP): 1, MOV y+8(FP): 2, ...
-	int maxSPSlots; // Call arguments. MOV 0, 0(SP): 1, MOV 1, 8(SP): 2, ...
-	int otherAllocs; // == 0 (mod 8). For escaped variables, compound literals, alloca, ...
-	int rcls; // Return type class, K0 if none
-	int callRcls; // rathole for Ocall handling
 };
 
 struct Typ {

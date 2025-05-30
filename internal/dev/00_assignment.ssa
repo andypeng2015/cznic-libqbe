@@ -11,6 +11,44 @@ export function w $xmain() {
 	ret 0
 }
 
+export function w $xmain2.40.16() {
+@start.0
+	%.tls =l loadl $.fp_0
+	storel %.tls, $.sp_0
+	storel 24, $.sp_1
+	call $"modernc·org∕libqbe∕internal∕dev∕libc·Y__qbe_tlsAlloc"()
+	%.bp =l loadl $.sp_2
+	%a.0 =w copy 0
+	%a.0 =w copy 42
+	storel %.tls, $.sp_0
+	%.arg =l copy $.0
+	storel %.arg, $.sp_1
+	%.va =l add %.bp, 0
+	storel %.va, $.sp_2
+	storew %a.0, %.va
+	call $printf()
+	%b.1 =w copy 64
+	storel %.tls, $.sp_0
+	%.arg =l copy $.0
+	storel %.arg, $.sp_1
+	%.va =l add %.bp, 0
+	storel %.va, $.sp_2
+	storew %b.1, %.va
+	call $printf()
+	%c.2 =w copy 12
+	%d.3 =w copy 34
+	storel %.tls, $.sp_0
+	%.arg =l copy $.1
+	storel %.arg, $.sp_1
+	%.va =l add %.bp, 0
+	storel %.va, $.sp_2
+	storew %c.2, %.va
+	%.va =l add %.va, 8
+	storew %d.3, %.va
+	call $printf()
+	ret 0
+}
+
 data $.0 = { b "%d\n\x00" }
 data $.1 = { b "%d, %d\n\x00" }
 
