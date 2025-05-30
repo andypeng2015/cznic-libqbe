@@ -21,6 +21,7 @@ import (
 	_ "modernc.org/fileutil/ccgo"
 	_ "modernc.org/gc/v3"
 	"modernc.org/libc"
+	"modernc.org/libqbe/internal/parser"
 )
 
 var (
@@ -178,4 +179,41 @@ func testCompile(t *testing.T, tls *libc.TLS, blacklist map[string]struct{}, tem
 		t.Fatal(err)
 	}
 	t.Logf("files %v, ok %v", files, ok)
+}
+
+func TestScanner(t *testing.T) {
+	err := filepath.Walk(filepath.Join("internal", "test"), func(path string, info os.FileInfo, err error) error {
+		if err != nil {
+			return err
+		}
+
+		if info.IsDir() {
+			return nil
+		}
+
+		b, err := os.ReadFile(path)
+		if err != nil {
+			return err
+		}
+
+		switch filepath.Ext(path) {
+		case ".ssa", ".qbe":
+			s, err := parser.NewScanner(b, path, false)
+			if err != nil {
+				return err
+			}
+
+			toks := 0
+			for s.Scan() {
+				toks++
+			}
+			if err := s.Err(); err != nil {
+				t.Errorf("%s: %v", path, err)
+			}
+		}
+		return nil
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
 }

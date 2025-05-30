@@ -24,7 +24,7 @@ edit:
 editor:
 	gofmt -l -s -w .
 	go test -c -o /dev/null
-	go build -v  -o /dev/null
+	go build -v -o /dev/null ./...
 	go build -o /dev/null generator*.go
 
 generate:

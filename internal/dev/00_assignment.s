@@ -1,3 +1,5 @@
+//go:build ignore
+
 .text
 .balign 16
 .globl xmain
