@@ -268,6 +268,7 @@ package libqbe // import "modernc.org/libqbe"
 
 import (
 	"bufio"
+	"bytes"
 	"fmt"
 	"io"
 	"runtime"
@@ -277,6 +278,7 @@ import (
 	"modernc.org/libc"
 	"modernc.org/libc/stdio"
 	"modernc.org/libc/sys/types"
+	"modernc.org/libqbe/internal/parser"
 )
 
 func qsort(t *libc.TLS, qbe *_QBE, base uintptr, nmemb, size types.Size_t, compar uintptr) {
@@ -551,5 +553,241 @@ func DefaultTarget(goos, goarch string) string {
 		return "rv64"
 	default:
 		return "amd64_sysv"
+	}
+}
+
+// QBECCGoABI0 converts the QBE ssa produced by [qbecc] in 'qbe' to a form usable with
+// the 'amd64_gobi0' target.
+//
+// [qbecc]: https://pkg.go.dev/modernc.org/qbecc
+func QBECCGoABI0(name string, qbe []byte) (abi0 []byte, err error) {
+	ast, err := parser.Parse(qbe, name, false)
+	if err != nil {
+		return nil, err
+	}
+
+	return (&cnv{ast: ast, buf: bytes.NewBuffer(nil)}).cnv()
+}
+
+type cnv struct {
+	ast     *parser.CST
+	buf     *bytes.Buffer
+	retType parser.Tok
+	fpSlots int
+	spSlots int
+	vaSlots int
+}
+
+func (c *cnv) w(s string, args ...any) {
+	fmt.Fprintf(c.buf, s, args...)
+}
+
+func (c *cnv) cnv() (abi0 []byte, err error) {
+	defer func() {
+		if e := recover(); e != nil && err == nil {
+			err = fmt.Errorf("%v", e)
+		}
+	}()
+
+	for _, v := range c.ast.Defs {
+		c.defTypes(v)
+	}
+	for _, v := range c.ast.Defs {
+		c.def(v)
+	}
+	return c.buf.Bytes(), nil
+}
+
+func (c *cnv) defTypes(n parser.Node) {
+	switch x := n.(type) {
+	case
+		*parser.DataDefNode,
+		*parser.FuncDefNode:
+
+		// ok
+	default:
+		panic(todo("%v: %T (%v:)", n.Position(), x, origin(1)))
+	}
+}
+
+func (c *cnv) def(n parser.Node) {
+	c.fpSlots = 0
+	c.spSlots = 0
+	c.vaSlots = 0
+	switch x := n.(type) {
+	case *parser.FuncDefNode:
+		c.funcDef1(x)
+		c.funcDef2(x)
+	default:
+		panic(todo("%v: %T (%v:)", n.Position(), x, origin(1)))
+	}
+	trc("----\n%s\n----", c.buf.Bytes())
+	panic(todo("%v: fpSlots=%v spSlots=%v vaSlots=%v (%v:)", n.Position(), c.fpSlots, c.spSlots, c.vaSlots, origin(1)))
+}
+
+//	FUNCDEF :=
+//	    ['export'] 'function' [ABITY] $IDENT '(' (PARAM), ')'
+//	    '{'
+//	       BLOCK+
+//	    '}'
+
+func (c *cnv) funcDef1(n *parser.FuncDefNode) {
+	c.retType = n.ABIType
+	c.fpSlots = c.slots(n.ABIType)
+	for _, v := range n.Blocks {
+		c.block1(v)
+	}
+}
+
+func source(n ...parser.Node) string {
+	return parser.NodeSource(n...)
+}
+
+func (c *cnv) funcDef2(n *parser.FuncDefNode) {
+	c.w("%s", source(n.Export, n.Function, n.Global))
+	c.w(".%v.%v.%v()", c.fpSlots, c.spSlots, c.vaSlots)
+	for i, v := range n.Blocks {
+		c.block2(i, v)
+	}
+}
+
+func (c *cnv) block1(n *parser.BlockNode) {
+	for _, v := range n.Insts {
+		c.inst1(v)
+	}
+}
+
+func (c *cnv) block2(i int, n *parser.BlockNode) {
+	c.w("%s", source(n.Label))
+	if i == 0 {
+		c.w("\n\t%%.tls =l loadl $.fp.0")
+		if c.vaSlots != 0 {
+			c.w("\n\t%%.va =l alloc8 %v", 8*(c.vaSlots+1))
+		}
+	}
+	for _, v := range n.Insts {
+		c.inst2(v)
+	}
+	switch x := n.Jump.(type) {
+	case *parser.RetNode:
+		if x.Val != nil {
+			//TODO :type
+			c.w("\n\t%%._%s =%[1]s copy %s", c.retType.Src(), source(x.Val))
+			c.w("\n\tstore%s %%._%[1]s, $.fp.%v", c.retType.Src(), 8*(c.fpSlots-1))
+		}
+		c.w("\n\tret")
+	default:
+		c.w("%s", source(n.Jump))
+	}
+}
+
+func (c *cnv) inst1(n parser.Node) {
+	switch x := n.(type) {
+	case *parser.CopyNode:
+		// ok
+	case *parser.CallNode:
+		c.call1(x)
+	default:
+		panic(todo("%v: %T (%v:)", n.Position(), x, origin(1)))
+	}
+}
+
+func (c *cnv) inst2(n parser.Node) {
+	switch x := n.(type) {
+	case *parser.CallNode:
+		c.call2(x)
+	default:
+		c.w("%s", source(n))
+	}
+}
+
+//	CALL := [%IDENT '=' ABITY] 'call' VAL '(' (ARG), ')'
+
+func (c *cnv) call1(n *parser.CallNode) {
+	var spSlots, vaSlots int
+	if n.InstPreambleNode.Dst.IsValid() {
+		spSlots = c.slots(n.InstPreambleNode.Type)
+	}
+
+	seenDots := false
+	for _, v := range n.Args {
+		c.callArg1(v, &seenDots, &spSlots, &vaSlots)
+	}
+	c.spSlots = max(c.spSlots, spSlots)
+	c.vaSlots = max(c.vaSlots, vaSlots)
+}
+
+func (c *cnv) call2(n *parser.CallNode) {
+	c.w("\n\tstorel %%.tls, $.sp.0")
+	seenDots := false
+	var spSlot, vaSlot int
+	for _, v := range n.Args {
+		c.callArg2(v, &seenDots, &spSlot, &vaSlot)
+	}
+
+	if p := n.InstPreambleNode; p.Dst.IsValid() {
+		c.w("%s", p.Dst.Sep())
+		defer func() {
+			//TODO :type
+			c.w("%s load%s $.sp.%v", source(p.Dst, p.Eq, p.Type), p.Type.Src(), 8*c.spSlots)
+		}()
+	}
+	c.w("%s", n.Inst.Src())
+	c.w("%s()", source(n.Val))
+}
+
+func (c *cnv) callArg1(n parser.Node, seenDots *bool, spSlots, vaSlots *int) {
+	switch x := n.(type) {
+	case *parser.RegularArgNode:
+		switch {
+		case *seenDots:
+			*vaSlots++
+		default:
+			*spSlots += c.slots(x.Type)
+		}
+	case *parser.VariadicMarkerNode:
+		*spSlots++
+		*seenDots = true
+	default:
+		panic(todo("%v: %T (%v:)", n.Position(), x, origin(1)))
+	}
+}
+
+func (c *cnv) callArg2(n parser.Node, seenDots *bool, spSlot, vaSlot *int) {
+	switch x := n.(type) {
+	case *parser.RegularArgNode:
+		switch {
+		case *seenDots:
+			//TODO :type
+			*vaSlot++
+			c.w("\n\t%%._%s =%[1]s copy %s", source(x.Type), source(x.Val))
+			c.w("\n\t%%._va =l add %%._va, 8")
+			c.w("\n\tstore%s %%._%[1]s, %%._va", source(x.Type), 8**vaSlot)
+		default:
+			//TODO :type
+			*spSlot++
+			c.w("\n\t%%._%s =%[1]s copy %s", source(x.Type), source(x.Val))
+			c.w("\n\tstore%s %%._%[1]s, $.sp.%v", source(x.Type), 8**spSlot)
+		}
+	case *parser.VariadicMarkerNode:
+		*seenDots = true
+		*spSlot++
+		c.w("\n\t%%._va =l copy %%.va")
+		c.w("\n\tstorel %%._va, $.sp.%v", 8**spSlot)
+	default:
+		panic(todo("%v: %T (%v:)", n.Position(), x, origin(1)))
+	}
+}
+
+func (c *cnv) slots(typ parser.Tok) int {
+	if !typ.IsValid() {
+		return 0
+	}
+
+	switch typ.Ch {
+	case parser.W, parser.L, parser.S, parser.D:
+		return 1
+	default:
+		panic(todo("%v: %#U (%v:)", typ.Position(), typ.Ch, origin(1)))
 	}
 }

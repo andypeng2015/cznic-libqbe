@@ -182,6 +182,7 @@ func testCompile(t *testing.T, tls *libc.TLS, blacklist map[string]struct{}, tem
 }
 
 func TestScanner(t *testing.T) {
+	files := 0
 	err := filepath.Walk(filepath.Join("internal", "test"), func(path string, info os.FileInfo, err error) error {
 		if err != nil {
 			return err
@@ -211,14 +212,17 @@ func TestScanner(t *testing.T) {
 				t.Errorf("%s: %v", path, err)
 			}
 		}
+		files++
 		return nil
 	})
 	if err != nil {
 		t.Fatal(err)
 	}
+	t.Logf("files=%v", files)
 }
 
 func TestParser(t *testing.T) {
+	files := 0
 	err := filepath.Walk(filepath.Join("internal", "test"), func(path string, info os.FileInfo, err error) error {
 		if err != nil {
 			return err
@@ -243,9 +247,36 @@ func TestParser(t *testing.T) {
 				t.Errorf("%s: %v", path, err)
 			}
 		}
+		files++
 		return nil
 	})
 	if err != nil {
 		t.Fatal(err)
 	}
+	t.Logf("files=%v", files)
 }
+
+// func ExampleQBECCGoABI0() {
+// 	const src = `# SSA for TCC test 00_assignment.c
+// export function w $xmain() {
+// @start.0
+// 	%a.0 =w copy 0
+// 	%a.0 =w copy 42
+// 	%._w =w call $printf(l $.0,...,w %a.0,)
+// 	%b.1 =w copy 64
+// 	%._w =w call $printf(l $.0,...,w %b.1,)
+// 	%c.2 =w copy 12
+// 	%d.3 =w copy 34
+// 	%._w =w call $printf(l $.1,...,w %c.2,w %d.3,)
+// 	ret 0
+// }
+// 
+// data $.0 = { b "%d\n\x00" }
+// data $.1 = { b "%d, %d\n\x00" }
+// `
+// 	b, err := QBECCGoABI0("00_assignment.ssa", []byte(src))
+// 	fmt.Printf("%s\n%v", b, err)
+// 	// Output:
+// 	// libqbe.go:625:def
+// 	// 	TODO 00_assignment.ssa:2:1: fpSlots=1 spSlots=3 vaSlots=2 (libqbe.go:625:def:)
+// }

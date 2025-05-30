@@ -5,66 +5,68 @@
 package parser
 
 import (
-	"bytes"
 	"go/token"
+	"reflect"
+	"sort"
 	"strings"
 )
 
 var (
 	_ = []Node{
-		(*CSTAdd)(nil),
-		(*CSTAlloc)(nil),
-		(*CSTAnd)(nil),
-		(*CSTBlit)(nil),
-		(*CSTBlock)(nil),
-		(*CSTCall)(nil),
-		(*CSTCast)(nil),
-		(*CSTCmp)(nil),
-		(*CSTCopy)(nil),
-		(*CSTDataDef)(nil),
-		(*CSTDataItemGlobal)(nil),
-		(*CSTDataItemZero)(nil),
-		(*CSTDataItems)(nil),
-		(*CSTDiv)(nil),
-		(*CSTDtosi)(nil),
-		(*CSTDtoui)(nil),
-		(*CSTEnvArg)(nil),
-		(*CSTEnvParam)(nil),
-		(*CSTExt)(nil),
-		(*CSTField)(nil),
-		(*CSTFields)(nil),
-		(*CSTFuncDef)(nil),
-		(*CSTInstPreamble)(nil),
-		(*CSTIntConst)(nil),
-		(*CSTJmp)(nil),
-		(*CSTJnz)(nil),
-		(*CSTLoad)(nil),
-		(*CSTMul)(nil),
-		(*CSTOr)(nil),
-		(*CSTPhi)(nil),
-		(*CSTRegularArg)(nil),
-		(*CSTRegularParam)(nil),
-		(*CSTRem)(nil),
-		(*CSTRet)(nil),
-		(*CSTSar)(nil),
-		(*CSTShl)(nil),
-		(*CSTShr)(nil),
-		(*CSTSltof)(nil),
-		(*CSTStore)(nil),
-		(*CSTStosi)(nil),
-		(*CSTStoui)(nil),
-		(*CSTSub)(nil),
-		(*CSTSwtof)(nil),
-		(*CSTTruncd)(nil),
-		(*CSTTruncld)(nil),
-		(*CSTTypeDef)(nil),
-		(*CSTUdiv)(nil),
-		(*CSTUrem)(nil),
-		(*CSTUwtof)(nil),
-		(*CSTVaArg)(nil),
-		(*CSTVaStart)(nil),
-		(*CSTVariadicMarker)(nil),
-		(*CSTXor)(nil),
+		(*AddNode)(nil),
+		(*AllocNode)(nil),
+		(*AndNode)(nil),
+		(*BlitNode)(nil),
+		(*BlockNode)(nil),
+		(*CallNode)(nil),
+		(*CastNode)(nil),
+		(*CmpNode)(nil),
+		(*CopyNode)(nil),
+		(*DataDefNode)(nil),
+		(*DataItemGlobalNode)(nil),
+		(*DataItemZeroNode)(nil),
+		(*DataItemsNode)(nil),
+		(*DivNode)(nil),
+		(*DtosiNode)(nil),
+		(*DtouiNode)(nil),
+		(*EnvArgNode)(nil),
+		(*EnvParamNode)(nil),
+		(*ExtNode)(nil),
+		(*FieldNode)(nil),
+		(*FieldsNode)(nil),
+		(*FuncDefNode)(nil),
+		(*InstPreambleNode)(nil),
+		(*IntConstNode)(nil),
+		(*ThreadVarNode)(nil),
+		(*JmpNode)(nil),
+		(*JnzNode)(nil),
+		(*LoadNode)(nil),
+		(*MulNode)(nil),
+		(*OrNode)(nil),
+		(*PhiNode)(nil),
+		(*RegularArgNode)(nil),
+		(*RegularParamNode)(nil),
+		(*RemNode)(nil),
+		(*RetNode)(nil),
+		(*SarNode)(nil),
+		(*ShlNode)(nil),
+		(*ShrNode)(nil),
+		(*SltofNode)(nil),
+		(*StoreNode)(nil),
+		(*StosiNode)(nil),
+		(*StouiNode)(nil),
+		(*SubNode)(nil),
+		(*SwtofNode)(nil),
+		(*TruncdNode)(nil),
+		(*TruncldNode)(nil),
+		(*TypeDefNode)(nil),
+		(*UdivNode)(nil),
+		(*UremNode)(nil),
+		(*UwtofNode)(nil),
+		(*VaArgNode)(nil),
+		(*VaStartNode)(nil),
+		(*VariadicMarkerNode)(nil),
+		(*XorNode)(nil),
 	}
 )
 
@@ -73,7 +75,7 @@ var (
 // CST or some part of it, including the original whitespace/comments.
 type CST struct {
 	Defs     []Node
-	EOF      CSTToken
+	EOF      Tok
 	source   *source
 	firstSep []byte
 }
@@ -106,7 +108,7 @@ func Parse(buf []byte, name string, allErrros bool) (*CST, error) {
 type parser struct {
 	*Scanner
 	firstSep []byte
-	tok      CSTToken
+	tok      Tok
 }
 
 func newParser(buf []byte, name string, allErrros bool) (*parser, error) {
@@ -118,11 +120,11 @@ func newParser(buf []byte, name string, allErrros bool) (*parser, error) {
 	return &parser{Scanner: s}, nil
 }
 
-func (p *parser) ch() Ch                { return p.tok.Ch }
-func (p *parser) consume() (r CSTToken) { defer p.next(); return p.tok }
-func (p *parser) next() Ch              { p.Scan(); p.tok = p.Scanner.Tok; return p.ch() }
+func (p *parser) ch() Ch           { return p.tok.Ch }
+func (p *parser) consume() (r Tok) { defer p.next(); return p.tok }
+func (p *parser) next() Ch         { p.Scan(); p.tok = p.Scanner.Tok; return p.ch() }
 
-func (p *parser) must(ch Ch) CSTToken {
+func (p *parser) must(ch Ch) Tok {
 	if p.ch() != ch {
 		p.err(p.tok.off, 1, "expected %#U", ch)
 	}
@@ -137,7 +139,7 @@ func (p *parser) parse() (*CST, error) {
 	for {
 		switch p.ch() {
 		case FUNCTION:
-			r.Defs = append(r.Defs, p.funcDef(CSTToken{}))
+			r.Defs = append(r.Defs, p.funcDef(Tok{}))
 		case eof:
 			return r, p.Err()
 		case EXPORT:
@@ -161,7 +163,7 @@ func (p *parser) parse() (*CST, error) {
 				p.consume()
 			}
 		case DATA:
-			r.Defs = append(r.Defs, p.dataDef(CSTToken{}))
+			r.Defs = append(r.Defs, p.dataDef(Tok{}))
 		case TYPE:
 			r.Defs = append(r.Defs, p.typeDef())
 		default:
@@ -171,7 +173,7 @@ func (p *parser) parse() (*CST, error) {
 	}
 }
 
-// CSTTypeDef is a CST node for:
+// TypeDefNode is a CST node for:
 //
 //	TYPEDEF :=
 //	    # Regular type
@@ -183,21 +185,20 @@ func (p *parser) parse() (*CST, error) {
 //	    'type' :IDENT '=' 'align' NUMBER '{' NUMBER '}'
 //
 //	SUBTY := EXTTY | :IDENT
-type CSTTypeDef struct {
-	Type   CSTToken
-	Name   CSTToken
-	Eq     CSTToken
-	Align  CSTToken
-	Number CSTToken
-	Fields *CSTFields
+type TypeDefNode struct {
+	Type   Tok
+	Name   Tok
+	Eq     Tok
+	Align  Tok
+	Number Tok
+	Fields *FieldsNode
 }
 
 // Position implements Node.
-func (n *CSTTypeDef) Position() token.Position { return n.Type.Position() }
+func (n *TypeDefNode) Position() token.Position { return n.Type.Position() }
 
 func (p *parser) typeDef() Node {
-	p.attrs = nil
-	r := &CSTTypeDef{
+	r := &TypeDefNode{
 		Type: p.must(TYPE),
 		Name: p.must(TYPENAME),
 		Eq:   p.must('='),
@@ -212,30 +213,30 @@ func (p *parser) typeDef() Node {
 	return r
 }
 
-// CSTField is a CST node for a field of a TypeDef.
-type CSTField struct {
-	Type   CSTToken
-	Number CSTToken
-	Comma  CSTToken
+// FieldNode is a Node representing a field of a TypeDef.
+type FieldNode struct {
+	Type   Tok
+	Number Tok
+	Comma  Tok
 }
 
 // Position implements Node.
-func (n *CSTField) Position() token.Position { return n.Type.Position() }
+func (n *FieldNode) Position() token.Position { return n.Type.Position() }
 
-// CSTFields is a CST node for the fields of a TypeDef.
-type CSTFields struct {
-	LBrace CSTToken
+// FieldsNode is a CST node for the fields of a TypeDef.
+type FieldsNode struct {
+	LBrace Tok
 	Fields []Node
-	RBrace CSTToken
+	RBrace Tok
 }
 
 // Position implements Node.
-func (n *CSTFields) Position() token.Position { return n.LBrace.Position() }
+func (n *FieldsNode) Position() token.Position { return n.LBrace.Position() }
 
-func (p *parser) fields(acceptOpaqueType bool) *CSTFields {
-	r := &CSTFields{LBrace: p.must('{')}
+func (p *parser) fields(acceptOpaqueType bool) *FieldsNode {
+	r := &FieldsNode{LBrace: p.must('{')}
 	for {
-		var typ CSTToken
+		var typ Tok
 		switch p.ch() {
 		case L, W, S, D, B, H, TYPENAME: // SUBTY
 			typ = p.consume()
@@ -251,7 +252,7 @@ func (p *parser) fields(acceptOpaqueType bool) *CSTFields {
 				p.err(p.tok.off, 0, "opaque type can specify only one number")
 			}
 
-			r.Fields = append(r.Fields, &CSTField{Number: p.consume()})
+			r.Fields = append(r.Fields, &FieldNode{Number: p.consume()})
 			r.RBrace = p.must('}')
 			return r
 		case '{':
@@ -263,7 +264,7 @@ func (p *parser) fields(acceptOpaqueType bool) *CSTFields {
 			return r
 		}
 
-		m := &CSTField{Type: typ}
+		m := &FieldNode{Type: typ}
 		if p.ch() == INT_LIT {
 			m.Number = p.consume()
 		}
@@ -284,26 +285,24 @@ func (p *parser) fields(acceptOpaqueType bool) *CSTFields {
 	}
 }
 
-// CSTFuncDef is a CST node for:
+// FuncDefNode is a CST node for:
 //
 //	FUNCDEF :=
 //	    ['export'] 'function' [ABITY] $IDENT '(' (PARAM), ')'
 //	    '{'
 //	       BLOCK+
 //	    '}'
-type CSTFuncDef struct {
-	Export     CSTToken
-	Function   CSTToken
-	ABIType    CSTToken
-	Global     CSTToken
-	LParen     CSTToken
-	Params     []Node
-	RParen     CSTToken
-	LBrace     CSTToken
-	Blocks     []*CSTBlock
-	RBrace     CSTToken
-	Map        map[string]*MapInfo
-	Attributes []string
+type FuncDefNode struct {
+	Export   Tok
+	Function Tok
+	ABIType  Tok
+	Global   Tok
+	LParen   Tok
+	Params   []Node
+	RParen   Tok
+	LBrace   Tok
+	Blocks   []*BlockNode
+	RBrace   Tok
 }
 
 type MapInfo struct {
@@ -312,7 +311,7 @@ type MapInfo struct {
 }
 
 // Position implements Node.
-func (n *CSTFuncDef) Position() token.Position {
+func (n *FuncDefNode) Position() token.Position {
 	if n.Export.IsValid() {
 		return n.Export.Position()
 	}
@@ -320,51 +319,22 @@ func (n *CSTFuncDef) Position() token.Position {
 	return n.Function.Position()
 }
 
-var (
-	attributePrefix    = []byte("attribute ")
-	mapDirectivePrefix = []byte("map ")
-)
-
-func (p *parser) funcDef(export CSTToken) (r *CSTFuncDef) {
-	attrs := p.attrs
-	p.attrs = nil
-	var m map[string]*MapInfo
-	p.directiveHandler = func(line []byte) (r bool) {
-		switch {
-		case bytes.HasPrefix(line, mapDirectivePrefix):
-			line = line[len(mapDirectivePrefix) : len(line)-1]
-			a := strings.SplitN(string(line), " ", 3) // %x foo more
-			if m == nil {
-				m = map[string]*MapInfo{}
-			}
-			m[a[0]] = &MapInfo{To: a[1], More: a[2]}
-			return true
-		}
-
-		return false
-	}
-
-	defer func() {
-		p.directiveHandler = nil
-		r.Map = m
-	}()
-
-	return &CSTFuncDef{
-		Export:     export,
-		Function:   p.consume(),
-		ABIType:    p.abiTypeOpt(),
-		Global:     p.must(GLOBAL),
-		LParen:     p.must('('),
-		Params:     p.params(),
-		RParen:     p.must(')'),
-		LBrace:     p.must('{'),
-		Blocks:     p.blocks(),
-		RBrace:     p.must('}'),
-		Attributes: attrs,
+func (p *parser) funcDef(export Tok) (r *FuncDefNode) {
+	return &FuncDefNode{
+		Export:   export,
+		Function: p.consume(),
+		ABIType:  p.abiTypeOpt(),
+		Global:   p.must(GLOBAL),
+		LParen:   p.must('('),
+		Params:   p.params(),
+		RParen:   p.must(')'),
+		LBrace:   p.must('{'),
+		Blocks:   p.blocks(),
+		RBrace:   p.must('}'),
 	}
 }
 
-// CSTDataDef is a CST node for:
+// DataDefNode is a CST node for:
 //
 //	DATADEF :=
 //	    ['export' | 'thread' ] ['ro'] 'data' $IDENT '=' ['align' NUMBER]
@@ -372,21 +342,20 @@ func (p *parser) funcDef(export CSTToken) (r *CSTFuncDef) {
 //	        ( EXTTY DATAITEM+
 //	        | 'z'   NUMBER ),
 //	    '}';
-type CSTDataDef struct {
-	Linkage    CSTToken
-	Data       CSTToken
-	Global     CSTToken
-	Eq         CSTToken
-	Align      CSTToken
-	Number     CSTToken
-	LBrace     CSTToken
-	Items      []Node
-	RBrace     CSTToken
-	Attributes []string
+type DataDefNode struct {
+	Linkage Tok
+	Data    Tok
+	Global  Tok
+	Eq      Tok
+	Align   Tok
+	Number  Tok
+	LBrace  Tok
+	Items   []Node
+	RBrace  Tok
 }
 
 // Position implements Node.
-func (n *CSTDataDef) Position() token.Position {
+func (n *DataDefNode) Position() token.Position {
 	if n.Linkage.IsValid() {
 		return n.Linkage.Position()
 	}
@@ -394,15 +363,12 @@ func (n *CSTDataDef) Position() token.Position {
 	return n.Data.Position()
 }
 
-func (p *parser) dataDef(export CSTToken) *CSTDataDef {
-	attrs := p.attrs
-	p.attrs = nil
-	r := &CSTDataDef{
-		Linkage:    export,
-		Data:       p.consume(),
-		Global:     p.must(GLOBAL),
-		Eq:         p.must('='),
-		Attributes: attrs,
+func (p *parser) dataDef(export Tok) *DataDefNode {
+	r := &DataDefNode{
+		Linkage: export,
+		Data:    p.consume(),
+		Global:  p.must(GLOBAL),
+		Eq:      p.must('='),
 	}
 	if p.ch() == ALIGN {
 		r.Align = p.consume()
@@ -414,14 +380,14 @@ func (p *parser) dataDef(export CSTToken) *CSTDataDef {
 	return r
 }
 
-// CSTDataItemZero is a CST node for zero data item of a data definition.
-type CSTDataItemZero struct {
-	Z      CSTToken
-	Number CSTToken
+// DataItemZeroNode is a CST node for zero data item of a data definition.
+type DataItemZeroNode struct {
+	Z      Tok
+	Number Tok
 }
 
 // Position implements Node.
-func (n *CSTDataItemZero) Position() token.Position { return n.Z.Position() }
+func (n *DataItemZeroNode) Position() token.Position { return n.Z.Position() }
 
 // ( EXTTY DATAITEM+
 // | 'z'   NUMBER ),
@@ -431,7 +397,7 @@ func (p *parser) dataDefItems() (r []Node) {
 		case L, W, S, D, B, H: // EXTTY
 			r = append(r, p.dataItems(p.consume()))
 		case Z:
-			r = append(r, &CSTDataItemZero{p.consume(), p.must(INT_LIT)})
+			r = append(r, &DataItemZeroNode{p.consume(), p.must(INT_LIT)})
 		case '}':
 			return r
 		default:
@@ -449,65 +415,65 @@ func (p *parser) dataDefItems() (r []Node) {
 	}
 }
 
-// CSTDataItems is a CST node for the data items of a data definition.
-type CSTDataItems struct {
+// DataItemsNode is a CST node for the data items of a data definition.
+type DataItemsNode struct {
 	Items []Node
 }
 
 // Position implements Node.
-func (n CSTDataItems) Position() token.Position { return n.Items[0].Position() }
+func (n DataItemsNode) Position() token.Position { return n.Items[0].Position() }
 
-// CSTDataItemString represents a CST node for a string literal data
+// DataItemStringNode represents a CST node for a string literal data
 // initializer.
-type CSTDataItemString struct {
-	Type CSTToken
-	Val  CSTToken
+type DataItemStringNode struct {
+	Type Tok
+	Val  Tok
 }
 
 // Position implements Node.
-func (n *CSTDataItemString) Position() token.Position { return n.Type.Position() }
+func (n *DataItemStringNode) Position() token.Position { return n.Type.Position() }
 
-// CSTDataItemConst represents a CST node for a numeric/pointer initializer.
-type CSTDataItemConst struct {
-	Type  CSTToken
+// DataItemConstNode represents a CST node for a numeric/pointer initializer.
+type DataItemConstNode struct {
+	Type  Tok
 	Const Node
 }
 
 // Position implements Node.
-func (n *CSTDataItemConst) Position() token.Position { return n.Type.Position() }
+func (n *DataItemConstNode) Position() token.Position { return n.Type.Position() }
 
-// CSTDataItemGlobal is a CST node for an address of a global with optional
+// DataItemGlobalNode is a Node representing an address of a global with optional
 // offset.
-type CSTDataItemGlobal struct {
-	Type   CSTToken
-	Global CSTToken
-	Plus   CSTToken
-	Number CSTToken
+type DataItemGlobalNode struct {
+	Type   Tok
+	Global Tok
+	Plus   Tok
+	Number Tok
 }
 
 // Position implements Node.
-func (n *CSTDataItemGlobal) Position() token.Position { return n.Type.Position() }
+func (n *DataItemGlobalNode) Position() token.Position { return n.Type.Position() }
 
 // DATAITEM :=
 //
 //	  $IDENT ['+' NUMBER]  # Symbol and offset
 //	|  '"' ... '"'         # String
 //	|  CONST               # Constant
-func (p *parser) dataItems(typ CSTToken) (r CSTDataItems) {
+func (p *parser) dataItems(typ Tok) (r DataItemsNode) {
 	for {
 		switch p.ch() {
 		case GLOBAL:
 			ident := p.consume()
 			switch p.ch() {
 			case '+':
-				r.Items = append(r.Items, &CSTDataItemGlobal{Type: typ, Global: ident, Plus: p.consume(), Number: p.must(INT_LIT)})
+				r.Items = append(r.Items, &DataItemGlobalNode{Type: typ, Global: ident, Plus: p.consume(), Number: p.must(INT_LIT)})
 			default:
-				r.Items = append(r.Items, &CSTDataItemGlobal{Type: typ, Global: ident})
+				r.Items = append(r.Items, &DataItemGlobalNode{Type: typ, Global: ident})
 			}
 		case STRING_LIT:
-			r.Items = append(r.Items, &CSTDataItemString{typ, p.consume()})
+			r.Items = append(r.Items, &DataItemStringNode{typ, p.consume()})
 		case '-', INT_LIT, FLOAT32_LIT, FLOAT64_LIT, LONG_DOUBLE_LIT:
-			r.Items = append(r.Items, &CSTDataItemConst{typ, p.constant()})
+			r.Items = append(r.Items, &DataItemConstNode{typ, p.constant()})
 		default:
 			if len(r.Items) == 0 {
 				p.err(p.tok.off, 0, "expected data item")
@@ -517,25 +483,25 @@ func (p *parser) dataItems(typ CSTToken) (r CSTDataItems) {
 	}
 }
 
-// CSTThreadVar is a CST node for a thread-local variable.
-type CSTThreadVar struct {
-	Thread CSTToken
-	Global CSTToken // eg $foo
+// ThreadVarNode is a Node representing a thread-local variable.
+type ThreadVarNode struct {
+	Thread Tok
+	Global Tok // eg $foo
 }
 
 // Position implements Node.
-func (n *CSTThreadVar) Position() token.Position {
+func (n *ThreadVarNode) Position() token.Position {
 	return n.Global.Position()
 }
 
-// CSTIntConst is a CST node for a integer literal with an optional negative sign.
-type CSTIntConst struct {
-	Sign   CSTToken
-	Number CSTToken
+// IntConstNode is a Node representing a integer literal with an optional negative sign.
+type IntConstNode struct {
+	Sign   Tok
+	Number Tok
 }
 
 // Position implements Node.
-func (n *CSTIntConst) Position() token.Position {
+func (n *IntConstNode) Position() token.Position {
 	if n.Sign.IsValid() {
 		return n.Sign.Position()
 	}
@@ -543,23 +509,23 @@ func (n *CSTIntConst) Position() token.Position {
 	return n.Number.Position()
 }
 
-// CSTLongDoubleLit is a CST node for a long double literal.
-type CSTLongDoubleLit CSTToken
+// LongDoubleLitNode is a Node representing a long double literal.
+type LongDoubleLitNode Tok
 
 // Position implements Node.
-func (n CSTLongDoubleLit) Position() token.Position { return CSTToken(n).Position() }
+func (n LongDoubleLitNode) Position() token.Position { return Tok(n).Position() }
 
-// CSTFloat64Lit is a CST node for a float64 literal.
-type CSTFloat64Lit CSTToken
-
-// Position implements Node.
-func (n CSTFloat64Lit) Position() token.Position { return CSTToken(n).Position() }
-
-// CSTFloat32Lit is a CST node for a float32 literal.
-type CSTFloat32Lit CSTToken
+// Float64LitNode is a Node representing a float64 literal.
+type Float64LitNode Tok
 
 // Position implements Node.
-func (n CSTFloat32Lit) Position() token.Position { return CSTToken(n).Position() }
+func (n Float64LitNode) Position() token.Position { return Tok(n).Position() }
+
+// Float32LitNode is a Node representing a float32 literal.
+type Float32LitNode Tok
+
+// Position implements Node.
+func (n Float32LitNode) Position() token.Position { return Tok(n).Position() }
 
 // CONST :=
 //
@@ -570,15 +536,15 @@ func (n CSTFloat32Lit) Position() token.Position { return CSTToken(n).Position()
 func (p *parser) constant() Node {
 	switch p.ch() {
 	case '-':
-		return &CSTIntConst{Sign: p.consume(), Number: p.must(INT_LIT)}
+		return &IntConstNode{Sign: p.consume(), Number: p.must(INT_LIT)}
 	case INT_LIT:
-		return &CSTIntConst{Number: p.consume()}
+		return &IntConstNode{Number: p.consume()}
 	case FLOAT32_LIT:
-		return CSTFloat32Lit(p.consume())
+		return Float32LitNode(p.consume())
 	case FLOAT64_LIT:
-		return CSTFloat64Lit(p.consume())
+		return Float64LitNode(p.consume())
 	case LONG_DOUBLE_LIT:
-		return CSTLongDoubleLit(p.consume())
+		return LongDoubleLitNode(p.consume())
 	case GLOBAL:
 		t := p.tok
 		return &t
@@ -589,26 +555,26 @@ func (p *parser) constant() Node {
 	}
 }
 
-// CSTBlock is a CST node for:
+// BlockNode is a CST node for:
 //
 //	BLOCK :=
 //	    @IDENT    # Block label
 //	    PHI*      # Phi instructions
 //	    INST*     # Regular instructions
 //	    JUMP      # Jump or return
-type CSTBlock struct {
-	Label CSTToken
-	Phis  []*CSTPhi
+type BlockNode struct {
+	Label Tok
+	Phis  []*PhiNode
 	Insts []Node
 	Jump  Node
 }
 
 // Position implements Node.
-func (n *CSTBlock) Position() token.Position { return n.Label.Position() }
+func (n *BlockNode) Position() token.Position { return n.Label.Position() }
 
-func (p *parser) blocks() (r []*CSTBlock) {
+func (p *parser) blocks() (r []*BlockNode) {
 	for {
-		b := &CSTBlock{}
+		b := &BlockNode{}
 		switch p.ch() {
 		case LABEL:
 			b.Label = p.consume()
@@ -626,36 +592,36 @@ func (p *parser) blocks() (r []*CSTBlock) {
 	}
 }
 
-// CSTJnz is a CST node for the jnz instruction.
-type CSTJnz struct {
-	Inst    CSTToken
+// JnzNode is a CST node for the jnz instruction.
+type JnzNode struct {
+	Inst    Tok
 	Val     Node
-	Comma   CSTToken
-	LabelNZ CSTToken
-	Comma2  CSTToken
-	LabelZ  CSTToken
+	Comma   Tok
+	LabelNZ Tok
+	Comma2  Tok
+	LabelZ  Tok
 }
 
 // Position implements Node.
-func (n *CSTJnz) Position() token.Position { return n.Inst.Position() }
+func (n *JnzNode) Position() token.Position { return n.Inst.Position() }
 
-// CSTRet is a CST node for the ret instruction with an optional return value.
-type CSTRet struct {
-	Inst CSTToken
+// RetNode is a CST node for the ret instruction with an optional return value.
+type RetNode struct {
+	Inst Tok
 	Val  Node
 }
 
 // Position implements Node.
-func (n *CSTRet) Position() token.Position { return n.Inst.Position() }
+func (n *RetNode) Position() token.Position { return n.Inst.Position() }
 
-// CSTJmp is a CST node for the jmp instruction.
-type CSTJmp struct {
-	Inst  CSTToken
-	Label CSTToken
+// JmpNode is a CST node for the jmp instruction.
+type JmpNode struct {
+	Inst  Tok
+	Label Tok
 }
 
 // Position implements Node.
-func (n *CSTJmp) Position() token.Position { return n.Inst.Position() }
+func (n *JmpNode) Position() token.Position { return n.Inst.Position() }
 
 // JUMP :=
 //
@@ -665,9 +631,9 @@ func (n *CSTJmp) Position() token.Position { return n.Inst.Position() }
 func (p *parser) jump() Node {
 	switch p.ch() {
 	case JMP:
-		return &CSTJmp{p.consume(), p.must(LABEL)}
+		return &JmpNode{p.consume(), p.must(LABEL)}
 	case JNZ:
-		return &CSTJnz{
+		return &JnzNode{
 			p.consume(),
 			p.val(),
 			p.must(','),
@@ -676,43 +642,43 @@ func (p *parser) jump() Node {
 			p.must(LABEL),
 		}
 	case RET:
-		return &CSTRet{p.consume(), p.valOpt()}
+		return &RetNode{p.consume(), p.valOpt()}
 	default:
 		return nil
 	}
 }
 
-// CSTStore is a CST node for the store instruction.
-type CSTStore struct {
-	Inst  CSTToken
+// StoreNode is a CST node for the store instruction.
+type StoreNode struct {
+	Inst  Tok
 	Dst   Node
-	Comma CSTToken
+	Comma Tok
 	Src   Node
 }
 
 // Position implements Node.
-func (n *CSTStore) Position() token.Position { return n.Inst.Position() }
+func (n *StoreNode) Position() token.Position { return n.Inst.Position() }
 
-// CSTVaStart is a CST node for the vastart instruction.
-type CSTVaStart struct {
-	Inst CSTToken
+// VaStartNode is a CST node for the vastart instruction.
+type VaStartNode struct {
+	Inst Tok
 	Arg  Node
 }
 
 // Position implements Node.
-func (n *CSTVaStart) Position() token.Position { return n.Inst.Position() }
+func (n *VaStartNode) Position() token.Position { return n.Inst.Position() }
 
-type CSTBlit struct {
-	Inst   CSTToken
+type BlitNode struct {
+	Inst   Tok
 	Src    Node
-	Comma  CSTToken
+	Comma  Tok
 	Dst    Node
-	Comma2 CSTToken
+	Comma2 Tok
 	N      Node
 }
 
 // Position implements Node.
-func (n *CSTBlit) Position() token.Position { return n.Inst.Position() }
+func (n *BlitNode) Position() token.Position { return n.Inst.Position() }
 
 func (p *parser) insts(x Node) (r []Node) {
 	if x != nil {
@@ -725,13 +691,13 @@ func (p *parser) insts(x Node) (r []Node) {
 		case LABEL, JMP, JNZ, RET:
 			return r
 		case STOREB, STORED, STOREH, STOREL, STORES, STOREW:
-			r = append(r, &CSTStore{Inst: p.consume(), Src: p.val(), Comma: p.must(','), Dst: p.val()})
+			r = append(r, &StoreNode{Inst: p.consume(), Src: p.val(), Comma: p.must(','), Dst: p.val()})
 		case CALL:
-			r = append(r, p.call(CSTInstPreamble{Inst: p.consume()}))
+			r = append(r, p.call(InstPreambleNode{Inst: p.consume()}))
 		case VASTART:
-			r = append(r, &CSTVaStart{p.consume(), p.val()})
+			r = append(r, &VaStartNode{p.consume(), p.val()})
 		case BLIT:
-			r = append(r, &CSTBlit{Inst: p.consume(), Src: p.val(), Comma: p.must(','), Dst: p.val(), Comma2: p.must(','), N: p.val()})
+			r = append(r, &BlitNode{Inst: p.consume(), Src: p.val(), Comma: p.must(','), Dst: p.val(), Comma2: p.must(','), N: p.val()})
 		case eof, '}':
 			return r
 		default:
@@ -742,18 +708,18 @@ func (p *parser) insts(x Node) (r []Node) {
 	}
 }
 
-// CSTPhi is a CST node for the CSTPhi instruction.
+// PhiNode is a CST node for the PhiNode instruction.
 //
 //	PHI := %IDENT '=' BASETY 'phi' ( @IDENT VAL ),
-type CSTPhi struct {
-	CSTInstPreamble
-	Args []CSTPhiArg
+type PhiNode struct {
+	InstPreambleNode
+	Args []PhiArgNode
 }
 
-func (p *parser) phis() (r []*CSTPhi, xtra Node) {
+func (p *parser) phis() (r []*PhiNode, xtra Node) {
 	for p.ch() == LOCAL {
 		switch x := p.inst().(type) {
-		case *CSTPhi:
+		case *PhiNode:
 			r = append(r, x)
 		default:
 			return r, x
@@ -762,16 +728,16 @@ func (p *parser) phis() (r []*CSTPhi, xtra Node) {
 	return r, nil
 }
 
-// CSTInstPreamble represents the common part of a 3-address instruction.
-type CSTInstPreamble struct {
-	Dst  CSTToken
-	Eq   CSTToken
-	Type CSTToken
-	Inst CSTToken
+// InstPreambleNode represents the common part of a 3-address instruction.
+type InstPreambleNode struct {
+	Dst  Tok
+	Eq   Tok
+	Type Tok
+	Inst Tok
 }
 
 // Position implements Node.
-func (n *CSTInstPreamble) Position() token.Position {
+func (n *InstPreambleNode) Position() token.Position {
 	if n.Dst.IsValid() {
 		return n.Dst.Position()
 	}
@@ -780,7 +746,7 @@ func (n *CSTInstPreamble) Position() token.Position {
 }
 
 func (p *parser) inst() Node {
-	pre := CSTInstPreamble{
+	pre := InstPreambleNode{
 		Dst:  p.dst(),
 		Eq:   p.must('='),
 		Type: p.abiType(),
@@ -788,219 +754,219 @@ func (p *parser) inst() Node {
 	return p.op(pre)
 }
 
-// CSTCopy is a CST node for the copy instruction.
-type CSTCopy struct {
-	CSTInstPreamble
+// CopyNode is a CST node for the copy instruction.
+type CopyNode struct {
+	InstPreambleNode
 	Val Node
 }
 
-// CSTDeclare is a CST node for the declare instruction.
-type CSTDeclare struct {
-	CSTInstPreamble
+// DeclareNode is a CST node for the declare instruction.
+type DeclareNode struct {
+	InstPreambleNode
 }
 
-// CSTSltof is a CST node for the sltof instruction.
-type CSTSltof struct {
-	CSTInstPreamble
+// SltofNode is a CST node for the sltof instruction.
+type SltofNode struct {
+	InstPreambleNode
 	Val Node
 }
 
-// CSTStosi is a CST node for the stosi instruction.
-type CSTStosi struct {
-	CSTInstPreamble
+// StosiNode is a CST node for the stosi instruction.
+type StosiNode struct {
+	InstPreambleNode
 	Val Node
 }
 
-// CSTStoui is a CST node for the stoui instruction.
-type CSTStoui struct {
-	CSTInstPreamble
+// StouiNode is a CST node for the stoui instruction.
+type StouiNode struct {
+	InstPreambleNode
 	Val Node
 }
 
-// CSTVaArg is a CST node for the vaarg instruction.
-type CSTVaArg struct {
-	CSTInstPreamble
+// VaArgNode is a CST node for the vaarg instruction.
+type VaArgNode struct {
+	InstPreambleNode
 	Val Node
 }
 
-// CSTTruncd is a CST node for the truncd instruction.
-type CSTTruncd struct {
-	CSTInstPreamble
+// TruncdNode is a CST node for the truncd instruction.
+type TruncdNode struct {
+	InstPreambleNode
 	Val Node
 }
 
-// CSTTruncld is a CST node for the truncld instruction.
-type CSTTruncld struct {
-	CSTInstPreamble
+// TruncldNode is a CST node for the truncld instruction.
+type TruncldNode struct {
+	InstPreambleNode
 	Val Node
 }
 
-// CSTSwtof is a CST node for the swtof instruction.
-type CSTSwtof struct {
-	CSTInstPreamble
+// SwtofNode is a CST node for the swtof instruction.
+type SwtofNode struct {
+	InstPreambleNode
 	Val Node
 }
 
-// CSTUltof is a CST node for the ultof instruction.
-type CSTUltof struct {
-	CSTInstPreamble
+// UltofNode is a CST node for the ultof instruction.
+type UltofNode struct {
+	InstPreambleNode
 	Val Node
 }
 
-// CSTUwtof is a CST node for the uwtof instruction.
-type CSTUwtof struct {
-	CSTInstPreamble
+// UwtofNode is a CST node for the uwtof instruction.
+type UwtofNode struct {
+	InstPreambleNode
 	Val Node
 }
 
-// CSTAdd is a CST node for the add instruction.
-type CSTAdd struct {
-	CSTInstPreamble
-	CSTBinaryOperands
+// AddNode is a CST node for the add instruction.
+type AddNode struct {
+	InstPreambleNode
+	BinaryOperandsNode
 }
 
-// CSTShl is a CST node for the shl instruction.
-type CSTShl struct {
-	CSTInstPreamble
-	CSTBinaryOperands
+// ShlNode is a CST node for the shl instruction.
+type ShlNode struct {
+	InstPreambleNode
+	BinaryOperandsNode
 }
 
-// CSTShr is a CST node for the shr instruction.
-type CSTShr struct {
-	CSTInstPreamble
-	CSTBinaryOperands
+// ShrNode is a CST node for the shr instruction.
+type ShrNode struct {
+	InstPreambleNode
+	BinaryOperandsNode
 }
 
-// CSTSar is a CST node for the sar instruction.
-type CSTSar struct {
-	CSTInstPreamble
-	CSTBinaryOperands
+// SarNode is a CST node for the sar instruction.
+type SarNode struct {
+	InstPreambleNode
+	BinaryOperandsNode
 }
 
-// CSTDiv is a CST node for the div instruction.
-type CSTDiv struct {
-	CSTInstPreamble
-	CSTBinaryOperands
+// DivNode is a CST node for the div instruction.
+type DivNode struct {
+	InstPreambleNode
+	BinaryOperandsNode
 }
 
-// CSTUdiv is a CST node for the udiv instruction.
-type CSTUdiv struct {
-	CSTInstPreamble
-	CSTBinaryOperands
+// UdivNode is a CST node for the udiv instruction.
+type UdivNode struct {
+	InstPreambleNode
+	BinaryOperandsNode
 }
 
-// CSTSub is a CST node for the sub instruction.
-type CSTSub struct {
-	CSTInstPreamble
-	CSTBinaryOperands
+// SubNode is a CST node for the sub instruction.
+type SubNode struct {
+	InstPreambleNode
+	BinaryOperandsNode
 }
 
-// CSTMul is a CST node for the mul instruction.
-type CSTMul struct {
-	CSTInstPreamble
-	CSTBinaryOperands
+// MulNode is a CST node for the mul instruction.
+type MulNode struct {
+	InstPreambleNode
+	BinaryOperandsNode
 }
 
-// CSTAnd is a CST node for the and instruction.
-type CSTAnd struct {
-	CSTInstPreamble
-	CSTBinaryOperands
+// AndNode is a CST node for the and instruction.
+type AndNode struct {
+	InstPreambleNode
+	BinaryOperandsNode
 }
 
-// CSTOr is a CST node for the or instruction.
-type CSTOr struct {
-	CSTInstPreamble
-	CSTBinaryOperands
+// OrNode is a CST node for the or instruction.
+type OrNode struct {
+	InstPreambleNode
+	BinaryOperandsNode
 }
 
-// CSTXor is a CST node for the xor instruction.
-type CSTXor struct {
-	CSTInstPreamble
-	CSTBinaryOperands
+// XorNode is a CST node for the xor instruction.
+type XorNode struct {
+	InstPreambleNode
+	BinaryOperandsNode
 }
 
-// CSTRem is a CST node for the rem instruction.
-type CSTRem struct {
-	CSTInstPreamble
-	CSTBinaryOperands
+// RemNode is a CST node for the rem instruction.
+type RemNode struct {
+	InstPreambleNode
+	BinaryOperandsNode
 }
 
-// CSTUrem is a CST node for the urem instruction.
-type CSTUrem struct {
-	CSTInstPreamble
-	CSTBinaryOperands
+// UremNode is a CST node for the urem instruction.
+type UremNode struct {
+	InstPreambleNode
+	BinaryOperandsNode
 }
 
-// CSTAlloc is a CST node for the various alloc* instructions.
-type CSTAlloc struct {
-	CSTInstPreamble
+// AllocNode is a CST node for the various alloc* instructions.
+type AllocNode struct {
+	InstPreambleNode
 	Val Node
 }
 
-// CSTLoad is a CST node for the various load* instructions.
-type CSTLoad struct {
-	CSTInstPreamble
+// LoadNode is a CST node for the various load* instructions.
+type LoadNode struct {
+	InstPreambleNode
 	Val Node
 }
 
-// CSTExt is a CST node for the various ext* instructions.
-type CSTExt struct {
-	CSTInstPreamble
+// ExtNode is a CST node for the various ext* instructions.
+type ExtNode struct {
+	InstPreambleNode
 	Val Node
 }
 
-// CSTCast is a CST node for the cast instruction.
-type CSTCast struct {
-	CSTInstPreamble
+// CastNode is a CST node for the cast instruction.
+type CastNode struct {
+	InstPreambleNode
 	Val Node
 }
 
-// CSTDtosi is a CST node for the dtosi instruction.
-type CSTDtosi struct {
-	CSTInstPreamble
+// DtosiNode is a CST node for the dtosi instruction.
+type DtosiNode struct {
+	InstPreambleNode
 	Val Node
 }
 
-// CSTLdtosi is a CST node for the ldtosi instruction.
-type CSTLdtosi struct {
-	CSTInstPreamble
+// LdtosiNode is a CST node for the ldtosi instruction.
+type LdtosiNode struct {
+	InstPreambleNode
 	Val Node
 }
 
-// CSTLdtoui is a CST node for the ldtoui instruction.
-type CSTLdtoui struct {
-	CSTInstPreamble
+// LdtouiNode is a CST node for the ldtoui instruction.
+type LdtouiNode struct {
+	InstPreambleNode
 	Val Node
 }
 
-// CSTDtoui is a CST node for the dtoui instruction.
-type CSTDtoui struct {
-	CSTInstPreamble
+// DtouiNode is a CST node for the dtoui instruction.
+type DtouiNode struct {
+	InstPreambleNode
 	Val Node
 }
 
-// CSTCmp is a CST node for the various cmp* instructions.
-type CSTCmp struct {
-	CSTInstPreamble
-	CSTBinaryOperands
+// CmpNode is a CST node for the various cmp* instructions.
+type CmpNode struct {
+	InstPreambleNode
+	BinaryOperandsNode
 }
 
-func (p *parser) op(pre CSTInstPreamble) Node {
+func (p *parser) op(pre InstPreambleNode) Node {
 	pre.Inst = p.consume()
 	if pre.Type.Ch == TYPENAME && pre.Inst.Ch != CALL && pre.Inst.Ch != VAARG {
 		p.err(pre.Type.off, 0, "expected base type")
 	}
 	switch pre.Inst.Ch {
 	case ADD:
-		return &CSTAdd{pre, p.binary()}
+		return &AddNode{pre, p.binary()}
 	case ALLOC16, ALLOC4, ALLOC8:
-		return &CSTAlloc{pre, p.val()}
+		return &AllocNode{pre, p.val()}
 	case AND:
-		return &CSTAnd{pre, p.binary()}
+		return &AndNode{pre, p.binary()}
 	case CALL:
 		return p.call(pre)
 	case CAST:
-		return &CSTCast{pre, p.val()}
+		return &CastNode{pre, p.val()}
 	case
 		CEQD, CEQL, CEQS, CEQW,
 		CGED, CGES,
@@ -1018,59 +984,59 @@ func (p *parser) op(pre CSTInstPreamble) Node {
 		CULTL, CULTW,
 		CUOD, CUOS,
 		COD, COS:
-		return &CSTCmp{pre, p.binary()}
+		return &CmpNode{pre, p.binary()}
 	case COPY:
-		return &CSTCopy{pre, p.val()}
+		return &CopyNode{pre, p.val()}
 	case DECLARE:
-		return &CSTDeclare{pre}
+		return &DeclareNode{pre}
 	case DIV:
-		return &CSTDiv{pre, p.binary()}
+		return &DivNode{pre, p.binary()}
 	case DTOSI:
-		return &CSTDtosi{pre, p.val()}
+		return &DtosiNode{pre, p.val()}
 	case DTOUI:
-		return &CSTDtoui{pre, p.val()}
+		return &DtouiNode{pre, p.val()}
 	case EXTS, EXTD, EXTSB, EXTSH, EXTSW, EXTUB, EXTUH, EXTUW:
-		return &CSTExt{pre, p.val()}
+		return &ExtNode{pre, p.val()}
 	case LOAD, LOADD, LOADL, LOADS, LOADSB, LOADSH, LOADSW, LOADUB, LOADUH, LOADUW, LOADW:
-		return &CSTLoad{pre, p.val()}
+		return &LoadNode{pre, p.val()}
 	case MUL:
-		return &CSTMul{pre, p.binary()}
+		return &MulNode{pre, p.binary()}
 	case OR:
-		return &CSTOr{pre, p.binary()}
+		return &OrNode{pre, p.binary()}
 	case PHI:
-		return &CSTPhi{pre, p.phiArgs()}
+		return &PhiNode{pre, p.phiArgs()}
 	case REM:
-		return &CSTRem{pre, p.binary()}
+		return &RemNode{pre, p.binary()}
 	case SAR:
-		return &CSTSar{pre, p.binary()}
+		return &SarNode{pre, p.binary()}
 	case SHL:
-		return &CSTShl{pre, p.binary()}
+		return &ShlNode{pre, p.binary()}
 	case SHR:
-		return &CSTShr{pre, p.binary()}
+		return &ShrNode{pre, p.binary()}
 	case SLTOF:
-		return &CSTSltof{pre, p.val()}
+		return &SltofNode{pre, p.val()}
 	case SUB:
-		return &CSTSub{pre, p.binary()}
+		return &SubNode{pre, p.binary()}
 	case STOSI:
-		return &CSTStosi{pre, p.val()}
+		return &StosiNode{pre, p.val()}
 	case STOUI:
-		return &CSTStoui{pre, p.val()}
+		return &StouiNode{pre, p.val()}
 	case SWTOF:
-		return &CSTSwtof{pre, p.val()}
+		return &SwtofNode{pre, p.val()}
 	case ULTOF:
-		return &CSTUltof{pre, p.val()}
+		return &UltofNode{pre, p.val()}
 	case UWTOF:
-		return &CSTUwtof{pre, p.val()}
+		return &UwtofNode{pre, p.val()}
 	case TRUNCD:
-		return &CSTTruncd{pre, p.val()}
+		return &TruncdNode{pre, p.val()}
 	case UDIV:
-		return &CSTUdiv{pre, p.binary()}
+		return &UdivNode{pre, p.binary()}
 	case UREM:
-		return &CSTUrem{pre, p.binary()}
+		return &UremNode{pre, p.binary()}
 	case VAARG:
-		return &CSTVaArg{pre, p.val()}
+		return &VaArgNode{pre, p.val()}
 	case XOR:
-		return &CSTXor{pre, p.binary()}
+		return &XorNode{pre, p.binary()}
 	default:
 		p.err(pre.Inst.off, 0, "expected operation")
 		p.consume()
@@ -1078,19 +1044,19 @@ func (p *parser) op(pre CSTInstPreamble) Node {
 	}
 }
 
-// CSTCall is a CST node for the call instruction.
+// CallNode is a CST node for the call instruction.
 //
 //	CALL := [%IDENT '=' ABITY] 'call' VAL '(' (ARG), ')'
-type CSTCall struct {
-	CSTInstPreamble
+type CallNode struct {
+	InstPreambleNode
 	Val    Node
-	LParen CSTToken
+	LParen Tok
 	Args   []Node
-	RParen CSTToken
+	RParen Tok
 }
 
-func (p *parser) call(pre CSTInstPreamble) *CSTCall {
-	return &CSTCall{
+func (p *parser) call(pre InstPreambleNode) *CallNode {
+	return &CallNode{
 		pre,
 		p.val(),
 		p.must('('),
@@ -1099,40 +1065,40 @@ func (p *parser) call(pre CSTInstPreamble) *CSTCall {
 	}
 }
 
-// CSTRegularArg is a CST node for a regular argument of a call instruction.
+// RegularArgNode is a Node representing a regular argument of a call instruction.
 //
 //	ABITY VAL  # Regular argument
-type CSTRegularArg struct {
-	Type  CSTToken
+type RegularArgNode struct {
+	Type  Tok
 	Val   Node
-	Comma CSTToken
+	Comma Tok
 }
 
 // Position implements Node.
-func (n *CSTRegularArg) Position() token.Position { return n.Type.Position() }
+func (n *RegularArgNode) Position() token.Position { return n.Type.Position() }
 
-// CSTEnvArg is a CST node for a environment argument of a call instruction.
+// EnvArgNode is a Node representing a environment argument of a call instruction.
 //
 //	| 'env' VAL     # Environment argument (first)
-type CSTEnvArg struct {
-	Env   CSTToken
+type EnvArgNode struct {
+	Env   Tok
 	Val   Node
-	Comma CSTToken
+	Comma Tok
 }
 
 // Position implements Node.
-func (n *CSTEnvArg) Position() token.Position { return n.Env.Position() }
+func (n *EnvArgNode) Position() token.Position { return n.Env.Position() }
 
-// CSTVariadicMarker is a CST node for a variadic argument of a call instruction.
+// VariadicMarkerNode is a Node representing a variadic argument of a call instruction.
 //
 //	| '...'         # Variadic marker (last)
-type CSTVariadicMarker struct {
-	Ellipsis CSTToken
-	Comma    CSTToken
+type VariadicMarkerNode struct {
+	Ellipsis Tok
+	Comma    Tok
 }
 
 // Position implements Node.
-func (n *CSTVariadicMarker) Position() token.Position { return n.Ellipsis.Position() }
+func (n *VariadicMarkerNode) Position() token.Position { return n.Ellipsis.Position() }
 
 // ARG :=
 //
@@ -1145,12 +1111,12 @@ func (p *parser) args() (r []Node) {
 		comma := false
 		switch p.ch() {
 		case W, L, P, C, S, D, TYPENAME:
-			r = append(r, &CSTRegularArg{p.consume(), p.val(), p.commaOpt(&comma)})
+			r = append(r, &RegularArgNode{p.consume(), p.val(), p.commaOpt(&comma)})
 		case ENV:
-			r = append(r, &CSTEnvArg{p.consume(), p.val(), p.commaOpt(&comma)})
+			r = append(r, &EnvArgNode{p.consume(), p.val(), p.commaOpt(&comma)})
 		case ELLIPSIS:
 			off := p.tok.off
-			r = append(r, &CSTVariadicMarker{p.consume(), p.commaOpt(&comma)})
+			r = append(r, &VariadicMarkerNode{p.consume(), p.commaOpt(&comma)})
 			if seenDots {
 				p.err(off, 0, "variadic can appear only once")
 			}
@@ -1180,31 +1146,31 @@ func (p *parser) args() (r []Node) {
 	}
 }
 
-// CSTRegularParam is a CST node for a regular parameter of a function
+// RegularParamNode is a Node representing a regular parameter of a function
 // definition.
 //
 //	ABITY %IDENT  # Regular parameter
-type CSTRegularParam struct {
-	Type  CSTToken
-	Local CSTToken
-	Comma CSTToken
+type RegularParamNode struct {
+	Type  Tok
+	Local Tok
+	Comma Tok
 }
 
 // Position implements Node.
-func (n *CSTRegularParam) Position() token.Position { return n.Type.Position() }
+func (n *RegularParamNode) Position() token.Position { return n.Type.Position() }
 
-// CSTEnvParam is a CST node for the environment parameter of a function
+// EnvParamNode is a CST node for the environment parameter of a function
 // definition.
 //
 //	| 'env' %IDENT  # Environment parameter (first)
-type CSTEnvParam struct {
-	Env   CSTToken
-	Local CSTToken
-	Comma CSTToken
+type EnvParamNode struct {
+	Env   Tok
+	Local Tok
+	Comma Tok
 }
 
 // Position implements Node.
-func (n *CSTEnvParam) Position() token.Position { return n.Env.Position() }
+func (n *EnvParamNode) Position() token.Position { return n.Env.Position() }
 
 // PARAM :=
 //
@@ -1216,12 +1182,12 @@ func (p *parser) params() (r []Node) {
 		comma := false
 		switch p.ch() {
 		case W, L, P, C, S, D, TYPENAME:
-			r = append(r, &CSTRegularParam{p.consume(), p.must(LOCAL), p.commaOpt(&comma)})
+			r = append(r, &RegularParamNode{p.consume(), p.must(LOCAL), p.commaOpt(&comma)})
 		case ENV:
-			r = append(r, &CSTEnvParam{p.consume(), p.must(LOCAL), p.commaOpt(&comma)})
+			r = append(r, &EnvParamNode{p.consume(), p.must(LOCAL), p.commaOpt(&comma)})
 		case ELLIPSIS:
 			off := p.tok.off
-			r = append(r, &CSTVariadicMarker{p.consume(), p.commaOpt(&comma)})
+			r = append(r, &VariadicMarkerNode{p.consume(), p.commaOpt(&comma)})
 			if p.ch() != ')' {
 				p.err(off, 0, "variadic marker must be last")
 			}
@@ -1250,7 +1216,7 @@ func (p *parser) params() (r []Node) {
 	}
 }
 
-func (p *parser) commaOpt(ok *bool) (r CSTToken) {
+func (p *parser) commaOpt(ok *bool) (r Tok) {
 	if p.ch() == ',' {
 		*ok = true
 		return p.consume()
@@ -1259,27 +1225,27 @@ func (p *parser) commaOpt(ok *bool) (r CSTToken) {
 	return r
 }
 
-// CSTBinaryOperands represents the operands of a binary operation.
-type CSTBinaryOperands struct {
+// BinaryOperandsNode represents the operands of a binary operation.
+type BinaryOperandsNode struct {
 	A     Node
-	Comma CSTToken
+	Comma Tok
 	B     Node
 }
 
-func (p *parser) binary() CSTBinaryOperands {
-	return CSTBinaryOperands{p.val(), p.must(','), p.val()}
+func (p *parser) binary() BinaryOperandsNode {
+	return BinaryOperandsNode{p.val(), p.must(','), p.val()}
 }
 
-// CSTPhiArg is a CST node for an argument of a phi instruction.
-type CSTPhiArg struct {
-	Label CSTToken
+// PhiArgNode is a Node representing an argument of a phi instruction.
+type PhiArgNode struct {
+	Label Tok
 	Val   Node
-	Comma CSTToken
+	Comma Tok
 }
 
-func (p *parser) phiArgs() (r []CSTPhiArg) {
+func (p *parser) phiArgs() (r []PhiArgNode) {
 	for {
-		arg := CSTPhiArg{Label: p.must(LABEL), Val: p.val()}
+		arg := PhiArgNode{Label: p.must(LABEL), Val: p.val()}
 		if p.ch() != ',' {
 			return append(r, arg)
 		}
@@ -1295,9 +1261,9 @@ func (p *parser) val() Node {
 		tok := p.consume()
 		return &tok
 	case '-':
-		return &CSTIntConst{p.consume(), p.must(INT_LIT)}
+		return &IntConstNode{p.consume(), p.must(INT_LIT)}
 	case THREAD:
-		return &CSTThreadVar{p.consume(), p.must(GLOBAL)}
+		return &ThreadVarNode{p.consume(), p.must(GLOBAL)}
 	default:
 		p.err(p.tok.off, 0, "syntax error, unexpected %#U", p.ch())
 		p.consume()
@@ -1311,15 +1277,15 @@ func (p *parser) valOpt() Node {
 		tok := p.consume()
 		return &tok
 	case '-':
-		return &CSTIntConst{p.consume(), p.must(INT_LIT)}
+		return &IntConstNode{p.consume(), p.must(INT_LIT)}
 	case THREAD:
-		return &CSTThreadVar{p.consume(), p.must(GLOBAL)}
+		return &ThreadVarNode{p.consume(), p.must(GLOBAL)}
 	default:
 		return nil
 	}
 }
 
-func (p *parser) dst() CSTToken {
+func (p *parser) dst() Tok {
 	switch p.ch() {
 	case GLOBAL, LOCAL:
 		// ok
@@ -1330,7 +1296,7 @@ func (p *parser) dst() CSTToken {
 }
 
 // ABITY := BASETY | :IDENT
-func (p *parser) abiType() CSTToken {
+func (p *parser) abiType() Tok {
 	switch p.ch() {
 	case W, L, P, C, S, D, TYPENAME:
 	default:
@@ -1340,11 +1306,80 @@ func (p *parser) abiType() CSTToken {
 }
 
 // ABITY := BASETY | :IDENT
-func (p *parser) abiTypeOpt() CSTToken {
+func (p *parser) abiTypeOpt() Tok {
 	switch p.ch() {
 	case W, L, P, C, S, D, TYPENAME:
 		return p.consume()
 	}
 
-	return CSTToken{}
+	return Tok{}
+}
+
+// NodeSource returns the source form of s.
+func NodeSource(s ...Node) string {
+	var a []tokener
+	for _, n := range s {
+		nodeSource(n, &a)
+	}
+	sort.Slice(a, func(i, j int) bool { return a[i].Off() < a[j].Off() })
+	var b strings.Builder
+	for _, t := range a {
+		b.Write(t.Sep())
+		b.Write(t.Src())
+	}
+	return b.String()
+}
+
+func nodeSource(n any, a *[]tokener) {
+	//trc("%T", n)
+	if n == nil {
+		return
+	}
+
+	switch x := n.(type) {
+	case tokener:
+		*a = append(*a, x)
+		return
+	case Tok:
+		panic(todo(""))
+	case Token:
+		panic(todo(""))
+		_ = x
+	}
+
+	t := reflect.TypeOf(n)
+	v := reflect.ValueOf(n)
+	switch t.Kind() {
+	case reflect.Ptr:
+		et := t.Elem()
+		ev := v.Elem()
+		switch et.Kind() {
+		case reflect.Struct:
+			for i := 0; i < et.NumField(); i++ {
+				ft := et.Field(i)
+				if !ft.IsExported() {
+					continue
+				}
+
+				nodeSource(ev.Field(i).Interface(), a)
+			}
+		default:
+			panic(todo("", t.Kind()))
+		}
+	case reflect.Struct:
+		for i := 0; i < t.NumField(); i++ {
+			ft := t.Field(i)
+			if !ft.IsExported() {
+				continue
+			}
+
+			nodeSource(v.Field(i).Interface(), a)
+		}
+	case reflect.Slice:
+		for i := 0; i < v.Len(); i++ {
+			nodeSource(v.Index(i).Interface(), a)
+		}
+	default:
+		panic(todo("", t.Kind()))
+	}
 }

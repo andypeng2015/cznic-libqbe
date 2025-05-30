@@ -17,16 +17,12 @@ import (
 const eof = -1
 
 var (
-	_ Node = (*CSTToken)(nil)
+	_ Node = (*Tok)(nil)
 )
 
 type errItem struct {
 	off int32
 	err error
-}
-
-func (n errItem) position(s *source) token.Position {
-	return position(s.file, mtoken.Pos(n.off+1))
 }
 
 type msgList []errItem
@@ -67,27 +63,15 @@ type Node interface {
 	Position() token.Position
 }
 
-// CSTToken is the product of Scanner.Scan and a terminal node of the complete
+// Tok is the product of Scanner.Scan and a terminal node of the complete
 // syntax tree.
-type CSTToken struct { // 24 bytes on 64 bit arch
+type Tok struct { // 24 bytes on 64 bit arch
 	source *source
 
 	Ch
 	next   int32
 	off    int32
 	sepOff int32
-}
-
-func (n *CSTToken) sepPosition() (r token.Position) {
-	if n == nil {
-		return r
-	}
-
-	return position(n.source.file, mtoken.Pos(n.sepOff+1))
-}
-
-func rawPosition(f *mtoken.File, off mtoken.Pos) (r token.Position) {
-	return token.Position(f.PositionFor(off, false))
 }
 
 func position(f *mtoken.File, off mtoken.Pos) (r token.Position) {
@@ -99,8 +83,12 @@ func position(f *mtoken.File, off mtoken.Pos) (r token.Position) {
 	return p0
 }
 
+func (n Tok) Off() int32 {
+	return n.off
+}
+
 // Position implements Node.
-func (n CSTToken) Position() (r token.Position) {
+func (n Tok) Position() (r token.Position) {
 	if n.IsValid() {
 		return position(n.source.file, mtoken.Pos(n.off+1))
 	}
@@ -108,7 +96,7 @@ func (n CSTToken) Position() (r token.Position) {
 	return r
 }
 
-func (n CSTToken) pos() pos { return pos{n.source, n.off} }
+func (n Tok) pos() pos { return pos{n.source, n.off} }
 
 type pos struct {
 	source *source
@@ -124,30 +112,30 @@ func (n pos) Position() (r token.Position) {
 }
 
 // Offset reports the offset of n, in bytes, within the source buffer.
-func (n *CSTToken) Offset() int { return int(n.off) }
+func (n *Tok) Offset() int { return int(n.off) }
 
 // SepOffset reports the offset of n's preceding white space, if any, in bytes,
 // within the source buffer.
-func (n *CSTToken) SepOffset() int { return int(n.sepOff) }
+func (n *Tok) SepOffset() int { return int(n.sepOff) }
 
 // String pretty formats n.
-func (n *CSTToken) String() string {
+func (n *Tok) String() string {
 	if n.Ch < ADD || n.Ch > Z {
 		return fmt.Sprintf("%v: %q %#U", n.Position(), n.Src(), rune(n.Ch))
 	}
 
-	return fmt.Sprintf("%v: %q %s", n.Position(), n.Src(), n.Ch)
+	return fmt.Sprintf("%v: %q %#U", n.Position(), n.Src(), n.Ch)
 }
 
 // IsValid reports the validity of n. Tokens not present in some nodes will
 // report false.
-func (n *CSTToken) IsValid() bool { return n.source != nil }
+func (n Tok) IsValid() bool { return n.source != nil }
 
 // Sep reports the whitespace preceding n, if any. The result is read only.
-func (n *CSTToken) Sep() []byte { return n.source.buf[n.sepOff:n.off] }
+func (n Tok) Sep() []byte { return n.source.buf[n.sepOff:n.off] }
 
 // Src reports the original textual form of n. The result is read only.
-func (n *CSTToken) Src() []byte { return n.source.buf[n.off:n.next] }
+func (n Tok) Src() []byte { return n.source.buf[n.off:n.next] }
 
 type source struct {
 	buf  []byte
@@ -160,10 +148,8 @@ type Scanner struct {
 	*source
 	// Tok is the current CST token. It is valid after first call to Scan. The
 	// value is read only.
-	Tok              CSTToken
-	directiveHandler func([]byte) bool
-	errs             msgList
-	attrs            []string
+	Tok  Tok
+	errs msgList
 
 	cnt int32
 	off int32 // Index into source.buf.
@@ -250,7 +236,6 @@ func (s *Scanner) next() {
 	if s.c == '\n' {
 		s.file.AddLine(int(s.off) + 1)
 	}
-	return
 }
 
 func (s *Scanner) nextN(n int) {
@@ -657,7 +642,6 @@ out:
 	if s.Tok.Ch == 0 {
 		s.err(s.Tok.off, 0, "expected keyword: %s", s.Tok.Src())
 	}
-	return
 }
 
 func (s *Scanner) ident() {
@@ -689,7 +673,6 @@ out:
 	}
 
 	s.Tok.Ch = Keywords[string(s.Tok.Src())]
-	return
 }
 
 func (s *Scanner) rune() rune {
@@ -703,11 +686,6 @@ func (s *Scanner) rune() rune {
 		return r
 	}
 }
-
-var (
-	linePrefix      = []byte("#line")
-	directivePrefix = []byte("#qbec:")
-)
 
 func (s *Scanner) lineComment() {
 	for {

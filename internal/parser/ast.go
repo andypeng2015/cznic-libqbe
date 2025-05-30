@@ -7,7 +7,6 @@ package parser
 import (
 	"bytes"
 	"encoding/binary"
-	"fmt"
 	"go/token"
 	"math"
 	"strconv"
@@ -19,7 +18,18 @@ var (
 	_ = []Node{
 		(*Token)(nil),
 	}
+	_ = []tokener{
+		Token{},
+		Tok{},
+	}
 )
+
+type tokener interface {
+	Off() int32
+	IsValid() bool
+	Sep() []byte
+	Src() []byte
+}
 
 // Token is a terminal node of the abstract syntax tree.
 type Token struct { // 24 bytes on 64 bit arch
@@ -31,18 +41,19 @@ type Token struct { // 24 bytes on 64 bit arch
 	valOff  int32
 }
 
-func (n Token) isValid() bool { return n.source != nil }
+func (n Token) IsValid() bool { return n.source != nil }
 
 // Position implements Node.
 func (n Token) Position() (r token.Position) {
-	if n.isValid() {
+	if n.IsValid() {
 		return position(n.source.file, mtoken.Pos(n.off+1))
 	}
 
 	return r
 }
+func (n Token) Off() int32 { return n.off }
 
-func (n Token) rawPosition() token.Position { return rawPosition(n.source.file, mtoken.Pos(n.off+1)) }
+func (n Token) Sep() []byte { return n.source.buf[n.off:n.valOff] }
 
 // Src reports the original textual form of n. The result is read only.
 func (n Token) Src() []byte { return n.source.buf[n.off:n.next] }
@@ -64,8 +75,6 @@ type Name Token
 
 // Position implements Node.
 func (n Name) Position() token.Position { return Token(n).Position() }
-
-func (n Name) rawPosition() token.Position { return Token(n).rawPosition() }
 
 // Name returns the effective name n stands for. The result is read only and it
 // includes the sigil in the first byte of the result. This automatically
@@ -213,7 +222,7 @@ func (n *CST) ast() (*AST, error) {
 	return r, r.Err()
 }
 
-func (a *AST) name(t *CSTToken) (r Name) {
+func (a *AST) name(t *Tok) (r Name) {
 	r = Name{
 		source: t.source,
 		next:   t.next,
@@ -235,13 +244,12 @@ func (a *AST) name(t *CSTToken) (r Name) {
 
 // FuncDef represents a function definition
 type FuncDef struct {
-	Blocks     []*Block // In order of appearance in source code. Read only.
-	Global              // $name
-	Params     []Node
-	Result     Type
-	Scope      Scope
-	Map        map[string]*MapInfo
-	Attributes []string
+	Blocks []*Block // In order of appearance in source code. Read only.
+	Global          // $name
+	Params []Node
+	Result Type
+	Scope  Scope
+	Map    map[string]*MapInfo
 
 	IsExported bool
 	IsVariadic bool
@@ -262,7 +270,7 @@ func (n *FuncDef) newLocalInfo(nd Node, nm Name, typ Type, rd, wr int) *LocalInf
 	return r
 }
 
-func (n *FuncDef) preamble(a *AST, preamble *CSTInstPreamble) InstPreamble {
+func (n *FuncDef) preamble(a *AST, preamble *InstPreambleNode) InstPreamble {
 	nm := a.name(&preamble.Dst)
 	typ := a.typ(&preamble.Type)
 out:
@@ -286,8 +294,8 @@ out:
 	return InstPreamble{Local{nm}, typ}
 }
 
-func (n *FuncDef) phi(a *AST, phi *CSTPhi) *Phi {
-	r := &Phi{InstPreamble: n.preamble(a, &phi.CSTInstPreamble)}
+func (n *FuncDef) phi(a *AST, phi *PhiNode) *Phi {
+	r := &Phi{InstPreamble: n.preamble(a, &phi.InstPreambleNode)}
 	for _, v := range phi.Args {
 		r.Args = append(r.Args, a.phiArg(&v))
 	}
@@ -296,161 +304,161 @@ func (n *FuncDef) phi(a *AST, phi *CSTPhi) *Phi {
 
 func (n *FuncDef) inst(a *AST, inst Node) Node {
 	switch x := inst.(type) {
-	case *CSTTruncd:
-		return &Truncd{n.preamble(a, &x.CSTInstPreamble), a.value(x.Val)}
-	case *CSTTruncld:
-		return &Truncld{n.preamble(a, &x.CSTInstPreamble), a.value(x.Val)}
-	case *CSTSltof:
-		return &Sltof{n.preamble(a, &x.CSTInstPreamble), a.value(x.Val)}
-	case *CSTVaArg:
+	case *TruncdNode:
+		return &Truncd{n.preamble(a, &x.InstPreambleNode), a.value(x.Val)}
+	case *TruncldNode:
+		return &Truncld{n.preamble(a, &x.InstPreambleNode), a.value(x.Val)}
+	case *SltofNode:
+		return &Sltof{n.preamble(a, &x.InstPreambleNode), a.value(x.Val)}
+	case *VaArgNode:
 		va := a.value(x.Val)
-		return &VaArg{n.preamble(a, &x.CSTInstPreamble), va}
-	case *CSTVaStart:
+		return &VaArg{n.preamble(a, &x.InstPreambleNode), va}
+	case *VaStartNode:
 		va := a.value(x.Arg)
 		return &VaStart{va, x.Inst.off}
-	case *CSTDtosi:
-		return &Dtosi{n.preamble(a, &x.CSTInstPreamble), a.value(x.Val)}
-	case *CSTLdtosi:
-		return &Ldtosi{n.preamble(a, &x.CSTInstPreamble), a.value(x.Val)}
-	case *CSTDtoui:
-		return &Dtoui{n.preamble(a, &x.CSTInstPreamble), a.value(x.Val)}
-	case *CSTLdtoui:
-		return &Ldtoui{n.preamble(a, &x.CSTInstPreamble), a.value(x.Val)}
-	case *CSTCast:
-		return &Cast{n.preamble(a, &x.CSTInstPreamble), a.value(x.Val)}
-	case *CSTOr:
-		return &Or{n.preamble(a, &x.CSTInstPreamble), a.binary(&x.CSTBinaryOperands)}
-	case *CSTStosi:
-		return &Stosi{n.preamble(a, &x.CSTInstPreamble), a.value(x.Val)}
-	case *CSTStoui:
-		return &Stoui{n.preamble(a, &x.CSTInstPreamble), a.value(x.Val)}
-	case *CSTSwtof:
-		return &Swtof{n.preamble(a, &x.CSTInstPreamble), a.value(x.Val)}
-	case *CSTUltof:
-		return &Ultof{n.preamble(a, &x.CSTInstPreamble), a.value(x.Val)}
-	case *CSTUwtof:
-		return &Uwtof{n.preamble(a, &x.CSTInstPreamble), a.value(x.Val)}
-	case *CSTUdiv:
-		return &Udiv{n.preamble(a, &x.CSTInstPreamble), a.binary(&x.CSTBinaryOperands)}
-	case *CSTUrem:
-		return &Urem{n.preamble(a, &x.CSTInstPreamble), a.binary(&x.CSTBinaryOperands)}
-	case *CSTShl:
-		return &Shl{n.preamble(a, &x.CSTInstPreamble), a.binary(&x.CSTBinaryOperands)}
-	case *CSTSar:
-		return &Sar{n.preamble(a, &x.CSTInstPreamble), a.binary(&x.CSTBinaryOperands)}
-	case *CSTShr:
-		return &Shr{n.preamble(a, &x.CSTInstPreamble), a.binary(&x.CSTBinaryOperands)}
-	case *CSTDiv:
-		return &Div{n.preamble(a, &x.CSTInstPreamble), a.binary(&x.CSTBinaryOperands)}
-	case *CSTAnd:
-		return &And{n.preamble(a, &x.CSTInstPreamble), a.binary(&x.CSTBinaryOperands)}
-	case *CSTXor:
-		return &Xor{n.preamble(a, &x.CSTInstPreamble), a.binary(&x.CSTBinaryOperands)}
-	case *CSTExt:
-		switch x.CSTInstPreamble.Inst.Ch {
+	case *DtosiNode:
+		return &Dtosi{n.preamble(a, &x.InstPreambleNode), a.value(x.Val)}
+	case *LdtosiNode:
+		return &Ldtosi{n.preamble(a, &x.InstPreambleNode), a.value(x.Val)}
+	case *DtouiNode:
+		return &Dtoui{n.preamble(a, &x.InstPreambleNode), a.value(x.Val)}
+	case *LdtouiNode:
+		return &Ldtoui{n.preamble(a, &x.InstPreambleNode), a.value(x.Val)}
+	case *CastNode:
+		return &Cast{n.preamble(a, &x.InstPreambleNode), a.value(x.Val)}
+	case *OrNode:
+		return &Or{n.preamble(a, &x.InstPreambleNode), a.binary(&x.BinaryOperandsNode)}
+	case *StosiNode:
+		return &Stosi{n.preamble(a, &x.InstPreambleNode), a.value(x.Val)}
+	case *StouiNode:
+		return &Stoui{n.preamble(a, &x.InstPreambleNode), a.value(x.Val)}
+	case *SwtofNode:
+		return &Swtof{n.preamble(a, &x.InstPreambleNode), a.value(x.Val)}
+	case *UltofNode:
+		return &Ultof{n.preamble(a, &x.InstPreambleNode), a.value(x.Val)}
+	case *UwtofNode:
+		return &Uwtof{n.preamble(a, &x.InstPreambleNode), a.value(x.Val)}
+	case *UdivNode:
+		return &Udiv{n.preamble(a, &x.InstPreambleNode), a.binary(&x.BinaryOperandsNode)}
+	case *UremNode:
+		return &Urem{n.preamble(a, &x.InstPreambleNode), a.binary(&x.BinaryOperandsNode)}
+	case *ShlNode:
+		return &Shl{n.preamble(a, &x.InstPreambleNode), a.binary(&x.BinaryOperandsNode)}
+	case *SarNode:
+		return &Sar{n.preamble(a, &x.InstPreambleNode), a.binary(&x.BinaryOperandsNode)}
+	case *ShrNode:
+		return &Shr{n.preamble(a, &x.InstPreambleNode), a.binary(&x.BinaryOperandsNode)}
+	case *DivNode:
+		return &Div{n.preamble(a, &x.InstPreambleNode), a.binary(&x.BinaryOperandsNode)}
+	case *AndNode:
+		return &And{n.preamble(a, &x.InstPreambleNode), a.binary(&x.BinaryOperandsNode)}
+	case *XorNode:
+		return &Xor{n.preamble(a, &x.InstPreambleNode), a.binary(&x.BinaryOperandsNode)}
+	case *ExtNode:
+		switch x.InstPreambleNode.Inst.Ch {
 		case EXTS:
-			return &Exts{n.preamble(a, &x.CSTInstPreamble), a.value(x.Val)}
+			return &Exts{n.preamble(a, &x.InstPreambleNode), a.value(x.Val)}
 		case EXTD:
-			return &Extd{n.preamble(a, &x.CSTInstPreamble), a.value(x.Val)}
+			return &Extd{n.preamble(a, &x.InstPreambleNode), a.value(x.Val)}
 		case EXTSB:
-			return &Extsb{n.preamble(a, &x.CSTInstPreamble), a.value(x.Val)}
+			return &Extsb{n.preamble(a, &x.InstPreambleNode), a.value(x.Val)}
 		case EXTSH:
-			return &Extsh{n.preamble(a, &x.CSTInstPreamble), a.value(x.Val)}
+			return &Extsh{n.preamble(a, &x.InstPreambleNode), a.value(x.Val)}
 		case EXTSW:
-			return &Extsw{n.preamble(a, &x.CSTInstPreamble), a.value(x.Val)}
+			return &Extsw{n.preamble(a, &x.InstPreambleNode), a.value(x.Val)}
 		case EXTUB:
-			return &Extub{n.preamble(a, &x.CSTInstPreamble), a.value(x.Val)}
+			return &Extub{n.preamble(a, &x.InstPreambleNode), a.value(x.Val)}
 		case EXTUH:
-			return &Extuh{n.preamble(a, &x.CSTInstPreamble), a.value(x.Val)}
+			return &Extuh{n.preamble(a, &x.InstPreambleNode), a.value(x.Val)}
 		case EXTUW:
-			return &Extuw{n.preamble(a, &x.CSTInstPreamble), a.value(x.Val)}
+			return &Extuw{n.preamble(a, &x.InstPreambleNode), a.value(x.Val)}
 		default:
 			a.errs.err(x.Dst.off, 0, "internal error: %v", x)
 			return nil
 		}
-	case *CSTRem:
-		return &Rem{n.preamble(a, &x.CSTInstPreamble), a.binary(&x.CSTBinaryOperands)}
-	case *CSTMul:
-		return &Mul{n.preamble(a, &x.CSTInstPreamble), a.binary(&x.CSTBinaryOperands)}
-	case *CSTCmp:
-		switch x.CSTInstPreamble.Inst.Ch {
+	case *RemNode:
+		return &Rem{n.preamble(a, &x.InstPreambleNode), a.binary(&x.BinaryOperandsNode)}
+	case *MulNode:
+		return &Mul{n.preamble(a, &x.InstPreambleNode), a.binary(&x.BinaryOperandsNode)}
+	case *CmpNode:
+		switch x.InstPreambleNode.Inst.Ch {
 		case CEQD:
-			return &Ceqd{n.preamble(a, &x.CSTInstPreamble), a.binary(&x.CSTBinaryOperands)}
+			return &Ceqd{n.preamble(a, &x.InstPreambleNode), a.binary(&x.BinaryOperandsNode)}
 		case CEQL:
-			return &Ceql{n.preamble(a, &x.CSTInstPreamble), a.binary(&x.CSTBinaryOperands)}
+			return &Ceql{n.preamble(a, &x.InstPreambleNode), a.binary(&x.BinaryOperandsNode)}
 		case CEQS:
-			return &Ceqs{n.preamble(a, &x.CSTInstPreamble), a.binary(&x.CSTBinaryOperands)}
+			return &Ceqs{n.preamble(a, &x.InstPreambleNode), a.binary(&x.BinaryOperandsNode)}
 		case CEQW:
-			return &Ceqw{n.preamble(a, &x.CSTInstPreamble), a.binary(&x.CSTBinaryOperands)}
+			return &Ceqw{n.preamble(a, &x.InstPreambleNode), a.binary(&x.BinaryOperandsNode)}
 		case CGED:
-			return &Cged{n.preamble(a, &x.CSTInstPreamble), a.binary(&x.CSTBinaryOperands)}
+			return &Cged{n.preamble(a, &x.InstPreambleNode), a.binary(&x.BinaryOperandsNode)}
 		case CGES:
-			return &Cges{n.preamble(a, &x.CSTInstPreamble), a.binary(&x.CSTBinaryOperands)}
+			return &Cges{n.preamble(a, &x.InstPreambleNode), a.binary(&x.BinaryOperandsNode)}
 		case CGTD:
-			return &Cgtd{n.preamble(a, &x.CSTInstPreamble), a.binary(&x.CSTBinaryOperands)}
+			return &Cgtd{n.preamble(a, &x.InstPreambleNode), a.binary(&x.BinaryOperandsNode)}
 		case CGTS:
-			return &Cgts{n.preamble(a, &x.CSTInstPreamble), a.binary(&x.CSTBinaryOperands)}
+			return &Cgts{n.preamble(a, &x.InstPreambleNode), a.binary(&x.BinaryOperandsNode)}
 		case CLED:
-			return &Cled{n.preamble(a, &x.CSTInstPreamble), a.binary(&x.CSTBinaryOperands)}
+			return &Cled{n.preamble(a, &x.InstPreambleNode), a.binary(&x.BinaryOperandsNode)}
 		case CLES:
-			return &Cles{n.preamble(a, &x.CSTInstPreamble), a.binary(&x.CSTBinaryOperands)}
+			return &Cles{n.preamble(a, &x.InstPreambleNode), a.binary(&x.BinaryOperandsNode)}
 		case CLTD:
-			return &Cltd{n.preamble(a, &x.CSTInstPreamble), a.binary(&x.CSTBinaryOperands)}
+			return &Cltd{n.preamble(a, &x.InstPreambleNode), a.binary(&x.BinaryOperandsNode)}
 		case CLTS:
-			return &Clts{n.preamble(a, &x.CSTInstPreamble), a.binary(&x.CSTBinaryOperands)}
+			return &Clts{n.preamble(a, &x.InstPreambleNode), a.binary(&x.BinaryOperandsNode)}
 		case CNED:
-			return &Cned{n.preamble(a, &x.CSTInstPreamble), a.binary(&x.CSTBinaryOperands)}
+			return &Cned{n.preamble(a, &x.InstPreambleNode), a.binary(&x.BinaryOperandsNode)}
 		case CNEL:
-			return &Cnel{n.preamble(a, &x.CSTInstPreamble), a.binary(&x.CSTBinaryOperands)}
+			return &Cnel{n.preamble(a, &x.InstPreambleNode), a.binary(&x.BinaryOperandsNode)}
 		case CNES:
-			return &Cnes{n.preamble(a, &x.CSTInstPreamble), a.binary(&x.CSTBinaryOperands)}
+			return &Cnes{n.preamble(a, &x.InstPreambleNode), a.binary(&x.BinaryOperandsNode)}
 		case CNEW:
-			return &Cnew{n.preamble(a, &x.CSTInstPreamble), a.binary(&x.CSTBinaryOperands)}
+			return &Cnew{n.preamble(a, &x.InstPreambleNode), a.binary(&x.BinaryOperandsNode)}
 		case CSGEL:
-			return &Csgel{n.preamble(a, &x.CSTInstPreamble), a.binary(&x.CSTBinaryOperands)}
+			return &Csgel{n.preamble(a, &x.InstPreambleNode), a.binary(&x.BinaryOperandsNode)}
 		case CSGEW:
-			return &Csgew{n.preamble(a, &x.CSTInstPreamble), a.binary(&x.CSTBinaryOperands)}
+			return &Csgew{n.preamble(a, &x.InstPreambleNode), a.binary(&x.BinaryOperandsNode)}
 		case CSGTL:
-			return &Csgtl{n.preamble(a, &x.CSTInstPreamble), a.binary(&x.CSTBinaryOperands)}
+			return &Csgtl{n.preamble(a, &x.InstPreambleNode), a.binary(&x.BinaryOperandsNode)}
 		case CSGTW:
-			return &Csgtw{n.preamble(a, &x.CSTInstPreamble), a.binary(&x.CSTBinaryOperands)}
+			return &Csgtw{n.preamble(a, &x.InstPreambleNode), a.binary(&x.BinaryOperandsNode)}
 		case CSLEL:
-			return &Cslel{n.preamble(a, &x.CSTInstPreamble), a.binary(&x.CSTBinaryOperands)}
+			return &Cslel{n.preamble(a, &x.InstPreambleNode), a.binary(&x.BinaryOperandsNode)}
 		case CSLEW:
-			return &Cslew{n.preamble(a, &x.CSTInstPreamble), a.binary(&x.CSTBinaryOperands)}
+			return &Cslew{n.preamble(a, &x.InstPreambleNode), a.binary(&x.BinaryOperandsNode)}
 		case CSLTL:
-			return &Csltl{n.preamble(a, &x.CSTInstPreamble), a.binary(&x.CSTBinaryOperands)}
+			return &Csltl{n.preamble(a, &x.InstPreambleNode), a.binary(&x.BinaryOperandsNode)}
 		case CSLTW:
-			return &Csltw{n.preamble(a, &x.CSTInstPreamble), a.binary(&x.CSTBinaryOperands)}
+			return &Csltw{n.preamble(a, &x.InstPreambleNode), a.binary(&x.BinaryOperandsNode)}
 		case CUGEL:
-			return &Cugel{n.preamble(a, &x.CSTInstPreamble), a.binary(&x.CSTBinaryOperands)}
+			return &Cugel{n.preamble(a, &x.InstPreambleNode), a.binary(&x.BinaryOperandsNode)}
 		case CUGEW:
-			return &Cugew{n.preamble(a, &x.CSTInstPreamble), a.binary(&x.CSTBinaryOperands)}
+			return &Cugew{n.preamble(a, &x.InstPreambleNode), a.binary(&x.BinaryOperandsNode)}
 		case CUGTL:
-			return &Cugtl{n.preamble(a, &x.CSTInstPreamble), a.binary(&x.CSTBinaryOperands)}
+			return &Cugtl{n.preamble(a, &x.InstPreambleNode), a.binary(&x.BinaryOperandsNode)}
 		case CUGTW:
-			return &Cugtw{n.preamble(a, &x.CSTInstPreamble), a.binary(&x.CSTBinaryOperands)}
+			return &Cugtw{n.preamble(a, &x.InstPreambleNode), a.binary(&x.BinaryOperandsNode)}
 		case CULEL:
-			return &Culel{n.preamble(a, &x.CSTInstPreamble), a.binary(&x.CSTBinaryOperands)}
+			return &Culel{n.preamble(a, &x.InstPreambleNode), a.binary(&x.BinaryOperandsNode)}
 		case CULEW:
-			return &Culew{n.preamble(a, &x.CSTInstPreamble), a.binary(&x.CSTBinaryOperands)}
+			return &Culew{n.preamble(a, &x.InstPreambleNode), a.binary(&x.BinaryOperandsNode)}
 		case CULTL:
-			return &Cultl{n.preamble(a, &x.CSTInstPreamble), a.binary(&x.CSTBinaryOperands)}
+			return &Cultl{n.preamble(a, &x.InstPreambleNode), a.binary(&x.BinaryOperandsNode)}
 		case CULTW:
-			return &Cultw{n.preamble(a, &x.CSTInstPreamble), a.binary(&x.CSTBinaryOperands)}
+			return &Cultw{n.preamble(a, &x.InstPreambleNode), a.binary(&x.BinaryOperandsNode)}
 		case CUOD:
-			return &Cuod{n.preamble(a, &x.CSTInstPreamble), a.binary(&x.CSTBinaryOperands)}
+			return &Cuod{n.preamble(a, &x.InstPreambleNode), a.binary(&x.BinaryOperandsNode)}
 		case CUOS:
-			return &Cuos{n.preamble(a, &x.CSTInstPreamble), a.binary(&x.CSTBinaryOperands)}
+			return &Cuos{n.preamble(a, &x.InstPreambleNode), a.binary(&x.BinaryOperandsNode)}
 		case COD:
-			return &Cod{n.preamble(a, &x.CSTInstPreamble), a.binary(&x.CSTBinaryOperands)}
+			return &Cod{n.preamble(a, &x.InstPreambleNode), a.binary(&x.BinaryOperandsNode)}
 		case COS:
-			return &Cos{n.preamble(a, &x.CSTInstPreamble), a.binary(&x.CSTBinaryOperands)}
+			return &Cos{n.preamble(a, &x.InstPreambleNode), a.binary(&x.BinaryOperandsNode)}
 		default:
 			a.errs.err(x.Dst.off, 0, "internal error: %v", x)
 			return nil
 		}
-	case *CSTStore:
+	case *StoreNode:
 		switch x.Inst.Ch {
 		case STOREL:
 			return &Storel{a.value(x.Dst), a.value(x.Src)}
@@ -468,56 +476,56 @@ func (n *FuncDef) inst(a *AST, inst Node) Node {
 			a.errs.err(x.Inst.off, 0, "internal error: %v", x)
 			return nil
 		}
-	case *CSTLoad:
-		switch x.CSTInstPreamble.Inst.Ch {
+	case *LoadNode:
+		switch x.InstPreambleNode.Inst.Ch {
 		case LOAD:
-			switch x.CSTInstPreamble.Type.Ch {
+			switch x.InstPreambleNode.Type.Ch {
 			case L:
-				return &Loadl{n.preamble(a, &x.CSTInstPreamble), a.value(x.Val)}
+				return &Loadl{n.preamble(a, &x.InstPreambleNode), a.value(x.Val)}
 			case W:
-				return &Loadsw{n.preamble(a, &x.CSTInstPreamble), a.value(x.Val)}
+				return &Loadsw{n.preamble(a, &x.InstPreambleNode), a.value(x.Val)}
 			case S:
-				return &Loads{n.preamble(a, &x.CSTInstPreamble), a.value(x.Val)}
+				return &Loads{n.preamble(a, &x.InstPreambleNode), a.value(x.Val)}
 			case D:
-				return &Loadd{n.preamble(a, &x.CSTInstPreamble), a.value(x.Val)}
+				return &Loadd{n.preamble(a, &x.InstPreambleNode), a.value(x.Val)}
 			default:
 				a.errs.err(x.Type.off, 0, "internal error: %v", x)
 				return nil
 			}
 		case LOADD:
-			return &Loadd{n.preamble(a, &x.CSTInstPreamble), a.value(x.Val)}
+			return &Loadd{n.preamble(a, &x.InstPreambleNode), a.value(x.Val)}
 		case LOADL:
-			return &Loadl{n.preamble(a, &x.CSTInstPreamble), a.value(x.Val)}
+			return &Loadl{n.preamble(a, &x.InstPreambleNode), a.value(x.Val)}
 		case LOADS:
-			return &Loads{n.preamble(a, &x.CSTInstPreamble), a.value(x.Val)}
+			return &Loads{n.preamble(a, &x.InstPreambleNode), a.value(x.Val)}
 		case LOADSB:
-			return &Loadsb{n.preamble(a, &x.CSTInstPreamble), a.value(x.Val)}
+			return &Loadsb{n.preamble(a, &x.InstPreambleNode), a.value(x.Val)}
 		case LOADSH:
-			return &Loadsh{n.preamble(a, &x.CSTInstPreamble), a.value(x.Val)}
+			return &Loadsh{n.preamble(a, &x.InstPreambleNode), a.value(x.Val)}
 		case LOADW, LOADSW:
 			// A loadw instruction is provided as syntactic sugar for loadsw to make
 			// explicit that the extension mechanism used is irrelevant.
-			return &Loadsw{n.preamble(a, &x.CSTInstPreamble), a.value(x.Val)}
+			return &Loadsw{n.preamble(a, &x.InstPreambleNode), a.value(x.Val)}
 		case LOADUB:
-			return &Loadub{n.preamble(a, &x.CSTInstPreamble), a.value(x.Val)}
+			return &Loadub{n.preamble(a, &x.InstPreambleNode), a.value(x.Val)}
 		case LOADUH:
-			return &Loaduh{n.preamble(a, &x.CSTInstPreamble), a.value(x.Val)}
+			return &Loaduh{n.preamble(a, &x.InstPreambleNode), a.value(x.Val)}
 		case LOADUW:
-			return &Loaduw{n.preamble(a, &x.CSTInstPreamble), a.value(x.Val)}
+			return &Loaduw{n.preamble(a, &x.InstPreambleNode), a.value(x.Val)}
 		default:
 			a.errs.err(x.Inst.off, 0, "internal error: %v", x)
 			return nil
 		}
-	case *CSTCall:
+	case *CallNode:
 		var args []Node
 		variadic := false
 		for _, v := range x.Args {
 			switch x := v.(type) {
-			case *CSTRegularArg:
+			case *RegularArgNode:
 				args = append(args, &RegularArg{a.typ(&x.Type), a.value(x.Val)})
-			case *CSTEnvArg:
+			case *EnvArgNode:
 				args = append(args, &EnvArg{a.value(x.Val)})
-			case *CSTVariadicMarker:
+			case *VariadicMarkerNode:
 				variadic = true
 			default:
 				a.errs.err(0, 0, "%v: internal error: %v", v.Position(), x)
@@ -527,8 +535,8 @@ func (n *FuncDef) inst(a *AST, inst Node) Node {
 		val := a.value(x.Val)
 		if y, ok := val.(Global); ok {
 			var typ Type
-			if x.CSTInstPreamble.Dst.IsValid() {
-				typ = a.typ(&x.CSTInstPreamble.Type)
+			if x.InstPreambleNode.Dst.IsValid() {
+				typ = a.typ(&x.InstPreambleNode.Type)
 			}
 			cname := string(y.cname())
 			if _, ok := a.ExternFuncs[cname]; !ok {
@@ -536,7 +544,7 @@ func (n *FuncDef) inst(a *AST, inst Node) Node {
 			}
 		}
 		switch {
-		case x.CSTInstPreamble.Dst.IsValid():
+		case x.InstPreambleNode.Dst.IsValid():
 			if y, ok := val.(Global); ok {
 				if def, ok := a.Scope.node(y.Name).(*FuncDef); ok {
 					if def.Result == nil {
@@ -544,13 +552,13 @@ func (n *FuncDef) inst(a *AST, inst Node) Node {
 					}
 				}
 			}
-			return &Call{n.preamble(a, &x.CSTInstPreamble), VoidCall{val, args, variadic}}
+			return &Call{n.preamble(a, &x.InstPreambleNode), VoidCall{val, args, variadic}}
 		default:
 			return &VoidCall{a.value(x.Val), args, variadic}
 		}
-	case *CSTAlloc:
+	case *AllocNode:
 		va := a.value(x.Val)
-		pre := n.preamble(a, &x.CSTInstPreamble)
+		pre := n.preamble(a, &x.InstPreambleNode)
 		switch x.Inst.Ch {
 		case ALLOC16:
 			return &Alloc16{pre, va}
@@ -562,16 +570,16 @@ func (n *FuncDef) inst(a *AST, inst Node) Node {
 			a.errs.err(x.Inst.off, 0, "internal error: %v", x)
 			return nil
 		}
-	case *CSTAdd:
-		return &Add{n.preamble(a, &x.CSTInstPreamble), a.binary(&x.CSTBinaryOperands)}
-	case *CSTSub:
-		return &Sub{n.preamble(a, &x.CSTInstPreamble), a.binary(&x.CSTBinaryOperands)}
-	case *CSTCopy:
-		return &Copy{n.preamble(a, &x.CSTInstPreamble), a.value(x.Val)}
-	case *CSTDeclare:
-		return &Declare{n.preamble(a, &x.CSTInstPreamble)}
-	case *CSTPhi:
-		a.errs.err(x.CSTInstPreamble.Dst.off, 1, "phi instructions cannot be preceded by non-phi instructions within a block")
+	case *AddNode:
+		return &Add{n.preamble(a, &x.InstPreambleNode), a.binary(&x.BinaryOperandsNode)}
+	case *SubNode:
+		return &Sub{n.preamble(a, &x.InstPreambleNode), a.binary(&x.BinaryOperandsNode)}
+	case *CopyNode:
+		return &Copy{n.preamble(a, &x.InstPreambleNode), a.value(x.Val)}
+	case *DeclareNode:
+		return &Declare{n.preamble(a, &x.InstPreambleNode)}
+	case *PhiNode:
+		a.errs.err(x.InstPreambleNode.Dst.off, 1, "phi instructions cannot be preceded by non-phi instructions within a block")
 		return n.phi(a, x)
 	default:
 		a.errs.err(0, 0, "%v: internal error: %v", n.Position(), x)
@@ -591,18 +599,6 @@ type LocalInfo struct {
 	IsStruct    bool
 }
 
-func (nf *LocalInfo) nameFor(m map[string]*MapInfo) string {
-	if x := m[string(nf.Name.Src())]; x != nil {
-		if x.More != "" {
-			return fmt.Sprintf("%s %s", x.To, x.More)
-		}
-
-		return x.To
-	}
-
-	return string(nf.Name.Src())
-}
-
 // RegularParameter represents a regular formal parameter of a function
 // definition.
 type RegularParameter struct {
@@ -618,12 +614,11 @@ type EnvParameter struct {
 
 // DataDef represents a data definition, static initialized data.
 type DataDef struct {
-	Align      uintptr // Non zero only if explicitly specified.
-	Global             // $name
-	Items      []Node
-	Size       uintptr // Packed size in bytes.
-	Type       Type    // Non-nil iff all items are of the same type.
-	Attributes []string
+	Align  uintptr // Non zero only if explicitly specified.
+	Global         // $name
+	Items  []Node
+	Size   uintptr // Packed size in bytes.
+	Type   Type    // Non-nil iff all items are of the same type.
 
 	IsExported bool
 	IsReadOnly bool
@@ -686,7 +681,7 @@ type TypeDef struct {
 func (t *TypeDef) fields(a *AST, n []Node) (r []Node) {
 	for i, v := range n {
 		switch x := v.(type) {
-		case *CSTField:
+		case *FieldNode:
 			switch {
 			case x.Number.IsValid():
 				num := uintptr(a.uint64(&x.Number))
@@ -702,7 +697,7 @@ func (t *TypeDef) fields(a *AST, n []Node) (r []Node) {
 			default:
 				r = append(r, Field{a.typ(&x.Type), x.Type.pos()})
 			}
-		case *CSTFields:
+		case *FieldsNode:
 			r = append(r, StructField{t.fields(a, x.Fields), x.LBrace.pos()})
 		default:
 			a.errs.err(0, 0, "%v: internale error: %T", v.Position(), x)
@@ -740,18 +735,18 @@ type StructField struct {
 
 func (a *AST) def(n Node) {
 	switch x := n.(type) {
-	case *CSTTypeDef:
+	case *TypeDefNode:
 		a.newTypeDef(x)
-	case *CSTDataDef:
+	case *DataDefNode:
 		a.newDataDef(x)
-	case *CSTFuncDef:
+	case *FuncDefNode:
 		a.newFuncDef(x)
 	default:
 		a.errs.err(0, 0, "%v: internal error: %T", n.Position(), x)
 	}
 }
 
-func (a *AST) newTypeDef(n *CSTTypeDef) {
+func (a *AST) newTypeDef(n *TypeDefNode) {
 	nm := a.name(&n.Name)
 	var align uintptr
 	if n.Number.IsValid() {
@@ -783,7 +778,7 @@ func (s *singleType) set(t Type) {
 	}
 }
 
-func (a *AST) newDataDef(n *CSTDataDef) {
+func (a *AST) newDataDef(n *DataDefNode) {
 	nm := a.name(&n.Global)
 	var align uintptr
 	if n.Number.IsValid() {
@@ -793,21 +788,20 @@ func (a *AST) newDataDef(n *CSTDataDef) {
 		Align:      align,
 		IsExported: n.Linkage.IsValid(),
 		Global:     Global{nm},
-		Attributes: n.Attributes,
 	}
 	a.Scope.declare(a, nm, r)
 	var allType singleType
 	for _, v := range n.Items {
 		switch x := v.(type) {
-		case *CSTDataItemZero:
+		case *DataItemZeroNode:
 			val := a.intValue(nil, &x.Number)
 			r.Items = append(r.Items, ZeroInitializer(val))
 			allType.set(b)
 			r.Size += uintptr(val.Value())
-		case CSTDataItems:
+		case DataItemsNode:
 			for _, v := range x.Items {
 				switch x := v.(type) {
-				case *CSTDataItemGlobal:
+				case *DataItemGlobalNode:
 					typ := a.typ(&x.Type)
 					allType.set(typ)
 					r.Size += uintptr(typ.size())
@@ -818,23 +812,23 @@ func (a *AST) newDataDef(n *CSTDataDef) {
 					nm := a.name(&x.Global)
 					a.ExternData[string(nm.cname())] = struct{}{}
 					r.Items = append(r.Items, GlobalInitializer{Global{a.name(&x.Global)}, off, typ})
-				case *CSTDataItemConst:
+				case *DataItemConstNode:
 					typ := a.typ(&x.Type)
 					allType.set(typ)
 					r.Size += uintptr(typ.size())
 					switch y := x.Const.(type) {
-					case *CSTIntConst:
+					case *IntConstNode:
 						r.Items = append(r.Items, IntInitializer{a.intValue(&y.Sign, &y.Number), typ})
 					//TODO case *CSTFloat32Lit:
 					//TODO 	r.Items = append(r.Items, Float32Initializer{a.float32Value((*CSTToken)(y)), typ})
 					//TODO case *CSTFloat64Lit:
 					//TODO 	r.Items = append(r.Items, Float64Initializer{a.float64Value((*CSTToken)(y)), typ})
-					case CSTLongDoubleLit:
-						r.Items = append(r.Items, LongDoubleLitInitializer{a.longDoubleValue((*CSTToken)(&y)), typ})
+					case LongDoubleLitNode:
+						r.Items = append(r.Items, LongDoubleLitInitializer{a.longDoubleValue((*Tok)(&y)), typ})
 					default:
 						a.errs.err(0, 0, "%v: internal error: %T", x.Position(), y)
 					}
-				case *CSTDataItemString:
+				case *DataItemStringNode:
 					val := a.stringValue(&x.Val)
 					r.Size += uintptr(len(val.Value()))
 					typ := a.typ(&x.Type)
@@ -844,7 +838,7 @@ func (a *AST) newDataDef(n *CSTDataDef) {
 					a.errs.err(0, 0, "%v: internal error: %T", v.Position(), x)
 				}
 			}
-		case *CSTToken:
+		case *Tok:
 			switch x.Ch {
 			case ',':
 				// nop
@@ -859,11 +853,9 @@ func (a *AST) newDataDef(n *CSTDataDef) {
 	a.Defs = append(a.Defs, r)
 }
 
-func (a *AST) newFuncDef(n *CSTFuncDef) {
+func (a *AST) newFuncDef(n *FuncDefNode) {
 	nm := a.name(&n.Global)
 	r := newFuncDef(n.Export.IsValid(), Global{nm})
-	r.Map = n.Map
-	r.Attributes = n.Attributes
 	a.Scope.declare(a, nm, r)
 	if n.ABIType.IsValid() {
 		r.Result = a.typ(&n.ABIType)
@@ -871,20 +863,20 @@ func (a *AST) newFuncDef(n *CSTFuncDef) {
 	a.Funcs[string(nm.cname())] = r.Result
 	for _, v := range n.Params {
 		switch x := v.(type) {
-		case *CSTRegularParam:
+		case *RegularParamNode:
 			nm := a.name(&x.Local)
 			typ := a.typ(&x.Type)
 			info := r.newLocalInfo(x, nm, typ, 0, 1)
 			info.IsParameter = true
 			r.Scope.declare(a, nm, info)
 			r.Params = append(r.Params, &RegularParameter{Local{nm}, typ})
-		case *CSTEnvParam:
+		case *EnvParamNode:
 			nm := a.name(&x.Local)
 			info := r.newLocalInfo(x, nm, nil, 0, 1)
 			info.IsParameter = true
 			r.Scope.declare(a, nm, info)
 			r.Params = append(r.Params, &EnvParameter{Local{nm}})
-		case *CSTVariadicMarker:
+		case *VariadicMarkerNode:
 			r.IsVariadic = true
 		default:
 			a.errs.err(0, 0, "%v: internal error: %T", v.Position(), x)
@@ -913,26 +905,7 @@ type Block struct {
 	num int32 // Zero based ordinal = index into FuncDef.Blocks
 }
 
-func (n *Block) out(f *FuncDef) (*Block, *Block) {
-	switch x := n.Jump.(type) {
-	case Jnz:
-		return blockOpt(f.Scope.node(x.NZ.Name)), blockOpt(f.Scope.node(x.Z.Name))
-	case Jmp:
-		return blockOpt(f.Scope.node(x.Name)), nil
-	default:
-		return nil, nil
-	}
-}
-
-func blockOpt(n Node) *Block {
-	if n != nil {
-		return n.(*Block)
-	}
-
-	return nil
-}
-
-func (a *AST) block(f *FuncDef, n *CSTBlock, num int) *Block {
+func (a *AST) block(f *FuncDef, n *BlockNode, num int) *Block {
 	nm := a.name(&n.Label)
 	r := &Block{Label: Label{nm}, num: int32(num)}
 	f.Scope.declare(a, nm, r)
@@ -970,11 +943,11 @@ func (n Jmp) Position() token.Position { return Label(n).Position() }
 
 func (a *AST) jump(n Node) Node {
 	switch x := n.(type) {
-	case *CSTJmp:
+	case *JmpNode:
 		return Jmp(Label{a.name(&x.Label)})
-	case *CSTRet:
+	case *RetNode:
 		return Ret{a.value(x.Val), x.Inst.pos()}
-	case *CSTJnz:
+	case *JnzNode:
 		return Jnz{a.value(x.Val), Label{a.name(&x.LabelNZ)}, Label{a.name(&x.LabelZ)}}
 	case nil:
 		return nil
@@ -990,18 +963,10 @@ type InstPreamble struct {
 	DstType Type
 }
 
-func (n *InstPreamble) dst() Local              { return n.Dst }
-func (n *InstPreamble) preamble() *InstPreamble { return n }
-
-type definer interface {
-	dst() Local
-	preamble() *InstPreamble
-}
-
 // Position implements Node.
 func (n *InstPreamble) Position() token.Position { return n.Dst.Position() }
 
-func (a *AST) typ(t *CSTToken) Type {
+func (a *AST) typ(t *Tok) Type {
 	switch t.Ch {
 	case W:
 		return w
@@ -1043,16 +1008,6 @@ type Binary struct {
 	A    Node
 	B    Node
 	foff int32
-}
-
-func (n *Binary) a() Node    { return n.A }
-func (n *Binary) b() Node    { return n.B }
-func (n *Binary) off() int32 { return n.foff }
-
-type binaryOp interface {
-	a() Node
-	b() Node
-	off() int32
 }
 
 // Sub represents the 'sub' instruction.
@@ -1746,9 +1701,9 @@ type Global struct {
 
 func (a *AST) value(n Node) Node {
 	switch x := n.(type) {
-	case *CSTIntConst:
+	case *IntConstNode:
 		return a.intValue(&x.Sign, &x.Number)
-	case *CSTToken:
+	case *Tok:
 		switch x.Ch {
 		case FLOAT32_LIT:
 			return a.float32Value(x)
@@ -1797,7 +1752,7 @@ func (n Float32Lit) Value() float32 {
 	}
 }
 
-func (a *AST) float32Value(t *CSTToken) Float32Lit {
+func (a *AST) float32Value(t *Tok) Float32Lit {
 	const tag = "s_"
 	n, err := strconv.ParseFloat(string(t.Src()[len(tag):]), 32)
 	if err != nil {
@@ -1823,7 +1778,7 @@ func (n LongDoubleLit) Position() token.Position { return Token(n).Position() }
 // Value returns the long double value represented by n.
 func (n LongDoubleLit) Value() string { return string(Token(n).value()) }
 
-func (a *AST) longDoubleValue(t *CSTToken) (r LongDoubleLit) {
+func (a *AST) longDoubleValue(t *Tok) (r LongDoubleLit) {
 	const tag = "ld_"
 	s := string(t.Src()[len(tag):])
 	switch s {
@@ -1859,7 +1814,7 @@ func (n Float64Lit) Value() float64 {
 	}
 }
 
-func (a *AST) float64Value(t *CSTToken) Float64Lit {
+func (a *AST) float64Value(t *Tok) Float64Lit {
 	const tag = "d_"
 	n, err := strconv.ParseFloat(string(t.Src()[len(tag):]), 64)
 	if err != nil {
@@ -1876,7 +1831,7 @@ func (a *AST) float64Value(t *CSTToken) Float64Lit {
 	return r
 }
 
-func (a *AST) stringValue(t *CSTToken) StringLit {
+func (a *AST) stringValue(t *Tok) StringLit {
 	s, err := strconv.Unquote(string(t.Src()))
 	if err != nil {
 		a.errs.err(t.off, 0, "%s", err)
@@ -1886,7 +1841,7 @@ func (a *AST) stringValue(t *CSTToken) StringLit {
 	return r
 }
 
-func (a *AST) uint64(t *CSTToken) uint64 {
+func (a *AST) uint64(t *Tok) uint64 {
 	n, err := strconv.ParseUint(string(t.Src()), 10, 64)
 	if err != nil {
 		a.errs.err(t.off, 0, "%s", err)
@@ -1894,7 +1849,7 @@ func (a *AST) uint64(t *CSTToken) uint64 {
 	return n
 }
 
-func (a *AST) intValue(sign, t *CSTToken) IntLit {
+func (a *AST) intValue(sign, t *Tok) IntLit {
 	neg := sign != nil && sign.IsValid()
 	n, err := strconv.ParseUint(string(t.Src()), 10, 64)
 	if err != nil {
@@ -1920,7 +1875,7 @@ func (a *AST) alloc(b []byte) (off, next int32) {
 	return off, int32(len(a.source.buf))
 }
 
-func (a *AST) binary(n *CSTBinaryOperands) Binary {
+func (a *AST) binary(n *BinaryOperandsNode) Binary {
 	return Binary{a.value(n.A), a.value(n.B), n.Comma.off}
 }
 
@@ -1930,7 +1885,7 @@ type PhiArg struct {
 	Value Node
 }
 
-func (a *AST) phiArg(n *CSTPhiArg) PhiArg {
+func (a *AST) phiArg(n *PhiArgNode) PhiArg {
 	return PhiArg{Label{a.name(&n.Label)}, a.value(n.Val)}
 }
 

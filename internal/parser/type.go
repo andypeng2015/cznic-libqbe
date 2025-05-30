@@ -18,7 +18,6 @@ var (
 	}
 
 	b Type = Int8{}
-	c Type = CharPointer{}
 	d Type = Float64{}
 	h Type = Int16{}
 	l Type = Int64{}
