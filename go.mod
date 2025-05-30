@@ -9,6 +9,7 @@ require (
 	modernc.org/fileutil v1.3.1
 	modernc.org/gc/v3 v3.1.0
 	modernc.org/libc v1.65.8
+	modernc.org/token v1.1.0
 )
 
 require (
@@ -29,5 +30,4 @@ require (
 	modernc.org/opt v0.1.4 // indirect
 	modernc.org/sortutil v1.2.1 // indirect
 	modernc.org/strutil v1.2.1 // indirect
-	modernc.org/token v1.1.0 // indirect
 )
