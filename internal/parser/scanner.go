@@ -402,17 +402,6 @@ func (s *Scanner) scan() (r bool) {
 		off := s.off
 		s.next()
 		switch s.c {
-		case 'd':
-			s.next()
-			switch s.c {
-			case '_':
-				s.next()
-				s.floatLiteral(LONG_DOUBLE_LIT)
-				return true
-			case 0:
-				s.Tok.Ch = LD
-				return true
-			}
 		case 0:
 			s.Tok.Ch = L
 			return true
@@ -746,24 +735,18 @@ const (
 	CAST                               // cast
 	CEQD                               // ceqd
 	CEQL                               // ceql
-	CEQLD                              // ceqld
 	CEQS                               // ceqs
 	CEQW                               // ceqw
 	CGED                               // cged
-	CGELD                              // cgeld
 	CGES                               // cges
 	CGTD                               // cgtd
-	CGTLD                              // cgtld
 	CGTS                               // cgts
 	CLED                               // cled
-	CLELD                              // cleld
 	CLES                               // cles
 	CLTD                               // cltd
-	CLTLD                              // cltld
 	CLTS                               // clts
 	CNED                               // cned
 	CNEL                               // cnel
-	CNELD                              // cneld
 	CNES                               // cnes
 	CNEW                               // cnew
 	COD                                // cod
@@ -814,13 +797,9 @@ const (
 	JNZ                                // jnz
 	L                                  // l
 	LABEL                              // label name
-	LD                                 // ld
-	LDTOSI                             // ldtosi
-	LDTOUI                             // ldtoui
 	LOAD                               // load
 	LOADD                              // loadd
 	LOADL                              // loadl
-	LOADLD                             // loadld
 	LOADS                              // loads
 	LOADSB                             // loadsb
 	LOADSH                             // loadsh
@@ -837,7 +816,6 @@ const (
 	PHI                                // phi
 	REM                                // rem
 	RET                                // ret
-	RO                                 // ro
 	S                                  // s
 	SAR                                // sar
 	SHL                                // shl
@@ -847,7 +825,6 @@ const (
 	STORED                             // stored
 	STOREH                             // storeh
 	STOREL                             // storel
-	STORELD                            // storeld
 	STORES                             // stores
 	STOREW                             // storew
 	STOSI                              // stosi
@@ -857,7 +834,6 @@ const (
 	SWTOF                              // swtof
 	THREAD                             // thread
 	TRUNCD                             // truncd
-	TRUNCLD                            // truncld
 	TYPE                               // type
 	TYPENAME                           // type name
 	UDIV                               // udiv
@@ -886,24 +862,18 @@ var Keywords = map[string]Ch{
 	"cast":     CAST,
 	"ceqd":     CEQD,
 	"ceql":     CEQL,
-	"ceqld":    CEQLD,
 	"ceqs":     CEQS,
 	"ceqw":     CEQW,
 	"cged":     CGED,
-	"cgeld":    CGELD,
 	"cges":     CGES,
 	"cgtd":     CGTD,
-	"cgtld":    CGTLD,
 	"cgts":     CGTS,
 	"cled":     CLED,
-	"cleld":    CLELD,
 	"cles":     CLES,
 	"cltd":     CLTD,
-	"cltld":    CLTLD,
 	"clts":     CLTS,
 	"cned":     CNED,
 	"cnel":     CNEL,
-	"cneld":    CNELD,
 	"cnes":     CNES,
 	"cnew":     CNEW,
 	"cod":      COD,
@@ -948,13 +918,9 @@ var Keywords = map[string]Ch{
 	"jmp":      JMP,
 	"jnz":      JNZ,
 	"l":        L,
-	"ld":       LD,
-	"ldtosi":   LDTOSI,
-	"ldtoui":   LDTOUI,
 	"load":     LOAD,
 	"loadd":    LOADD,
 	"loadl":    LOADL,
-	"loadld":   LOADLD,
 	"loads":    LOADS,
 	"loadsb":   LOADSB,
 	"loadsh":   LOADSH,
@@ -969,7 +935,6 @@ var Keywords = map[string]Ch{
 	"phi":      PHI,
 	"rem":      REM,
 	"ret":      RET,
-	"ro":       RO,
 	"s":        S,
 	"sar":      SAR,
 	"shl":      SHL,
@@ -979,7 +944,6 @@ var Keywords = map[string]Ch{
 	"stored":   STORED,
 	"storeh":   STOREH,
 	"storel":   STOREL,
-	"storeld":  STORELD,
 	"stores":   STORES,
 	"storew":   STOREW,
 	"stosi":    STOSI,
@@ -988,7 +952,6 @@ var Keywords = map[string]Ch{
 	"swtof":    SWTOF,
 	"thread":   THREAD,
 	"truncd":   TRUNCD,
-	"truncld":  TRUNCLD,
 	"type":     TYPE,
 	"udiv":     UDIV,
 	"ultof":    ULTOF,

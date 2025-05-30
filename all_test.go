@@ -217,3 +217,35 @@ func TestScanner(t *testing.T) {
 		t.Fatal(err)
 	}
 }
+
+func TestParser(t *testing.T) {
+	err := filepath.Walk(filepath.Join("internal", "test"), func(path string, info os.FileInfo, err error) error {
+		if err != nil {
+			return err
+		}
+
+		if info.IsDir() {
+			return nil
+		}
+
+		if strings.Contains(filepath.ToSlash(path), "/errchk/") {
+			return nil
+		}
+
+		b, err := os.ReadFile(path)
+		if err != nil {
+			return err
+		}
+
+		switch filepath.Ext(path) {
+		case ".ssa", ".qbe":
+			if _, err := parser.Parse(b, path, false); err != nil {
+				t.Errorf("%s: %v", path, err)
+			}
+		}
+		return nil
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+}
