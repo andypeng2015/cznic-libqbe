@@ -256,27 +256,79 @@ func TestParser(t *testing.T) {
 	t.Logf("files=%v", files)
 }
 
-// func ExampleQBECCGoABI0() {
-// 	const src = `# SSA for TCC test 00_assignment.c
-// export function w $xmain() {
-// @start.0
-// 	%a.0 =w copy 0
-// 	%a.0 =w copy 42
-// 	%._w =w call $printf(l $.0,...,w %a.0,)
-// 	%b.1 =w copy 64
-// 	%._w =w call $printf(l $.0,...,w %b.1,)
-// 	%c.2 =w copy 12
-// 	%d.3 =w copy 34
-// 	%._w =w call $printf(l $.1,...,w %c.2,w %d.3,)
-// 	ret 0
-// }
-// 
-// data $.0 = { b "%d\n\x00" }
-// data $.1 = { b "%d, %d\n\x00" }
-// `
-// 	b, err := QBECCGoABI0("00_assignment.ssa", []byte(src))
-// 	fmt.Printf("%s\n%v", b, err)
-// 	// Output:
-// 	// libqbe.go:625:def
-// 	// 	TODO 00_assignment.ssa:2:1: fpSlots=1 spSlots=3 vaSlots=2 (libqbe.go:625:def:)
-// }
+func Example_amd64GoABI0() {
+	const src = `# SSA for TCC test 00_assignment.c
+export function w $xmain() {
+@start.0
+	%a.0 =w copy 0
+	%a.0 =w copy 42
+	%._w =w call $printf(l $.0,...,w %a.0,)
+	%b.1 =w copy 64
+	%._w =w call $printf(l $.0,...,w %b.1,)
+	%c.2 =w copy 12
+	%d.3 =w copy 34
+	%._w =w call $printf(l $.1,...,w %c.2,w %d.3,)
+	ret 0
+}
+
+data $.0 = { b "%d\n\x00" }
+data $.1 = { b "%d, %d\n\x00" }
+`
+	b, err := amd64GoABI0("00_assignment.ssa", []byte(src))
+	fmt.Printf("%s\n%v", b, err)
+	// Output:
+	// # SSA for TCC test 00_assignment.c
+	// export function $xmain.2.4() {
+	// @start.0
+	// 	%.tls =l loadl $.fp.0
+	// 	%.va =l alloc8 24
+	// 	%a.0 =w copy 0
+	// 	%a.0 =w copy 42
+	// 	storel %.tls, $.sp.0
+	// 	%._l =l copy  $.0
+	// 	storel %._l, $.sp.8
+	// 	%._va =l copy %.va
+	// 	%._va =l add %._va, 8
+	// 	storel %._va, $.sp.16
+	// 	%._w =w copy  %a.0
+	// 	storew %._w, %._va
+	// 	%._va =l add %._va, 8
+	// 	call $printf()
+	// 	%._w =w loadw $.sp.24
+	// 	%b.1 =w copy 64
+	// 	storel %.tls, $.sp.0
+	// 	%._l =l copy  $.0
+	// 	storel %._l, $.sp.8
+	// 	%._va =l copy %.va
+	// 	%._va =l add %._va, 8
+	// 	storel %._va, $.sp.16
+	// 	%._w =w copy  %b.1
+	// 	storew %._w, %._va
+	// 	%._va =l add %._va, 8
+	// 	call $printf()
+	// 	%._w =w loadw $.sp.24
+	// 	%c.2 =w copy 12
+	// 	%d.3 =w copy 34
+	// 	storel %.tls, $.sp.0
+	// 	%._l =l copy  $.1
+	// 	storel %._l, $.sp.8
+	// 	%._va =l copy %.va
+	// 	%._va =l add %._va, 8
+	// 	storel %._va, $.sp.16
+	// 	%._w =w copy  %c.2
+	// 	storew %._w, %._va
+	// 	%._va =l add %._va, 8
+	// 	%._w =w copy  %d.3
+	// 	storew %._w, %._va
+	// 	%._va =l add %._va, 8
+	// 	call $printf()
+	// 	%._w =w loadw $.sp.24
+	// 	%._w =w copy  0
+	// 	storew %._w, $.fp.8
+	// 	ret
+	// }
+	//
+	// data $.0 = { b "%d\n\x00" }
+	// data $.1 = { b "%d, %d\n\x00" }
+	// <nil>
+}

@@ -478,6 +478,18 @@ func Main(target, name string, r io.Reader, w io.Writer, opts *Options) (err err
 		"rv64":
 
 		// ok
+	case "amd64_goabi0":
+		b, err := io.ReadAll(r)
+		if err != nil {
+			return err
+		}
+
+		b2, err := amd64GoABI0(name, b)
+		if err != nil {
+			return err
+		}
+
+		r = bytes.NewReader(b2)
 	default:
 		return fmt.Errorf("unknown/unsupported target: %q", target)
 	}
@@ -556,11 +568,11 @@ func DefaultTarget(goos, goarch string) string {
 	}
 }
 
-// QBECCGoABI0 converts the QBE ssa produced by [qbecc] in 'qbe' to a form usable with
-// the 'amd64_gobi0' target.
+// amd64GoABI0 converts the QBE ssa produced by [qbecc] in 'qbe' to a form usable
+// with the 'amd64_gobi0' target.
 //
 // [qbecc]: https://pkg.go.dev/modernc.org/qbecc
-func QBECCGoABI0(name string, qbe []byte) (abi0 []byte, err error) {
+func amd64GoABI0(name string, qbe []byte) (abi0 []byte, err error) {
 	ast, err := parser.Parse(qbe, name, false)
 	if err != nil {
 		return nil, err
@@ -584,21 +596,29 @@ func (c *cnv) w(s string, args ...any) {
 
 func (c *cnv) cnv() (abi0 []byte, err error) {
 	defer func() {
-		if e := recover(); e != nil && err == nil {
-			err = fmt.Errorf("%v", e)
+		if e := recover(); e != nil {
+			if err == nil {
+				err = fmt.Errorf("%v", e)
+			}
 		}
 	}()
 
 	for _, v := range c.ast.Defs {
-		c.defTypes(v)
+		c.defCollectTypes(v)
+	}
+	c.fpSlots = 0
+	c.spSlots = 0
+	c.vaSlots = 0
+	for _, v := range c.ast.Defs {
+		c.def1(v)
 	}
 	for _, v := range c.ast.Defs {
-		c.def(v)
+		c.def2(v)
 	}
 	return c.buf.Bytes(), nil
 }
 
-func (c *cnv) defTypes(n parser.Node) {
+func (c *cnv) defCollectTypes(n parser.Node) {
 	switch x := n.(type) {
 	case
 		*parser.DataDefNode,
@@ -610,19 +630,26 @@ func (c *cnv) defTypes(n parser.Node) {
 	}
 }
 
-func (c *cnv) def(n parser.Node) {
-	c.fpSlots = 0
-	c.spSlots = 0
-	c.vaSlots = 0
+func (c *cnv) def1(n parser.Node) {
 	switch x := n.(type) {
 	case *parser.FuncDefNode:
 		c.funcDef1(x)
-		c.funcDef2(x)
+	case *parser.DataDefNode:
+		// ok
 	default:
 		panic(todo("%v: %T (%v:)", n.Position(), x, origin(1)))
 	}
-	trc("----\n%s\n----", c.buf.Bytes())
-	panic(todo("%v: fpSlots=%v spSlots=%v vaSlots=%v (%v:)", n.Position(), c.fpSlots, c.spSlots, c.vaSlots, origin(1)))
+}
+
+func (c *cnv) def2(n parser.Node) {
+	switch x := n.(type) {
+	case *parser.FuncDefNode:
+		c.funcDef2(x)
+	case *parser.DataDefNode:
+		c.w("%s", source(x))
+	default:
+		panic(todo("%v: %T (%v:)", n.Position(), x, origin(1)))
+	}
 }
 
 //	FUNCDEF :=
@@ -633,7 +660,8 @@ func (c *cnv) def(n parser.Node) {
 
 func (c *cnv) funcDef1(n *parser.FuncDefNode) {
 	c.retType = n.ABIType
-	c.fpSlots = c.slots(n.ABIType)
+	c.fpSlots = c.slots(n.ABIType) + 1
+	//TODO param
 	for _, v := range n.Blocks {
 		c.block1(v)
 	}
@@ -645,10 +673,11 @@ func source(n ...parser.Node) string {
 
 func (c *cnv) funcDef2(n *parser.FuncDefNode) {
 	c.w("%s", source(n.Export, n.Function, n.Global))
-	c.w(".%v.%v.%v()", c.fpSlots, c.spSlots, c.vaSlots)
+	c.w(".%v.%v() {", c.fpSlots, c.spSlots)
 	for i, v := range n.Blocks {
 		c.block2(i, v)
 	}
+	c.w("\n}")
 }
 
 func (c *cnv) block1(n *parser.BlockNode) {
@@ -709,6 +738,7 @@ func (c *cnv) call1(n *parser.CallNode) {
 		spSlots = c.slots(n.InstPreambleNode.Type)
 	}
 
+	spSlots++ // tls
 	seenDots := false
 	for _, v := range n.Args {
 		c.callArg1(v, &seenDots, &spSlots, &vaSlots)
@@ -729,7 +759,7 @@ func (c *cnv) call2(n *parser.CallNode) {
 		c.w("%s", p.Dst.Sep())
 		defer func() {
 			//TODO :type
-			c.w("%s load%s $.sp.%v", source(p.Dst, p.Eq, p.Type), p.Type.Src(), 8*c.spSlots)
+			c.w("%s load%s $.sp.%v", source(p.Dst, p.Eq, p.Type), p.Type.Src(), 8*(c.spSlots-1))
 		}()
 	}
 	c.w("%s", n.Inst.Src())
@@ -761,8 +791,8 @@ func (c *cnv) callArg2(n parser.Node, seenDots *bool, spSlot, vaSlot *int) {
 			//TODO :type
 			*vaSlot++
 			c.w("\n\t%%._%s =%[1]s copy %s", source(x.Type), source(x.Val))
-			c.w("\n\t%%._va =l add %%._va, 8")
 			c.w("\n\tstore%s %%._%[1]s, %%._va", source(x.Type), 8**vaSlot)
+			c.w("\n\t%%._va =l add %%._va, 8")
 		default:
 			//TODO :type
 			*spSlot++
@@ -773,6 +803,7 @@ func (c *cnv) callArg2(n parser.Node, seenDots *bool, spSlot, vaSlot *int) {
 		*seenDots = true
 		*spSlot++
 		c.w("\n\t%%._va =l copy %%.va")
+		c.w("\n\t%%._va =l add %%._va, 8")
 		c.w("\n\tstorel %%._va, $.sp.%v", 8**spSlot)
 	default:
 		panic(todo("%v: %T (%v:)", n.Position(), x, origin(1)))

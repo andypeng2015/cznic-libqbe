@@ -337,7 +337,7 @@ func (p *parser) funcDef(export Tok) (r *FuncDefNode) {
 // DataDefNode is a CST node for:
 //
 //	DATADEF :=
-//	    ['export' | 'thread' ] ['ro'] 'data' $IDENT '=' ['align' NUMBER]
+//	    ['export' | 'thread' ] 'data' $IDENT '=' ['align' NUMBER]
 //	    '{'
 //	        ( EXTTY DATAITEM+
 //	        | 'z'   NUMBER ),
@@ -1331,20 +1331,16 @@ func NodeSource(s ...Node) string {
 }
 
 func nodeSource(n any, a *[]tokener) {
-	//trc("%T", n)
 	if n == nil {
 		return
 	}
 
 	switch x := n.(type) {
 	case tokener:
-		*a = append(*a, x)
+		if x.IsValid() {
+			*a = append(*a, x)
+		}
 		return
-	case Tok:
-		panic(todo(""))
-	case Token:
-		panic(todo(""))
-		_ = x
 	}
 
 	t := reflect.TypeOf(n)

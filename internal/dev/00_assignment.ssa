@@ -1,52 +1,69 @@
-export function w $xmain() {
-@start.0
-	%a.0 =w copy 0
-	%a.0 =w copy 42
-	call $printf(l $.0,...,w %a.0,)
-	%b.1 =w copy 64
-	call $printf(l $.0,...,w %b.1,)
-	%c.2 =w copy 12
-	%d.3 =w copy 34
-	call $printf(l $.1,...,w %c.2,w %d.3,)
-	ret 0
-}
+# SSA for TCC test 00_assignment.c
+# export function w $xmain() {
+# @start.0
+# 	%a.0 =w copy 0
+# 	%a.0 =w copy 42
+# 	%._w =w call $printf(l $.0,...,w %a.0,)
+# 	%b.1 =w copy 64
+# 	%._w =w call $printf(l $.0,...,w %b.1,)
+# 	%c.2 =w copy 12
+# 	%d.3 =w copy 34
+# 	%._w =w call $printf(l $.1,...,w %c.2,w %d.3,)
+# 	ret 0
+# }
+# 
+# data $.0 = { b "%d\n\x00" }
+# data $.1 = { b "%d, %d\n\x00" }
 
-export function w $xmain2.40.16() {
+# SSA for TCC test 00_assignment.c
+export function $xmain.2.4() {
 @start.0
-	%.tls =l loadl $.fp_0
-	storel %.tls, $.sp_0
-	storel 24, $.sp_1
-	call $"modernc·org∕libqbe∕internal∕dev∕libc·Y__qbe_tlsAlloc"()
-	%.bp =l loadl $.sp_2
+	%.tls =l loadl $.fp.0
+	%.va =l alloc8 24
 	%a.0 =w copy 0
 	%a.0 =w copy 42
-	storel %.tls, $.sp_0
-	%.arg =l copy $.0
-	storel %.arg, $.sp_1
-	%.va =l add %.bp, 0
-	storel %.va, $.sp_2
-	storew %a.0, %.va
+	storel %.tls, $.sp.0
+	%._l =l copy  $.0
+	storel %._l, $.sp.8
+	%._va =l copy %.va
+	%._va =l add %._va, 8
+	storel %._va, $.sp.16
+	%._w =w copy  %a.0
+	storew %._w, %._va
+	%._va =l add %._va, 8
 	call $printf()
+	%._w =w loadw $.sp.24
 	%b.1 =w copy 64
-	storel %.tls, $.sp_0
-	%.arg =l copy $.0
-	storel %.arg, $.sp_1
-	%.va =l add %.bp, 0
-	storel %.va, $.sp_2
-	storew %b.1, %.va
+	storel %.tls, $.sp.0
+	%._l =l copy  $.0
+	storel %._l, $.sp.8
+	%._va =l copy %.va
+	%._va =l add %._va, 8
+	storel %._va, $.sp.16
+	%._w =w copy  %b.1
+	storew %._w, %._va
+	%._va =l add %._va, 8
 	call $printf()
+	%._w =w loadw $.sp.24
 	%c.2 =w copy 12
 	%d.3 =w copy 34
-	storel %.tls, $.sp_0
-	%.arg =l copy $.1
-	storel %.arg, $.sp_1
-	%.va =l add %.bp, 0
-	storel %.va, $.sp_2
-	storew %c.2, %.va
-	%.va =l add %.va, 8
-	storew %d.3, %.va
+	storel %.tls, $.sp.0
+	%._l =l copy  $.1
+	storel %._l, $.sp.8
+	%._va =l copy %.va
+	%._va =l add %._va, 8
+	storel %._va, $.sp.16
+	%._w =w copy  %c.2
+	storew %._w, %._va
+	%._va =l add %._va, 8
+	%._w =w copy  %d.3
+	storew %._w, %._va
+	%._va =l add %._va, 8
 	call $printf()
-	ret 0
+	%._w =w loadw $.sp.24
+	%._w =w copy  0
+	storew %._w, $.fp.8
+	ret
 }
 
 data $.0 = { b "%d\n\x00" }
