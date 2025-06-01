@@ -4,20 +4,21 @@ import (
 	"modernc.org/libc"
 )
 
-type TLS = libc.TLS
+type TLS libc.TLS
 
 func NewTLS() *TLS {
-	return libc.NewTLS()
+	return (*TLS)(libc.NewTLS())
 }
 
-func tlsAlloc(tls *TLS, sz int32) uintptr {
-	return tls.Alloc(int(sz))
+// func (tls *TLS) Y__tlsAlloc(n int) (r uintptr)
+
+func (tls *TLS) alloc(n int) (r uintptr) {
+	return (*libc.TLS)(tls).Alloc(n)
 }
 
-func Y__qbe_tlsAlloc(tls *TLS, sz int32) uintptr
-
-func tlsFree(tls *TLS) {
-	tls.Free(0)
+func Xprintf(tls *libc.TLS, s, va uintptr) (ret int32) {
+	return libc.Xprintf((*libc.TLS)(tls), s, va)
 }
 
-func Y__qbe_tlsFree(tls *TLS)
+func Yprintf(tls *libc.TLS, s, va uintptr) (ret int32)
+

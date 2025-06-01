@@ -1678,9 +1678,17 @@ static char isFpSp(char *s) {
 	return (s[0] == '.' && (s[1] == 'f' || s[1] == 's') && s[2] == 'p' && s[3] == '.');
 }
 
+static char isZeroDot(char *s) {
+	return s[0] == '0' && s[1] == 0;
+}
+
 static void putFpSp(char *s, FILE *f) {
 	if (isFp(s)) {
-		fprintf(f, "x+");
+		if (isZeroDot(s+4)) {
+			fprintf(f, "tls+");
+		} else {
+			fprintf(f, "x+");
+		}
 	}
 	for (char *d = s+4; *d; d++) {
 		fputc(*d, f);
@@ -1696,7 +1704,7 @@ static void putB7(char *s, FILE *f) {
 	for (; *s; s++) {
 		switch (*s) {
 		case '.':
-			fputc(0xb7, f);
+			fprintf(f, "·");
 			break;
 		default:
 			fputc(*s, f);
@@ -2212,7 +2220,12 @@ static int dotNum(char *s, int *dot) {
 	return i;
 }
 
+static char firstFn = 1;
+
 static void goabi0_emitfn(Fn *fn, FILE *f) {
+	if (firstFn) {
+		fprintf(f, "#include \"textflag.h\"\n\n");
+	}
 	static char *ctoa[] = {
 	#define X(c, s) [c] = s,
 		CMP(X)
@@ -2234,8 +2247,7 @@ static void goabi0_emitfn(Fn *fn, FILE *f) {
 	} else
 		e->fp = RSP;
 	framesz(e);
-	fprintf(f, "TEXT ");
-	fputc(0xb7, f);
+	fprintf(f, "TEXT ·");
 	int dot, fpSlots, spSlots;
 	dot = putToDot(fn->name, f);
 	fpSlots = dotNum(fn->name, &dot);

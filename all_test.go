@@ -275,60 +275,125 @@ data $.0 = { b "%d\n\x00" }
 data $.1 = { b "%d, %d\n\x00" }
 `
 	b, err := amd64GoABI0("00_assignment.ssa", []byte(src))
-	fmt.Printf("%s\n%v", b, err)
+	if err != nil {
+		fmt.Printf("FAIL err=%v", err)
+		return
+	}
+
+	fmt.Printf("----\nRewritten SSA\n----\n%s\n", b)
+	asm := bytes.NewBuffer(nil)
+	if err = Main("amd64_goabi0", "00_assignment.ssa", bytes.NewBuffer([]byte(src)), asm, nil); err != nil {
+		fmt.Printf("FAIL err=%v", err)
+		return
+	}
+	fmt.Printf("\n----\nAssembler:\n----\n%s", asm.Bytes())
 	// Output:
+	// ----
+	// Rewritten SSA
+	// ----
 	// # SSA for TCC test 00_assignment.c
 	// export function $xmain.2.4() {
 	// @start.0
-	// 	%.tls =l loadl $.fp.0
-	// 	%.va =l alloc8 24
+	// 	%.bp =l alloc8 24 #TODO
 	// 	%a.0 =w copy 0
 	// 	%a.0 =w copy 42
-	// 	storel %.tls, $.sp.0
+	// 	%._l =l loadl $.fp.0
+	// 	storel %._l, $.sp.0
 	// 	%._l =l copy  $.0
 	// 	storel %._l, $.sp.8
-	// 	%._va =l copy %.va
-	// 	%._va =l add %._va, 8
-	// 	storel %._va, $.sp.16
+	// 	%._l =l add %.bp, 8
+	// 	storel %._l, $.sp.16
 	// 	%._w =w copy  %a.0
-	// 	storew %._w, %._va
-	// 	%._va =l add %._va, 8
+	// 	%.va =l add %.bp, 8
+	// 	storew %._w, %.va
 	// 	call $printf()
 	// 	%._w =w loadw $.sp.24
 	// 	%b.1 =w copy 64
-	// 	storel %.tls, $.sp.0
+	// 	%._l =l loadl $.fp.0
+	// 	storel %._l, $.sp.0
 	// 	%._l =l copy  $.0
 	// 	storel %._l, $.sp.8
-	// 	%._va =l copy %.va
-	// 	%._va =l add %._va, 8
-	// 	storel %._va, $.sp.16
+	// 	%._l =l add %.bp, 8
+	// 	storel %._l, $.sp.16
 	// 	%._w =w copy  %b.1
-	// 	storew %._w, %._va
-	// 	%._va =l add %._va, 8
+	// 	%.va =l add %.bp, 8
+	// 	storew %._w, %.va
 	// 	call $printf()
 	// 	%._w =w loadw $.sp.24
 	// 	%c.2 =w copy 12
 	// 	%d.3 =w copy 34
-	// 	storel %.tls, $.sp.0
+	// 	%._l =l loadl $.fp.0
+	// 	storel %._l, $.sp.0
 	// 	%._l =l copy  $.1
 	// 	storel %._l, $.sp.8
-	// 	%._va =l copy %.va
-	// 	%._va =l add %._va, 8
-	// 	storel %._va, $.sp.16
+	// 	%._l =l add %.bp, 8
+	// 	storel %._l, $.sp.16
 	// 	%._w =w copy  %c.2
-	// 	storew %._w, %._va
-	// 	%._va =l add %._va, 8
+	// 	%.va =l add %.bp, 8
+	// 	storew %._w, %.va
 	// 	%._w =w copy  %d.3
-	// 	storew %._w, %._va
-	// 	%._va =l add %._va, 8
+	// 	%.va =l add %.bp, 16
+	// 	storew %._w, %.va
 	// 	call $printf()
 	// 	%._w =w loadw $.sp.24
 	// 	%._w =w copy  0
 	// 	storew %._w, $.fp.8
 	// 	ret
 	// }
-	//
+	// 
 	// data $.0 = { b "%d\n\x00" }
 	// data $.1 = { b "%d, %d\n\x00" }
-	// <nil>
+	// 
+	// ----
+	// Assembler:
+	// ----
+	// #include "textflag.h"
+	// 
+	// TEXT ·xmain(SB),$64-16
+	// 	MOVQ tls+0(FP), AX
+	// 	MOVQ AX, 0(SP)
+	// 	LEAQ ·0<>+0(SB), AX
+	// 	MOVQ AX, 8(SP)
+	// 	LEAQ -40(BP), AX
+	// 	ADDQ $8, AX
+	// 	MOVQ AX, -16(BP)
+	// 	MOVQ AX, 16(SP)
+	// 	MOVL $42, -32(BP)
+	// 	CALL printf(SB)
+	// 	MOVQ -16(BP), AX
+	// 	MOVQ tls+0(FP), CX
+	// 	MOVQ CX, 0(SP)
+	// 	LEAQ ·0<>+0(SB), CX
+	// 	MOVQ CX, 8(SP)
+	// 	MOVQ AX, 16(SP)
+	// 	MOVL $64, -32(BP)
+	// 	CALL printf(SB)
+	// 	MOVQ -16(BP), AX
+	// 	MOVQ tls+0(FP), CX
+	// 	MOVQ CX, 0(SP)
+	// 	LEAQ ·1<>+0(SB), CX
+	// 	MOVQ CX, 8(SP)
+	// 	MOVQ AX, 16(SP)
+	// 	MOVL $12, -32(BP)
+	// 	MOVL $34, -24(BP)
+	// 	CALL printf(SB)
+	// 	MOVL $0, x+8(FP)
+	// 	RET
+	// .type xmain.2.4, @function
+	// .size xmain.2.4, .-xmain.2.4
+	// /* end function xmain.2.4 */
+	// 
+	// .data
+	// .balign 8
+	// .0:
+	// 	.ascii "%d\n\x00"
+	// /* end data */
+	// 
+	// .data
+	// .balign 8
+	// .1:
+	// 	.ascii "%d, %d\n\x00"
+	// /* end data */
+	// 
+	// .section .note.GNU-stack,"",@progbits
 }

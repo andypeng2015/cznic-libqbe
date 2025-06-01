@@ -689,9 +689,8 @@ func (c *cnv) block1(n *parser.BlockNode) {
 func (c *cnv) block2(i int, n *parser.BlockNode) {
 	c.w("%s", source(n.Label))
 	if i == 0 {
-		c.w("\n\t%%.tls =l loadl $.fp.0")
 		if c.vaSlots != 0 {
-			c.w("\n\t%%.va =l alloc8 %v", 8*(c.vaSlots+1))
+			c.w("\n\t%%.bp =l alloc8 %v #TODO", 8*(c.vaSlots+1))
 		}
 	}
 	for _, v := range n.Insts {
@@ -748,7 +747,8 @@ func (c *cnv) call1(n *parser.CallNode) {
 }
 
 func (c *cnv) call2(n *parser.CallNode) {
-	c.w("\n\tstorel %%.tls, $.sp.0")
+	c.w("\n\t%%._l =l loadl $.fp.0")
+	c.w("\n\tstorel %%._l, $.sp.0")
 	seenDots := false
 	var spSlot, vaSlot int
 	for _, v := range n.Args {
@@ -791,8 +791,8 @@ func (c *cnv) callArg2(n parser.Node, seenDots *bool, spSlot, vaSlot *int) {
 			//TODO :type
 			*vaSlot++
 			c.w("\n\t%%._%s =%[1]s copy %s", source(x.Type), source(x.Val))
-			c.w("\n\tstore%s %%._%[1]s, %%._va", source(x.Type), 8**vaSlot)
-			c.w("\n\t%%._va =l add %%._va, 8")
+			c.w("\n\t%%.va =l add %%.bp, %d", 8**vaSlot)
+			c.w("\n\tstore%s %%._%[1]s, %%.va", source(x.Type))
 		default:
 			//TODO :type
 			*spSlot++
@@ -802,9 +802,8 @@ func (c *cnv) callArg2(n parser.Node, seenDots *bool, spSlot, vaSlot *int) {
 	case *parser.VariadicMarkerNode:
 		*seenDots = true
 		*spSlot++
-		c.w("\n\t%%._va =l copy %%.va")
-		c.w("\n\t%%._va =l add %%._va, 8")
-		c.w("\n\tstorel %%._va, $.sp.%v", 8**spSlot)
+		c.w("\n\t%%._l =l add %%.bp, 8")
+		c.w("\n\tstorel %%._l, $.sp.%v", 8**spSlot)
 	default:
 		panic(todo("%v: %T (%v:)", n.Position(), x, origin(1)))
 	}

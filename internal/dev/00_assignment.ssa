@@ -18,47 +18,46 @@
 # SSA for TCC test 00_assignment.c
 export function $xmain.2.4() {
 @start.0
-	%.tls =l loadl $.fp.0
-	%.va =l alloc8 24
+	%.bp =l alloc8 24
 	%a.0 =w copy 0
 	%a.0 =w copy 42
-	storel %.tls, $.sp.0
+	%._l =l loadl $.fp.0
+	storel %._l, $.sp.0
 	%._l =l copy  $.0
 	storel %._l, $.sp.8
-	%._va =l copy %.va
-	%._va =l add %._va, 8
-	storel %._va, $.sp.16
+	%._l =l add %.bp, 8
+	storel %._l, $.sp.16
 	%._w =w copy  %a.0
-	storew %._w, %._va
-	%._va =l add %._va, 8
+	%.va =l add %.bp, 8
+	storew %._w, %.va
 	call $printf()
 	%._w =w loadw $.sp.24
 	%b.1 =w copy 64
-	storel %.tls, $.sp.0
+	%._l =l loadl $.fp.0
+	storel %._l, $.sp.0
 	%._l =l copy  $.0
 	storel %._l, $.sp.8
-	%._va =l copy %.va
-	%._va =l add %._va, 8
-	storel %._va, $.sp.16
+	%._l =l add %.bp, 8
+	storel %._l, $.sp.16
 	%._w =w copy  %b.1
-	storew %._w, %._va
-	%._va =l add %._va, 8
+	%.va =l add %.bp, 8
+	storew %._w, %.va
 	call $printf()
 	%._w =w loadw $.sp.24
 	%c.2 =w copy 12
 	%d.3 =w copy 34
-	storel %.tls, $.sp.0
+	%._l =l loadl $.fp.0
+	storel %._l, $.sp.0
 	%._l =l copy  $.1
 	storel %._l, $.sp.8
-	%._va =l copy %.va
-	%._va =l add %._va, 8
-	storel %._va, $.sp.16
+	%._l =l add %.bp, 8
+	storel %._l, $.sp.16
 	%._w =w copy  %c.2
-	storew %._w, %._va
-	%._va =l add %._va, 8
+	%.va =l add %.bp, 8
+	storew %._w, %.va
 	%._w =w copy  %d.3
-	storew %._w, %._va
-	%._va =l add %._va, 8
+	%.va =l add %.bp, 16
+	storew %._w, %.va
 	call $printf()
 	%._w =w loadw $.sp.24
 	%._w =w copy  0
@@ -69,7 +68,7 @@ export function $xmain.2.4() {
 data $.0 = { b "%d\n\x00" }
 data $.1 = { b "%d, %d\n\x00" }
 
-# DATA .0<>+0(SB)/8, $"%d\n\x00"
-# GLOBL .0<>+0(SB), RODATA, $8
-# DATA .1<>+8(SB)/8, $"%d, %d\n\x00"
-# GLOBL .1<>+0(SB), RODATA, $8
+# DATA ·0<>+0(SB)/8, $"%d\n\x00"
+# GLOBL ·0<>+0(SB), RODATA, $8
+# DATA ·1<>+0(SB)/8, $"%d, %d\n\x00"
+# GLOBL ·1<>+0(SB), RODATA, $8
