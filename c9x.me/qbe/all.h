@@ -68,6 +68,8 @@ struct Target {
 	void (*emitfin)(FILE *);
 	char asloc[4];
 	char assym[4];
+
+	char isAmd64GoABI0;
 };
 
 #define BIT(n) ((bits)1 << (n))

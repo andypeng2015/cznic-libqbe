@@ -2055,7 +2055,7 @@ static void emitins(Ins i, E *e)
 		goto Table;
 	case Oneg:
 		if (!req(i.to, i.arg[0]))
-			emitf("mov%k %0, %=", &i, e);
+			emitf("MOV%k %0, %=", &i, e);
 		if (KBASE(i.cls) == 0)
 			emitf("neg%k %=", &i, e);
 		else
@@ -2072,8 +2072,8 @@ static void emitins(Ins i, E *e)
 		 * conversion to 2-address in emitf() would fail */
 		if (req(i.to, i.arg[1])) {
 			i.arg[1] = TMP(XMM0+15);
-			emitf("mov%k %=, %1", &i, e);
-			emitf("mov%k %0, %=", &i, e);
+			emitf("MOV%k %=, %1", &i, e);
+			emitf("MOV%k %0, %=", &i, e);
 			i.arg[0] = i.to;
 		}
 		goto Table;
@@ -2113,13 +2113,13 @@ static void emitins(Ins i, E *e)
 		&& (t0 == RSlot || t0 == RMem)) {
 			i.cls = KWIDE(i.cls) ? Kd : Ks;
 			i.arg[1] = TMP(XMM0+15);
-			emitf("mov%k %0, %1", &i, e);
-			emitf("mov%k %1, %=", &i, e);
+			emitf("MOV%k %0, %1", &i, e);
+			emitf("MOV%k %1, %=", &i, e);
 			break;
 		}
 		/* conveniently, the assembler knows if it
 		 * should use movabsq when reading movq */
-		emitf("mov%k %0, %=", &i, e);
+		emitf("MOV%k %0, %=", &i, e);
 		break;
 	case Oaddr:
 		if (!T.apple
@@ -2220,10 +2220,79 @@ static int dotNum(char *s, int *dot) {
 	return i;
 }
 
+static void goabi0_emitlnk(char *n, Lnk *l, int s, FILE *f) {
+	static char *sec[2][3] = {
+		[0][SecText] = "/// .text",
+		[0][SecData] = ".data",
+		[0][SecBss] = ".bss",
+		[1][SecText] = ".abort \"unreachable\"",
+		[1][SecData] = ".section .tdata,\"awT\"",
+		[1][SecBss] = ".section .tbss,\"awT\"",
+	};
+	char *pfx, *sfx;
+
+	pfx = n[0] == '"' ? "" : T.assym;
+	sfx = "";
+	if (T.apple && l->thread) {
+		l->sec = "__DATA";
+		l->secf = "__thread_data,thread_local_regular";
+		sfx = "$tlv$init";
+		fputs(
+			".section __DATA,__thread_vars,"
+			"thread_local_variables\n",
+			f
+		);
+		fprintf(f, "%s%s:\n", pfx, n);
+		fprintf(f,
+			"\t.quad __tlv_bootstrap\n"
+			"\t.quad 0\n"
+			"\t.quad %s%s%s\n\n",
+			pfx, n, sfx
+		);
+	}
+	if (l->sec) {
+		fprintf(f, ".section %s", l->sec);
+		if (l->secf)
+			fprintf(f, ",%s", l->secf);
+	} else
+		fputs(sec[l->thread != 0][s], f);
+	fputc('\n', f);
+	if (l->align)
+		fprintf(f, "/// .balign %d\n", l->align);
+	if (l->export)
+		fprintf(f, "/// .globl %s%s\n", pfx, n);
+	fprintf(f, "/// %s%s%s:\n", pfx, n, sfx);
+}
+
+static void goabi0_emitfnlnk(char *n, Lnk *l, FILE *f) {
+	goabi0_emitlnk(n, l, SecText, f);
+}
+
+static void goabi0_elf_emitfnfin(char *fn, FILE *f) {
+	fprintf(f, "/// .type %s, @function\n", fn);
+	fprintf(f, "/// .size %s, .-%s\n", fn, fn);
+}
+
+static void goabi0_elf_emitfin(FILE *f) {
+	/// static char *sec[3] = { ".rodata", ".rodata", ".rodata" };
+
+	/// emitfin(f ,sec);
+	/// fprintf(f, ".section .note.GNU-stack,\"\",@progbits\n");
+}
+
+static int roundUp(int n, int to) {
+	int m = n % to;
+	if (m) {
+		n += to-m;
+	}
+	return n;
+}
+
 static char firstFn = 1;
 
 static void goabi0_emitfn(Fn *fn, FILE *f) {
 	if (firstFn) {
+		firstFn = 0;
 		fprintf(f, "#include \"textflag.h\"\n\n");
 	}
 	static char *ctoa[] = {
@@ -2239,7 +2308,7 @@ static void goabi0_emitfn(Fn *fn, FILE *f) {
 	E *e;
 
 	e = &(E){.f = f, .fn = fn};
-	/// goabi0_emitfnlnk(fn->name, &fn->lnk, f);
+	goabi0_emitfnlnk(fn->name, &fn->lnk, f);
 	/// fputs("\tendbr64\n", f);
 	if (!fn->leaf || fn->vararg || fn->dynalloc) {
 		e->fp = RBP;
@@ -2252,12 +2321,13 @@ static void goabi0_emitfn(Fn *fn, FILE *f) {
 	dot = putToDot(fn->name, f);
 	fpSlots = dotNum(fn->name, &dot);
 	spSlots = dotNum(fn->name, &dot);
-	fprintf(f, "(SB),$%lu-%i\n", spSlots*8+e->fsz-16, 8*fpSlots);
-	/// if (e->fp == RBP) {
-	/// 	fputs("\tpushq %rbp\n\tmovq %rsp, %rbp\n", f);
-	/// }
-	/// if (e->fsz)
-	/// 	fprintf(f, "\tsubq $%"PRIu64", %%rsp\n", e->fsz);
+	fprintf(f, "(SB),$%i-%i\n", roundUp(spSlots*8+e->fsz, 16), 8*fpSlots);
+	fprintf(f, "// fpSlots=%i spSlots=%i fsz=%li\n", fpSlots, spSlots, e->fsz);
+	if (e->fp == RBP) {
+		fputs("\t/// pushq %rbp\n\t/// movq %rsp, %rbp\n", f);
+	}
+	if (e->fsz)
+		fprintf(f, "\t/// subq $%"PRIu64", %%rsp\n", e->fsz);
 	if (fn->vararg) {
 		o = -176;
 		for (r=amd64_goabi0_rsave; r<&amd64_goabi0_rsave[6]; r++, o+=8)
@@ -2289,22 +2359,22 @@ static void goabi0_emitfn(Fn *fn, FILE *f) {
 			fprintf(f, "\tud2\n");
 			break;
 		case Jret0:
-			/// if (fn->dynalloc)
-			/// 	fprintf(f,
-			/// 		"\tmovq %%rbp, %%rsp\n"
-			/// 		"\tsubq $%"PRIu64", %%rsp\n",
-			/// 		e->fsz + e->nclob * 8);
-			/// for (r=&amd64_goabi0_rclob[NCLR]; r>amd64_goabi0_rclob;)
-			/// 	if (fn->reg & BIT(*--r)) {
-			/// 		itmp.arg[0] = TMP(*r);
-			/// 		emitf("popq %L0", &itmp, e);
-			/// 	}
-			/// if (e->fp == RBP)
-			/// 	fputs("\tleave\n", f);
-			/// else if (e->fsz)
-			/// 	fprintf(f,
-			/// 		"\taddq $%"PRIu64", %%rsp\n",
-			/// 		e->fsz);
+			if (fn->dynalloc)
+				fprintf(f,
+					"\tmovq %%rbp, %%rsp\n"
+					"\tsubq $%"PRIu64", %%rsp\n",
+					e->fsz + e->nclob * 8);
+			for (r=&amd64_goabi0_rclob[NCLR]; r>amd64_goabi0_rclob;)
+				if (fn->reg & BIT(*--r)) {
+					itmp.arg[0] = TMP(*r);
+					emitf("popq %L0", &itmp, e);
+				}
+			if (e->fp == RBP)
+				fputs("\t/// leave\n", f);
+			else if (e->fsz)
+				fprintf(f,
+					"\taddq $%"PRIu64", %%rsp\n",
+					e->fsz);
 			fputs("\tRET\n", f);
 			break;
 		case Jjmp:
@@ -2333,7 +2403,7 @@ static void goabi0_emitfn(Fn *fn, FILE *f) {
 	}
 	id0 += fn->nblk;
 	if (!T.apple)
-		elf_emitfnfin(fn->name, f);
+		goabi0_elf_emitfnfin(fn->name, f);
 }
 
 /* eliminate sub-word abi op
@@ -2360,7 +2430,7 @@ static void goabi0_abi0(Fn *fn) {
 
 Target T_amd64_goabi0 = {
 	.name = "amd64_goabi0",
-	.emitfin = elf_emitfin,
+	.emitfin = goabi0_elf_emitfin,
 	.asloc = ".L",
 	.gpr0 = RAX,
 	.ngpr = NGPR,
@@ -2377,4 +2447,5 @@ Target T_amd64_goabi0 = {
 	.abi1 = amd64_goabi0_abi,
 	.isel = goabi0_isel,
 	.emitfn = goabi0_emitfn,
+	.isAmd64GoABI0 = 1,
 };

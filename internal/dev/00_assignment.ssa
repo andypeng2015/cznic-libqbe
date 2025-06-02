@@ -1,29 +1,11 @@
-# SSA for TCC test 00_assignment.c
-# export function w $xmain() {
-# @start.0
-# 	%a.0 =w copy 0
-# 	%a.0 =w copy 42
-# 	%._w =w call $printf(l $.0,...,w %a.0,)
-# 	%b.1 =w copy 64
-# 	%._w =w call $printf(l $.0,...,w %b.1,)
-# 	%c.2 =w copy 12
-# 	%d.3 =w copy 34
-# 	%._w =w call $printf(l $.1,...,w %c.2,w %d.3,)
-# 	ret 0
-# }
-# 
-# data $.0 = { b "%d\n\x00" }
-# data $.1 = { b "%d, %d\n\x00" }
-
-# SSA for TCC test 00_assignment.c
 export function $xmain.2.4() {
 @start.0
-	%.bp =l alloc8 24
+	%.bp =l alloc8 24 #TODO
 	%a.0 =w copy 0
 	%a.0 =w copy 42
 	%._l =l loadl $.fp.0
 	storel %._l, $.sp.0
-	%._l =l copy  $.0
+	%._l =l copy  $.ts.0
 	storel %._l, $.sp.8
 	%._l =l add %.bp, 8
 	storel %._l, $.sp.16
@@ -35,7 +17,7 @@ export function $xmain.2.4() {
 	%b.1 =w copy 64
 	%._l =l loadl $.fp.0
 	storel %._l, $.sp.0
-	%._l =l copy  $.0
+	%._l =l copy  $.ts.0
 	storel %._l, $.sp.8
 	%._l =l add %.bp, 8
 	storel %._l, $.sp.16
@@ -48,7 +30,7 @@ export function $xmain.2.4() {
 	%d.3 =w copy 34
 	%._l =l loadl $.fp.0
 	storel %._l, $.sp.0
-	%._l =l copy  $.1
+	%._l =l copy  $.ts.1
 	storel %._l, $.sp.8
 	%._l =l add %.bp, 8
 	storel %._l, $.sp.16
@@ -65,10 +47,58 @@ export function $xmain.2.4() {
 	ret
 }
 
-data $.0 = { b "%d\n\x00" }
-data $.1 = { b "%d, %d\n\x00" }
+export function $xmainb.2.4() {
+@start.0
+	%._l =l loadl $.fp.0
+	storel %._l, $.sp.0
+	storel 24, $.sp.8
+	call $foo()
+	%.bp =l loadl $.sp.16
+	%a.0 =w copy 0
+	%a.0 =w copy 242
+	%._l =l loadl $.fp.0
+	storel %._l, $.sp.0
+	%._l =l copy  $.ts.0
+	storel %._l, $.sp.8
+	%._l =l add %.bp, 8
+	storel %._l, $.sp.16
+	%._w =w copy  %a.0
+	%.va =l add %.bp, 8
+	storew %._w, %.va
+	call $printf()
+	%._w =w loadw $.sp.24
+	%b.1 =w copy 264
+	%._l =l loadl $.fp.0
+	storel %._l, $.sp.0
+	%._l =l copy  $.ts.0
+	storel %._l, $.sp.8
+	%._l =l add %.bp, 8
+	storel %._l, $.sp.16
+	%._w =w copy  %b.1
+	%.va =l add %.bp, 8
+	storew %._w, %.va
+	call $printf()
+	%._w =w loadw $.sp.24
+	%c.2 =w copy 212
+	%d.3 =w copy 234
+	%._l =l loadl $.fp.0
+	storel %._l, $.sp.0
+	%._l =l copy  $.ts.1
+	storel %._l, $.sp.8
+	%._l =l add %.bp, 8
+	storel %._l, $.sp.16
+	%._w =w copy  %c.2
+	%.va =l add %.bp, 8
+	storew %._w, %.va
+	%._w =w copy  %d.3
+	%.va =l add %.bp, 16
+	storew %._w, %.va
+	call $printf()
+	%._w =w loadw $.sp.24
+	%._w =w copy  0
+	storew %._w, $.fp.8
+	ret
+}
 
-# DATA ·0<>+0(SB)/8, $"%d\n\x00"
-# GLOBL ·0<>+0(SB), RODATA, $8
-# DATA ·1<>+0(SB)/8, $"%d, %d\n\x00"
-# GLOBL ·1<>+0(SB), RODATA, $8
+data $.ts.0 = { b 37 100 10 0 }
+data $.ts.1 = { b 37 100 44 32 37 100 10 0 }

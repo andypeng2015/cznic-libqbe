@@ -191,75 +191,6 @@
 //
 // All supported hosts can cross compile for any of the supported targets.
 //
-// # Example
-//
-//	~/src/modernc.org/libqbe$ go test -run TestExec0 -v
-//	=== RUN   TestExec0
-//	    exec_test.go:51: using C compiler at /usr/bin/cc
-//	    exec_test.go:73:
-//	        ---- qbe
-//	        function w $add(w %a, w %b) {              # Define a function add
-//	        @start
-//	        	%c =w add %a, %b                   # Adds the 2 arguments
-//	        	ret %c                             # Return the result
-//	        }
-//
-//	        export function w $main() {                # Main function
-//	        @start
-//	        	%r =w call $add(w 1, w 1)          # Call add(1, 1)
-//	        	call $printf(l $fmt, ..., w %r)    # Show the result
-//	        	ret 0
-//	        }
-//	        data $fmt = { b "One and one make %d!\n", b 0 }
-//
-//	        ---- asm
-//	        .text
-//	        add:
-//	        	pushq %rbp
-//	        	movq %rsp, %rbp
-//	        	movl %edi, %eax
-//	        	addl %esi, %eax
-//	        	leave
-//	        	ret
-//	        .type add, @function
-//	        .size add, .-add
-//	        /* end function add */
-//
-//	        .text
-//	        .globl main
-//	        main:
-//	        	pushq %rbp
-//	        	movq %rsp, %rbp
-//	        	movl $1, %esi
-//	        	movl $1, %edi
-//	        	callq add
-//	        	movl %eax, %esi
-//	        	leaq fmt(%rip), %rdi
-//	        	movl $0, %eax
-//	        	callq printf
-//	        	movl $0, %eax
-//	        	leave
-//	        	ret
-//	        .type main, @function
-//	        .size main, .-main
-//	        /* end function main */
-//
-//	        .data
-//	        .balign 8
-//	        fmt:
-//	        	.ascii "One and one make %d!\n"
-//	        	.byte 0
-//	        /* end data */
-//
-//	        .section .note.GNU-stack,"",@progbits
-//
-//	        ---- output
-//	        One and one make 2!
-//	--- PASS: TestExec0 (0.03s)
-//	PASS
-//	ok  	modernc.org/libqbe	0.045s
-//	~/src/modernc.org/libqbe$
-//
 // [Phi]: https://c9x.me/compile/doc/il.html#Phi
 // [QBE Intermediate Language]: https://c9x.me/compile/doc/il.html
 // [QBE command]: https://c9x.me/compile/
@@ -273,6 +204,7 @@ import (
 	"io"
 	"runtime"
 	"sort"
+	"strconv"
 	"unsafe"
 
 	"modernc.org/libc"
@@ -646,7 +578,40 @@ func (c *cnv) def2(n parser.Node) {
 	case *parser.FuncDefNode:
 		c.funcDef2(x)
 	case *parser.DataDefNode:
-		c.w("%s", source(x))
+		data := bytes.NewBuffer(nil)
+		for _, v := range x.Items {
+			switch y := v.(type) {
+			case parser.DataItemsNode:
+				for _, v := range y.Items {
+					switch z := v.(type) {
+					case *parser.DataItemStringNode:
+						switch z.Type.Ch {
+						case parser.B:
+							val := z.Val.Src()
+							s, err := strconv.Unquote(string(val))
+							if err != nil {
+								panic(todo("%v: `%s`: %v (%v:)", z.Position(), val, err, origin(1)))
+							}
+							data.WriteString(s)
+						default:
+							panic(todo("%v: %#+U (%v:)", z.Position(), z.Type.Ch, origin(1)))
+						}
+					default:
+						panic(todo("%v: %T (%v:)", z.Position(), z, origin(1)))
+					}
+				}
+			default:
+				panic(todo("%v: %T (%v:)", y.Position(), y, origin(1)))
+			}
+		}
+		c.w("%s { b", source(x.Linkage, x.Data, x.Global, x.Eq, x.Align, x.Number))
+		for i, v := range data.Bytes() {
+			if i != 0 && i%16 == 0 {
+				c.w("\n")
+			}
+			c.w(" %v", v)
+		}
+		c.w(" }")
 	default:
 		panic(todo("%v: %T (%v:)", n.Position(), x, origin(1)))
 	}
@@ -671,9 +636,16 @@ func source(n ...parser.Node) string {
 	return parser.NodeSource(n...)
 }
 
+func roundUp(n, to int) int {
+	if m := n % to; m != 0 {
+		n += to - m
+	}
+	return n
+}
+
 func (c *cnv) funcDef2(n *parser.FuncDefNode) {
 	c.w("%s", source(n.Export, n.Function, n.Global))
-	c.w(".%v.%v() {", c.fpSlots, c.spSlots)
+	c.w(".%v.%v() {", c.fpSlots, roundUp(c.spSlots, 2))
 	for i, v := range n.Blocks {
 		c.block2(i, v)
 	}
@@ -735,6 +707,8 @@ func (c *cnv) call1(n *parser.CallNode) {
 	var spSlots, vaSlots int
 	if n.InstPreambleNode.Dst.IsValid() {
 		spSlots = c.slots(n.InstPreambleNode.Type)
+	} else {
+		spSlots = 1 // Assume non-void scalar calee like `int foo()` in C.
 	}
 
 	spSlots++ // tls

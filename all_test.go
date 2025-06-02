@@ -256,103 +256,112 @@ func TestParser(t *testing.T) {
 	t.Logf("files=%v", files)
 }
 
+func Example_amd64Sysv() {
+	const src = `# SSA for TCC test 00_assignment.c
+export function w $xmain() {
+@start.0
+	%a.0 =w copy 0
+	%a.0 =w copy 42
+	%._w =w call $printf(l $.ts.0,...,w %a.0,)
+	%b.1 =w copy 64
+	%._w =w call $printf(l $.ts.0,...,w %b.1,)
+	%c.2 =w copy 12
+	%d.3 =w copy 34
+	%._w =w call $printf(l $.ts.1,...,w %c.2,w %d.3,)
+	ret 0
+}
+
+data $.ts.0 = { b "%d\n\x00" }
+data $.ts.1 = { b "%d, %d\n\x00" }
+`
+	asm := bytes.NewBuffer(nil)
+	if err := Main("amd64_sysv", "00_assignment.ssa", bytes.NewBuffer([]byte(src)), asm, nil); err != nil {
+		fmt.Printf("FAIL err=%v", err)
+		return
+	}
+	fmt.Printf("%s", asm.Bytes())
+	// Output:
+	// .text
+	// .balign 16
+	// .globl xmain
+	// xmain:
+	// 	endbr64
+	// 	pushq %rbp
+	// 	movq %rsp, %rbp
+	// 	movl $42, %esi
+	// 	leaq .ts.0(%rip), %rdi
+	// 	movl $0, %eax
+	// 	callq printf
+	// 	movl $64, %esi
+	// 	leaq .ts.0(%rip), %rdi
+	// 	movl $0, %eax
+	// 	callq printf
+	// 	movl $34, %edx
+	// 	movl $12, %esi
+	// 	leaq .ts.1(%rip), %rdi
+	// 	movl $0, %eax
+	// 	callq printf
+	// 	movl $0, %eax
+	// 	leave
+	// 	ret
+	// .type xmain, @function
+	// .size xmain, .-xmain
+	// /* end function xmain */
+	//
+	// .data
+	// .balign 8
+	// .ts.0:
+	// 	.ascii "%d\n\x00"
+	// /* end data */
+	//
+	// .data
+	// .balign 8
+	// .ts.1:
+	// 	.ascii "%d, %d\n\x00"
+	// /* end data */
+	//
+	// .section .note.GNU-stack,"",@progbits
+}
+
 func Example_amd64GoABI0() {
 	const src = `# SSA for TCC test 00_assignment.c
 export function w $xmain() {
 @start.0
 	%a.0 =w copy 0
 	%a.0 =w copy 42
-	%._w =w call $printf(l $.0,...,w %a.0,)
+	%._w =w call $printf(l $.ts.0,...,w %a.0,)
 	%b.1 =w copy 64
-	%._w =w call $printf(l $.0,...,w %b.1,)
+	%._w =w call $printf(l $.ts.0,...,w %b.1,)
 	%c.2 =w copy 12
 	%d.3 =w copy 34
-	%._w =w call $printf(l $.1,...,w %c.2,w %d.3,)
+	%._w =w call $printf(l $.ts.1,...,w %c.2,w %d.3,)
 	ret 0
 }
 
-data $.0 = { b "%d\n\x00" }
-data $.1 = { b "%d, %d\n\x00" }
+data $.ts.0 = { b "%d\n\x00" }
+data $.ts.1 = { b "%d, %d\n\x00" }
 `
-	b, err := amd64GoABI0("00_assignment.ssa", []byte(src))
-	if err != nil {
-		fmt.Printf("FAIL err=%v", err)
-		return
-	}
-
-	fmt.Printf("----\nRewritten SSA\n----\n%s\n", b)
 	asm := bytes.NewBuffer(nil)
-	if err = Main("amd64_goabi0", "00_assignment.ssa", bytes.NewBuffer([]byte(src)), asm, nil); err != nil {
+	if err := Main("amd64_goabi0", "00_assignment.ssa", bytes.NewBuffer([]byte(src)), asm, nil); err != nil {
 		fmt.Printf("FAIL err=%v", err)
 		return
 	}
-	fmt.Printf("\n----\nAssembler:\n----\n%s", asm.Bytes())
+	fmt.Printf("%s", asm.Bytes())
 	// Output:
-	// ----
-	// Rewritten SSA
-	// ----
-	// # SSA for TCC test 00_assignment.c
-	// export function $xmain.2.4() {
-	// @start.0
-	// 	%.bp =l alloc8 24 #TODO
-	// 	%a.0 =w copy 0
-	// 	%a.0 =w copy 42
-	// 	%._l =l loadl $.fp.0
-	// 	storel %._l, $.sp.0
-	// 	%._l =l copy  $.0
-	// 	storel %._l, $.sp.8
-	// 	%._l =l add %.bp, 8
-	// 	storel %._l, $.sp.16
-	// 	%._w =w copy  %a.0
-	// 	%.va =l add %.bp, 8
-	// 	storew %._w, %.va
-	// 	call $printf()
-	// 	%._w =w loadw $.sp.24
-	// 	%b.1 =w copy 64
-	// 	%._l =l loadl $.fp.0
-	// 	storel %._l, $.sp.0
-	// 	%._l =l copy  $.0
-	// 	storel %._l, $.sp.8
-	// 	%._l =l add %.bp, 8
-	// 	storel %._l, $.sp.16
-	// 	%._w =w copy  %b.1
-	// 	%.va =l add %.bp, 8
-	// 	storew %._w, %.va
-	// 	call $printf()
-	// 	%._w =w loadw $.sp.24
-	// 	%c.2 =w copy 12
-	// 	%d.3 =w copy 34
-	// 	%._l =l loadl $.fp.0
-	// 	storel %._l, $.sp.0
-	// 	%._l =l copy  $.1
-	// 	storel %._l, $.sp.8
-	// 	%._l =l add %.bp, 8
-	// 	storel %._l, $.sp.16
-	// 	%._w =w copy  %c.2
-	// 	%.va =l add %.bp, 8
-	// 	storew %._w, %.va
-	// 	%._w =w copy  %d.3
-	// 	%.va =l add %.bp, 16
-	// 	storew %._w, %.va
-	// 	call $printf()
-	// 	%._w =w loadw $.sp.24
-	// 	%._w =w copy  0
-	// 	storew %._w, $.fp.8
-	// 	ret
-	// }
-	// 
-	// data $.0 = { b "%d\n\x00" }
-	// data $.1 = { b "%d, %d\n\x00" }
-	// 
-	// ----
-	// Assembler:
-	// ----
 	// #include "textflag.h"
-	// 
-	// TEXT ·xmain(SB),$64-16
+	//
+	// /// .text
+	// /// .balign 16
+	// /// .globl xmain.2.4
+	// /// xmain.2.4:
+	// TEXT ·xmain(SB),$80-16
+	// // fpSlots=2 spSlots=4 fsz=48
+	// 	/// pushq %rbp
+	// 	/// movq %rsp, %rbp
+	// 	/// subq $48, %rsp
 	// 	MOVQ tls+0(FP), AX
 	// 	MOVQ AX, 0(SP)
-	// 	LEAQ ·0<>+0(SB), AX
+	// 	LEAQ ·ts·0<>+0(SB), AX
 	// 	MOVQ AX, 8(SP)
 	// 	LEAQ -40(BP), AX
 	// 	ADDQ $8, AX
@@ -363,7 +372,7 @@ data $.1 = { b "%d, %d\n\x00" }
 	// 	MOVQ -16(BP), AX
 	// 	MOVQ tls+0(FP), CX
 	// 	MOVQ CX, 0(SP)
-	// 	LEAQ ·0<>+0(SB), CX
+	// 	LEAQ ·ts·0<>+0(SB), CX
 	// 	MOVQ CX, 8(SP)
 	// 	MOVQ AX, 16(SP)
 	// 	MOVL $64, -32(BP)
@@ -371,29 +380,34 @@ data $.1 = { b "%d, %d\n\x00" }
 	// 	MOVQ -16(BP), AX
 	// 	MOVQ tls+0(FP), CX
 	// 	MOVQ CX, 0(SP)
-	// 	LEAQ ·1<>+0(SB), CX
+	// 	LEAQ ·ts·1<>+0(SB), CX
 	// 	MOVQ CX, 8(SP)
 	// 	MOVQ AX, 16(SP)
 	// 	MOVL $12, -32(BP)
 	// 	MOVL $34, -24(BP)
 	// 	CALL printf(SB)
 	// 	MOVL $0, x+8(FP)
+	// 	/// leave
 	// 	RET
-	// .type xmain.2.4, @function
-	// .size xmain.2.4, .-xmain.2.4
+	// /// .type xmain.2.4, @function
+	// /// .size xmain.2.4, .-xmain.2.4
 	// /* end function xmain.2.4 */
-	// 
-	// .data
-	// .balign 8
-	// .0:
-	// 	.ascii "%d\n\x00"
+	//
+	// DATA ·ts·0<>+0(SB)/1, $37
+	// DATA ·ts·0<>+1(SB)/1, $100
+	// DATA ·ts·0<>+2(SB)/1, $10
+	// DATA ·ts·0<>+3(SB)/1, $0
+	// GLOBL ·ts·0<>+0(SB), RODATA, $4
 	// /* end data */
-	// 
-	// .data
-	// .balign 8
-	// .1:
-	// 	.ascii "%d, %d\n\x00"
+	//
+	// DATA ·ts·1<>+0(SB)/1, $37
+	// DATA ·ts·1<>+1(SB)/1, $100
+	// DATA ·ts·1<>+2(SB)/1, $44
+	// DATA ·ts·1<>+3(SB)/1, $32
+	// DATA ·ts·1<>+4(SB)/1, $37
+	// DATA ·ts·1<>+5(SB)/1, $100
+	// DATA ·ts·1<>+6(SB)/1, $10
+	// DATA ·ts·1<>+7(SB)/1, $0
+	// GLOBL ·ts·1<>+0(SB), RODATA, $8
 	// /* end data */
-	// 
-	// .section .note.GNU-stack,"",@progbits
 }
