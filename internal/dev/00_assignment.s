@@ -18,7 +18,7 @@ TEXT ·xmain(SB),$80-16
 	MOVQ AX, -16(BP)
 	MOVQ AX, 16(SP)
 	MOVL $42, -32(BP)
-	CALL modernc·org∕libqbe∕internal∕dev∕libc·Yprintf(SB)
+	CALL modernc·org∕libc·Yprintf(SB)
 	MOVQ -16(BP), AX
 	MOVQ tls+0(FP), CX
 	MOVQ CX, 0(SP)
@@ -26,7 +26,7 @@ TEXT ·xmain(SB),$80-16
 	MOVQ CX, 8(SP)
 	MOVQ AX, 16(SP)
 	MOVL $64, -32(BP)
-	CALL modernc·org∕libqbe∕internal∕dev∕libc·Yprintf(SB)
+	CALL modernc·org∕libc·Yprintf(SB)
 	MOVQ -16(BP), AX
 	MOVQ tls+0(FP), CX
 	MOVQ CX, 0(SP)
@@ -35,7 +35,7 @@ TEXT ·xmain(SB),$80-16
 	MOVQ AX, 16(SP)
 	MOVL $12, -32(BP)
 	MOVL $34, -24(BP)
-	CALL modernc·org∕libqbe∕internal∕dev∕libc·Yprintf(SB)
+	CALL modernc·org∕libc·Yprintf(SB)
 	MOVL $0, x+8(FP)
 	/// leave
 	RET
@@ -55,7 +55,7 @@ TEXT ·xmainb(SB),$48-16
 	MOVQ tls+0(FP), AX
 	MOVQ AX, 0(SP)
 	MOVQ $24, 8(SP)
-	CALL modernc·org∕libqbe∕internal∕dev∕libc·Y__tlsAlloc(SB)
+	CALL modernc·org∕libc·TLSAlloc(SB)
 	MOVQ 16(SP), AX
 	MOVQ AX, -16(BP)
 	MOVQ tls+0(FP), CX
@@ -67,7 +67,7 @@ TEXT ·xmainb(SB),$48-16
 	MOVQ CX, -8(BP)
 	MOVQ CX, 16(SP)
 	MOVL $242, 8(AX)
-	CALL modernc·org∕libqbe∕internal∕dev∕libc·Yprintf(SB)
+	CALL modernc·org∕libc·Yprintf(SB)
 	MOVQ -8(BP), CX
 	MOVQ -16(BP), AX
 	MOVQ tls+0(FP), DX
@@ -76,7 +76,7 @@ TEXT ·xmainb(SB),$48-16
 	MOVQ DX, 8(SP)
 	MOVQ CX, 16(SP)
 	MOVL $264, 8(AX)
-	CALL modernc·org∕libqbe∕internal∕dev∕libc·Yprintf(SB)
+	CALL modernc·org∕libc·Yprintf(SB)
 	MOVQ -8(BP), CX
 	MOVQ -16(BP), AX
 	MOVQ tls+0(FP), DX
@@ -86,7 +86,7 @@ TEXT ·xmainb(SB),$48-16
 	MOVQ CX, 16(SP)
 	MOVL $212, 8(AX)
 	MOVL $234, 16(AX)
-	CALL modernc·org∕libqbe∕internal∕dev∕libc·Yprintf(SB)
+	CALL modernc·org∕libc·Yprintf(SB)
 	MOVL $0, x+8(FP)
 	/// leave
 	RET
