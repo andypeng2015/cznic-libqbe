@@ -2318,9 +2318,14 @@ static void goabi0_emitfn(Fn *fn, FILE *f) {
 	framesz(e);
 	fprintf(f, "TEXT ·");
 	int dot, fpSlots, spSlots;
-	dot = putToDot(fn->name, f);
-	fpSlots = dotNum(fn->name, &dot);
-	spSlots = dotNum(fn->name, &dot);
+	char *name = fn->name;
+	if (*name == '.') {
+		name++;
+		fprintf(f, "·");
+	}
+	dot = putToDot(name, f);
+	fpSlots = dotNum(name, &dot);
+	spSlots = dotNum(name, &dot);
 	fprintf(f, "(SB),$%i-%i\n", roundUp(spSlots*8+e->fsz, 16), 8*fpSlots);
 	fprintf(f, "// fpSlots=%i spSlots=%i fsz=%li\n", fpSlots, spSlots, e->fsz);
 	if (e->fp == RBP) {

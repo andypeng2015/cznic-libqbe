@@ -325,7 +325,7 @@ data $.ts.1 = { b "%d, %d\n\x00" }
 
 func Example_amd64GoABI0() {
 	const src = `# SSA for TCC test 00_assignment.c
-export function w $xmain() {
+export function w $main() {
 @start.0
 	%a.0 =w copy 0
 	%a.0 =w copy 42
@@ -352,10 +352,10 @@ data $.ts.1 = { b "%d, %d\n\x00" }
 	//
 	// /// .text
 	// /// .balign 16
-	// /// .globl xmain.2.4
-	// /// xmain.2.4:
-	// TEXT ·xmain(SB),$80-16
-	// // fpSlots=2 spSlots=4 fsz=48
+	// /// .globl __qbe_main.4.4
+	// /// __qbe_main.4.4:
+	// TEXT ·__qbe_main(SB),$80-32
+	// // fpSlots=4 spSlots=4 fsz=48
 	// 	/// pushq %rbp
 	// 	/// movq %rsp, %rbp
 	// 	/// subq $48, %rsp
@@ -386,12 +386,12 @@ data $.ts.1 = { b "%d, %d\n\x00" }
 	// 	MOVL $12, -32(BP)
 	// 	MOVL $34, -24(BP)
 	// 	CALL printf(SB)
-	// 	MOVL $0, x+8(FP)
+	// 	MOVL $0, x+24(FP)
 	// 	/// leave
 	// 	RET
-	// /// .type xmain.2.4, @function
-	// /// .size xmain.2.4, .-xmain.2.4
-	// /* end function xmain.2.4 */
+	// /// .type __qbe_main.4.4, @function
+	// /// .size __qbe_main.4.4, .-__qbe_main.4.4
+	// /* end function __qbe_main.4.4 */
 	//
 	// DATA ·ts·0<>+0(SB)/1, $37
 	// DATA ·ts·0<>+1(SB)/1, $100

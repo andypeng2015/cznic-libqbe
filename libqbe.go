@@ -421,6 +421,7 @@ func Main(target, name string, r io.Reader, w io.Writer, opts *Options) (err err
 			return err
 		}
 
+		// trc("\n%s", b2)
 		r = bytes.NewReader(b2)
 	default:
 		return fmt.Errorf("unknown/unsupported target: %q", target)
@@ -625,8 +626,29 @@ func (c *cnv) def2(n parser.Node) {
 
 func (c *cnv) funcDef1(n *parser.FuncDefNode) {
 	c.retType = n.ABIType
-	c.fpSlots = c.slots(n.ABIType) + 1
-	//TODO param
+	switch nm := string(n.Global.Src()); {
+	case n.Export.IsValid() && nm == "$main":
+		c.fpSlots = 4 // tls, argc, argv, ret
+	default:
+		c.fpSlots = c.slots(n.ABIType) + 1 // +1 for *TLS
+		for _, v := range n.Params {
+			switch x := v.(type) {
+			case *parser.RegularParamNode:
+				switch x.Type.Ch {
+				case parser.TYPENAME:
+					panic(todo(""))
+				default:
+					c.fpSlots++
+				}
+			case *parser.EnvParamNode:
+				panic(todo(""))
+			case *parser.VariadicMarkerNode:
+				c.fpSlots++
+			default:
+				panic(todo("%T", x))
+			}
+		}
+	}
 	for _, v := range n.Blocks {
 		c.block1(v)
 	}
@@ -644,7 +666,12 @@ func roundUp(n, to int) int {
 }
 
 func (c *cnv) funcDef2(n *parser.FuncDefNode) {
-	c.w("%s", source(n.Export, n.Function, n.Global))
+	switch nm := string(n.Global.Src()); {
+	case n.Export.IsValid() && nm == "$main":
+		c.w("export function w $__qbe_main")
+	default:
+		c.w("%s", source(n.Export, n.Function, n.Global))
+	}
 	c.w(".%v.%v() {", c.fpSlots, roundUp(c.spSlots, 2))
 	for i, v := range n.Blocks {
 		c.block2(i, v)
