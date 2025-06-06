@@ -21913,12 +21913,12 @@ func s_roundUp(tls *libc.TLS, qbe *_QBE, n int32, to int32) (r int32) {
 func s_goabi0_emitfn(tls *libc.TLS, qbe *_QBE, fn uintptr, f uintptr) {
 	bp := tls.Alloc(96)
 	defer tls.Free(96)
-	var b, e, i, r, s, v13 uintptr
+	var b, e, i, name, r, s, v13 uintptr
 	var c, fpSlots, lbl, n, o, spSlots int32
 	var p _uint
 	var _ /* dot at bp+56 */ int32
 	var _ /* itmp at bp+40 */ _Ins
-	_, _, _, _, _, _, _, _, _, _, _, _, _ = b, c, e, fpSlots, i, lbl, n, o, p, r, s, spSlots, v13
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _ = b, c, e, fpSlots, i, lbl, n, name, o, p, r, s, spSlots, v13
 	if qbe.s_firstFn != 0 {
 		qbe.s_firstFn = uint8(0)
 		fprintf(tls, qbe, f, __ccgo_ts+8118, 0)
@@ -21938,9 +21938,14 @@ func s_goabi0_emitfn(tls *libc.TLS, qbe *_QBE, fn uintptr, f uintptr) {
 	}
 	s_framesz1(tls, qbe, e)
 	fprintf(tls, qbe, f, __ccgo_ts+8142, 0)
-	*(*int32)(unsafe.Pointer(bp + 56)) = s_putToDot(tls, qbe, fn+83, f)
-	fpSlots = s_dotNum(tls, qbe, fn+83, bp+56)
-	spSlots = s_dotNum(tls, qbe, fn+83, bp+56)
+	name = fn + 83
+	if libc.Int32FromUint8(*(*uint8)(unsafe.Pointer(name))) == int32('.') {
+		name++
+		fprintf(tls, qbe, f, __ccgo_ts+4653, 0)
+	}
+	*(*int32)(unsafe.Pointer(bp + 56)) = s_putToDot(tls, qbe, name, f)
+	fpSlots = s_dotNum(tls, qbe, name, bp+56)
+	spSlots = s_dotNum(tls, qbe, name, bp+56)
 	fprintf(tls, qbe, f, __ccgo_ts+8150, libc.VaList(bp+72, s_roundUp(tls, qbe, libc.Int32FromUint64(libc.Uint64FromInt32(spSlots*int32(8))+(*_E)(unsafe.Pointer(e)).Ffsz), int32(16)), int32(8)*fpSlots))
 	fprintf(tls, qbe, f, __ccgo_ts+8163, libc.VaList(bp+72, fpSlots, spSlots, (*_E)(unsafe.Pointer(e)).Ffsz))
 	if (*_E)(unsafe.Pointer(e)).Ffp == int32(_RBP) {
