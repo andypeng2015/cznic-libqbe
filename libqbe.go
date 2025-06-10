@@ -756,12 +756,15 @@ func (c *cnv) call2(n *parser.CallNode) {
 		c.callArg2(v, &seenDots, &spSlot, &vaSlot)
 	}
 
-	if p := n.InstPreambleNode; p.Dst.IsValid() {
+	switch p := n.InstPreambleNode; {
+	case p.Dst.IsValid():
 		c.w("%s", p.Dst.Sep())
 		defer func() {
 			//TODO :type
 			c.w("%s load%s $.sp.%v", source(p.Dst, p.Eq, p.Type), p.Type.Src(), 8*(c.spSlots-1))
 		}()
+	default:
+		c.w("\n\t")
 	}
 	c.w("%s", n.Inst.Src())
 	c.w("%s()", source(n.Val))
