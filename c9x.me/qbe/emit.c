@@ -58,9 +58,71 @@ emitfnlnk(char *n, Lnk *l, FILE *f)
 	emitlnk(n, l, SecText, f);
 }
 
+static char isTs(char *s) {
+	return (s[0] == '.' && s[1] == 't' && s[2] == 's' && s[3] == '.');
+}
+
+static void putB7(char *s, FILE *f) {
+	for (; *s; s++) {
+		switch (*s) {
+		case '.':
+			fprintf(f, "·");
+			break;
+		default:
+			fputc(*s, f);
+		}
+	}
+}
+
+void amd64_goabi0_emitdat(Dat *d, FILE *f) {
+	static int64_t n;
+
+	switch (d->type) {
+	case DStart:
+		n = 0;
+		break;
+	case DEnd:
+		fprintf(f, "GLOBL ");
+		switch (*d->name) {
+		case '.':
+			putB7(d->name, f);
+			fprintf(f, "<>+0(SB), ");
+			if (isTs(d->name)) {
+				fprintf(f, "RODATA, ");
+			}
+			fprintf(f, "$%lu", n);
+			break;
+		default:
+			die("TODO");
+			// fprintf(f, ".%s", d->name);
+		}
+		fprintf(f, "\n");
+		break;
+	case DZ:
+		die("TODO");
+	default:
+		fprintf(f, "DATA ");
+		switch (*d->name) {
+		case '.':
+			putB7(d->name, f);
+			fprintf(f, "<>+%li(SB)/1, $%lu", n++, d->u.num);
+			break;
+		default:
+			die("TODO");
+			// fprintf(f, ".%s", d->name);
+		}
+		fprintf(f, "\n");
+	}
+}
+
 void
 emitdat(Dat *d, FILE *f)
 {
+	if (T.isAmd64GoABI0) {
+		amd64_goabi0_emitdat(d, f);
+		return;
+	}
+
 	static char *dtoa[] = {
 		[DB] = "\t.byte",
 		[DH] = "\t.short",

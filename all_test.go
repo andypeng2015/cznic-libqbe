@@ -21,6 +21,7 @@ import (
 	_ "modernc.org/fileutil/ccgo"
 	_ "modernc.org/gc/v3"
 	"modernc.org/libc"
+	"modernc.org/libqbe/internal/parser"
 )
 
 var (
@@ -178,4 +179,235 @@ func testCompile(t *testing.T, tls *libc.TLS, blacklist map[string]struct{}, tem
 		t.Fatal(err)
 	}
 	t.Logf("files %v, ok %v", files, ok)
+}
+
+func TestScanner(t *testing.T) {
+	files := 0
+	err := filepath.Walk(filepath.Join("internal", "test"), func(path string, info os.FileInfo, err error) error {
+		if err != nil {
+			return err
+		}
+
+		if info.IsDir() {
+			return nil
+		}
+
+		b, err := os.ReadFile(path)
+		if err != nil {
+			return err
+		}
+
+		switch filepath.Ext(path) {
+		case ".ssa", ".qbe":
+			s, err := parser.NewScanner(b, path, false)
+			if err != nil {
+				return err
+			}
+
+			toks := 0
+			for s.Scan() {
+				toks++
+			}
+			if err := s.Err(); err != nil {
+				t.Errorf("%s: %v", path, err)
+			}
+		}
+		files++
+		return nil
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Logf("files=%v", files)
+}
+
+func TestParser(t *testing.T) {
+	files := 0
+	err := filepath.Walk(filepath.Join("internal", "test"), func(path string, info os.FileInfo, err error) error {
+		if err != nil {
+			return err
+		}
+
+		if info.IsDir() {
+			return nil
+		}
+
+		if strings.Contains(filepath.ToSlash(path), "/errchk/") {
+			return nil
+		}
+
+		b, err := os.ReadFile(path)
+		if err != nil {
+			return err
+		}
+
+		switch filepath.Ext(path) {
+		case ".ssa", ".qbe":
+			if _, err := parser.Parse(b, path, false); err != nil {
+				t.Errorf("%s: %v", path, err)
+			}
+		}
+		files++
+		return nil
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Logf("files=%v", files)
+}
+
+func Example_amd64Sysv() {
+	const src = `# SSA for TCC test 00_assignment.c
+export function w $xmain() {
+@start.0
+	%a.0 =w copy 0
+	%a.0 =w copy 42
+	%._w =w call $printf(l $.ts.0,...,w %a.0,)
+	%b.1 =w copy 64
+	%._w =w call $printf(l $.ts.0,...,w %b.1,)
+	%c.2 =w copy 12
+	%d.3 =w copy 34
+	%._w =w call $printf(l $.ts.1,...,w %c.2,w %d.3,)
+	ret 0
+}
+
+data $.ts.0 = { b "%d\n\x00" }
+data $.ts.1 = { b "%d, %d\n\x00" }
+`
+	asm := bytes.NewBuffer(nil)
+	if err := Main("amd64_sysv", "00_assignment.ssa", bytes.NewBuffer([]byte(src)), asm, nil); err != nil {
+		fmt.Printf("FAIL err=%v", err)
+		return
+	}
+	fmt.Printf("%s", asm.Bytes())
+	// Output:
+	// .text
+	// .balign 16
+	// .globl xmain
+	// xmain:
+	// 	endbr64
+	// 	pushq %rbp
+	// 	movq %rsp, %rbp
+	// 	movl $42, %esi
+	// 	leaq .ts.0(%rip), %rdi
+	// 	movl $0, %eax
+	// 	callq printf
+	// 	movl $64, %esi
+	// 	leaq .ts.0(%rip), %rdi
+	// 	movl $0, %eax
+	// 	callq printf
+	// 	movl $34, %edx
+	// 	movl $12, %esi
+	// 	leaq .ts.1(%rip), %rdi
+	// 	movl $0, %eax
+	// 	callq printf
+	// 	movl $0, %eax
+	// 	leave
+	// 	ret
+	// .type xmain, @function
+	// .size xmain, .-xmain
+	// /* end function xmain */
+	//
+	// .data
+	// .balign 8
+	// .ts.0:
+	// 	.ascii "%d\n\x00"
+	// /* end data */
+	//
+	// .data
+	// .balign 8
+	// .ts.1:
+	// 	.ascii "%d, %d\n\x00"
+	// /* end data */
+	//
+	// .section .note.GNU-stack,"",@progbits
+}
+
+func Example_amd64GoABI0() {
+	const src = `# SSA for TCC test 00_assignment.c
+export function w $main() {
+@start.0
+	%a.0 =w copy 0
+	%a.0 =w copy 42
+	%._w =w call $printf(l $.ts.0,...,w %a.0,)
+	%b.1 =w copy 64
+	%._w =w call $printf(l $.ts.0,...,w %b.1,)
+	%c.2 =w copy 12
+	%d.3 =w copy 34
+	%._w =w call $printf(l $.ts.1,...,w %c.2,w %d.3,)
+	ret 0
+}
+
+data $.ts.0 = { b "%d\n\x00" }
+data $.ts.1 = { b "%d, %d\n\x00" }
+`
+	asm := bytes.NewBuffer(nil)
+	if err := Main("amd64_goabi0", "00_assignment.ssa", bytes.NewBuffer([]byte(src)), asm, nil); err != nil {
+		fmt.Printf("FAIL err=%v", err)
+		return
+	}
+	fmt.Printf("%s", asm.Bytes())
+	// Output:
+	// #include "textflag.h"
+	//
+	// /// .text
+	// /// .balign 16
+	// /// .globl __qbe_main.4.4
+	// /// __qbe_main.4.4:
+	// TEXT ·__qbe_main(SB),$80-32
+	// // fpSlots=4 spSlots=4 fsz=48
+	// 	/// pushq %rbp
+	// 	/// movq %rsp, %rbp
+	// 	/// subq $48, %rsp
+	// 	MOVQ tls+0(FP), AX
+	// 	MOVQ AX, 0(SP)
+	// 	LEAQ ·ts·0<>+0(SB), AX
+	// 	MOVQ AX, 8(SP)
+	// 	LEAQ -40(BP), AX
+	// 	ADDQ $8, AX
+	// 	MOVQ AX, -16(BP)
+	// 	MOVQ AX, 16(SP)
+	// 	MOVL $42, -32(BP)
+	// 	CALL printf(SB)
+	// 	MOVQ -16(BP), AX
+	// 	MOVQ tls+0(FP), CX
+	// 	MOVQ CX, 0(SP)
+	// 	LEAQ ·ts·0<>+0(SB), CX
+	// 	MOVQ CX, 8(SP)
+	// 	MOVQ AX, 16(SP)
+	// 	MOVL $64, -32(BP)
+	// 	CALL printf(SB)
+	// 	MOVQ -16(BP), AX
+	// 	MOVQ tls+0(FP), CX
+	// 	MOVQ CX, 0(SP)
+	// 	LEAQ ·ts·1<>+0(SB), CX
+	// 	MOVQ CX, 8(SP)
+	// 	MOVQ AX, 16(SP)
+	// 	MOVL $12, -32(BP)
+	// 	MOVL $34, -24(BP)
+	// 	CALL printf(SB)
+	// 	MOVL $0, x+24(FP)
+	// 	/// leave
+	// 	RET
+	// /// .type __qbe_main.4.4, @function
+	// /// .size __qbe_main.4.4, .-__qbe_main.4.4
+	// /* end function __qbe_main.4.4 */
+	//
+	// DATA ·ts·0<>+0(SB)/1, $37
+	// DATA ·ts·0<>+1(SB)/1, $100
+	// DATA ·ts·0<>+2(SB)/1, $10
+	// DATA ·ts·0<>+3(SB)/1, $0
+	// GLOBL ·ts·0<>+0(SB), RODATA, $4
+	// /* end data */
+	//
+	// DATA ·ts·1<>+0(SB)/1, $37
+	// DATA ·ts·1<>+1(SB)/1, $100
+	// DATA ·ts·1<>+2(SB)/1, $44
+	// DATA ·ts·1<>+3(SB)/1, $32
+	// DATA ·ts·1<>+4(SB)/1, $37
+	// DATA ·ts·1<>+5(SB)/1, $100
+	// DATA ·ts·1<>+6(SB)/1, $10
+	// DATA ·ts·1<>+7(SB)/1, $0
+	// GLOBL ·ts·1<>+0(SB), RODATA, $8
+	// /* end data */
 }

@@ -5,6 +5,7 @@
 // https://tip.golang.org/doc/asm
 
 #include "../all.h"
+#include <ctype.h>
 
 typedef struct Amd64Goabi0Op Amd64Goabi0Op;
 
@@ -160,7 +161,6 @@ static void classify(AClass *a, Typ *t, uint s) {
 			cls = &a->cls[s/8];
 			switch (f->type) {
 			case FEnd:
-				trc("TODO");
 				die("unreachable");
 			case FPad:
 				/* don't change anything */
@@ -232,7 +232,7 @@ static int argsclass(Ins *i0, Ins *i1, AClass *ac, int op, AClass *aret, Ref *en
 	nsse = 8;
 	varc = 0;
 	envc = 0;
-	for (i=i0, a=ac; i<i1; i++, a++) {
+	for (i=i0, a=ac; i<i1; i++, a++)
 		switch (i->op - op + Oarg) {
 		case Oarg:
 			if (KBASE(i->cls) == 0)
@@ -276,10 +276,8 @@ static int argsclass(Ins *i0, Ins *i1, AClass *ac, int op, AClass *aret, Ref *en
 			varc = 1;
 			break;
 		default:
-			trc("TODO");
 			die("unreachable");
 		}
-	}
 
 	if (varc && envc)
 		err("amd64_goabi0 abi does not support variadic env calls");
@@ -287,56 +285,7 @@ static int argsclass(Ins *i0, Ins *i1, AClass *ac, int op, AClass *aret, Ref *en
 	return ((varc|envc) << 12) | ((6-nint) << 4) | ((8-nsse) << 8);
 }
 
-static char* sK(int k) {
-	switch (k) {
-	case Kx:
-		return "Kx";
-	case Kw:
-		return "Kw";
-	case Kl:
-		return "Kl";
-	case Ks:
-		return "Ks";
-	case Kd:
-		return "Kd";
-	}
-	return "unknown class";
-}
-
-static char* sRef(Ref r) {
-	switch (r.type) {
-	case RTmp:
-		return "RTmp";
-	case RCon:
-		return "RCon";
-	case RInt:
-		return "RInt";
-	case RType:
-		return "RType";
-	case RSlot:
-		return "RSlot";
-	case RCall:
-		return "RCall";
-	case RMem:
-		return "RMem";
-	default:
-		return "unknown Ref.type";
-	}
-}
-
-static void goabi0_emit(int op, int k, Ref to, Ref arg0, Ref arg1) {
-	// trc("op=%s k=%s to=%s arg0=%s arg1=%s", optab[op].name, sK(k), sRef(to), sRef(arg0), sRef(arg1));
-	if (curi == insb)
-		die("emit, too many instructions");
-	*--curi = (Ins){
-		.op = op, .cls = k,
-		.to = to, .arg = {arg0, arg1}
-	};
-}
-
-static void goabi0_emiti(Ins i) {
-	goabi0_emit(i.op, i.cls, i.to, i.arg[0], i.arg[1]);
-}
+void emit(int op, int k, Ref to, Ref arg0, Ref arg1);
 
 static Ref rarg(int ty, int *ni, int *ns) {
 	if (KBASE(ty) == 0)
@@ -359,9 +308,7 @@ static int retr(Ref reg[2], AClass *aret) {
 	return ca;
 }
 
-// calee: select parameter from caller
 static int selpar(Fn *fn, Ins *i0, Ins *i1) {
-	// trc();
 	AClass *ac, *a, aret;
 	Ins *i;
 	int ni, ns, s, al, fa;
@@ -377,36 +324,31 @@ static int selpar(Fn *fn, Ins *i0, Ins *i1) {
 		fa = argsclass(i0, i1, ac, Opar, &aret, &env);
 	} else
 		fa = argsclass(i0, i1, ac, Opar, 0, &env);
-	// trc("fa=%i", fa)
 	fn->reg = amd64_goabi0_argregs(CALL(fa), 0);
 
-	// trc("----")
 	for (i=i0, a=ac; i<i1; i++, a++) {
-		// trc("a.type=%s a.size=%u", a->type->name, a->size);
 		if (i->op != Oparc || a->inmem)
 			continue;
 		if (a->size > 8) {
 			r = newtmp("abi", Kl, fn);
 			a->ref[1] = newtmp("abi", Kl, fn);
-			goabi0_emit(Ostorel, 0, R, a->ref[1], r);
-			goabi0_emit(Oadd, Kl, r, i->to, getcon(8, fn));
+			emit(Ostorel, 0, R, a->ref[1], r);
+			emit(Oadd, Kl, r, i->to, getcon(8, fn));
 		}
 		a->ref[0] = newtmp("abi", Kl, fn);
-		goabi0_emit(Ostorel, 0, R, a->ref[0], i->to);
+		emit(Ostorel, 0, R, a->ref[0], i->to);
 		/* specific to NAlign == 3 */
 		al = a->align >= 2 ? a->align - 2 : 0;
-		goabi0_emit(Oalloc+al, Kl, i->to, getcon(a->size, fn), R);
+		emit(Oalloc+al, Kl, i->to, getcon(a->size, fn), R);
 	}
 
 	if (fn->retty >= 0 && aret.inmem) {
 		r = newtmp("abi", Kl, fn);
-		goabi0_emit(Ocopy, Kl, r, rarg(Kl, &ni, &ns), R);
+		emit(Ocopy, Kl, r, rarg(Kl, &ni, &ns), R);
 		fn->retr = r;
 	}
 
-	// trc("----")
 	for (i=i0, a=ac, s=4; i<i1; i++, a++) {
-		// trc("a.type=%s a.size=%u", a->type->name, a->size);
 		switch (a->inmem) {
 		case 1:
 			if (a->align > 4)
@@ -417,7 +359,7 @@ static int selpar(Fn *fn, Ins *i0, Ins *i1) {
 			s += a->size / 4;
 			continue;
 		case 2:
-			goabi0_emit(Oload, i->cls, i->to, SLOT(-s), R);
+			emit(Oload, i->cls, i->to, SLOT(-s), R);
 			s += 2;
 			continue;
 		}
@@ -425,19 +367,17 @@ static int selpar(Fn *fn, Ins *i0, Ins *i1) {
 			continue;
 		r = rarg(a->cls[0], &ni, &ns);
 		if (i->op == Oparc) {
-			goabi0_emit(Ocopy, a->cls[0], a->ref[0], r, R);
+			emit(Ocopy, a->cls[0], a->ref[0], r, R);
 			if (a->size > 8) {
 				r = rarg(a->cls[1], &ni, &ns);
-				goabi0_emit(Ocopy, a->cls[1], a->ref[1], r, R);
+				emit(Ocopy, a->cls[1], a->ref[1], r, R);
 			}
-		} else {
-			goabi0_emit(Ocopy, i->cls, i->to, r, R);
-		}
+		} else
+			emit(Ocopy, i->cls, i->to, r, R);
 	}
 
-	if (!req(R, env)) {
-		goabi0_emit(Ocopy, Kl, env, TMP(RAX), R);
-	}
+	if (!req(R, env))
+		emit(Ocopy, Kl, env, TMP(RAX), R);
 
 	return fa | (s*4)<<12;
 }
@@ -459,26 +399,26 @@ static void selret(Blk *b, Fn *fn) {
 		typclass(&aret, &typ[fn->retty]);
 		if (aret.inmem) {
 			assert(rtype(fn->retr) == RTmp);
-			goabi0_emit(Ocopy, Kl, TMP(RAX), fn->retr, R);
-			goabi0_emit(Oblit1, 0, R, INT(aret.type->size), R);
-			goabi0_emit(Oblit0, 0, R, r0, fn->retr);
+			emit(Ocopy, Kl, TMP(RAX), fn->retr, R);
+			emit(Oblit1, 0, R, INT(aret.type->size), R);
+			emit(Oblit0, 0, R, r0, fn->retr);
 			ca = 1;
 		} else {
 			ca = retr(reg, &aret);
 			if (aret.size > 8) {
 				r = newtmp("abi", Kl, fn);
-				goabi0_emit(Oload, Kl, reg[1], r, R);
-				goabi0_emit(Oadd, Kl, r, r0, getcon(8, fn));
+				emit(Oload, Kl, reg[1], r, R);
+				emit(Oadd, Kl, r, r0, getcon(8, fn));
 			}
-			goabi0_emit(Oload, Kl, reg[0], r0, R);
+			emit(Oload, Kl, reg[0], r0, R);
 		}
 	} else {
 		k = j - Jretw;
 		if (KBASE(k) == 0) {
-			goabi0_emit(Ocopy, k, TMP(RAX), r0, R);
+			emit(Ocopy, k, TMP(RAX), r0, R);
 			ca = 1;
 		} else {
-			goabi0_emit(Ocopy, k, TMP(XMM0), r0, R);
+			emit(Ocopy, k, TMP(XMM0), r0, R);
 			ca = 1 << 2;
 		}
 	}
@@ -486,23 +426,6 @@ static void selret(Blk *b, Fn *fn) {
 	b->jmp.arg = CALL(ca);
 }
 
-static int spstore(int k) {
-	switch (k) {
-	case Kw:
-		return Ospstorew;
-	case Kl:
-		return Ospstorel;
-	case Ks:
-		return Ospstorew;
-	case Kd:
-		return Ospstorel;
-	default:
-		trc("k=%i", k)
-		die("TODO");
-	}
-}
-
-// caller: select argument for calee
 static void selcall(Fn *fn, Ins *i0, Ins *i1, RAlloc **rap) {
 	Ins *i;
 	AClass *ac, *a, aret;
@@ -521,7 +444,7 @@ static void selcall(Fn *fn, Ins *i0, Ins *i1, RAlloc **rap) {
 	} else
 		ca = argsclass(i0, i1, ac, Oarg, 0, &env);
 
-	for (stk=0, a=&ac[i1-i0]; a>ac;) {
+	for (stk=0, a=&ac[i1-i0]; a>ac;)
 		if ((--a)->inmem) {
 			if (a->align > 4)
 				err("amd64_goabi0 abi requires alignments of 16 or less");
@@ -529,11 +452,10 @@ static void selcall(Fn *fn, Ins *i0, Ins *i1, RAlloc **rap) {
 			if (a->align == 4)
 				stk += stk & 15;
 		}
-	}
 	stk += stk & 15;
 	if (stk) {
 		r = getcon(-(int64_t)stk, fn);
-		goabi0_emit(Osalloc, Kl, R, r, R);
+		emit(Osalloc, Kl, R, r, R);
 	}
 
 	if (!req(i1->arg[1], R)) {
@@ -541,7 +463,7 @@ static void selcall(Fn *fn, Ins *i0, Ins *i1, RAlloc **rap) {
 			/* get the return location from eax
 			 * it saves one callee-save reg */
 			r1 = newtmp("abi", Kl, fn);
-			goabi0_emit(Ocopy, Kl, i1->to, TMP(RAX), R);
+			emit(Ocopy, Kl, i1->to, TMP(RAX), R);
 			ca += 1;
 		} else {
 			/* todo, may read out of bounds.
@@ -551,16 +473,15 @@ static void selcall(Fn *fn, Ins *i0, Ins *i1, RAlloc **rap) {
 			if (aret.size > 8) {
 				r = newtmp("abi", Kl, fn);
 				aret.ref[1] = newtmp("abi", aret.cls[1], fn);
-				goabi0_emit(Ostorel, 0, R, aret.ref[1], r);
-				goabi0_emit(Oadd, Kl, r, i1->to, getcon(8, fn));
+				emit(Ostorel, 0, R, aret.ref[1], r);
+				emit(Oadd, Kl, r, i1->to, getcon(8, fn));
 			}
 			aret.ref[0] = newtmp("abi", aret.cls[0], fn);
-			goabi0_emit(Ostorel, 0, R, aret.ref[0], i1->to);
+			emit(Ostorel, 0, R, aret.ref[0], i1->to);
 			ca += retr(reg, &aret);
-			if (aret.size > 8) {
-				goabi0_emit(Ocopy, aret.cls[1], aret.ref[1], reg[1], R);
-			}
-			goabi0_emit(Ocopy, aret.cls[0], aret.ref[0], reg[0], R);
+			if (aret.size > 8)
+				emit(Ocopy, aret.cls[1], aret.ref[1], reg[1], R);
+			emit(Ocopy, aret.cls[0], aret.ref[0], reg[0], R);
 			r1 = i1->to;
 		}
 		/* allocate return pad */
@@ -573,31 +494,24 @@ static void selcall(Fn *fn, Ins *i0, Ins *i1, RAlloc **rap) {
 	} else {
 		ra = 0;
 		if (KBASE(i1->cls) == 0) {
-			goabi0_emit(Ocopy, i1->cls, i1->to, TMP(RAX), R);
+			emit(Ocopy, i1->cls, i1->to, TMP(RAX), R);
 			ca += 1;
 		} else {
-			goabi0_emit(Ocopy, i1->cls, i1->to, TMP(XMM0), R);
+			emit(Ocopy, i1->cls, i1->to, TMP(XMM0), R);
 			ca += 1 << 2;
 		}
 	}
 
-	goabi0_emit(Ocall, i1->cls, R, i1->arg[0], CALL(ca));
-	int fpoff = 0; // tls argument will be 0(FP), next arg is at 8(FP)
-	//TODO Ref tls = rarg(0, &ni, &ns);
-	//TODO goabi0_emit(spstore(Kl), Kl, R, tls, getcon(fpoff, fn));
-	//TODO //goabi0_emit(Ocopy, Kl, CON_Z, tls, R);
+	emit(Ocall, i1->cls, R, i1->arg[0], CALL(ca));
 
-	if (!req(R, env)) {
-		goabi0_emit(Ocopy, Kl, TMP(RAX), env, R);
-	}
-	else if ((ca >> 12) & 1) /* vararg call */ {
-		goabi0_emit(Ocopy, Kw, TMP(RAX), getcon((ca >> 8) & 15, fn), R); //TODO get rid of this
-	}
+	if (!req(R, env))
+		emit(Ocopy, Kl, TMP(RAX), env, R);
+	else if ((ca >> 12) & 1) /* vararg call */
+		emit(Ocopy, Kw, TMP(RAX), getcon((ca >> 8) & 15, fn), R);
 
 	ni = ns = 0;
-	if (ra && aret.inmem) {
-		goabi0_emit(Ocopy, Kl, rarg(Kl, &ni, &ns), ra->i.to, R); /* pass hidden argument */
-	}
+	if (ra && aret.inmem)
+		emit(Ocopy, Kl, rarg(Kl, &ni, &ns), ra->i.to, R); /* pass hidden argument */
 
 	for (i=i0, a=ac; i<i1; i++, a++) {
 		if (i->op >= Oarge || a->inmem)
@@ -607,20 +521,16 @@ static void selcall(Fn *fn, Ins *i0, Ins *i1, RAlloc **rap) {
 			if (a->size > 8) {
 				r2 = rarg(a->cls[1], &ni, &ns);
 				r = newtmp("abi", Kl, fn);
-				goabi0_emit(Oload, a->cls[1], r2, r, R);
-				goabi0_emit(Oadd, Kl, r, i->arg[1], getcon(8, fn));
+				emit(Oload, a->cls[1], r2, r, R);
+				emit(Oadd, Kl, r, i->arg[1], getcon(8, fn));
 			}
-			goabi0_emit(Oload, a->cls[0], r1, i->arg[1], R);
-		} else {
-			fpoff += 8; //TODO
-			goabi0_emit(spstore(i->cls), i->cls, R, r1, getcon(fpoff, fn));
-			goabi0_emit(Ocopy, i->cls, r1, i->arg[0], R);
-		} 
+			emit(Oload, a->cls[0], r1, i->arg[1], R);
+		} else
+			emit(Ocopy, i->cls, r1, i->arg[0], R);
 	}
 
-	if (!stk) {
+	if (!stk)
 		return;
-	}
 
 	r = newtmp("abi", Kl, fn);
 	for (i=i0, a=ac, off=0; i<i1; i++, a++) {
@@ -630,15 +540,14 @@ static void selcall(Fn *fn, Ins *i0, Ins *i1, RAlloc **rap) {
 		if (i->op == Oargc) {
 			if (a->align == 4)
 				off += off & 15;
-			goabi0_emit(Oblit1, 0, R, INT(a->type->size), R);
-			goabi0_emit(Oblit0, 0, R, i->arg[1], r1);
-		} else {
-			goabi0_emit(Ostorel, 0, R, i->arg[0], r1);
-		}
-		goabi0_emit(Oadd, Kl, r1, r, getcon(off, fn));
+			emit(Oblit1, 0, R, INT(a->type->size), R);
+			emit(Oblit0, 0, R, i->arg[1], r1);
+		} else
+			emit(Ostorel, 0, R, i->arg[0], r1);
+		emit(Oadd, Kl, r1, r, getcon(off, fn));
 		off += a->size;
 	}
-	goabi0_emit(Osalloc, Kl, r, getcon(stk, fn), R);
+	emit(Osalloc, Kl, r, getcon(stk, fn), R);
 }
 
 static void selvastart(Fn *fn, int fa, Ref ap) {
@@ -650,18 +559,18 @@ static void selvastart(Fn *fn, int fa, Ref ap) {
 	sp = fa >> 12;
 	r0 = newtmp("abi", Kl, fn);
 	r1 = newtmp("abi", Kl, fn);
-	goabi0_emit(Ostorel, Kw, R, r1, r0);
-	goabi0_emit(Oadd, Kl, r1, TMP(RBP), getcon(-176, fn));
-	goabi0_emit(Oadd, Kl, r0, ap, getcon(16, fn));
+	emit(Ostorel, Kw, R, r1, r0);
+	emit(Oadd, Kl, r1, TMP(RBP), getcon(-176, fn));
+	emit(Oadd, Kl, r0, ap, getcon(16, fn));
 	r0 = newtmp("abi", Kl, fn);
 	r1 = newtmp("abi", Kl, fn);
-	goabi0_emit(Ostorel, Kw, R, r1, r0);
-	goabi0_emit(Oadd, Kl, r1, TMP(RBP), getcon(sp, fn));
-	goabi0_emit(Oadd, Kl, r0, ap, getcon(8, fn));
+	emit(Ostorel, Kw, R, r1, r0);
+	emit(Oadd, Kl, r1, TMP(RBP), getcon(sp, fn));
+	emit(Oadd, Kl, r0, ap, getcon(8, fn));
 	r0 = newtmp("abi", Kl, fn);
-	goabi0_emit(Ostorew, Kw, R, getcon(fp, fn), r0);
-	goabi0_emit(Oadd, Kl, r0, ap, getcon(4, fn));
-	goabi0_emit(Ostorew, Kw, R, getcon(gp, fn), ap);
+	emit(Ostorew, Kw, R, getcon(fp, fn), r0);
+	emit(Oadd, Kl, r0, ap, getcon(4, fn));
+	emit(Ostorew, Kw, R, getcon(gp, fn), ap);
 }
 
 static Blk * split(Fn *fn, Blk *b) {
@@ -724,7 +633,7 @@ static void selvaarg(Fn *fn, Blk *b, Ins *i) {
 	*/
 
 	loc = newtmp("abi", Kl, fn);
-	goabi0_emit(Oload, i->cls, i->to, loc, R);
+	emit(Oload, i->cls, i->to, loc, R);
 	b0 = split(fn, b);
 	b0->jmp = b->jmp;
 	b0->s1 = b->s1;
@@ -738,14 +647,14 @@ static void selvaarg(Fn *fn, Blk *b, Ins *i) {
 	nr = newtmp("abi", Kl, fn);
 	r0 = newtmp("abi", Kw, fn);
 	r1 = newtmp("abi", Kl, fn);
-	goabi0_emit(Ostorew, Kw, R, r0, r1);
-	goabi0_emit(Oadd, Kl, r1, ap, isint ? CON_Z : c4);
-	goabi0_emit(Oadd, Kw, r0, nr, isint ? c8 : c16);
+	emit(Ostorew, Kw, R, r0, r1);
+	emit(Oadd, Kl, r1, ap, isint ? CON_Z : c4);
+	emit(Oadd, Kw, r0, nr, isint ? c8 : c16);
 	r0 = newtmp("abi", Kl, fn);
 	r1 = newtmp("abi", Kl, fn);
-	goabi0_emit(Oadd, Kl, lreg, r1, nr);
-	goabi0_emit(Oload, Kl, r1, r0, R);
-	goabi0_emit(Oadd, Kl, r0, ap, c16);
+	emit(Oadd, Kl, lreg, r1, nr);
+	emit(Oload, Kl, r1, r0, R);
+	emit(Oadd, Kl, r0, ap, c16);
 	breg = split(fn, b);
 	breg->jmp.type = Jjmp;
 	breg->s1 = b0;
@@ -753,10 +662,10 @@ static void selvaarg(Fn *fn, Blk *b, Ins *i) {
 	lstk = newtmp("abi", Kl, fn);
 	r0 = newtmp("abi", Kl, fn);
 	r1 = newtmp("abi", Kl, fn);
-	goabi0_emit(Ostorel, Kw, R, r1, r0);
-	goabi0_emit(Oadd, Kl, r1, lstk, c8);
-	goabi0_emit(Oload, Kl, lstk, r0, R);
-	goabi0_emit(Oadd, Kl, r0, ap, c8);
+	emit(Ostorel, Kw, R, r1, r0);
+	emit(Oadd, Kl, r1, lstk, c8);
+	emit(Oload, Kl, lstk, r0, R);
+	emit(Oadd, Kl, r0, ap, c8);
 	bstk = split(fn, b);
 	bstk->jmp.type = Jjmp;
 	bstk->s1 = b0;
@@ -779,12 +688,12 @@ static void selvaarg(Fn *fn, Blk *b, Ins *i) {
 	b->s1 = breg;
 	b->s2 = bstk;
 	c = getcon(isint ? 48 : 176, fn);
-	goabi0_emit(Ocmpw+Ciult, Kw, r1, nr, c);
-	goabi0_emit(Oloadsw, Kl, nr, r0, R);
-	goabi0_emit(Oadd, Kl, r0, ap, isint ? CON_Z : c4);
+	emit(Ocmpw+Ciult, Kw, r1, nr, c);
+	emit(Oloadsw, Kl, nr, r0, R);
+	emit(Oadd, Kl, r0, ap, isint ? CON_Z : c4);
 }
 
-static void amd64_goabi0_abi1(Fn *fn) {
+static void amd64_goabi0_abi(Fn *fn) {
 	Blk *b;
 	Ins *i, *i0;
 	RAlloc *ral;
@@ -819,7 +728,7 @@ static void amd64_goabi0_abi1(Fn *fn) {
 		for (i=&b->ins[b->nins]; i!=b->ins;)
 			switch ((--i)->op) {
 			default:
-				goabi0_emiti(*i);
+				emiti(*i);
 				break;
 			case Ocall:
 				for (i0=i; i0>b->ins; i0--)
@@ -836,12 +745,11 @@ static void amd64_goabi0_abi1(Fn *fn) {
 				break;
 			case Oarg:
 			case Oargc:
-				trc("TODO");
 				die("unreachable");
 			}
 		if (b == fn->start)
 			for (; ral; ral=ral->link)
-				goabi0_emiti(ral->i);
+				emiti(ral->i);
 		idup(b, curi, &insb[NIns]-curi);
 	} while (b != fn->start);
 
@@ -925,7 +833,7 @@ static void fixarg(Ref *r, int k, Ins *i, Fn *fn) {
 		 * long temporary
 		 */
 		r1 = newtmp("isel", Kl, fn);
-		goabi0_emit(Ocopy, Kl, r1, r0, R);
+		emit(Ocopy, Kl, r1, r0, R);
 	}
 	else if (s != -1) {
 		/* load fast locals' addresses into
@@ -933,7 +841,7 @@ static void fixarg(Ref *r, int k, Ins *i, Fn *fn) {
 		 * instruction
 		 */
 		r1 = newtmp("isel", Kl, fn);
-		goabi0_emit(Oaddr, Kl, r1, SLOT(s), R);
+		emit(Oaddr, Kl, r1, SLOT(s), R);
 	}
 	else if (T.apple && hascon(r0, &c, fn)
 	&& c->type == CAddr && c->sym.type == SThr) {
@@ -943,19 +851,19 @@ static void fixarg(Ref *r, int k, Ins *i, Fn *fn) {
 			cc = (Con){.type = CBits};
 			cc.bits.i = c->bits.i;
 			r3 = newcon(&cc, fn);
-			goabi0_emit(Oadd, Kl, r1, r2, r3);
+			emit(Oadd, Kl, r1, r2, r3);
 		} else
 			r2 = r1;
-		goabi0_emit(Ocopy, Kl, r2, TMP(RAX), R);
+		emit(Ocopy, Kl, r2, TMP(RAX), R);
 		r2 = newtmp("isel", Kl, fn);
 		r3 = newtmp("isel", Kl, fn);
-		goabi0_emit(Ocall, 0, R, r3, CALL(17));
-		goabi0_emit(Ocopy, Kl, TMP(RDI), r2, R);
-		goabi0_emit(Oload, Kl, r3, r2, R);
+		emit(Ocall, 0, R, r3, CALL(17));
+		emit(Ocopy, Kl, TMP(RDI), r2, R);
+		emit(Oload, Kl, r3, r2, R);
 		cc = *c;
 		cc.bits.i = 0;
 		r3 = newcon(&cc, fn);
-		goabi0_emit(Oload, Kl, r2, r3, R);
+		emit(Oload, Kl, r2, r3, R);
 		if (rtype(r0) == RMem) {
 			m = &fn->mem[r0.val];
 			m->offset.type = CUndef;
@@ -971,7 +879,7 @@ static void fixarg(Ref *r, int k, Ins *i, Fn *fn) {
 		 * relative leaq instead
 		 */
 		r1 = newtmp("isel", Kl, fn);
-		goabi0_emit(Oaddr, Kl, r1, r0, R);
+		emit(Oaddr, Kl, r1, r0, R);
 	}
 	else if (rtype(r0) == RMem) {
 		/* eliminate memory operands of
@@ -981,7 +889,7 @@ static void fixarg(Ref *r, int k, Ins *i, Fn *fn) {
 		if (req(m->base, R))
 		if (m->offset.type == CAddr) {
 			r0 = newtmp("isel", Kl, fn);
-			goabi0_emit(Oaddr, Kl, r0, newcon(&m->offset, fn), R);
+			emit(Oaddr, Kl, r0, newcon(&m->offset, fn), R);
 			m->offset.type = CUndef;
 			m->base = r0;
 		}
@@ -1080,12 +988,12 @@ static void selcmp(Ref arg[2], int k, int swap, Fn *fn) {
 		arg[1] = arg[0];
 		arg[0] = r;
 	}
-	goabi0_emit(Oxcmp, k, R, arg[1], arg[0]);
+	emit(Oxcmp, k, R, arg[1], arg[0]);
 	icmp = curi;
 	if (rtype(arg[0]) == RCon) {
 		assert(k != Kw);
 		icmp->arg[1] = newtmp("isel", k, fn);
-		goabi0_emit(Ocopy, k, icmp->arg[1], arg[0], R);
+		emit(Ocopy, k, icmp->arg[1], arg[0], R);
 		fixarg(&curi->arg[0], k, curi, fn);
 	}
 	fixarg(&icmp->arg[0], k, icmp, fn);
@@ -1160,7 +1068,7 @@ static void seljmp(Blk *b, Fn *fn) {
 		 * has to be marked as live
 		 */
 		if (t->nuse == 1)
-			goabi0_emit(Ocopy, Kw, R, r, R);
+			emit(Ocopy, Kw, R, r, R);
 		b->jmp.type = Jjf + Cine;
 	}
 }
@@ -1349,8 +1257,8 @@ static void sel(Ins i, Num *tn, Fn *fn) {
 			r0 = TMP(RAX), r1 = TMP(RDX);
 		else
 			r0 = TMP(RDX), r1 = TMP(RAX);
-		goabi0_emit(Ocopy, k, i.to, r0, R);
-		goabi0_emit(Ocopy, k, R, r1, R);
+		emit(Ocopy, k, i.to, r0, R);
+		emit(Ocopy, k, R, r1, R);
 		if (rtype(i.arg[1]) == RCon) {
 			/* immediates not allowed for
 			 * divisions in x86
@@ -1362,16 +1270,16 @@ static void sel(Ins i, Num *tn, Fn *fn) {
 			err("unlikely argument %%%s in %s",
 				fn->tmp[r0.val].name, optab[i.op].name);
 		if (i.op == Odiv || i.op == Orem) {
-			goabi0_emit(Oxidiv, k, R, r0, R);
-			goabi0_emit(Osign, k, TMP(RDX), TMP(RAX), R);
+			emit(Oxidiv, k, R, r0, R);
+			emit(Osign, k, TMP(RDX), TMP(RAX), R);
 		} else {
-			goabi0_emit(Oxdiv, k, R, r0, R);
-			goabi0_emit(Ocopy, k, TMP(RDX), CON_Z, R);
+			emit(Oxdiv, k, R, r0, R);
+			emit(Ocopy, k, TMP(RDX), CON_Z, R);
 		}
-		goabi0_emit(Ocopy, k, TMP(RAX), i.arg[0], R);
+		emit(Ocopy, k, TMP(RAX), i.arg[0], R);
 		fixarg(&curi->arg[0], k, curi, fn);
 		if (rtype(i.arg[1]) == RCon)
-			goabi0_emit(Ocopy, k, r0, i.arg[1], R);
+			emit(Ocopy, k, r0, i.arg[1], R);
 		break;
 	case Osar:
 	case Oshr:
@@ -1383,16 +1291,16 @@ static void sel(Ins i, Num *tn, Fn *fn) {
 			err("unlikely argument %%%s in %s",
 				fn->tmp[r0.val].name, optab[i.op].name);
 		i.arg[1] = TMP(RCX);
-		goabi0_emit(Ocopy, Kw, R, TMP(RCX), R);
-		goabi0_emiti(i);
+		emit(Ocopy, Kw, R, TMP(RCX), R);
+		emiti(i);
 		i1 = curi;
-		goabi0_emit(Ocopy, Kw, TMP(RCX), r0, R);
+		emit(Ocopy, Kw, TMP(RCX), r0, R);
 		fixarg(&i1->arg[0], argcls(&i, 0), i1, fn);
 		break;
 	case Ouwtof:
 		r0 = newtmp("utof", Kl, fn);
-		goabi0_emit(Osltof, k, i.to, r0, R);
-		goabi0_emit(Oextuw, Kl, r0, i.arg[0], R);
+		emit(Osltof, k, i.to, r0, R);
+		emit(Oextuw, Kl, r0, i.arg[0], R);
 		fixarg(&curi->arg[0], k, curi, fn);
 		break;
 	case Oultof:
@@ -1415,17 +1323,17 @@ static void sel(Ins i, Num *tn, Fn *fn) {
 			tmp[j] = newtmp("utof", Kl, fn);
 		for (; j<7; j++)
 			tmp[j] = newtmp("utof", kc, fn);
-		goabi0_emit(Ocast, k, i.to, tmp[6], R);
-		goabi0_emit(Oadd, kc, tmp[6], tmp[4], tmp[5]);
-		goabi0_emit(Oshl, kc, tmp[5], tmp[1], getcon(sh, fn));
-		goabi0_emit(Ocast, kc, tmp[4], r0, R);
-		goabi0_emit(Osltof, k, r0, tmp[3], R);
-		goabi0_emit(Oor, Kl, tmp[3], tmp[0], tmp[2]);
-		goabi0_emit(Oshr, Kl, tmp[2], i.arg[0], tmp[1]);
+		emit(Ocast, k, i.to, tmp[6], R);
+		emit(Oadd, kc, tmp[6], tmp[4], tmp[5]);
+		emit(Oshl, kc, tmp[5], tmp[1], getcon(sh, fn));
+		emit(Ocast, kc, tmp[4], r0, R);
+		emit(Osltof, k, r0, tmp[3], R);
+		emit(Oor, Kl, tmp[3], tmp[0], tmp[2]);
+		emit(Oshr, Kl, tmp[2], i.arg[0], tmp[1]);
 		sel(*curi++, 0, fn);
-		goabi0_emit(Oshr, Kl, tmp[1], i.arg[0], getcon(63, fn));
+		emit(Oshr, Kl, tmp[1], i.arg[0], getcon(63, fn));
 		fixarg(&curi->arg[0], Kl, curi, fn);
-		goabi0_emit(Oand, Kl, tmp[0], i.arg[0], getcon(1, fn));
+		emit(Oand, Kl, tmp[0], i.arg[0], getcon(1, fn));
 		fixarg(&curi->arg[0], Kl, curi, fn);
 		break;
 	case Ostoui:
@@ -1440,7 +1348,7 @@ static void sel(Ins i, Num *tn, Fn *fn) {
 	Oftoui:
 		if (k == Kw) {
 			r0 = newtmp("ftou", Kl, fn);
-			goabi0_emit(Ocopy, Kw, i.to, r0, R);
+			emit(Ocopy, Kw, i.to, r0, R);
 			i.cls = Kl;
 			i.to = r0;
 			goto Emit;
@@ -1460,15 +1368,15 @@ static void sel(Ins i, Num *tn, Fn *fn) {
 		r0 = newtmp("ftou", kc, fn);
 		for (j=0; j<4; j++)
 			tmp[j] = newtmp("ftou", Kl, fn);
-		goabi0_emit(Oor, Kl, i.to, tmp[0], tmp[3]);
-		goabi0_emit(Oand, Kl, tmp[3], tmp[2], tmp[1]);
-		goabi0_emit(i.op, Kl, tmp[2], r0, R);
-		goabi0_emit(Oadd, kc, r0, tmp[4], i.arg[0]);
+		emit(Oor, Kl, i.to, tmp[0], tmp[3]);
+		emit(Oand, Kl, tmp[3], tmp[2], tmp[1]);
+		emit(i.op, Kl, tmp[2], r0, R);
+		emit(Oadd, kc, r0, tmp[4], i.arg[0]);
 		i1 = curi; /* fixarg() can change curi */
 		fixarg(&i1->arg[0], kc, i1, fn);
 		fixarg(&i1->arg[1], kc, i1, fn);
-		goabi0_emit(Osar, Kl, tmp[1], tmp[0], getcon(63, fn));
-		goabi0_emit(i.op, Kl, tmp[0], i.arg[0], R);
+		emit(Osar, Kl, tmp[1], tmp[0], getcon(63, fn));
+		emit(i.op, Kl, tmp[0], i.arg[0], R);
 		fixarg(&curi->arg[0], Kl, curi, fn);
 		break;
 	case Onop:
@@ -1485,27 +1393,6 @@ static void sel(Ins i, Num *tn, Fn *fn) {
 			if (i.op == Ostores)
 				i.op = Ostorew;
 		}
-		seladdr(&i.arg[1], tn, fn);
-		goto Emit;
-	case Ospstorew:
-	case Ospstorel:
-		// switch (i.op) {
-		// case Ospstorew:
-		// 	i.op = Ostorew;
-		// 	break;
-		// case Ospstorel:
-		// 	i.op = Ostorel;
-		// 	break;
-		// default:
-		// 	trc("TODO");
-		// 	die("TODO");
-		// }
-		//TODO if (rtype(i.arg[0]) == RCon) {
-		//TODO 	if (i.op == Ostored)
-		//TODO 		i.op = Ostorel;
-		//TODO 	if (i.op == Ostores)
-		//TODO 		i.op = Ostorew;
-		//TODO }
 		seladdr(&i.arg[1], tn, fn);
 		goto Emit;
 	case_Oload:
@@ -1532,7 +1419,7 @@ static void sel(Ins i, Num *tn, Fn *fn) {
 	case Ocast:
 	case_OExt:
 Emit:
-		goabi0_emiti(i);
+		emiti(i);
 		i1 = curi; /* fixarg() can change curi */
 		fixarg(&i1->arg[0], argcls(&i, 0), i1, fn);
 		fixarg(&i1->arg[1], argcls(&i, 1), i1, fn);
@@ -1556,22 +1443,22 @@ Emit:
 				 */
 				r0 = newtmp("isel", Kw, fn);
 				r1 = newtmp("isel", Kw, fn);
-				goabi0_emit(Oand, Kw, i.to, r0, r1);
-				goabi0_emit(Oflagfo, k, r1, R, R);
+				emit(Oand, Kw, i.to, r0, r1);
+				emit(Oflagfo, k, r1, R, R);
 				i.to = r0;
 				break;
 			case NCmpI+Cfne:
 				r0 = newtmp("isel", Kw, fn);
 				r1 = newtmp("isel", Kw, fn);
-				goabi0_emit(Oor, Kw, i.to, r0, r1);
-				goabi0_emit(Oflagfuo, k, r1, R, R);
+				emit(Oor, Kw, i.to, r0, r1);
+				emit(Oflagfuo, k, r1, R, R);
 				i.to = r0;
 				break;
 			}
 			swap = cmpswap(i.arg, x);
 			if (swap)
 				x = cmpop(x);
-			goabi0_emit(Oflag+x, k, i.to, R, R);
+			emit(Oflag+x, k, i.to, R, R);
 			selcmp(i.arg, kc, swap, fn);
 			break;
 		}
@@ -1689,45 +1576,26 @@ static void framesz(E *e) {
 	&& e->fp == RSP
 	&& e->fn->salign == 4)
 		f += 2;
-	e->fsz = 4*f + 8*o + 176*e->fn->vararg; 
+	e->fsz = 4*f + 8*o + 176*e->fn->vararg;
 }
 
-// static char *rname[][4] = {
-// 	[RAX] = {"rax", "eax", "ax", "al"},
-// 	[RBX] = {"rbx", "ebx", "bx", "bl"},
-// 	[RCX] = {"rcx", "ecx", "cx", "cl"},
-// 	[RDX] = {"rdx", "edx", "dx", "dl"},
-// 	[RSI] = {"rsi", "esi", "si", "sil"},
-// 	[RDI] = {"rdi", "edi", "di", "dil"},
-// 	[RBP] = {"rbp", "ebp", "bp", "bpl"},
-// 	[RSP] = {"rsp", "esp", "sp", "spl"},
-// 	[R8 ] = {"r8" , "r8d", "r8w", "r8b"},
-// 	[R9 ] = {"r9" , "r9d", "r9w", "r9b"},
-// 	[R10] = {"r10", "r10d", "r10w", "r10b"},
-// 	[R11] = {"r11", "r11d", "r11w", "r11b"},
-// 	[R12] = {"r12", "r12d", "r12w", "r12b"},
-// 	[R13] = {"r13", "r13d", "r13w", "r13b"},
-// 	[R14] = {"r14", "r14d", "r14w", "r14b"},
-// 	[R15] = {"r15", "r15d", "r15w", "r15b"},
-// };
-
 static char *rname[][4] = {
-	[RAX] = {"AX", "AX", "ax", "al"},
-	[RBX] = {"BX", "BX", "bx", "bl"},
-	[RCX] = {"CX", "CX", "cx", "cl"},
-	[RDX] = {"DX", "DX", "dx", "dl"},
-	[RSI] = {"SI", "SI", "si", "sil"},
-	[RDI] = {"DI", "DI", "di", "dil"},
-	[RBP] = {"rbp", "ebp", "bp", "bpl"},
-	[RSP] = {"rsp", "esp", "sp", "spl"},
-	[R8 ] = {"R8" , "R8", "r8w", "r8b"},
-	[R9 ] = {"R9" , "R9", "r9w", "r9b"},
-	[R10] = {"R10", "R10", "r10w", "r10b"},
-	[R11] = {"R11", "R11", "r11w", "r11b"},
-	[R12] = {"R12", "R12", "r12w", "r12b"},
-	[R13] = {"R13", "R13", "r13w", "r13b"},
-	[R14] = {"R14", "R14", "r14w", "r14b"},
-	[R15] = {"R15", "R15", "r15w", "r15b"},
+	[RAX] = {"AX", "eax", "ax", "al"},
+	[RBX] = {"BX", "ebx", "bx", "bl"},
+	[RCX] = {"CX", "ecx", "cx", "cl"},
+	[RDX] = {"DX", "edx", "dx", "dl"},
+	[RSI] = {"SI", "esi", "si", "sil"},
+	[RDI] = {"DI", "edi", "di", "dil"},
+	[RBP] = {"BP", "ebp", "bp", "bpl"},
+	[RSP] = {"SP", "esp", "sp", "spl"},
+	[R8 ] = {"R8" , "r8d", "r8w", "r8b"},
+	[R9 ] = {"R9" , "r9d", "r9w", "r9b"},
+	[R10] = {"R10", "r10d", "r10w", "r10b"},
+	[R11] = {"R11", "r11d", "r11w", "r11b"},
+	[R12] = {"R12", "r12d", "r12w", "r12b"},
+	[R13] = {"R13", "r13d", "r13w", "r13b"},
+	[R14] = {"R14", "r14d", "r14w", "r14b"},
+	[R15] = {"R15", "r15d", "r15w", "r15b"},
 };
 
 static void emitins(Ins i, E *e);
@@ -1798,9 +1666,58 @@ static int slot(Ref r, E *e) {
 		return -4 * (e->fn->slot - s);
 }
 
-static void emitcon(Con *con, E *e) {
+static char isFp(char *s) {
+	return (s[0] == '.' && s[1] == 'f' && s[2] == 'p' && s[3] == '.');
+}
+
+static char isSp(char *s) {
+	return (s[0] == '.' && s[1] == 's' && s[2] == 'p' && s[3] == '.');
+}
+
+static char isFpSp(char *s) {
+	return (s[0] == '.' && (s[1] == 'f' || s[1] == 's') && s[2] == 'p' && s[3] == '.');
+}
+
+static char isZeroDot(char *s) {
+	return s[0] == '0' && s[1] == 0;
+}
+
+static void putFpSp(char *s, FILE *f) {
+	if (isFp(s)) {
+		if (isZeroDot(s+4)) {
+			fprintf(f, "tls+");
+		} else {
+			fprintf(f, "x+");
+		}
+	}
+	for (char *d = s+4; *d; d++) {
+		fputc(*d, f);
+	}
+	fputc('(', f);
+	for (int i = 1; i < 3; i++) {
+		fputc(toupper(s[i]), f);
+	}
+	fputc(')', f);
+}
+
+static void putB7(char *s, FILE *f) {
+	for (; *s; s++) {
+		switch (*s) {
+		case '.':
+			fprintf(f, "·");
+			break;
+		case '"':
+			break;
+		default:
+			fputc(*s, f);
+		}
+	}
+}
+
+static char emitcon(Con *con, E *e) {
 	char *p, *l;
 
+	char ret = 0;
 	switch (con->type) {
 	case CAddr:
 		l = str(con->sym.id);
@@ -1810,8 +1727,16 @@ static void emitcon(Con *con, E *e) {
 				fprintf(e->f, "%s%s@TLVP", p, l);
 			else
 				fprintf(e->f, "%%fs:%s%s@tpoff", p, l);
-		} else
-			fprintf(e->f, "%s%s", p, l);
+		} else {
+			ret = isFpSp(l);
+			if (ret) {
+				putFpSp(l, e->f);
+			} else {
+				/// fprintf(e->f, "%s%s", p, l);
+				fprintf(e->f, "%s", p);
+				putB7(l, e->f);
+			}
+		}
 		if (con->bits.i)
 			fprintf(e->f, "%+"PRId64, con->bits.i);
 		break;
@@ -1819,12 +1744,13 @@ static void emitcon(Con *con, E *e) {
 		fprintf(e->f, "%"PRId64, con->bits.i);
 		break;
 	default:
-		trc("TODO");
 		die("unreachable");
 	}
+	return ret;
 }
 
 static void emitf(char *s, Ins *i, E *e) {
+	/// static char clstoa[][3] = {"l", "q", "ss", "sd"};
 	static char clstoa[][3] = {"L", "Q", "ss", "sd"};
 	char c;
 	int sz;
@@ -1854,8 +1780,9 @@ Next:
 		if (!c) {
 			fputc('\n', e->f);
 			return;
-		} else
+		} else {
 			fputc(c, e->f);
+		}
 	switch ((c = *s++)) {
 	case '%':
 		fputc('%', e->f);
@@ -1878,7 +1805,8 @@ Next:
 		switch (rtype(ref)) {
 		case RTmp:
 			assert(isreg(ref));
-			fprintf(e->f, "%%%s", regtoa(ref.val, sz));
+			/// fprintf(e->f, "%%%s", regtoa(ref.val, sz));
+			fprintf(e->f, "%s", regtoa(ref.val, sz));
 			break;
 		case RSlot:
 			fprintf(e->f, "%d(%%%s)",
@@ -1895,15 +1823,19 @@ Next:
 				addcon(&m->offset, &off, 1);
 				m->base = TMP(e->fp);
 			}
-			if (m->offset.type != CUndef)
+			if (m->offset.type != CUndef) {
 				emitcon(&m->offset, e);
+			}
 			fputc('(', e->f);
 			if (!req(m->base, R))
-				fprintf(e->f, "%%%s",
+				/// fprintf(e->f, "%%%s",
+				/// 	regtoa(m->base.val, SLong)
+				/// );
+				fprintf(e->f, "%s",
 					regtoa(m->base.val, SLong)
 				);
 			else if (m->offset.type == CAddr)
-				fprintf(e->f, "%%rip0");
+				fprintf(e->f, "%%rip");
 			if (!req(m->index, R))
 				fprintf(e->f, ", %%%s, %d",
 					regtoa(m->index.val, SLong),
@@ -1916,7 +1848,6 @@ Next:
 			emitcon(&e->fn->con[ref.val], e);
 			break;
 		default:
-			trc("TODO");
 			die("unreachable");
 		}
 		break;
@@ -1939,25 +1870,22 @@ Next:
 		case RMem:
 			goto Mem;
 		case RSlot:
-			fprintf(e->f, "%d(%%%s)",
+			fprintf(e->f, "%d(%s)",
 				slot(ref, e),
 				regtoa(e->fp, SLong)
 			);
 			break;
 		case RCon:
-			switch (i->op) {
-			case Ospstorel:
-			case Ospstorew:
-				off = e->fn->con[ref.val];
-				emitcon(&off, e);
-				fprintf(e->f, "(SP)");
-				break;
-			default:
-				off = e->fn->con[ref.val];
-				emitcon(&off, e);
-				if (off.type == CAddr)
-				if (off.sym.type != SThr || T.apple)
-					fprintf(e->f, "<>+0(SB)");
+			off = e->fn->con[ref.val];
+			char fpsp;
+			fpsp = emitcon(&off, e);
+			if (off.type == CAddr) {
+				if (off.sym.type != SThr || T.apple) {
+					if (!fpsp) {
+						/// fprintf(e->f, "(%%rip)");
+						fprintf(e->f, "<>+0(SB)");
+					}
+				}
 			}
 			break;
 		case RTmp:
@@ -1965,7 +1893,6 @@ Next:
 			fprintf(e->f, "(%%%s)", regtoa(ref.val, SLong));
 			break;
 		default:
-			trc("TODO rtype(ref)=%i", rtype(ref));
 			die("unreachable");
 		}
 		break;
@@ -2007,17 +1934,17 @@ static struct {
 	char *fmt;
 } omap[] = {
 	{ Oadd,    Ka, "+ADD%k %1, %=" },
-	{ Osub,    Ka, "-sub%k %1, %=" },
-	{ Oand,    Ki, "+and%k %1, %=" },
-	{ Oor,     Ki, "+or%k %1, %=" },
-	{ Oxor,    Ki, "+xor%k %1, %=" },
-	{ Osar,    Ki, "-sar%k %B1, %=" },
-	{ Oshr,    Ki, "-shr%k %B1, %=" },
-	{ Oshl,    Ki, "-shl%k %B1, %=" },
-	{ Omul,    Ki, "+imul%k %1, %=" },
+	{ Osub,    Ka, "-SUB%k %1, %=" },
+	{ Oand,    Ki, "+AND%k %1, %=" },
+	{ Oor,     Ki, "+OR%k %1, %=" },
+	{ Oxor,    Ki, "+XOR%k %1, %=" },
+	{ Osar,    Ki, "-SAR%k %B1, %=" },
+	{ Oshr,    Ki, "-SHR%k %B1, %=" },
+	{ Oshl,    Ki, "-SHL%k %B1, %=" },
+	{ Omul,    Ki, "+IMUL%k %1, %=" },
 	{ Omul,    Ks, "+mulss %1, %=" },
 	{ Omul,    Kd, "+mulsd %1, %=" },
-	{ Odiv,    Ka, "-div%k %1, %=" },
+	{ Odiv,    Ka, "-DIV%k %1, %=" },
 	{ Ostorel, Ka, "MOVQ %L0, %M1" },
 	{ Ostorew, Ka, "MOVL %W0, %M1" },
 	{ Ostoreh, Ka, "movw %H0, %M1" },
@@ -2026,14 +1953,14 @@ static struct {
 	{ Ostored, Ka, "movsd %D0, %M1" },
 	{ Oload,   Ka, "MOV%k %M0, %=" },
 	{ Oloadsw, Kl, "movslq %M0, %L=" },
-	{ Oloadsw, Kw, "MOVL %M0, %W=" },
-	{ Oloaduw, Ki, "MOVL %M0, %W=" },
+	{ Oloadsw, Kw, "movl %M0, %W=" },
+	{ Oloaduw, Ki, "movl %M0, %W=" },
 	{ Oloadsh, Ki, "movsw%k %M0, %=" },
 	{ Oloaduh, Ki, "movzw%k %M0, %=" },
 	{ Oloadsb, Ki, "movsb%k %M0, %=" },
 	{ Oloadub, Ki, "movzb%k %M0, %=" },
 	{ Oextsw,  Kl, "movslq %W0, %L=" },
-	{ Oextuw,  Kl, "MOVL %W0, %W=" },
+	{ Oextuw,  Kl, "movl %W0, %W=" },
 	{ Oextsh,  Ki, "movsw%k %H0, %=" },
 	{ Oextuh,  Ki, "movzw%k %H0, %=" },
 	{ Oextsb,  Ki, "movsb%k %B0, %=" },
@@ -2045,22 +1972,19 @@ static struct {
 	{ Odtosi,  Ki, "cvttsd2si%k %0, %=" },
 	{ Oswtof,  Ka, "cvtsi2%k %W0, %=" },
 	{ Osltof,  Ka, "cvtsi2%k %L0, %=" },
-	{ Ocast,   Ki, "MOVQ %D0, %L=" },
-	{ Ocast,   Ka, "MOVQ %L0, %D=" },
+	{ Ocast,   Ki, "movq %D0, %L=" },
+	{ Ocast,   Ka, "movq %L0, %D=" },
 
 	{ Oaddr,   Ki, "LEA%k %M0, %=" },
 	{ Oswap,   Ki, "xchg%k %0, %1" },
 	{ Osign,   Kl, "cqto" },
 	{ Osign,   Kw, "cltd" },
-	{ Oxdiv,   Ki, "div%k %0" },
-	{ Oxidiv,  Ki, "idiv%k %0" },
+	{ Oxdiv,   Ki, "DIV%k %0" },
+	{ Oxidiv,  Ki, "IDIV%k %0" },
 	{ Oxcmp,   Ks, "ucomiss %S0, %S1" },
 	{ Oxcmp,   Kd, "ucomisd %D0, %D1" },
-	{ Oxcmp,   Ki, "cmp%k %0, %1" },
-	{ Oxtest,  Ki, "test%k %0, %1" },
-
-	{ Ospstorel, Ka, "MOVQ %L0, %M1" },
-	{ Ospstorew, Ka, "MOVL %W0, %M1" },
+	{ Oxcmp,   Ki, "CMP%k %0, %1" },
+	{ Oxtest,  Ki, "TEST%k %0, %1" },
 #define X(c, s) \
 	{ Oflag+c, Ki, "set" s " %B=\n\tmovzb%k %B=, %=" },
 	CMP(X)
@@ -2138,7 +2062,7 @@ static void emitins(Ins i, E *e)
 			emitf("neg%k %=", &i, e);
 		else
 			fprintf(e->f,
-				"\txorp%c %sfp%d(%%rip2), %%%s\n",
+				"\txorp%c %sfp%d(%%rip), %%%s\n",
 				"xxsd"[i.cls],
 				T.asloc,
 				stashbits(negmask[i.cls], 16),
@@ -2171,20 +2095,20 @@ static void emitins(Ins i, E *e)
 			val = e->fn->con[i.arg[0].val].bits.i;
 			if (isreg(i.to))
 			if (val >= 0 && val <= UINT32_MAX) {
-				emitf("MOVL %W0, %W=", &i, e);
+				emitf("movl %W0, %W=", &i, e);
 				break;
 			}
 			if (rtype(i.to) == RSlot)
 			if (val < INT32_MIN || val > INT32_MAX) {
-				emitf("MOVL %0, %=", &i, e);
-				emitf("MOVL %0>>32, 4+%=", &i, e);
+				emitf("movl %0, %=", &i, e);
+				emitf("movl %0>>32, 4+%=", &i, e);
 				break;
 			}
 		}
 		if (isreg(i.to)
 		&& t0 == RCon
 		&& e->fn->con[i.arg[0].val].type == CAddr) {
-			emitf("LEA%k %M0, %=", &i, e);
+			emitf("lea%k %M0, %=", &i, e);
 			break;
 		}
 		if (rtype(i.to) == RSlot
@@ -2208,8 +2132,8 @@ static void emitins(Ins i, E *e)
 			assert(isreg(i.to));
 			con = &e->fn->con[i.arg[0].val];
 			sym = str(con->sym.id);
-			emitf("MOVQ %%fs:0, %L=", &i, e);
-			fprintf(e->f, "\tLEAQ %s%s@tpoff",
+			emitf("movq %%fs:0, %L=", &i, e);
+			fprintf(e->f, "\tleaq %s%s@tpoff",
 				sym[0] == '"' ? "" : T.assym, sym);
 			if (con->bits.i)
 				fprintf(e->f, "%+"PRId64,
@@ -2225,12 +2149,14 @@ static void emitins(Ins i, E *e)
 		 * assembly... */
 		switch (rtype(i.arg[0])) {
 		case RCon:
-			fprintf(e->f, "\tCALL ·");
+			/// fprintf(e->f, "\tcallq ");
+			fprintf(e->f, "\tCALL ");
 			emitcon(&e->fn->con[i.arg[0].val], e);
-			fprintf(e->f, "\n");
+			/// fprintf(e->f, "\n");
+			fprintf(e->f, "(SB)\n");
 			break;
 		case RTmp:
-			emitf("CALL *%L0", &i, e);
+			emitf("callq *%L0", &i, e);
 			break;
 		default:
 			die("invalid call argument");
@@ -2268,59 +2194,107 @@ enum {
 	SecBss,
 };
 
-// static void goabi0_emitlnk(char *n, Lnk *l, int s, FILE *f) {
-// 	static char *sec[2][3] = {
-// 		[0][SecText] = ".text",
-// 		[0][SecData] = ".data",
-// 		[0][SecBss] = ".bss",
-// 		[1][SecText] = ".abort \"unreachable\"",
-// 		[1][SecData] = ".section .tdata,\"awT\"",
-// 		[1][SecBss] = ".section .tbss,\"awT\"",
-// 	};
-// 	char *pfx, *sfx;
-// 
-// 	pfx = n[0] == '"' ? "" : T.assym;
-// 	sfx = "";
-// 	if (T.apple && l->thread) {
-// 		l->sec = "__DATA";
-// 		l->secf = "__thread_data,thread_local_regular";
-// 		sfx = "$tlv$init";
-// 		fputs(
-// 			".section __DATA,__thread_vars,"
-// 			"thread_local_variables\n",
-// 			f
-// 		);
-// 		fprintf(f, "%s%s:\n", pfx, n);
-// 		fprintf(f,
-// 			"\t.quad __tlv_bootstrap\n"
-// 			"\t.quad 0\n"
-// 			"\t.quad %s%s%s\n\n",
-// 			pfx, n, sfx
-// 		);
-// 	}
-// 	if (l->sec) {
-// 		fprintf(f, ".section %s", l->sec);
-// 		if (l->secf)
-// 			fprintf(f, ",%s", l->secf);
-// 	} else
-// 		fputs(sec[l->thread != 0][s], f);
-// 	fputc('\n', f);
-// 	if (l->align)
-// 		fprintf(f, ".balign %d\n", l->align);
-// 	if (l->export)
-// 		fprintf(f, ".globl %s%s\n", pfx, n);
-// 	fprintf(f, "%s%s%s:\n", pfx, n, sfx);
-// }
+static int putToDot(char *s, FILE *f) {
+// if s is "foo.whatever" putToDot puts "foo" into f and returns the index of
+// the terminating '.'.
+	int i = 0;
+	for (; *s && *s != '.' ; s++, i++) {
+		fputc(*s, f);
+	}
+	return i;
+}
 
-// static void goabi0_emitfnlnk(char *n, Lnk *l, FILE *f) {
-// 	goabi0_emitlnk(n, l, SecText, f);
-// }
+// s must be "." followed by one or more decimal digits and terminated by
+// another '.' or \x00.
 
-static char first_emitfn = 1;
+static int dotNum(char *s, int *dot) {
+	(*dot)++;
+	s += *dot;
+	int i = 0;
+	for (; *s; s++, (*dot)++) {
+		int c = *s;
+		if (c == '.') {
+			return i;
+		}
+
+		i = 10*i + c - '0';
+	}
+	return i;
+}
+
+static void goabi0_emitlnk(char *n, Lnk *l, int s, FILE *f) {
+	static char *sec[2][3] = {
+		[0][SecText] = "/// .text",
+		[0][SecData] = ".data",
+		[0][SecBss] = ".bss",
+		[1][SecText] = ".abort \"unreachable\"",
+		[1][SecData] = ".section .tdata,\"awT\"",
+		[1][SecBss] = ".section .tbss,\"awT\"",
+	};
+	char *pfx, *sfx;
+
+	pfx = n[0] == '"' ? "" : T.assym;
+	sfx = "";
+	if (T.apple && l->thread) {
+		l->sec = "__DATA";
+		l->secf = "__thread_data,thread_local_regular";
+		sfx = "$tlv$init";
+		fputs(
+			".section __DATA,__thread_vars,"
+			"thread_local_variables\n",
+			f
+		);
+		fprintf(f, "%s%s:\n", pfx, n);
+		fprintf(f,
+			"\t.quad __tlv_bootstrap\n"
+			"\t.quad 0\n"
+			"\t.quad %s%s%s\n\n",
+			pfx, n, sfx
+		);
+	}
+	if (l->sec) {
+		fprintf(f, ".section %s", l->sec);
+		if (l->secf)
+			fprintf(f, ",%s", l->secf);
+	} else
+		fputs(sec[l->thread != 0][s], f);
+	fputc('\n', f);
+	if (l->align)
+		fprintf(f, "/// .balign %d\n", l->align);
+	if (l->export)
+		fprintf(f, "/// .globl %s%s\n", pfx, n);
+	fprintf(f, "/// %s%s%s:\n", pfx, n, sfx);
+}
+
+static void goabi0_emitfnlnk(char *n, Lnk *l, FILE *f) {
+	goabi0_emitlnk(n, l, SecText, f);
+}
+
+static void goabi0_elf_emitfnfin(char *fn, FILE *f) {
+	fprintf(f, "/// .type %s, @function\n", fn);
+	fprintf(f, "/// .size %s, .-%s\n", fn, fn);
+}
+
+static void goabi0_elf_emitfin(FILE *f) {
+	/// static char *sec[3] = { ".rodata", ".rodata", ".rodata" };
+
+	/// emitfin(f ,sec);
+	/// fprintf(f, ".section .note.GNU-stack,\"\",@progbits\n");
+}
+
+static int roundUp(int n, int to) {
+	int m = n % to;
+	if (m) {
+		n += to-m;
+	}
+	return n;
+}
+
+static char firstFn = 1;
 
 static void goabi0_emitfn(Fn *fn, FILE *f) {
-	if (first_emitfn) {
-		first_emitfn = 0;
+	if (firstFn) {
+		firstFn = 0;
 		fprintf(f, "#include \"textflag.h\"\n\n");
 	}
 	static char *ctoa[] = {
@@ -2336,25 +2310,35 @@ static void goabi0_emitfn(Fn *fn, FILE *f) {
 	E *e;
 
 	e = &(E){.f = f, .fn = fn};
-	// goabi0_emitfnlnk(fn->name, &fn->lnk, f);
-	// fputs("\tendbr64\n", f);
-	// if (!fn->leaf || fn->vararg || fn->dynalloc) {
-	// 	e->fp = RBP;
-	// 	fputs("\tpushq %rbp\n\tmovq %rsp, %rbp\n", f);
-	// } else
-	// 	e->fp = RSP;
+	goabi0_emitfnlnk(fn->name, &fn->lnk, f);
+	/// fputs("\tendbr64\n", f);
+	if (!fn->leaf || fn->vararg || fn->dynalloc) {
+		e->fp = RBP;
+		/// fputs("\tpushq %rbp\n\tmovq %rsp, %rbp\n", f);
+	} else
+		e->fp = RSP;
 	framesz(e);
-	fprintf(f, "TEXT ·%s(SB), ", fn->name);
-	if (e->fsz+fn->argBytes == 0) {
-		fprintf(f, "NOSPLIT, ");
+	fprintf(f, "TEXT ·");
+	int dot, fpSlots, spSlots;
+	char *name = fn->name;
+	if (*name == '.') {
+		name++;
+		fprintf(f, "·");
 	}
-	fprintf(f, "$%lu-%i\n", e->fsz, fn->argBytes);
+	dot = putToDot(name, f);
+	fpSlots = dotNum(name, &dot);
+	spSlots = dotNum(name, &dot);
+	fprintf(f, "(SB),$%i-%i\n", roundUp(spSlots*8+e->fsz, 16), 8*fpSlots);
+	fprintf(f, "// fpSlots=%i spSlots=%i fsz=%li\n", fpSlots, spSlots, e->fsz);
+	if (e->fp == RBP) {
+		fputs("\t/// pushq %rbp\n\t/// movq %rsp, %rbp\n", f);
+	}
 	if (e->fsz)
-		fprintf(f, "\tsubq $%"PRIu64", %%rsp\n", e->fsz);
+		fprintf(f, "\t/// subq $%"PRIu64", %%rsp\n", e->fsz);
 	if (fn->vararg) {
 		o = -176;
 		for (r=amd64_goabi0_rsave; r<&amd64_goabi0_rsave[6]; r++, o+=8)
-			fprintf(f, "\tMOVQ %%%s, %d(%%rbp)\n", rname[*r][0], o);
+			fprintf(f, "\tmovq %%%s, %d(%%rbp)\n", rname[*r][0], o);
 		for (n=0; n<8; ++n, o+=16)
 			fprintf(f, "\tmovaps %%xmm%d, %d(%%rbp)\n", n, o);
 	}
@@ -2384,7 +2368,7 @@ static void goabi0_emitfn(Fn *fn, FILE *f) {
 		case Jret0:
 			if (fn->dynalloc)
 				fprintf(f,
-					"\tMOVQ %%rbp, %%rsp\n"
+					"\tmovq %%rbp, %%rsp\n"
 					"\tsubq $%"PRIu64", %%rsp\n",
 					e->fsz + e->nclob * 8);
 			for (r=&amd64_goabi0_rclob[NCLR]; r>amd64_goabi0_rclob;)
@@ -2393,7 +2377,7 @@ static void goabi0_emitfn(Fn *fn, FILE *f) {
 					emitf("popq %L0", &itmp, e);
 				}
 			if (e->fp == RBP)
-				fputs("\tleave\n", f);
+				fputs("\t/// leave\n", f);
 			else if (e->fsz)
 				fprintf(f,
 					"\taddq $%"PRIu64", %%rsp\n",
@@ -2425,6 +2409,8 @@ static void goabi0_emitfn(Fn *fn, FILE *f) {
 		}
 	}
 	id0 += fn->nblk;
+	if (!T.apple)
+		goabi0_elf_emitfnfin(fn->name, f);
 }
 
 /* eliminate sub-word abi op
@@ -2433,7 +2419,7 @@ static void goabi0_emitfn(Fn *fn, FILE *f) {
  * words with arbitrary high
  * bits
  */
-static void goabi0_elimsb(Fn *fn) {
+static void goabi0_abi0(Fn *fn) {
 	Blk *b;
 	Ins *i;
 
@@ -2451,7 +2437,7 @@ static void goabi0_elimsb(Fn *fn) {
 
 Target T_amd64_goabi0 = {
 	.name = "amd64_goabi0",
-	.emitfin = elf_emitfin,
+	.emitfin = goabi0_elf_emitfin,
 	.asloc = ".L",
 	.gpr0 = RAX,
 	.ngpr = NGPR,
@@ -2464,8 +2450,9 @@ Target T_amd64_goabi0 = {
 	.retregs = amd64_goabi0_retregs,
 	.argregs = amd64_goabi0_argregs,
 	.memargs = goabi0_memargs,
-	.abi0 = goabi0_elimsb,
-	.abi1 = amd64_goabi0_abi1,
+	.abi0 = goabi0_abi0,
+	.abi1 = amd64_goabi0_abi,
 	.isel = goabi0_isel,
 	.emitfn = goabi0_emitfn,
+	.isAmd64GoABI0 = 1,
 };

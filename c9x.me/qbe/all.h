@@ -9,10 +9,10 @@
 #define die(...) die_(__FILE__, __VA_ARGS__)
 
 #define trc(...) do { \
-	__builtin_fprintf(stderr, "TRC %s:%s:%i:", __FILE__, __func__, __LINE__); \
-	__builtin_fprintf(stderr, " " __VA_ARGS__); \
-	__builtin_fprintf(stderr, "\n"); \
-	} while(0);
+	fprintf(stderr, "TRC %s:%s:%i:", __FILE__, __func__, __LINE__); \
+	fprintf(stderr, " " __VA_ARGS__); \
+	fprintf(stderr, "\n"); \
+} while(0);
 
 typedef unsigned char uchar;
 typedef unsigned int uint;
@@ -68,6 +68,8 @@ struct Target {
 	void (*emitfin)(FILE *);
 	char asloc[4];
 	char assym[4];
+
+	char isAmd64GoABI0;
 };
 
 #define BIT(n) ((bits)1 << (n))
@@ -108,11 +110,13 @@ enum {
 #define MEM(x)   (Ref){RMem, x}
 #define INT(x)   (Ref){RInt, (x)&0x1fffffff}
 
+// Ref equality, a == b
 static inline int req(Ref a, Ref b)
 {
 	return a.type == b.type && a.val == b.val;
 }
 
+// Ref type, -1 if r is R
 static inline int rtype(Ref r)
 {
 	if (req(r, R))
@@ -416,9 +420,6 @@ struct Fn {
 	char leaf;
 	char name[NString];
 	Lnk lnk;
-
-	// Go ABI0
-	int argBytes;
 };
 
 struct Typ {
@@ -532,6 +533,7 @@ void bsdiff(BSet *, BSet *);
 int bsequal(BSet *, BSet *);
 int bsiter(BSet *, int *);
 
+// bit set has 'elt'
 static inline int
 bshas(BSet *bs, uint elt)
 {
