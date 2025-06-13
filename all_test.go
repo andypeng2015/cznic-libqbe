@@ -25,8 +25,6 @@ import (
 )
 
 var (
-	goos       = runtime.GOOS
-	goarch     = runtime.GOARCH
 	gomaxprocs = runtime.GOMAXPROCS(-1)
 	cc         string
 	re         *regexp.Regexp
@@ -258,7 +256,7 @@ func TestParser(t *testing.T) {
 
 func Example_amd64Sysv() {
 	const src = `# SSA for TCC test 00_assignment.c
-export function w $xmain() {
+export function w $main() {
 @start.0
 	%a.0 =w copy 0
 	%a.0 =w copy 42
