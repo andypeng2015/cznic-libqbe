@@ -101,6 +101,7 @@ type cnv struct {
 	typeW     *typ
 	vaSlots   int
 	wordSize  int64
+	wordTag   string
 }
 
 func newCnv(ast *parser.CST, wordSize int64) (r *cnv) {
@@ -109,6 +110,10 @@ func newCnv(ast *parser.CST, wordSize int64) (r *cnv) {
 	paramArgc := &param{typ: typeW, name: "argc"}
 	paramArgv := &param{typ: typePtr, name: "argv"}
 	paramTLS := &param{typ: typePtr, name: "tls"}
+	wordTag := "l"
+	if wordSize == 4 {
+		wordTag = "w"
+	}
 	return &cnv{
 		ast:       ast,
 		buf:       bytes.NewBuffer(nil),
@@ -119,6 +124,7 @@ func newCnv(ast *parser.CST, wordSize int64) (r *cnv) {
 		typePtr:   typePtr,
 		typeW:     typeW,
 		wordSize:  wordSize,
+		wordTag:   wordTag,
 	}
 }
 
@@ -275,6 +281,14 @@ func (c *cnv) funcDef2(n *parser.FuncDefNode) {
 	for i, v := range n.Blocks {
 		c.block2(i, v)
 	}
+	if c.vaSlots != 0 {
+		c.w("\n@.defer.")
+		c.w("\n\t%%._%s =%[1]s load%[1]s $.fp.tls.0", c.wordTag)
+		c.w("\n\tstorel %%._%s, $.sp.0", c.wordTag)
+		c.w("\n\tstore%s 0, $.sp.%v", c.wordTag, c.wordSize)
+		c.w("\n\tcall $\"modernc·org∕libc·TLSFree\"()")
+		c.w("\n\tret")
+	}
 	c.w("\n}")
 }
 
@@ -292,7 +306,11 @@ func (c *cnv) block2(i int, n *parser.BlockNode) {
 	c.w("%s", source(n.Label))
 	if i == 0 {
 		if c.vaSlots != 0 {
-			c.w("\n\t%%.bp. =l alloc8 %v #TODO", 8*(c.vaSlots+1))
+			c.w("\n\t%%._%s =%[1]s load%[1]s $.fp.tls.0", c.wordTag)
+			c.w("\n\tstorel %%._%s, $.sp.0", c.wordTag)
+			c.w("\n\tstore%s %v, $.sp.%v", c.wordTag, 8*(c.vaSlots+1), c.wordSize)
+			c.w("\n\tcall $\"modernc·org∕libc·TLSAlloc\"()")
+			c.w("\n\t%%.bp. =%s load%[1]s $.sp.%v", c.wordTag, 2*c.wordSize)
 		}
 		for _, v := range c.stackIn[1:] { // skip tls at [0]
 			c.w("\n\t%%%s =%s load%[2]s $.fp.%[1]s.%[3]v", v.Name(), c.typeTag(v), v.Offset())
@@ -315,7 +333,12 @@ func (c *cnv) block2(i int, n *parser.BlockNode) {
 		default:
 			panic(todo("", len(c.fnOut)))
 		}
-		c.w("\n\tret")
+		switch {
+		case c.vaSlots != 0:
+			c.w("\n\tjmp @.defer.")
+		default:
+			c.w("\n\tret")
+		}
 	default:
 		c.w("%s", source(n.Jump))
 	}
@@ -381,8 +404,8 @@ func (c *cnv) call1(n *parser.CallNode) {
 }
 
 func (c *cnv) call2(n *parser.CallNode) {
-	c.w("\n\t%%._l =l loadl $.fp.tls.0")
-	c.w("\n\tstorel %%._l, $.sp.0")
+	c.w("\n\t%%._%s =%[1]s load%[1]s $.fp.tls.0", c.wordTag)
+	c.w("\n\tstore%s %%._%[1]s, $.sp.0", c.wordTag)
 	seenDots := false
 	var spSlot, vaSlot int
 	for _, v := range n.Args {
