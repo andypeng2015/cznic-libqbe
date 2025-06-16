@@ -1683,15 +1683,24 @@ static char isZeroDot(char *s) {
 }
 
 static void putFpSp(char *s, FILE *f) {
-	if (isFp(s)) {
-		if (isZeroDot(s+4)) {
-			fprintf(f, "tls+");
-		} else {
-			fprintf(f, "x+");
-		}
-	}
+	int fp;
+	fp = isFp(s);
 	for (char *d = s+4; *d; d++) {
-		fputc(*d, f);
+		switch (fp) {
+		case 1:
+			switch (*d) {
+			case '.':
+				fputc('+', f);
+				break;
+			default:
+				fputc(*d, f);
+				break;
+			}
+			break;
+		default:
+			fputc(*d, f);
+			break;
+		}
 	}
 	fputc('(', f);
 	for (int i = 1; i < 3; i++) {

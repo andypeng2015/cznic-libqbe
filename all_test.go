@@ -281,8 +281,8 @@ data $.ts.1 = { b "%d, %d\n\x00" }
 	// Output:
 	// .text
 	// .balign 16
-	// .globl xmain
-	// xmain:
+	// .globl main
+	// main:
 	// 	endbr64
 	// 	pushq %rbp
 	// 	movq %rsp, %rbp
@@ -302,9 +302,9 @@ data $.ts.1 = { b "%d, %d\n\x00" }
 	// 	movl $0, %eax
 	// 	leave
 	// 	ret
-	// .type xmain, @function
-	// .size xmain, .-xmain
-	// /* end function xmain */
+	// .type main, @function
+	// .size main, .-main
+	// /* end function main */
 	//
 	// .data
 	// .balign 8
@@ -345,15 +345,16 @@ data $.ts.1 = { b "%d, %d\n\x00" }
 		return
 	}
 	fmt.Printf("%s", asm.Bytes())
+
 	// Output:
 	// #include "textflag.h"
 	//
 	// /// .text
 	// /// .balign 16
-	// /// .globl __qbe_main.4.4
-	// /// __qbe_main.4.4:
-	// TEXT ·__qbe_main(SB),$80-32
-	// // fpSlots=4 spSlots=4 fsz=48
+	// /// .globl __qbe_main.32.28
+	// /// __qbe_main.32.28:
+	// TEXT ·__qbe_main(SB),$80-28
+	// // frame=32 args=28 fsz=48
 	// 	/// pushq %rbp
 	// 	/// movq %rsp, %rbp
 	// 	/// subq $48, %rsp
@@ -384,12 +385,12 @@ data $.ts.1 = { b "%d, %d\n\x00" }
 	// 	MOVL $12, -32(BP)
 	// 	MOVL $34, -24(BP)
 	// 	CALL printf(SB)
-	// 	MOVL $0, x+24(FP)
+	// 	MOVL $0, ret+24(FP)
 	// 	/// leave
 	// 	RET
-	// /// .type __qbe_main.4.4, @function
-	// /// .size __qbe_main.4.4, .-__qbe_main.4.4
-	// /* end function __qbe_main.4.4 */
+	// /// .type __qbe_main.32.28, @function
+	// /// .size __qbe_main.32.28, .-__qbe_main.32.28
+	// /* end function __qbe_main.32.28 */
 	//
 	// DATA ·ts·0<>+0(SB)/1, $37
 	// DATA ·ts·0<>+1(SB)/1, $100
