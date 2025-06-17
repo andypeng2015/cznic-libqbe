@@ -19,7 +19,7 @@ clean:
 
 edit:
 	@touch log
-	@if [ -f "Session.vim" ]; then gvim -S & else gvim -p Makefile c9x.me/qbe/Makefile go.mod builder.json all_test.go generator.go libqbe.go c9x.me/qbe/amd64/goabi0.c & fi
+	@if [ -f "Session.vim" ]; then gvim -S & else gvim -p Makefile c9x.me/qbe/Makefile go.mod builder.json all_test.go generator.go libqbe.go goabi0.go c9x.me/qbe/amd64/goabi0.c & fi
 
 editor:
 	gofmt -l -s -w .

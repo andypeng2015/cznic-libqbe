@@ -106,6 +106,9 @@ void amd64_goabi0_emitdat(Dat *d, FILE *f) {
 		case '.':
 			putB7(d->name, f);
 			fprintf(f, "<>+%li(SB)/1, $%lu", n++, d->u.num);
+			if (d->u.num >= ' ' && d->u.num < 0x7f) {
+				fprintf(f, "\t// '%c'", (int)d->u.num);
+			}
 			break;
 		default:
 			die("TODO");
