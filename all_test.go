@@ -348,11 +348,14 @@ data $.ts.1 = { b "%d, %d\n\x00" }
 
 	// Output:
 	// #include "textflag.h"
-	//
+	// 
 	// /// .text
 	// /// .balign 16
 	// /// .globl __qbe_main.32.28
 	// /// __qbe_main.32.28:
+	// 	/// endbr64
+	// 	/// pushq %rbp
+	// 	/// movq %rsp, %rbp
 	// TEXT ·__qbe_main(SB),$48-28
 	// // frame=32 args=28 fsz=16
 	// 	/// pushq %rbp
@@ -403,14 +406,14 @@ data $.ts.1 = { b "%d, %d\n\x00" }
 	// /// .type __qbe_main.32.28, @function
 	// /// .size __qbe_main.32.28, .-__qbe_main.32.28
 	// /* end function __qbe_main.32.28 */
-	//
+	// 
 	// DATA ·ts·0<>+0(SB)/1, $37	// '%'
 	// DATA ·ts·0<>+1(SB)/1, $100	// 'd'
 	// DATA ·ts·0<>+2(SB)/1, $10
 	// DATA ·ts·0<>+3(SB)/1, $0
 	// GLOBL ·ts·0<>+0(SB), RODATA, $4
 	// /* end data */
-	//
+	// 
 	// DATA ·ts·1<>+0(SB)/1, $37	// '%'
 	// DATA ·ts·1<>+1(SB)/1, $100	// 'd'
 	// DATA ·ts·1<>+2(SB)/1, $44	// ','

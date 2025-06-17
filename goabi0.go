@@ -150,6 +150,7 @@ func (c *cnv) cnv() (abi0 []byte, err error) {
 	for _, v := range c.ast.Defs {
 		c.def2(v)
 	}
+	// trc("\n%s", c.buf.Bytes())
 	return c.buf.Bytes(), nil
 }
 
@@ -366,12 +367,10 @@ func (c *cnv) typeTag(t goabi0.Type) string {
 
 func (c *cnv) inst1(n parser.Node) {
 	switch x := n.(type) {
-	case *parser.CopyNode:
-		// ok
 	case *parser.CallNode:
 		c.call1(x)
 	default:
-		panic(todo("%v: %T (%v:)", n.Position(), x, origin(1)))
+		// ok
 	}
 }
 

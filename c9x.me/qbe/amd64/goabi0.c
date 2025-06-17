@@ -1531,24 +1531,24 @@ static void goabi0_isel(Fn *fn) {
 }
 
 #define CMP(X) \
-	X(Ciule,      "be") \
-	X(Ciult,      "b")  \
-	X(Cisle,      "le") \
-	X(Cislt,      "l")  \
-	X(Cisgt,      "g")  \
-	X(Cisge,      "ge") \
-	X(Ciugt,      "a")  \
-	X(Ciuge,      "ae") \
-	X(Cieq,       "z")  \
-	X(Cine,       "nz") \
-	X(NCmpI+Cfle, "be") \
-	X(NCmpI+Cflt, "b")  \
-	X(NCmpI+Cfgt, "a")  \
-	X(NCmpI+Cfge, "ae") \
-	X(NCmpI+Cfeq, "z")  \
-	X(NCmpI+Cfne, "nz") \
-	X(NCmpI+Cfo,  "np") \
-	X(NCmpI+Cfuo, "p")
+	X(Ciule,      "BE") \
+	X(Ciult,      "B")  \
+	X(Cisle,      "LE") \
+	X(Cislt,      "L")  \
+	X(Cisgt,      "G")  \
+	X(Cisge,      "GE") \
+	X(Ciugt,      "A")  \
+	X(Ciuge,      "AE") \
+	X(Cieq,       "Z")  \
+	X(Cine,       "NZ") \
+	X(NCmpI+Cfle, "BE") \
+	X(NCmpI+Cflt, "B")  \
+	X(NCmpI+Cfgt, "A")  \
+	X(NCmpI+Cfge, "AE") \
+	X(NCmpI+Cfeq, "Z")  \
+	X(NCmpI+Cfne, "NZ") \
+	X(NCmpI+Cfo,  "NP") \
+	X(NCmpI+Cfuo, "P")
 
 typedef struct E E;
 
@@ -1580,14 +1580,14 @@ static void framesz(E *e) {
 }
 
 static char *rname[][4] = {
-	[RAX] = {"AX", "eax", "ax", "al"},
-	[RBX] = {"BX", "ebx", "bx", "bl"},
-	[RCX] = {"CX", "ecx", "cx", "cl"},
-	[RDX] = {"DX", "edx", "dx", "dl"},
-	[RSI] = {"SI", "esi", "si", "sil"},
-	[RDI] = {"DI", "edi", "di", "dil"},
-	[RBP] = {"BP", "ebp", "bp", "bpl"},
-	[RSP] = {"SP", "esp", "sp", "spl"},
+	[RAX] = {"AX", "AX", "ax", "al"},
+	[RBX] = {"BX", "BX", "bx", "bl"},
+	[RCX] = {"CX", "CX", "cx", "cl"},
+	[RDX] = {"DX", "DX", "dx", "dl"},
+	[RSI] = {"SI", "SI", "si", "sil"},
+	[RDI] = {"DI", "DI", "di", "dil"},
+	[RBP] = {"BP", "BP", "bp", "bpl"},
+	[RSP] = {"SP", "SP", "sp", "spl"},
 	[R8 ] = {"R8" , "r8d", "r8w", "r8b"},
 	[R9 ] = {"R9" , "r9d", "r9w", "r9b"},
 	[R10] = {"R10", "r10d", "r10w", "r10b"},
@@ -1992,7 +1992,8 @@ static struct {
 	{ Oxidiv,  Ki, "IDIV%k %0" },
 	{ Oxcmp,   Ks, "ucomiss %S0, %S1" },
 	{ Oxcmp,   Kd, "ucomisd %D0, %D1" },
-	{ Oxcmp,   Ki, "CMP%k %0, %1" },
+	///{ Oxcmp,   Ki, "CMP%k %0, %1" },
+	{ Oxcmp,   Ki, "CMP%k %1, %0" },
 	{ Oxtest,  Ki, "TEST%k %0, %1" },
 #define X(c, s) \
 	{ Oflag+c, Ki, "set" s " %B=\n\tmovzb%k %B=, %=" },
@@ -2320,10 +2321,10 @@ static void goabi0_emitfn(Fn *fn, FILE *f) {
 
 	e = &(E){.f = f, .fn = fn};
 	goabi0_emitfnlnk(fn->name, &fn->lnk, f);
-	/// fputs("\tendbr64\n", f);
+	fputs("\t/// endbr64\n", f);
 	if (!fn->leaf || fn->vararg || fn->dynalloc) {
 		e->fp = RBP;
-		/// fputs("\tpushq %rbp\n\tmovq %rsp, %rbp\n", f);
+		fputs("\t/// pushq %rbp\n\t/// movq %rsp, %rbp\n", f);
 	} else
 		e->fp = RSP;
 	framesz(e);
@@ -2364,7 +2365,7 @@ static void goabi0_emitfn(Fn *fn, FILE *f) {
 				if (b->pred[p]->id >= b->id)
 					break;
 			if (p != b->npred)
-				fprintf(f, ".p2align 4\n");
+				fprintf(f, "// .p2align 4\n");
 			fprintf(f, "%sbb%d:\n", T.asloc, id0+b->id);
 		}
 		for (i=b->ins; i!=&b->ins[b->nins]; i++)
@@ -2396,7 +2397,7 @@ static void goabi0_emitfn(Fn *fn, FILE *f) {
 		case Jjmp:
 		Jmp:
 			if (b->s1 != b->link)
-				fprintf(f, "\tjmp %sbb%d\n",
+				fprintf(f, "\tJMP %sbb%d\n",
 					T.asloc, id0+b->s1->id);
 			else
 				lbl = 0;
@@ -2410,7 +2411,7 @@ static void goabi0_emitfn(Fn *fn, FILE *f) {
 					b->s2 = s;
 				} else
 					c = cmpneg(c);
-				fprintf(f, "\tj%s %sbb%d\n", ctoa[c],
+				fprintf(f, "\tJ%s %sbb%d\n", ctoa[c],
 					T.asloc, id0+b->s2->id);
 				goto Jmp;
 			}
@@ -2447,7 +2448,7 @@ static void goabi0_abi0(Fn *fn) {
 Target T_amd64_goabi0 = {
 	.name = "amd64_goabi0",
 	.emitfin = goabi0_elf_emitfin,
-	.asloc = ".L",
+	.asloc = "l",
 	.gpr0 = RAX,
 	.ngpr = NGPR,
 	.fpr0 = XMM0,
