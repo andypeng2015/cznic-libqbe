@@ -2,7 +2,6 @@
 .balign 8
 _ret:
 	.quad 0
-/* end data */
 
 .text
 .balign 16
@@ -23,5 +22,4 @@ _test:
 Lbb2:
 	leave
 	ret
-/* end function test */
 

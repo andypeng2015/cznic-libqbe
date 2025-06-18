@@ -13,5 +13,4 @@ Lbb2:
 	jmp Lbb2
 Lbb4:
 	ret
-/* end function f */
 

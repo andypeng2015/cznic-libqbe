@@ -33,5 +33,4 @@ Lbb10:
 	movl %edx, %eax
 Lbb11:
 	ret
-/* end function strspn_ */
 

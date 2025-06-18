@@ -15,7 +15,6 @@ Lbb2:
 	jmp Lbb2
 Lbb4:
 	ret
-/* end function t0 */
 
 .text
 .balign 16
@@ -34,5 +33,4 @@ Lbb7:
 	jmp Lbb7
 Lbb9:
 	ret
-/* end function t1 */
 

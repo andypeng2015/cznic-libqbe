@@ -45,7 +45,8 @@ data(Dat *d)
 		return;
 	emitdat(d, outf);
 	if (d->type == DEnd) {
-		fputs("/* end data */\n\n", outf);
+		/// fputs("/* end data */\n\n", outf);
+		fputs("\n", outf);
 		freeall();
 	}
 }
@@ -107,7 +108,8 @@ func(Fn *fn)
 			fn->rpo[n]->link = fn->rpo[n+1];
 	if (!dbg) {
 		T.emitfn(fn, outf);
-		fprintf(outf, "/* end function %s */\n\n", fn->name);
+		/// fprintf(outf, "/* end function %s */\n\n", fn->name);
+		fputs("\n", outf);
 	} else
 		fprintf(stderr, "\n");
 	freeall();

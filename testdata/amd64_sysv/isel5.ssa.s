@@ -14,14 +14,12 @@ main:
 	ret
 .type main, @function
 .size main, .-main
-/* end function main */
 
 .data
 .balign 8
 fmt:
 	.ascii "%.06f\n"
 	.byte 0
-/* end data */
 
 /* floating point constants */
 .section .rodata

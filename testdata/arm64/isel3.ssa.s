@@ -11,7 +11,6 @@ slt:
 	ret
 .type slt, @function
 .size slt, .-slt
-/* end function slt */
 
 .text
 .balign 16
@@ -26,7 +25,6 @@ sle:
 	ret
 .type sle, @function
 .size sle, .-sle
-/* end function sle */
 
 .text
 .balign 16
@@ -41,7 +39,6 @@ sgt:
 	ret
 .type sgt, @function
 .size sgt, .-sgt
-/* end function sgt */
 
 .text
 .balign 16
@@ -56,7 +53,6 @@ sge:
 	ret
 .type sge, @function
 .size sge, .-sge
-/* end function sge */
 
 .text
 .balign 16
@@ -71,7 +67,6 @@ ult:
 	ret
 .type ult, @function
 .size ult, .-ult
-/* end function ult */
 
 .text
 .balign 16
@@ -86,7 +81,6 @@ ule:
 	ret
 .type ule, @function
 .size ule, .-ule
-/* end function ule */
 
 .text
 .balign 16
@@ -101,7 +95,6 @@ ugt:
 	ret
 .type ugt, @function
 .size ugt, .-ugt
-/* end function ugt */
 
 .text
 .balign 16
@@ -116,7 +109,6 @@ uge:
 	ret
 .type uge, @function
 .size uge, .-uge
-/* end function uge */
 
 .text
 .balign 16
@@ -131,7 +123,6 @@ eq:
 	ret
 .type eq, @function
 .size eq, .-eq
-/* end function eq */
 
 .text
 .balign 16
@@ -146,6 +137,5 @@ ne:
 	ret
 .type ne, @function
 .size ne, .-ne
-/* end function ne */
 
 .section .note.GNU-stack,"",@progbits

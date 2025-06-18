@@ -16,7 +16,6 @@ Lbb2:
 	jnz Lbb2
 	movb $0, (%rax, %rdx, 1)
 	ret
-/* end function alpha */
 
 .text
 .balign 16
@@ -61,5 +60,4 @@ _test:
 	subq $-80, %rsp
 	leave
 	ret
-/* end function test */
 

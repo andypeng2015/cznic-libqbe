@@ -5,7 +5,6 @@ g:
 	ret
 .type g, @function
 .size g, .-g
-/* end function g */
 
 .text
 .balign 16
@@ -31,7 +30,6 @@ f:
 	ret
 .type f, @function
 .size f, .-f
-/* end function f */
 
 .text
 .balign 16
@@ -53,6 +51,5 @@ main:
 	ret
 .type main, @function
 .size main, .-main
-/* end function main */
 
 .section .note.GNU-stack,"",@progbits

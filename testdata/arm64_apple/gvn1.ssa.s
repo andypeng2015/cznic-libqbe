@@ -8,5 +8,4 @@ _test:
 	add	w0, w0, w1
 	ldp	x29, x30, [sp], 16
 	ret
-/* end function test */
 

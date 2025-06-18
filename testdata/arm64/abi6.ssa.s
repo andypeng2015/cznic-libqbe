@@ -3,7 +3,6 @@
 dfmt:
 	.ascii "double: %g\n"
 	.byte 0
-/* end data */
 
 .text
 .balign 16
@@ -115,6 +114,5 @@ f:
 	ret
 .type f, @function
 .size f, .-f
-/* end function f */
 
 .section .note.GNU-stack,"",@progbits

@@ -7,7 +7,6 @@ f0:
 	ret
 .type f0, @function
 .size f0, .-f0
-/* end function f0 */
 
 .text
 .balign 16
@@ -18,7 +17,6 @@ f1:
 	ret
 .type f1, @function
 .size f1, .-f1
-/* end function f1 */
 
 .text
 .balign 16
@@ -29,7 +27,6 @@ f2:
 	ret
 .type f2, @function
 .size f2, .-f2
-/* end function f2 */
 
 .text
 .balign 16
@@ -40,7 +37,6 @@ f3:
 	ret
 .type f3, @function
 .size f3, .-f3
-/* end function f3 */
 
 .text
 .balign 16
@@ -51,6 +47,5 @@ f4:
 	ret
 .type f4, @function
 .size f4, .-f4
-/* end function f4 */
 
 .section .note.GNU-stack,"",@progbits

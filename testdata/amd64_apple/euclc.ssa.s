@@ -18,5 +18,4 @@ Lbb2:
 Lbb5:
 	movl %esi, %eax
 	ret
-/* end function test */
 

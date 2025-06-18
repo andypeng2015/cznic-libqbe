@@ -12,5 +12,4 @@ Lbb2:
 	jnz Lbb2
 	movl %eax, _a(%rip)
 	ret
-/* end function test */
 

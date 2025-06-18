@@ -58,7 +58,6 @@ qbeprint0:
 	ret
 .type qbeprint0, @function
 .size qbeprint0, .-qbeprint0
-/* end function qbeprint0 */
 
 .text
 .balign 16
@@ -87,7 +86,6 @@ qbecall0:
 	ret
 .type qbecall0, @function
 .size qbecall0, .-qbecall0
-/* end function qbecall0 */
 
 .text
 .balign 16
@@ -149,7 +147,6 @@ qbeprint1:
 	ret
 .type qbeprint1, @function
 .size qbeprint1, .-qbeprint1
-/* end function qbeprint1 */
 
 .text
 .balign 16
@@ -179,7 +176,6 @@ qbecall1:
 	ret
 .type qbecall1, @function
 .size qbecall1, .-qbecall1
-/* end function qbecall1 */
 
 .text
 .balign 16
@@ -241,7 +237,6 @@ qbeprint2:
 	ret
 .type qbeprint2, @function
 .size qbeprint2, .-qbeprint2
-/* end function qbeprint2 */
 
 .text
 .balign 16
@@ -270,7 +265,6 @@ qbecall2:
 	ret
 .type qbecall2, @function
 .size qbecall2, .-qbecall2
-/* end function qbecall2 */
 
 .text
 .balign 16
@@ -332,7 +326,6 @@ qbeprint3:
 	ret
 .type qbeprint3, @function
 .size qbeprint3, .-qbeprint3
-/* end function qbeprint3 */
 
 .text
 .balign 16
@@ -362,7 +355,6 @@ qbecall3:
 	ret
 .type qbecall3, @function
 .size qbecall3, .-qbecall3
-/* end function qbecall3 */
 
 .text
 .balign 16
@@ -424,7 +416,6 @@ qbeprint4:
 	ret
 .type qbeprint4, @function
 .size qbeprint4, .-qbeprint4
-/* end function qbeprint4 */
 
 .text
 .balign 16
@@ -453,7 +444,6 @@ qbecall4:
 	ret
 .type qbecall4, @function
 .size qbecall4, .-qbecall4
-/* end function qbecall4 */
 
 .text
 .balign 16
@@ -515,7 +505,6 @@ qbeprint5:
 	ret
 .type qbeprint5, @function
 .size qbeprint5, .-qbeprint5
-/* end function qbeprint5 */
 
 .text
 .balign 16
@@ -545,7 +534,6 @@ qbecall5:
 	ret
 .type qbecall5, @function
 .size qbecall5, .-qbecall5
-/* end function qbecall5 */
 
 .text
 .balign 16
@@ -608,7 +596,6 @@ qbeprint6:
 	ret
 .type qbeprint6, @function
 .size qbeprint6, .-qbeprint6
-/* end function qbeprint6 */
 
 .text
 .balign 16
@@ -639,7 +626,6 @@ qbecall6:
 	ret
 .type qbecall6, @function
 .size qbecall6, .-qbecall6
-/* end function qbecall6 */
 
 .text
 .balign 16
@@ -702,7 +688,6 @@ qbeprint7:
 	ret
 .type qbeprint7, @function
 .size qbeprint7, .-qbeprint7
-/* end function qbeprint7 */
 
 .text
 .balign 16
@@ -733,6 +718,5 @@ qbecall7:
 	ret
 .type qbecall7, @function
 .size qbecall7, .-qbecall7
-/* end function qbecall7 */
 
 .section .note.GNU-stack,"",@progbits

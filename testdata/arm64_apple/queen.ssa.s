@@ -104,7 +104,6 @@ L12:
 	mov	w0, w2
 	ldp	x29, x30, [sp], 16
 	ret
-/* end function chk */
 
 .text
 .balign 4
@@ -195,7 +194,6 @@ L23:
 	ldr	x23, [x29, 24]
 	ldp	x29, x30, [sp], 64
 	ret
-/* end function go */
 
 .text
 .balign 4
@@ -246,23 +244,19 @@ L28:
 	ldr	x19, [x29, 24]
 	ldp	x29, x30, [sp], 32
 	ret
-/* end function main */
 
 .data
 .balign 8
 _glo1:
 	.int 0
-/* end data */
 
 .data
 .balign 8
 _glo2:
 	.int 0
-/* end data */
 
 .data
 .balign 8
 _glo3:
 	.quad 0
-/* end data */
 

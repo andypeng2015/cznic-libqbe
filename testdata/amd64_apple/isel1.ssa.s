@@ -10,5 +10,4 @@ _f:
 	addq %rcx, %rax
 	movl (%rax), %eax
 	ret
-/* end function f */
 

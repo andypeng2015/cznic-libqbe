@@ -2,14 +2,12 @@
 .balign 4
 i:
 	.int 42
-/* end data */
 
 .data
 .balign 1
 fmti:
 	.ascii "i%d==%d\n"
 	.byte 0
-/* end data */
 
 .section .tdata,"awT"
 .balign 8
@@ -18,14 +16,12 @@ x:
 	.int 2
 	.int 3
 	.int 4
-/* end data */
 
 .data
 .balign 1
 fmtx:
 	.ascii "*(x+%d)==%d\n"
 	.byte 0
-/* end data */
 
 .text
 .balign 16
@@ -84,7 +80,6 @@ main:
 	ret
 .type main, @function
 .size main, .-main
-/* end function main */
 
 .text
 .balign 16
@@ -95,7 +90,6 @@ thread:
 	ret
 .type thread, @function
 .size thread, .-thread
-/* end function thread */
 
 .text
 .balign 16
@@ -106,7 +100,6 @@ xaddr:
 	ret
 .type xaddr, @function
 .size xaddr, .-xaddr
-/* end function xaddr */
 
 .text
 .balign 16
@@ -117,7 +110,6 @@ xaddroff4:
 	ret
 .type xaddroff4, @function
 .size xaddroff4, .-xaddroff4
-/* end function xaddroff4 */
 
 .text
 .balign 16
@@ -129,7 +121,6 @@ xaddroff:
 	ret
 .type xaddroff, @function
 .size xaddroff, .-xaddroff
-/* end function xaddroff */
 
 .text
 .balign 16
@@ -141,6 +132,5 @@ xvalcnt:
 	ret
 .type xvalcnt, @function
 .size xvalcnt, .-xvalcnt
-/* end function xvalcnt */
 
 .section .note.GNU-stack,"",@progbits

@@ -429,6 +429,5 @@ chacha20_rounds_qbe:
 	ret
 .type chacha20_rounds_qbe, @function
 .size chacha20_rounds_qbe, .-chacha20_rounds_qbe
-/* end function chacha20_rounds_qbe */
 
 .section .note.GNU-stack,"",@progbits

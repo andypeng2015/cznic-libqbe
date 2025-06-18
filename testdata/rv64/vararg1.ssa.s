@@ -30,7 +30,6 @@ f:
 	ret
 .type f, @function
 .size f, .-f
-/* end function f */
 
 .text
 .balign 16
@@ -59,6 +58,5 @@ g:
 	ret
 .type g, @function
 .size g, .-g
-/* end function g */
 
 .section .note.GNU-stack,"",@progbits

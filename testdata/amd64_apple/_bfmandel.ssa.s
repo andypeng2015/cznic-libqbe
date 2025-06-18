@@ -8551,5 +8551,4 @@ Lbb1906:
 Lbb1908:
 	addq $-72, %rax
 	jmp Lbb18
-/* end function main */
 

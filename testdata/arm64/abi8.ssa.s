@@ -3,13 +3,11 @@
 ctoqbestr:
 	.ascii "c->qbe(%d)"
 	.byte 0
-/* end data */
 
 .data
 .balign 8
 emptystr:
 	.byte 0
-/* end data */
 
 .text
 .balign 16
@@ -34,7 +32,6 @@ qfn0:
 	ret
 .type qfn0, @function
 .size qfn0, .-qfn0
-/* end function qfn0 */
 
 .text
 .balign 16
@@ -70,7 +67,6 @@ qfn1:
 	ret
 .type qfn1, @function
 .size qfn1, .-qfn1
-/* end function qfn1 */
 
 .text
 .balign 16
@@ -106,7 +102,6 @@ qfn2:
 	ret
 .type qfn2, @function
 .size qfn2, .-qfn2
-/* end function qfn2 */
 
 .text
 .balign 16
@@ -142,7 +137,6 @@ qfn3:
 	ret
 .type qfn3, @function
 .size qfn3, .-qfn3
-/* end function qfn3 */
 
 .text
 .balign 16
@@ -172,7 +166,6 @@ qfn4:
 	ret
 .type qfn4, @function
 .size qfn4, .-qfn4
-/* end function qfn4 */
 
 .text
 .balign 16
@@ -206,7 +199,6 @@ qfn5:
 	ret
 .type qfn5, @function
 .size qfn5, .-qfn5
-/* end function qfn5 */
 
 .text
 .balign 16
@@ -236,7 +228,6 @@ qfn6:
 	ret
 .type qfn6, @function
 .size qfn6, .-qfn6
-/* end function qfn6 */
 
 .text
 .balign 16
@@ -258,7 +249,6 @@ qfn7:
 	ret
 .type qfn7, @function
 .size qfn7, .-qfn7
-/* end function qfn7 */
 
 .text
 .balign 16
@@ -280,7 +270,6 @@ qfn8:
 	ret
 .type qfn8, @function
 .size qfn8, .-qfn8
-/* end function qfn8 */
 
 .text
 .balign 16
@@ -305,7 +294,6 @@ qfn9:
 	ret
 .type qfn9, @function
 .size qfn9, .-qfn9
-/* end function qfn9 */
 
 .text
 .balign 16
@@ -342,7 +330,6 @@ qfn10:
 	ret
 .type qfn10, @function
 .size qfn10, .-qfn10
-/* end function qfn10 */
 
 .text
 .balign 16
@@ -376,7 +363,6 @@ qfn11:
 	ret
 .type qfn11, @function
 .size qfn11, .-qfn11
-/* end function qfn11 */
 
 .text
 .balign 16
@@ -677,7 +663,6 @@ main:
 	ret
 .type main, @function
 .size main, .-main
-/* end function main */
 
 /* floating point constants */
 .section .rodata

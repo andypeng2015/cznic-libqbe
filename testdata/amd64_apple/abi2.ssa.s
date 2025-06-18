@@ -11,5 +11,4 @@ _sum:
 	addss %xmm1, %xmm0
 	addq $16, %rsp
 	ret
-/* end function sum */
 

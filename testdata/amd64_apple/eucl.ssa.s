@@ -18,5 +18,4 @@ Lbb2:
 Lbb4:
 	movl %ecx, _a(%rip)
 	ret
-/* end function test */
 

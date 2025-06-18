@@ -13,6 +13,5 @@ sum:
 	ret
 .type sum, @function
 .size sum, .-sum
-/* end function sum */
 
 .section .note.GNU-stack,"",@progbits

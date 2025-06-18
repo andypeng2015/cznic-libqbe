@@ -7,6 +7,5 @@ dragon:
 	jmp .Lbb1
 .type dragon, @function
 .size dragon, .-dragon
-/* end function dragon */
 
 .section .note.GNU-stack,"",@progbits

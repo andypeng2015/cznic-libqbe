@@ -10,6 +10,7 @@ import (
 	"bytes"
 	"fmt"
 	"io"
+	"os"
 	"runtime"
 	"sort"
 	"unsafe"
@@ -193,10 +194,15 @@ func fputs(t *libc.TLS, qbe *_QBE, s, stream uintptr) int32 {
 	}
 }
 
-// Options configure main.
-//
-// No options are defined at the moment.
-type Options struct{}
+// Options configure Main.
+type Options struct {
+	// When the target is "*_goabi0" the SSA is rewritten. Dump the rewritten form.
+	DumpGoABI0SSA bool
+}
+
+func (o *Options) dumpGoABI0SSA() bool {
+	return o != nil && o.DumpGoABI0SSA
+}
 
 // Main compiles QBE SSA source code from 'r', pretending it comes from file
 // 'name', and writes the resulting assembly source code to 'w'.
@@ -237,7 +243,9 @@ func Main(target, name string, r io.Reader, w io.Writer, opts *Options) (err err
 			return err
 		}
 
-		// trc("\n%s", b2)
+		if opts.dumpGoABI0SSA() {
+			fmt.Fprintf(os.Stderr, "==== Go ABI0 SSA\n%s\n", b2)
+		}
 		r = bytes.NewReader(b2)
 	default:
 		return fmt.Errorf("unknown/unsupported target: %q", target)

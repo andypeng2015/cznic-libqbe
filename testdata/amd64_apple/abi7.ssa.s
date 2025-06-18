@@ -8,5 +8,4 @@ _test:
 	addq $8, %rcx
 	movq (%rcx), %rdx
 	ret
-/* end function test */
 

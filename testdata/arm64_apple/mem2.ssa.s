@@ -26,7 +26,6 @@ _func:
 	ldr	x0, [x0]
 	ldp	x29, x30, [sp], 32
 	ret
-/* end function func */
 
 .text
 .balign 4
@@ -51,5 +50,4 @@ L4:
 	mov	w0, #0
 	ldp	x29, x30, [sp], 32
 	ret
-/* end function main */
 

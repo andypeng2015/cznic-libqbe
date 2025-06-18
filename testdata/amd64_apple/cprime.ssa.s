@@ -63,5 +63,4 @@ Lbb20:
 	movl $1, %eax
 Lbb21:
 	ret
-/* end function main */
 

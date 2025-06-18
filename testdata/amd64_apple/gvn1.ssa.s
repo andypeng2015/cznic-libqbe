@@ -6,5 +6,4 @@ _test:
 	movl %edi, %eax
 	addl %esi, %eax
 	ret
-/* end function test */
 

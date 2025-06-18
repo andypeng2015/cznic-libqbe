@@ -8,7 +8,6 @@ _f1:
 	mov	w0, #-1
 	ldp	x29, x30, [sp], 16
 	ret
-/* end function f1 */
 
 .text
 .balign 4
@@ -22,7 +21,6 @@ _f2:
 	sdiv	w0, w0, w1
 	ldp	x29, x30, [sp], 16
 	ret
-/* end function f2 */
 
 .text
 .balign 4
@@ -37,7 +35,6 @@ _f3:
 	msub	w0, w17, w1, w0
 	ldp	x29, x30, [sp], 16
 	ret
-/* end function f3 */
 
 .text
 .balign 4
@@ -49,7 +46,6 @@ _f4:
 	mov	w0, #0
 	ldp	x29, x30, [sp], 16
 	ret
-/* end function f4 */
 
 .text
 .balign 4
@@ -63,7 +59,6 @@ _f5:
 	lsr	w0, w0, w1
 	ldp	x29, x30, [sp], 16
 	ret
-/* end function f5 */
 
 .text
 .balign 4
@@ -78,5 +73,4 @@ _f6:
 	msub	w0, w17, w1, w0
 	ldp	x29, x30, [sp], 16
 	ret
-/* end function f6 */
 

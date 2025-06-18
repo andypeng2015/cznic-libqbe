@@ -18,6 +18,5 @@ f:
 	ret
 .type f, @function
 .size f, .-f
-/* end function f */
 
 .section .note.GNU-stack,"",@progbits

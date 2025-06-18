@@ -3330,5 +3330,4 @@ L265:
 	mov	x16, #4112
 	add	sp, sp, x16
 	ret
-/* end function main */
 

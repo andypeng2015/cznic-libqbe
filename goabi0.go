@@ -82,6 +82,7 @@ func amd64GoABI0(wordSize int64, name string, qbe []byte) (abi0 []byte, err erro
 }
 
 type cnv struct {
+	allocs    int64 // N from '%.bp. =l alloc N'
 	args      int64 // from goabi0.StackLayout
 	ast       *parser.CST
 	buf       *bytes.Buffer
@@ -147,10 +148,10 @@ func (c *cnv) cnv() (abi0 []byte, err error) {
 	for _, v := range c.ast.Defs {
 		c.def1(v)
 	}
+	c.w("# allocs=%v vaSlots=%v\n", c.allocs, c.vaSlots)
 	for _, v := range c.ast.Defs {
 		c.def2(v)
 	}
-	// trc("\n%s", c.buf.Bytes())
 	return c.buf.Bytes(), nil
 }
 
@@ -306,10 +307,14 @@ func (c *cnv) block1(n *parser.BlockNode) {
 func (c *cnv) block2(i int, n *parser.BlockNode) {
 	c.w("%s", source(n.Label))
 	if i == 0 {
+		sz := c.allocs
 		if c.vaSlots != 0 {
+			sz += 8 * int64(c.vaSlots+1)
+		}
+		if sz != 0 {
 			c.w("\n\t%%._%s =%[1]s load%[1]s $.fp.tls.0", c.wordTag)
 			c.w("\n\tstorel %%._%s, $.sp.0", c.wordTag)
-			c.w("\n\tstore%s %v, $.sp.%v", c.wordTag, 8*(c.vaSlots+1), c.wordSize)
+			c.w("\n\tstore%s %v, $.sp.%v", c.wordTag, sz, c.wordSize)
 			c.w("\n\tcall $\"modernc·org∕libc·TLSAlloc\"()")
 			c.w("\n\t%%.bp. =%s load%[1]s $.sp.%v", c.wordTag, 2*c.wordSize)
 		}
@@ -325,7 +330,8 @@ func (c *cnv) block2(i int, n *parser.BlockNode) {
 		switch len(c.fnOut) {
 		case 1:
 			if x.Val == nil {
-				panic(todo(""))
+				c.w("\tret\n")
+				break
 			}
 
 			//TODO :type
@@ -365,10 +371,38 @@ func (c *cnv) typeTag(t goabi0.Type) string {
 	}
 }
 
+func roundUp(n, to int64) int64 {
+	if m := n % to; m != 0 {
+		n += to - m
+	}
+	return n
+}
+
 func (c *cnv) inst1(n parser.Node) {
 	switch x := n.(type) {
 	case *parser.CallNode:
 		c.call1(x)
+	case *parser.AllocNode:
+		switch s := string(x.InstPreambleNode.Dst.Src()); s {
+		case "%.bp.":
+			if c.allocs != 0 { // Only 1 instance accepted
+				panic(todo(""))
+			}
+
+			switch y := x.Val.(type) {
+			case *parser.Tok:
+				num, err := strconv.ParseUint(string(y.Src()), 10, 32)
+				if err != nil {
+					panic(todo("", err))
+				}
+
+				c.allocs = roundUp(int64(num), 8)
+			default:
+				panic(todo("%T", y))
+			}
+		default:
+			panic(todo(""))
+		}
 	default:
 		// ok
 	}
@@ -378,6 +412,8 @@ func (c *cnv) inst2(n parser.Node) {
 	switch x := n.(type) {
 	case *parser.CallNode:
 		c.call2(x)
+	case *parser.AllocNode:
+		// skip
 	default:
 		c.w("%s", source(n))
 	}
@@ -463,7 +499,7 @@ func (c *cnv) callArg2(n parser.Node, seenDots *bool, spSlot, vaSlot *int) {
 			//TODO :type
 			*vaSlot++
 			c.w("\n\t%%._%s =%[1]s copy %s", source(x.Type), source(x.Val))
-			c.w("\n\t%%.va =l add %%.bp., %d", 8**vaSlot)
+			c.w("\n\t%%.va =l add %%.bp., %v", c.allocs+int64(8**vaSlot))
 			c.w("\n\tstore%s %%._%[1]s, %%.va", source(x.Type))
 		default:
 			//TODO :type
@@ -474,7 +510,7 @@ func (c *cnv) callArg2(n parser.Node, seenDots *bool, spSlot, vaSlot *int) {
 	case *parser.VariadicMarkerNode:
 		*seenDots = true
 		*spSlot++
-		c.w("\n\t%%._l =l add %%.bp., 8")
+		c.w("\n\t%%._l =l add %%.bp., %v", c.allocs+8)
 		c.w("\n\tstorel %%._l, $.sp.%v", 8**spSlot)
 	default:
 		panic(todo("%v: %T (%v:)", n.Position(), x, origin(1)))

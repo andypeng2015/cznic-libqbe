@@ -10,5 +10,4 @@ _test:
 	movl $1, %eax
 Lbb2:
 	ret
-/* end function test */
 

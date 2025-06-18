@@ -3,77 +3,66 @@
 _fmt1:
 	.ascii "t1: %s\n"
 	.byte 0
-/* end data */
 
 .data
 .balign 8
 _fmt2:
 	.ascii "t2: %d\n"
 	.byte 0
-/* end data */
 
 .data
 .balign 8
 _fmt3:
 	.ascii "t3: %f %d\n"
 	.byte 0
-/* end data */
 
 .data
 .balign 8
 _fmt4:
 	.ascii "t4: %d %f\n"
 	.byte 0
-/* end data */
 
 .data
 .balign 8
 _fmt5:
 	.ascii "t5: %f %lld\n"
 	.byte 0
-/* end data */
 
 .data
 .balign 8
 _fmt6:
 	.ascii "t6: %s\n"
 	.byte 0
-/* end data */
 
 .data
 .balign 8
 _fmt7:
 	.ascii "t7: %f %f\n"
 	.byte 0
-/* end data */
 
 .data
 .balign 8
 _fmt8:
 	.ascii "t8: %d %d %d %d\n"
 	.byte 0
-/* end data */
 
 .data
 .balign 8
 _fmt9:
 	.ascii "t9: %d %f\n"
 	.byte 0
-/* end data */
 
 .data
 .balign 8
 _fmta:
 	.ascii "ta: %d %f\n"
 	.byte 0
-/* end data */
 
 .data
 .balign 8
 _fmtb:
 	.ascii "tb: %d %d %f\n"
 	.byte 0
-/* end data */
 
 .text
 .balign 16
@@ -180,5 +169,4 @@ _test:
 	callq _printf
 	leave
 	ret
-/* end function test */
 

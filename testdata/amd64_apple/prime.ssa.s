@@ -29,5 +29,4 @@ Lbb4:
 	jnz Lbb2
 	movl %esi, _a(%rip)
 	ret
-/* end function test */
 

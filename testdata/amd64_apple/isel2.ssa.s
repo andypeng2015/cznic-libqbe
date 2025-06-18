@@ -7,7 +7,6 @@ _lt:
 	seta %al
 	movzbl %al, %eax
 	ret
-/* end function lt */
 
 .text
 .balign 16
@@ -18,7 +17,6 @@ _le:
 	setae %al
 	movzbl %al, %eax
 	ret
-/* end function le */
 
 .text
 .balign 16
@@ -29,7 +27,6 @@ _gt:
 	seta %al
 	movzbl %al, %eax
 	ret
-/* end function gt */
 
 .text
 .balign 16
@@ -40,7 +37,6 @@ _ge:
 	setae %al
 	movzbl %al, %eax
 	ret
-/* end function ge */
 
 .text
 .balign 16
@@ -54,7 +50,6 @@ _eq1:
 	movzbl %cl, %ecx
 	andl %ecx, %eax
 	ret
-/* end function eq1 */
 
 .text
 .balign 16
@@ -74,7 +69,6 @@ Lbb12:
 	movl $1, %eax
 Lbb13:
 	ret
-/* end function eq2 */
 
 .text
 .balign 16
@@ -99,7 +93,6 @@ Lbb16:
 	andl %ecx, %eax
 Lbb17:
 	ret
-/* end function eq3 */
 
 .text
 .balign 16
@@ -113,7 +106,6 @@ _ne1:
 	movzbl %cl, %ecx
 	orl %ecx, %eax
 	ret
-/* end function ne1 */
 
 .text
 .balign 16
@@ -133,7 +125,6 @@ Lbb22:
 	movl $1, %eax
 Lbb23:
 	ret
-/* end function ne2 */
 
 .text
 .balign 16
@@ -158,7 +149,6 @@ Lbb26:
 	orl %ecx, %eax
 Lbb27:
 	ret
-/* end function ne3 */
 
 .text
 .balign 16
@@ -169,7 +159,6 @@ _o:
 	setnp %al
 	movzbl %al, %eax
 	ret
-/* end function o */
 
 .text
 .balign 16
@@ -180,5 +169,4 @@ _uo:
 	setp %al
 	movzbl %al, %eax
 	ret
-/* end function uo */
 

@@ -14,7 +14,6 @@ L3:
 L4:
 	ldp	x29, x30, [sp], 16
 	ret
-/* end function ifmv */
 
 .text
 .balign 4
@@ -35,7 +34,6 @@ L7:
 	add	w0, w0, w3
 	ldp	x29, x30, [sp], 16
 	ret
-/* end function hoist1 */
 
 .text
 .balign 4
@@ -55,5 +53,4 @@ L13:
 	add	w0, w2, w1
 	ldp	x29, x30, [sp], 16
 	ret
-/* end function hoist2 */
 

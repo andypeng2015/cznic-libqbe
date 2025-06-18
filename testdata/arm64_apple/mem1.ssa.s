@@ -58,5 +58,4 @@ _blit:
 	ldr	x0, [x0]
 	ldp	x29, x30, [sp], 32
 	ret
-/* end function blit */
 

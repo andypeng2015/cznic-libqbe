@@ -21,5 +21,4 @@ Lbb5:
 	movzbl (%rsi), %ecx
 	subl %ecx, %eax
 	ret
-/* end function strcmp */
 

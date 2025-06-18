@@ -427,5 +427,4 @@ Lbb4:
 	popq %rbx
 	addq $304, %rsp
 	ret
-/* end function chacha20_rounds_qbe */
 

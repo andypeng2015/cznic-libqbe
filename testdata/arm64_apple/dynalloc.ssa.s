@@ -6,7 +6,6 @@ _g:
 	mov	x29, sp
 	ldp	x29, x30, [sp], 16
 	ret
-/* end function g */
 
 .text
 .balign 4
@@ -35,7 +34,6 @@ _f:
 	mov sp, x29
 	ldp	x29, x30, [sp], 32
 	ret
-/* end function f */
 
 .text
 .balign 4
@@ -54,5 +52,4 @@ _main:
 	ldr	x19, [x29, 24]
 	ldp	x29, x30, [sp], 32
 	ret
-/* end function main */
 

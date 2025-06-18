@@ -7,7 +7,6 @@ _epar:
 	add	x0, x9, x0
 	ldp	x29, x30, [sp], 16
 	ret
-/* end function epar */
 
 .text
 .balign 4
@@ -23,5 +22,4 @@ _earg:
 	bl	_labs
 	ldp	x29, x30, [sp], 16
 	ret
-/* end function earg */
 

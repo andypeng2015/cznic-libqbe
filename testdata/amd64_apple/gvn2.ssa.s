@@ -11,5 +11,4 @@ Lbb2:
 	movl $1, %eax
 Lbb3:
 	ret
-/* end function test */
 

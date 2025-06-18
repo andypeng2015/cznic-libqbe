@@ -90,7 +90,6 @@ Lbb12:
 	popq %r12
 	popq %rbx
 	ret
-/* end function chk */
 
 .text
 .balign 16
@@ -159,7 +158,6 @@ Lbb22:
 	popq %rbx
 	leave
 	ret
-/* end function go */
 
 .text
 .balign 16
@@ -198,23 +196,19 @@ Lbb27:
 	popq %rbx
 	leave
 	ret
-/* end function main */
 
 .data
 .balign 8
 _glo1:
 	.int 0
-/* end data */
 
 .data
 .balign 8
 _glo2:
 	.int 0
-/* end data */
 
 .data
 .balign 8
 _glo3:
 	.quad 0
-/* end data */
 

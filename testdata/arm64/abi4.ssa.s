@@ -23,7 +23,6 @@ alpha:
 	ret
 .type alpha, @function
 .size alpha, .-alpha
-/* end function alpha */
 
 .text
 .balign 16
@@ -65,6 +64,5 @@ test:
 	ret
 .type test, @function
 .size test, .-test
-/* end function test */
 
 .section .note.GNU-stack,"",@progbits

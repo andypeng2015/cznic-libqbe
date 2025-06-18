@@ -21,14 +21,12 @@ _main:
 	mov	w0, #0
 	ldp	x29, x30, [sp], 16
 	ret
-/* end function main */
 
 .data
 .balign 8
 _fmt:
 	.ascii "%.06f\n"
 	.byte 0
-/* end data */
 
 /* floating point constants */
 .section __TEXT,__literal8,8byte_literals

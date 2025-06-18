@@ -3,13 +3,11 @@
 _ctoqbestr:
 	.ascii "c->qbe(%d)"
 	.byte 0
-/* end data */
 
 .data
 .balign 8
 _emptystr:
 	.byte 0
-/* end data */
 
 .text
 .balign 16
@@ -31,7 +29,6 @@ _qfn0:
 	callq _puts
 	leave
 	ret
-/* end function qfn0 */
 
 .text
 .balign 16
@@ -60,7 +57,6 @@ _qfn1:
 	popq %rbx
 	leave
 	ret
-/* end function qfn1 */
 
 .text
 .balign 16
@@ -89,7 +85,6 @@ _qfn2:
 	popq %rbx
 	leave
 	ret
-/* end function qfn2 */
 
 .text
 .balign 16
@@ -118,7 +113,6 @@ _qfn3:
 	popq %rbx
 	leave
 	ret
-/* end function qfn3 */
 
 .text
 .balign 16
@@ -139,7 +133,6 @@ _qfn4:
 	callq _puts
 	leave
 	ret
-/* end function qfn4 */
 
 .text
 .balign 16
@@ -172,7 +165,6 @@ _qfn5:
 	popq %rbx
 	leave
 	ret
-/* end function qfn5 */
 
 .text
 .balign 16
@@ -194,7 +186,6 @@ _qfn6:
 	callq _puts
 	leave
 	ret
-/* end function qfn6 */
 
 .text
 .balign 16
@@ -213,7 +204,6 @@ _qfn7:
 	callq _puts
 	leave
 	ret
-/* end function qfn7 */
 
 .text
 .balign 16
@@ -232,7 +222,6 @@ _qfn8:
 	callq _puts
 	leave
 	ret
-/* end function qfn8 */
 
 .text
 .balign 16
@@ -251,7 +240,6 @@ _qfn9:
 	callq _puts
 	leave
 	ret
-/* end function qfn9 */
 
 .text
 .balign 16
@@ -283,7 +271,6 @@ _qfn10:
 	popq %rbx
 	leave
 	ret
-/* end function qfn10 */
 
 .text
 .balign 16
@@ -302,7 +289,6 @@ _qfn11:
 	callq _puts
 	leave
 	ret
-/* end function qfn11 */
 
 .text
 .balign 16
@@ -457,7 +443,6 @@ _main:
 	movl $0, %eax
 	leave
 	ret
-/* end function main */
 
 /* floating point constants */
 .section __TEXT,__literal8,8byte_literals

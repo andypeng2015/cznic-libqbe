@@ -40,7 +40,6 @@ mandel:
 	ret
 .type mandel, @function
 .size mandel, .-mandel
-/* end function mandel */
 
 .text
 .balign 16
@@ -91,7 +90,6 @@ main:
 	ret
 .type main, @function
 .size main, .-main
-/* end function main */
 
 /* floating point constants */
 .section .rodata

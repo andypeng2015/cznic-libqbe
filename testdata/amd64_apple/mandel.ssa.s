@@ -36,7 +36,6 @@ Lbb5:
 	addl $1, %eax
 Lbb7:
 	ret
-/* end function mandel */
 
 .text
 .balign 16
@@ -80,7 +79,6 @@ Lbb15:
 	movl $0, %eax
 	leave
 	ret
-/* end function main */
 
 /* floating point constants */
 .section __TEXT,__literal8,8byte_literals

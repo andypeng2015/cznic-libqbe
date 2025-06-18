@@ -7,7 +7,6 @@ _rand:
 	mov	w0, #0
 	ldp	x29, x30, [sp], 16
 	ret
-/* end function rand */
 
 .text
 .balign 4
@@ -24,7 +23,6 @@ _chk:
 	eor	w0, w0, w1
 	ldp	x29, x30, [sp], 16
 	ret
-/* end function chk */
 
 .text
 .balign 4
@@ -48,5 +46,4 @@ _main:
 	bl	_chk
 	ldp	x29, x30, [sp], 32
 	ret
-/* end function main */
 

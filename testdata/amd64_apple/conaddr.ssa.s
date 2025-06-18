@@ -6,7 +6,6 @@ _f0:
 	leaq _a(%rip), %rax
 	movzbl (%rax, %rdi, 1), %eax
 	ret
-/* end function f0 */
 
 .text
 .balign 16
@@ -15,7 +14,6 @@ _f1:
 	endbr64
 	movzbl 10(%rdi), %eax
 	ret
-/* end function f1 */
 
 .text
 .balign 16
@@ -28,7 +26,6 @@ _f2:
 	addq %rcx, %rax
 	movzbl (%rax), %eax
 	ret
-/* end function f2 */
 
 .text
 .balign 16
@@ -38,7 +35,6 @@ _f3:
 	leaq _a(%rip), %rax
 	addq %rdi, %rax
 	ret
-/* end function f3 */
 
 .text
 .balign 16
@@ -48,7 +44,6 @@ _f4:
 	leaq _p(%rip), %rax
 	movq %rax, _p(%rip)
 	ret
-/* end function f4 */
 
 .text
 .balign 16
@@ -57,5 +52,4 @@ _writeto0:
 	endbr64
 	movq $0, 0
 	ret
-/* end function writeto0 */
 

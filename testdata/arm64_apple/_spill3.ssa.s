@@ -14,5 +14,4 @@ L2:
 	add	w1, w1, w2
 	add	w2, w3, w2
 	b	L2
-/* end function test */
 

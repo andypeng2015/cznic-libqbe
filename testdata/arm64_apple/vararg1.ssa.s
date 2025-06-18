@@ -25,7 +25,6 @@ _f:
 	str	x0, [x1]
 	ldp	x29, x30, [sp], 48
 	ret
-/* end function f */
 
 .text
 .balign 4
@@ -43,5 +42,4 @@ _g:
 	bl	_print
 	ldp	x29, x30, [sp], 48
 	ret
-/* end function g */
 

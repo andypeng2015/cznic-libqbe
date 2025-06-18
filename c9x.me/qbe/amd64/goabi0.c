@@ -1846,7 +1846,11 @@ Next:
 			else if (m->offset.type == CAddr)
 				fprintf(e->f, "%%rip");
 			if (!req(m->index, R))
-				fprintf(e->f, ", %%%s, %d",
+				/// fprintf(e->f, ", %%%s, %d",
+				/// 	regtoa(m->index.val, SLong),
+				/// 	m->scale
+				/// );
+				fprintf(e->f, ")(%s*%d",
 					regtoa(m->index.val, SLong),
 					m->scale
 				);
@@ -1961,15 +1965,15 @@ static struct {
 	{ Ostores, Ka, "movss %S0, %M1" },
 	{ Ostored, Ka, "movsd %D0, %M1" },
 	{ Oload,   Ka, "MOV%k %M0, %=" },
-	{ Oloadsw, Kl, "movslq %M0, %L=" },
-	{ Oloadsw, Kw, "movl %M0, %W=" },
-	{ Oloaduw, Ki, "movl %M0, %W=" },
+	{ Oloadsw, Kl, "MOVLQSX %M0, %L=" },
+	{ Oloadsw, Kw, "MOVL %M0, %W=" },
+	{ Oloaduw, Ki, "MOVL %M0, %W=" },
 	{ Oloadsh, Ki, "movsw%k %M0, %=" },
 	{ Oloaduh, Ki, "movzw%k %M0, %=" },
 	{ Oloadsb, Ki, "movsb%k %M0, %=" },
 	{ Oloadub, Ki, "movzb%k %M0, %=" },
-	{ Oextsw,  Kl, "movslq %W0, %L=" },
-	{ Oextuw,  Kl, "movl %W0, %W=" },
+	{ Oextsw,  Kl, "MOVLQSX %W0, %L=" },
+	{ Oextuw,  Kl, "MOVL %W0, %W=" },
 	{ Oextsh,  Ki, "movsw%k %H0, %=" },
 	{ Oextuh,  Ki, "movzw%k %H0, %=" },
 	{ Oextsb,  Ki, "movsb%k %B0, %=" },
@@ -2269,20 +2273,20 @@ static void goabi0_emitlnk(char *n, Lnk *l, int s, FILE *f) {
 	} else
 		fputs(sec[l->thread != 0][s], f);
 	fputc('\n', f);
-	if (l->align)
-		fprintf(f, "/// .balign %d\n", l->align);
-	if (l->export)
-		fprintf(f, "/// .globl %s%s\n", pfx, n);
-	fprintf(f, "/// %s%s%s:\n", pfx, n, sfx);
+	/// if (l->align)
+	/// 	fprintf(f, "/// .balign %d\n", l->align);
+	/// if (l->export)
+	/// 	fprintf(f, "/// .globl %s%s\n", pfx, n);
+	/// fprintf(f, "/// %s%s%s:\n", pfx, n, sfx);
 }
 
 static void goabi0_emitfnlnk(char *n, Lnk *l, FILE *f) {
-	goabi0_emitlnk(n, l, SecText, f);
+	/// goabi0_emitlnk(n, l, SecText, f);
 }
 
 static void goabi0_elf_emitfnfin(char *fn, FILE *f) {
-	fprintf(f, "/// .type %s, @function\n", fn);
-	fprintf(f, "/// .size %s, .-%s\n", fn, fn);
+	/// fprintf(f, "/// .type %s, @function\n", fn);
+	/// fprintf(f, "/// .size %s, .-%s\n", fn, fn);
 }
 
 static void goabi0_elf_emitfin(FILE *f) {
@@ -2321,10 +2325,10 @@ static void goabi0_emitfn(Fn *fn, FILE *f) {
 
 	e = &(E){.f = f, .fn = fn};
 	goabi0_emitfnlnk(fn->name, &fn->lnk, f);
-	fputs("\t/// endbr64\n", f);
+	/// fputs("\t/// endbr64\n", f);
 	if (!fn->leaf || fn->vararg || fn->dynalloc) {
 		e->fp = RBP;
-		fputs("\t/// pushq %rbp\n\t/// movq %rsp, %rbp\n", f);
+		/// fputs("\t/// pushq %rbp\n\t/// movq %rsp, %rbp\n", f);
 	} else
 		e->fp = RSP;
 	framesz(e);
@@ -2339,12 +2343,12 @@ static void goabi0_emitfn(Fn *fn, FILE *f) {
 	frame = dotNum(name, &dot);
 	args = dotNum(name, &dot);
 	fprintf(f, "(SB),$%i-%i\n", frame+roundUp(e->fsz, 8), args);
-	fprintf(f, "// frame=%i args=%i fsz=%li\n", frame, args, e->fsz);
-	if (e->fp == RBP) {
-		fputs("\t/// pushq %rbp\n\t/// movq %rsp, %rbp\n", f);
-	}
-	if (e->fsz)
-		fprintf(f, "\t/// subq $%"PRIu64", %%rsp\n", e->fsz);
+	//fprintf(f, "// frame=%i args=%i fsz=%li\n", frame, args, e->fsz);
+	/// if (e->fp == RBP) {
+	/// 	fputs("\t/// pushq %rbp\n\t/// movq %rsp, %rbp\n", f);
+	/// }
+	/// if (e->fsz)
+	/// 	fprintf(f, "\t/// subq $%"PRIu64", %%rsp\n", e->fsz);
 	if (fn->vararg) {
 		o = -176;
 		for (r=amd64_goabi0_rsave; r<&amd64_goabi0_rsave[6]; r++, o+=8)
@@ -2387,7 +2391,7 @@ static void goabi0_emitfn(Fn *fn, FILE *f) {
 					emitf("popq %L0", &itmp, e);
 				}
 			if (e->fp == RBP)
-				fputs("\t/// leave\n", f);
+				;/// fputs("\t/// leave\n", f);
 			else if (e->fsz)
 				fprintf(f,
 					"\taddq $%"PRIu64", %%rsp\n",

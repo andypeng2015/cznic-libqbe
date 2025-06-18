@@ -11140,5 +11140,4 @@ L1890:
 	mov	x1, #-72
 	add	x0, x0, x1
 	b	L17
-/* end function main */
 

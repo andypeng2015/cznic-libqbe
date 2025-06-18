@@ -2328,5 +2328,4 @@ Lbb340:
 	popq %rbx
 	leave
 	ret
-/* end function main */
 

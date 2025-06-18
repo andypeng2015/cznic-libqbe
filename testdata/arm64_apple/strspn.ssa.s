@@ -37,5 +37,4 @@ L10:
 L11:
 	ldp	x29, x30, [sp], 16
 	ret
-/* end function strspn_ */
 

@@ -3,13 +3,11 @@
 _ctoqbestr:
 	.ascii "c->qbe(%d)"
 	.byte 0
-/* end data */
 
 .data
 .balign 8
 _emptystr:
 	.byte 0
-/* end data */
 
 .text
 .balign 4
@@ -39,7 +37,6 @@ _qfn0:
 	ldr	d8, [x29, 24]
 	ldp	x29, x30, [sp], 32
 	ret
-/* end function qfn0 */
 
 .text
 .balign 4
@@ -80,7 +77,6 @@ _qfn1:
 	ldr	d8, [x29, 32]
 	ldp	x29, x30, [sp], 48
 	ret
-/* end function qfn1 */
 
 .text
 .balign 4
@@ -121,7 +117,6 @@ _qfn2:
 	ldr	d8, [x29, 32]
 	ldp	x29, x30, [sp], 48
 	ret
-/* end function qfn2 */
 
 .text
 .balign 4
@@ -162,7 +157,6 @@ _qfn3:
 	ldr	d8, [x29, 32]
 	ldp	x29, x30, [sp], 48
 	ret
-/* end function qfn3 */
 
 .text
 .balign 4
@@ -197,7 +191,6 @@ _qfn4:
 	bl	_puts
 	ldp	x29, x30, [sp], 32
 	ret
-/* end function qfn4 */
 
 .text
 .balign 4
@@ -236,7 +229,6 @@ _qfn5:
 	ldr	d8, [x29, 16]
 	ldp	x29, x30, [sp], 32
 	ret
-/* end function qfn5 */
 
 .text
 .balign 4
@@ -271,7 +263,6 @@ _qfn6:
 	bl	_puts
 	ldp	x29, x30, [sp], 32
 	ret
-/* end function qfn6 */
 
 .text
 .balign 4
@@ -298,7 +289,6 @@ _qfn7:
 	bl	_puts
 	ldp	x29, x30, [sp], 16
 	ret
-/* end function qfn7 */
 
 .text
 .balign 4
@@ -325,7 +315,6 @@ _qfn8:
 	bl	_puts
 	ldp	x29, x30, [sp], 16
 	ret
-/* end function qfn8 */
 
 .text
 .balign 4
@@ -355,7 +344,6 @@ _qfn9:
 	ldr	x19, [x29, 24]
 	ldp	x29, x30, [sp], 32
 	ret
-/* end function qfn9 */
 
 .text
 .balign 4
@@ -397,7 +385,6 @@ _qfn10:
 	ldr	d8, [x29, 24]
 	ldp	x29, x30, [sp], 48
 	ret
-/* end function qfn10 */
 
 .text
 .balign 4
@@ -436,7 +423,6 @@ _qfn11:
 	bl	_puts
 	ldp	x29, x30, [sp], 48
 	ret
-/* end function qfn11 */
 
 .text
 .balign 4
@@ -735,7 +721,6 @@ _main:
 	mov	w0, #0
 	ldp	x29, x30, [sp], 64
 	ret
-/* end function main */
 
 /* floating point constants */
 .section __TEXT,__literal8,8byte_literals

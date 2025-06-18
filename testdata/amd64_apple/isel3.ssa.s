@@ -7,7 +7,6 @@ _slt:
 	setl %al
 	movzbl %al, %eax
 	ret
-/* end function slt */
 
 .text
 .balign 16
@@ -18,7 +17,6 @@ _sle:
 	setle %al
 	movzbl %al, %eax
 	ret
-/* end function sle */
 
 .text
 .balign 16
@@ -29,7 +27,6 @@ _sgt:
 	setg %al
 	movzbl %al, %eax
 	ret
-/* end function sgt */
 
 .text
 .balign 16
@@ -40,7 +37,6 @@ _sge:
 	setge %al
 	movzbl %al, %eax
 	ret
-/* end function sge */
 
 .text
 .balign 16
@@ -51,7 +47,6 @@ _ult:
 	setb %al
 	movzbl %al, %eax
 	ret
-/* end function ult */
 
 .text
 .balign 16
@@ -62,7 +57,6 @@ _ule:
 	setbe %al
 	movzbl %al, %eax
 	ret
-/* end function ule */
 
 .text
 .balign 16
@@ -73,7 +67,6 @@ _ugt:
 	seta %al
 	movzbl %al, %eax
 	ret
-/* end function ugt */
 
 .text
 .balign 16
@@ -84,7 +77,6 @@ _uge:
 	setae %al
 	movzbl %al, %eax
 	ret
-/* end function uge */
 
 .text
 .balign 16
@@ -95,7 +87,6 @@ _eq:
 	setz %al
 	movzbl %al, %eax
 	ret
-/* end function eq */
 
 .text
 .balign 16
@@ -106,5 +97,4 @@ _ne:
 	setnz %al
 	movzbl %al, %eax
 	ret
-/* end function ne */
 

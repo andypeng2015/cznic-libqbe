@@ -6,5 +6,4 @@ _f:
 	cmpl $0, %esi
 	movl $0, %eax
 	ret
-/* end function f */
 

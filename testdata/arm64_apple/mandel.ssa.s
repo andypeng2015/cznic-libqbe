@@ -44,7 +44,6 @@ L5:
 L7:
 	ldp	x29, x30, [sp], 16
 	ret
-/* end function mandel */
 
 .text
 .balign 4
@@ -102,7 +101,6 @@ L15:
 	ldr	d9, [x29, 16]
 	ldp	x29, x30, [sp], 32
 	ret
-/* end function main */
 
 /* floating point constants */
 .section __TEXT,__literal8,8byte_literals

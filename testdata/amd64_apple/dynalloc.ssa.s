@@ -3,7 +3,6 @@
 _g:
 	endbr64
 	ret
-/* end function g */
 
 .text
 .balign 16
@@ -27,7 +26,6 @@ _f:
 	popq %rbx
 	leave
 	ret
-/* end function f */
 
 .text
 .balign 16
@@ -47,5 +45,4 @@ _main:
 	popq %rbx
 	leave
 	ret
-/* end function main */
 

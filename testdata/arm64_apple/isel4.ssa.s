@@ -13,7 +13,6 @@ _f0:
 	ldrsw	x0, [x0]
 	ldp	x29, x30, [sp], 16
 	ret
-/* end function f0 */
 
 .text
 .balign 4
@@ -30,7 +29,6 @@ _f1:
 	ldrsw	x0, [x0]
 	ldp	x29, x30, [sp], 16
 	ret
-/* end function f1 */
 
 .text
 .balign 4
@@ -47,7 +45,6 @@ _f2:
 	ldrsw	x0, [x0]
 	ldp	x29, x30, [sp], 16
 	ret
-/* end function f2 */
 
 .text
 .balign 4
@@ -64,7 +61,6 @@ _f3:
 	ldrsw	x0, [x0]
 	ldp	x29, x30, [sp], 16
 	ret
-/* end function f3 */
 
 .text
 .balign 4
@@ -83,5 +79,4 @@ _f4:
 	ldrsw	x0, [x0]
 	ldp	x29, x30, [sp], 16
 	ret
-/* end function f4 */
 

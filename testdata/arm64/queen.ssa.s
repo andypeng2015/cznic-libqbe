@@ -106,7 +106,6 @@ chk:
 	ret
 .type chk, @function
 .size chk, .-chk
-/* end function chk */
 
 .text
 .balign 16
@@ -199,7 +198,6 @@ go:
 	ret
 .type go, @function
 .size go, .-go
-/* end function go */
 
 .text
 .balign 16
@@ -252,24 +250,20 @@ main:
 	ret
 .type main, @function
 .size main, .-main
-/* end function main */
 
 .data
 .balign 8
 glo1:
 	.int 0
-/* end data */
 
 .data
 .balign 8
 glo2:
 	.int 0
-/* end data */
 
 .data
 .balign 8
 glo3:
 	.quad 0
-/* end data */
 
 .section .note.GNU-stack,"",@progbits

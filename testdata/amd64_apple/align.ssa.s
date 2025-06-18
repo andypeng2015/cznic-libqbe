@@ -14,5 +14,4 @@ _test:
 	movl %eax, _a(%rip)
 	addq $24, %rsp
 	ret
-/* end function test */
 

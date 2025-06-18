@@ -30,5 +30,4 @@ L7:
 	mov	x0, x1
 	ldp	x29, x30, [sp], 16
 	ret
-/* end function f */
 

@@ -15,7 +15,6 @@ L2:
 	mul	w0, w0, w1
 	ldp	x29, x30, [sp], 16
 	ret
-/* end function gcm_test */
 
 .text
 .balign 4
@@ -40,5 +39,4 @@ L11:
 L12:
 	ldp	x29, x30, [sp], 16
 	ret
-/* end function gcm_test2 */
 

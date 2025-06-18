@@ -13,5 +13,4 @@ Lbb2:
 	addl %edx, %ecx
 	addl %esi, %edx
 	jmp Lbb2
-/* end function test */
 
