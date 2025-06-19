@@ -1,12 +1,5 @@
 package libqbe // import "modernc.org/libqbe"
 
-//TODO in functions like
-//
-//	function w foo(w %a, l %b)
-//
-// we must copy the ABI0 FP slots to local %variables on function entry. Some
-// renaming will be proably required as well.
-
 import (
 	"bytes"
 	"fmt"
