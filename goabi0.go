@@ -90,11 +90,10 @@ type stackLayout struct {
 	stackIn  []goabi0.Slot
 	stackOut []goabi0.Slot
 	vaSlots  int64
-
-	seenDots bool
 }
 
 type cnv struct {
+	callFrame int64
 	allocs    int64 // N from '%.bp. =l alloc N'
 	ast       *parser.CST
 	buf       *bytes.Buffer
@@ -102,11 +101,10 @@ type cnv struct {
 	paramMain []goabi0.Param
 	paramTLS  *param
 	paramVa   *param
-	spSlots   int
 	typeL     *typ
 	typePtr   *typ
 	typeW     *typ
-	vaSlots   int
+	vaSlots   int64
 	wordSize  int64
 	wordTag   string
 }
@@ -256,7 +254,6 @@ func (c *cnv) typ(n goabi0.Type) string {
 }
 
 func (c *cnv) funcDef(n *parser.FuncDefNode) {
-	c.spSlots = 0
 	c.vaSlots = 0
 	c.fn = c.newStackLayout(n)
 	for _, v := range n.Blocks {
@@ -269,8 +266,8 @@ func (c *cnv) funcDef(n *parser.FuncDefNode) {
 	default:
 		c.w("%s", s)
 	}
-	c.w(".%v.%v() {", c.fn.frame, c.fn.args)
-	c.w("\n# allocs=%v vaSlots=%v spSlots=%v", c.allocs, c.vaSlots, c.spSlots)
+	c.w(".%v.%v() {", roundUp(c.fn.frame+c.callFrame, 8), c.fn.args)
+	c.w("\n# allocs=%v vaSlots=%v", c.allocs, c.vaSlots)
 	c.w("\n#  stackIn=%s", dump(c.fn.stackIn))
 	c.w("\n# stackOut=%s", dump(c.fn.stackOut))
 	for i, v := range n.Blocks {
@@ -416,38 +413,47 @@ func (c *cnv) inst2(n parser.Node) {
 //	CALL := [%IDENT '=' ABITY] 'call' VAL '(' (ARG), ')'
 
 func (c *cnv) call1(n *parser.CallNode) {
-	var spSlots, vaSlots int
-	if n.InstPreambleNode.Dst.IsValid() {
-		spSlots = c.slots(n.InstPreambleNode.Type)
-	} else {
-		spSlots = 1 // Assume non-void scalar calee like `int foo()` in C.
-	}
-
-	spSlots++ // tls
-	seenDots := false
-	for _, v := range n.Args {
-		c.callArg1(v, &seenDots, &spSlots, &vaSlots)
-	}
-	c.spSlots = max(c.spSlots, spSlots)
-	c.vaSlots = max(c.vaSlots, vaSlots)
+	ly := c.newStackLayout(n)
+	c.callFrame = max(c.callFrame, ly.frame)
+	c.vaSlots = max(c.vaSlots, ly.vaSlots)
 }
 
 func (c *cnv) call2(n *parser.CallNode) {
 	c.w("\n\t%%._%s =%[1]s load%[1]s $.fp.tls.0", c.wordTag)
 	c.w("\n\tstore%s %%._%[1]s, $.sp.0", c.wordTag)
+	ly := c.newStackLayout(n)
 	seenDots := false
-	var spSlot, vaSlot int
-	for _, v := range n.Args {
-		c.callArg2(v, &seenDots, &spSlot, &vaSlot)
+	vaSlot := 0
+	for i, v := range n.Args {
+		switch x := v.(type) {
+		case *parser.RegularArgNode:
+			switch {
+			case seenDots:
+				//TODO :type
+				vaSlot++
+				c.w("\n\t%%._%s =%[1]s copy %s", source(x.Type), source(x.Val))
+				c.w("\n\t%%.va =l add %%.bp., %v", c.allocs+int64(8*vaSlot))
+				c.w("\n\tstore%s %%._%[1]s, %%.va", source(x.Type))
+			default:
+				//TODO :type
+				c.w("\n\t%%._%s =%[1]s copy %s", source(x.Type), source(x.Val))
+				c.w("\n\tstore%s %%._%[1]s, $.sp.%v", source(x.Type), ly.stackIn[i+1].Offset())
+			}
+		case *parser.VariadicMarkerNode:
+			seenDots = true
+			c.w("\n\t%%._l =l add %%.bp., %v", c.allocs+8)
+			c.w("\n\tstorel %%._l, $.sp.%v", ly.stackIn[i+1].Offset())
+		default:
+			panic(todo("%v: %T (%v:)", n.Position(), x, origin(1)))
+		}
 	}
 	if p := n.InstPreambleNode; p.Dst.IsValid() {
 		defer func() {
 			//TODO :type
-			c.w("\t%s load%s $.sp.%v", source(p.Dst, p.Eq, p.Type), p.Type.Src(), 8*(c.spSlots-1))
+			c.w("\t%s load%s $.sp.%v", source(p.Dst, p.Eq, p.Type), p.Type.Src(), ly.stackOut[0].Offset())
 		}()
 	}
 	c.w("\n\t%s%s()", strings.TrimSpace(string(n.Inst.Src())), source(n.Val))
-	c.newStackLayout(n) //TODO
 }
 
 func (c *cnv) slots(typ parser.Tok) int {
@@ -475,32 +481,6 @@ func (c *cnv) callArg1(n parser.Node, seenDots *bool, spSlots, vaSlots *int) {
 	case *parser.VariadicMarkerNode:
 		*spSlots++
 		*seenDots = true
-	default:
-		panic(todo("%v: %T (%v:)", n.Position(), x, origin(1)))
-	}
-}
-
-func (c *cnv) callArg2(n parser.Node, seenDots *bool, spSlot, vaSlot *int) {
-	switch x := n.(type) {
-	case *parser.RegularArgNode:
-		switch {
-		case *seenDots:
-			//TODO :type
-			*vaSlot++
-			c.w("\n\t%%._%s =%[1]s copy %s", source(x.Type), source(x.Val))
-			c.w("\n\t%%.va =l add %%.bp., %v", c.allocs+int64(8**vaSlot))
-			c.w("\n\tstore%s %%._%[1]s, %%.va", source(x.Type))
-		default:
-			//TODO :type
-			*spSlot++
-			c.w("\n\t%%._%s =%[1]s copy %s", source(x.Type), source(x.Val))
-			c.w("\n\tstore%s %%._%[1]s, $.sp.%v", source(x.Type), 8**spSlot)
-		}
-	case *parser.VariadicMarkerNode:
-		*seenDots = true
-		*spSlot++
-		c.w("\n\t%%._l =l add %%.bp., %v", c.allocs+8)
-		c.w("\n\tstorel %%._l, $.sp.%v", 8**spSlot)
 	default:
 		panic(todo("%v: %T (%v:)", n.Position(), x, origin(1)))
 	}
@@ -573,20 +553,22 @@ func (c *cnv) newStackLayout(n parser.Node) (r *stackLayout) {
 		}
 	case *parser.CallNode:
 		if p := x.InstPreambleNode; p.Dst.IsValid() {
-			panic(todo(""))
+			r.fnOut = append(r.fnOut, &param{Type: c.typeof(x.InstPreambleNode.Type)})
 		}
 		r.fnIn = []goabi0.Param{c.paramTLS}
+		seenDots := false
 		for _, v := range x.Args {
 			switch y := v.(type) {
 			case *parser.RegularArgNode:
 				switch {
-				case r.seenDots:
+				case seenDots:
 					r.vaSlots++
 				default:
 					r.fnIn = append(r.fnIn, &param{Type: c.typeof(y.Type)})
 				}
 			case *parser.VariadicMarkerNode:
-				r.seenDots = true
+				seenDots = true
+				r.fnIn = append(r.fnIn, c.paramVa)
 			default:
 				panic(todo("%T", y))
 			}

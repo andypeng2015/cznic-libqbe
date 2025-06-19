@@ -1818,7 +1818,7 @@ Next:
 			fprintf(e->f, "%s", regtoa(ref.val, sz));
 			break;
 		case RSlot:
-			fprintf(e->f, "%d(%%%s)",
+			fprintf(e->f, "%d(%s)",
 				slot(ref, e),
 				regtoa(e->fp, SLong)
 			);
@@ -1903,7 +1903,7 @@ Next:
 			break;
 		case RTmp:
 			assert(isreg(ref));
-			fprintf(e->f, "(%%%s)", regtoa(ref.val, SLong));
+			fprintf(e->f, "(%s)", regtoa(ref.val, SLong));
 			break;
 		default:
 			die("unreachable");
@@ -2152,7 +2152,7 @@ static void emitins(Ins i, E *e)
 			if (con->bits.i)
 				fprintf(e->f, "%+"PRId64,
 					con->bits.i);
-			fprintf(e->f, "(%%%s), %%%s\n",
+			fprintf(e->f, "(%s), %s\n",
 				regtoa(i.to.val, SLong),
 				regtoa(i.to.val, SLong));
 			break;
@@ -2368,8 +2368,8 @@ static void goabi0_emitfn(Fn *fn, FILE *f) {
 			for (p=0; p<b->npred; p++)
 				if (b->pred[p]->id >= b->id)
 					break;
-			if (p != b->npred)
-				fprintf(f, "// .p2align 4\n");
+			/// if (p != b->npred)
+			/// 	fprintf(f, "// .p2align 4\n");
 			fprintf(f, "%sbb%d:\n", T.asloc, id0+b->id);
 		}
 		for (i=b->ins; i!=&b->ins[b->nins]; i++)
