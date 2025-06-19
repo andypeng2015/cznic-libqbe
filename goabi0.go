@@ -82,21 +82,27 @@ func amd64GoABI0(wordSize int64, name string, qbe []byte) (abi0 []byte, err erro
 	return newCnv(ast, wordSize).cnv()
 }
 
+type stackLayout struct {
+	args     int64
+	fnIn     []goabi0.Param
+	fnOut    []goabi0.Param
+	frame    int64
+	stackIn  []goabi0.Slot
+	stackOut []goabi0.Slot
+	vaSlots  int64
+
+	seenDots bool
+}
+
 type cnv struct {
 	allocs    int64 // N from '%.bp. =l alloc N'
-	args      int64 // from goabi0.StackLayout
 	ast       *parser.CST
 	buf       *bytes.Buffer
-	fn        *parser.FuncDefNode
-	fnIn      []goabi0.Param // from goabi0.StackLayout
-	fnOut     []goabi0.Param // from goabi0.StackLayout
-	frame     int64          // from goabi0.StackLayout
+	fn        *stackLayout // For currently compiled func
 	paramMain []goabi0.Param
 	paramTLS  *param
 	paramVa   *param
 	spSlots   int
-	stackIn   []goabi0.Slot
-	stackOut  []goabi0.Slot
 	typeL     *typ
 	typePtr   *typ
 	typeW     *typ
@@ -250,47 +256,23 @@ func (c *cnv) typ(n goabi0.Type) string {
 }
 
 func (c *cnv) funcDef(n *parser.FuncDefNode) {
-	c.fn = n
 	c.spSlots = 0
 	c.vaSlots = 0
-	c.fnIn = c.fnIn[:0]
-	c.fnOut = c.fnOut[:0]
-	if n.ABIType.IsValid() {
-		c.fnOut = append(c.fnOut, &param{Type: c.typeof(n.ABIType)})
-	}
-	switch nm := string(n.Global.Src()); {
-	case n.Export.IsValid() && nm == "$.main":
-		c.fnIn = append(c.fnIn, c.paramMain...) // tls, argc, argv, ret
-	default:
-		c.fnIn = append(c.fnIn, c.paramTLS)
-		for _, v := range n.Params {
-			switch x := v.(type) {
-			case *parser.RegularParamNode:
-				c.fnIn = append(c.fnIn, &param{Type: c.typeof(x.Type), name: string(x.Local.Src())})
-			case *parser.EnvParamNode:
-				panic(todo(""))
-			case *parser.VariadicMarkerNode:
-				c.fnIn = append(c.fnIn, c.paramVa)
-			default:
-				panic(todo("%T", x))
-			}
-		}
-	}
-	c.frame, c.args, c.stackIn, c.stackOut = goabi0.StackLayout(c.wordSize, c.fnIn, c.fnOut)
+	c.fn = c.newStackLayout(n)
 	for _, v := range n.Blocks {
 		c.block1(v)
 	}
-	c.w("\n# %q\n", n.Global.Src())
+	s := source(n.Export, n.Function, n.Global)
 	switch nm := string(n.Global.Src()); {
 	case n.Export.IsValid() && nm == "$.main":
-		c.w("export function w $.__qbe_main")
+		c.w("%s", strings.Replace(s, "$.main", "$.__qbe_main", 1))
 	default:
-		c.w("%s", source(n.Export, n.Function, n.Global))
+		c.w("%s", s)
 	}
-	c.w(".%v.%v() {", c.frame, c.args)
+	c.w(".%v.%v() {", c.fn.frame, c.fn.args)
 	c.w("\n# allocs=%v vaSlots=%v spSlots=%v", c.allocs, c.vaSlots, c.spSlots)
-	c.w("\n#  stackIn=%s", dump(c.stackIn))
-	c.w("\n# stackOut=%s", dump(c.stackOut))
+	c.w("\n#  stackIn=%s", dump(c.fn.stackIn))
+	c.w("\n# stackOut=%s", dump(c.fn.stackOut))
 	for i, v := range n.Blocks {
 		c.block2(i, v)
 	}
@@ -329,7 +311,7 @@ func (c *cnv) block2(i int, n *parser.BlockNode) {
 			c.w("\tcall $\"modernc·org∕libc·TLSAlloc\"()\n")
 			c.w("\t%%.bp. =%s load%[1]s $.sp.%v", c.wordTag, 2*c.wordSize)
 		}
-		for _, v := range c.stackIn[1:] { // skip tls at [0]
+		for _, v := range c.fn.stackIn[1:] { // skip tls at [0]
 			c.w("\n\t%%%s =%s load%[2]s $.fp.%[1]s.%[3]v", v.Name()[1:], c.typeTag(v), v.Offset())
 		}
 	}
@@ -338,7 +320,7 @@ func (c *cnv) block2(i int, n *parser.BlockNode) {
 	}
 	switch x := n.Jump.(type) {
 	case *parser.RetNode:
-		switch len(c.fnOut) {
+		switch len(c.fn.fnOut) {
 		case 0:
 			// ok
 		case 1:
@@ -347,10 +329,10 @@ func (c *cnv) block2(i int, n *parser.BlockNode) {
 			}
 
 			//TODO :type
-			c.w("\n\t%%._%s =%[1]s copy %s\n", c.typeTag(c.stackOut[0]), source(x.Val))
-			c.w("\tstore%s %%._%[1]s, $.fp.ret.%v", c.typeTag(c.stackOut[0]), c.stackOut[0].Offset())
+			c.w("\n\t%%._%s =%[1]s copy %s\n", c.typeTag(c.fn.stackOut[0]), source(x.Val))
+			c.w("\tstore%s %%._%[1]s, $.fp.ret.%v", c.typeTag(c.fn.stackOut[0]), c.fn.stackOut[0].Offset())
 		default:
-			panic(todo("", len(c.fnOut)))
+			panic(todo("", len(c.fn.fnOut)))
 		}
 		switch {
 		case c.vaSlots != 0:
@@ -461,10 +443,11 @@ func (c *cnv) call2(n *parser.CallNode) {
 	if p := n.InstPreambleNode; p.Dst.IsValid() {
 		defer func() {
 			//TODO :type
-			c.w("\n\t%s load%s $.sp.%v", source(p.Dst, p.Eq, p.Type), p.Type.Src(), 8*(c.spSlots-1))
+			c.w("\t%s load%s $.sp.%v", source(p.Dst, p.Eq, p.Type), p.Type.Src(), 8*(c.spSlots-1))
 		}()
 	}
 	c.w("\n\t%s%s()", strings.TrimSpace(string(n.Inst.Src())), source(n.Val))
+	c.newStackLayout(n) //TODO
 }
 
 func (c *cnv) slots(typ parser.Tok) int {
@@ -561,4 +544,56 @@ func dump(n any) string {
 	var b strings.Builder
 	dump0(&b, n)
 	return b.String()
+}
+
+func (c *cnv) newStackLayout(n parser.Node) (r *stackLayout) {
+	r = &stackLayout{}
+	switch x := n.(type) {
+	case *parser.FuncDefNode:
+		if x.ABIType.IsValid() {
+			r.fnOut = append(r.fnOut, &param{Type: c.typeof(x.ABIType)})
+		}
+		switch nm := string(x.Global.Src()); {
+		case x.Export.IsValid() && nm == "$.main":
+			r.fnIn = append(r.fnIn, c.paramMain...) // tls, argc, argv, ret
+		default:
+			r.fnIn = append(r.fnIn, c.paramTLS)
+			for _, v := range x.Params {
+				switch x := v.(type) {
+				case *parser.RegularParamNode:
+					r.fnIn = append(r.fnIn, &param{Type: c.typeof(x.Type), name: string(x.Local.Src())})
+				case *parser.EnvParamNode:
+					panic(todo(""))
+				case *parser.VariadicMarkerNode:
+					r.fnIn = append(r.fnIn, c.paramVa)
+				default:
+					panic(todo("%T", x))
+				}
+			}
+		}
+	case *parser.CallNode:
+		if p := x.InstPreambleNode; p.Dst.IsValid() {
+			panic(todo(""))
+		}
+		r.fnIn = []goabi0.Param{c.paramTLS}
+		for _, v := range x.Args {
+			switch y := v.(type) {
+			case *parser.RegularArgNode:
+				switch {
+				case r.seenDots:
+					r.vaSlots++
+				default:
+					r.fnIn = append(r.fnIn, &param{Type: c.typeof(y.Type)})
+				}
+			case *parser.VariadicMarkerNode:
+				r.seenDots = true
+			default:
+				panic(todo("%T", y))
+			}
+		}
+	default:
+		panic(todo("%T", x))
+	}
+	r.frame, r.args, r.stackIn, r.stackOut = goabi0.StackLayout(c.wordSize, r.fnIn, r.fnOut)
+	return r
 }
