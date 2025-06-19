@@ -11,6 +11,7 @@ import (
 	"bytes"
 	"fmt"
 	"strconv"
+	"strings"
 
 	"modernc.org/goabi0"
 	"modernc.org/libqbe/internal/parser"
@@ -23,7 +24,7 @@ var (
 )
 
 type param struct {
-	*typ
+	goabi0.Type
 	name string
 }
 
@@ -32,7 +33,7 @@ func (p *param) Name() string {
 }
 
 type slot struct {
-	*param
+	goabi0.Param
 	offset int64
 }
 
@@ -42,7 +43,7 @@ func (s *slot) Offset() int64 {
 
 type typ struct {
 	alignof int64
-	elem    *typ
+	elem    goabi0.Type
 	fields  []goabi0.Slot
 	len     int64
 	sizeof  int64
@@ -90,7 +91,6 @@ type cnv struct {
 	fnIn      []goabi0.Param // from goabi0.StackLayout
 	fnOut     []goabi0.Param // from goabi0.StackLayout
 	frame     int64          // from goabi0.StackLayout
-	isMainFn  bool
 	paramMain []goabi0.Param
 	paramTLS  *param
 	paramVa   *param
@@ -108,9 +108,9 @@ type cnv struct {
 func newCnv(ast *parser.CST, wordSize int64) (r *cnv) {
 	typePtr := &typ{alignof: wordSize, sizeof: wordSize, len: -1}
 	typeW := &typ{alignof: 4, sizeof: 4, len: -1}
-	paramArgc := &param{typ: typeW, name: "argc"}
-	paramArgv := &param{typ: typePtr, name: "argv"}
-	paramTLS := &param{typ: typePtr, name: "tls"}
+	paramArgc := &param{Type: typeW, name: "%argc"}
+	paramArgv := &param{Type: typePtr, name: "%argv"}
+	paramTLS := &param{Type: typePtr, name: "%tls"}
 	wordTag := "l"
 	if wordSize == 4 {
 		wordTag = "w"
@@ -120,7 +120,7 @@ func newCnv(ast *parser.CST, wordSize int64) (r *cnv) {
 		buf:       bytes.NewBuffer(nil),
 		paramMain: []goabi0.Param{paramTLS, paramArgc, paramArgv},
 		paramTLS:  paramTLS,
-		paramVa:   &param{typ: typePtr, name: "va_list"},
+		paramVa:   &param{Type: typePtr, name: "va_list"},
 		typeL:     &typ{alignof: wordSize, sizeof: 8, len: -1},
 		typePtr:   typePtr,
 		typeW:     typeW,
@@ -146,11 +146,7 @@ func (c *cnv) cnv() (abi0 []byte, err error) {
 		c.defCollectTypes(v)
 	}
 	for _, v := range c.ast.Defs {
-		c.def1(v)
-	}
-	c.w("# allocs=%v vaSlots=%v\n", c.allocs, c.vaSlots)
-	for _, v := range c.ast.Defs {
-		c.def2(v)
+		c.def(v)
 	}
 	return c.buf.Bytes(), nil
 }
@@ -164,47 +160,6 @@ func (c *cnv) defCollectTypes(n parser.Node) {
 		// ok
 	default:
 		panic(todo("%v: %T (%v:)", n.Position(), x, origin(1)))
-	}
-}
-
-func (c *cnv) def1(n parser.Node) {
-	switch x := n.(type) {
-	case *parser.FuncDefNode:
-		c.funcDef1(x)
-	case *parser.DataDefNode:
-		// ok
-	default:
-		panic(todo("%v: %T (%v:)", n.Position(), x, origin(1)))
-	}
-}
-
-func (c *cnv) funcDef1(n *parser.FuncDefNode) {
-	c.fnIn = c.fnIn[:0]
-	c.fnOut = c.fnOut[:0]
-	if n.ABIType.IsValid() {
-		c.fnOut = append(c.fnOut, &param{typ: c.typeof(n.ABIType)})
-	}
-	switch nm := string(n.Global.Src()); {
-	case n.Export.IsValid() && nm == "$main":
-		c.fnIn = append(c.fnIn, c.paramMain...) // tls, argc, argv, ret
-	default:
-		c.fnIn = append(c.fnIn, c.paramTLS)
-		for _, v := range n.Params {
-			switch x := v.(type) {
-			case *parser.RegularParamNode:
-				c.fnIn = append(c.fnIn, &param{typ: c.typeof(x.Type), name: string(x.Local.Src())})
-			case *parser.EnvParamNode:
-				panic(todo(""))
-			case *parser.VariadicMarkerNode:
-				c.fnIn = append(c.fnIn, c.paramVa)
-			default:
-				panic(todo("%T", x))
-			}
-		}
-	}
-	c.frame, c.args, c.stackIn, c.stackOut = goabi0.StackLayout(c.wordSize, c.fnIn, c.fnOut)
-	for _, v := range n.Blocks {
-		c.block1(v)
 	}
 }
 
@@ -224,10 +179,10 @@ func (c *cnv) typeof(t any) *typ {
 	}
 }
 
-func (c *cnv) def2(n parser.Node) {
+func (c *cnv) def(n parser.Node) {
 	switch x := n.(type) {
 	case *parser.FuncDefNode:
-		c.funcDef2(x)
+		c.funcDef(x)
 	case *parser.DataDefNode:
 		data := bytes.NewBuffer(nil)
 		for _, v := range x.Items {
@@ -269,27 +224,83 @@ func (c *cnv) def2(n parser.Node) {
 	}
 }
 
-func (c *cnv) funcDef2(n *parser.FuncDefNode) {
+func (c *cnv) typ(n goabi0.Type) string {
+	switch {
+	case n.Fields() != nil: // Returns a nil slice if not a struct type.
+		panic(todo("struct"))
+	case n.Len() >= 0: // Returns a negative value if not an array type.
+		panic(todo("array"))
+	case n.Elem() != nil: // Returns nil if not an array or pointer type.
+		switch c.wordSize {
+		case 4:
+			return "w"
+		default:
+			return "l"
+		}
+	default:
+		switch n.Sizeof() {
+		case 4:
+			return "w"
+		case 8:
+			return "w"
+		default:
+			panic(todo(""))
+		}
+	}
+}
+
+func (c *cnv) funcDef(n *parser.FuncDefNode) {
 	c.fn = n
-	c.isMainFn = false
+	c.spSlots = 0
+	c.vaSlots = 0
+	c.fnIn = c.fnIn[:0]
+	c.fnOut = c.fnOut[:0]
+	if n.ABIType.IsValid() {
+		c.fnOut = append(c.fnOut, &param{Type: c.typeof(n.ABIType)})
+	}
 	switch nm := string(n.Global.Src()); {
-	case n.Export.IsValid() && nm == "$main":
-		c.isMainFn = true
-		c.w("export function w $__qbe_main")
+	case n.Export.IsValid() && nm == "$.main":
+		c.fnIn = append(c.fnIn, c.paramMain...) // tls, argc, argv, ret
+	default:
+		c.fnIn = append(c.fnIn, c.paramTLS)
+		for _, v := range n.Params {
+			switch x := v.(type) {
+			case *parser.RegularParamNode:
+				c.fnIn = append(c.fnIn, &param{Type: c.typeof(x.Type), name: string(x.Local.Src())})
+			case *parser.EnvParamNode:
+				panic(todo(""))
+			case *parser.VariadicMarkerNode:
+				c.fnIn = append(c.fnIn, c.paramVa)
+			default:
+				panic(todo("%T", x))
+			}
+		}
+	}
+	c.frame, c.args, c.stackIn, c.stackOut = goabi0.StackLayout(c.wordSize, c.fnIn, c.fnOut)
+	for _, v := range n.Blocks {
+		c.block1(v)
+	}
+	c.w("\n# %q\n", n.Global.Src())
+	switch nm := string(n.Global.Src()); {
+	case n.Export.IsValid() && nm == "$.main":
+		c.w("export function w $.__qbe_main")
 	default:
 		c.w("%s", source(n.Export, n.Function, n.Global))
 	}
 	c.w(".%v.%v() {", c.frame, c.args)
+	c.w("\n# allocs=%v vaSlots=%v spSlots=%v", c.allocs, c.vaSlots, c.spSlots)
+	c.w("\n#  stackIn=%s", dump(c.stackIn))
+	c.w("\n# stackOut=%s", dump(c.stackOut))
 	for i, v := range n.Blocks {
 		c.block2(i, v)
 	}
 	if c.vaSlots != 0 {
-		c.w("\n@.defer.")
-		c.w("\n\t%%._%s =%[1]s load%[1]s $.fp.tls.0", c.wordTag)
-		c.w("\n\tstorel %%._%s, $.sp.0", c.wordTag)
-		c.w("\n\tstore%s 0, $.sp.%v", c.wordTag, c.wordSize)
-		c.w("\n\tcall $\"modernc·org∕libc·TLSFree\"()")
-		c.w("\n\tret")
+		c.w("\n@.defer.\n")
+		c.w("\t%%._%s =%[1]s load%[1]s $.fp.tls.0\n", c.wordTag)
+		c.w("\tstorel %%._%s, $.sp.0\n", c.wordTag)
+		c.w("\tstore%s 0, $.sp.%v\n", c.wordTag, c.wordSize)
+		c.w("\tcall $\"modernc·org∕libc·TLSFree\"()\n")
+		c.w("\tret")
 	}
 	c.w("\n}")
 }
@@ -312,14 +323,14 @@ func (c *cnv) block2(i int, n *parser.BlockNode) {
 			sz += 8 * int64(c.vaSlots+1)
 		}
 		if sz != 0 {
-			c.w("\n\t%%._%s =%[1]s load%[1]s $.fp.tls.0", c.wordTag)
-			c.w("\n\tstorel %%._%s, $.sp.0", c.wordTag)
-			c.w("\n\tstore%s %v, $.sp.%v", c.wordTag, sz, c.wordSize)
-			c.w("\n\tcall $\"modernc·org∕libc·TLSAlloc\"()")
-			c.w("\n\t%%.bp. =%s load%[1]s $.sp.%v", c.wordTag, 2*c.wordSize)
+			c.w("\n\t%%._%s =%[1]s load%[1]s $.fp.tls.0\n", c.wordTag)
+			c.w("\tstorel %%._%s, $.sp.0\n", c.wordTag)
+			c.w("\tstore%s %v, $.sp.%v\n", c.wordTag, sz, c.wordSize)
+			c.w("\tcall $\"modernc·org∕libc·TLSAlloc\"()\n")
+			c.w("\t%%.bp. =%s load%[1]s $.sp.%v", c.wordTag, 2*c.wordSize)
 		}
 		for _, v := range c.stackIn[1:] { // skip tls at [0]
-			c.w("\n\t%%%s =%s load%[2]s $.fp.%[1]s.%[3]v", v.Name(), c.typeTag(v), v.Offset())
+			c.w("\n\t%%%s =%s load%[2]s $.fp.%[1]s.%[3]v", v.Name()[1:], c.typeTag(v), v.Offset())
 		}
 	}
 	for _, v := range n.Insts {
@@ -328,15 +339,16 @@ func (c *cnv) block2(i int, n *parser.BlockNode) {
 	switch x := n.Jump.(type) {
 	case *parser.RetNode:
 		switch len(c.fnOut) {
+		case 0:
+			// ok
 		case 1:
 			if x.Val == nil {
-				c.w("\tret\n")
 				break
 			}
 
 			//TODO :type
-			c.w("\n\t%%._%s =%[1]s copy %s", c.typeTag(c.stackOut[0]), source(x.Val))
-			c.w("\n\tstore%s %%._%[1]s, $.fp.ret.%v", c.typeTag(c.stackOut[0]), c.stackOut[0].Offset())
+			c.w("\n\t%%._%s =%[1]s copy %s\n", c.typeTag(c.stackOut[0]), source(x.Val))
+			c.w("\tstore%s %%._%[1]s, $.fp.ret.%v", c.typeTag(c.stackOut[0]), c.stackOut[0].Offset())
 		default:
 			panic(todo("", len(c.fnOut)))
 		}
@@ -347,7 +359,7 @@ func (c *cnv) block2(i int, n *parser.BlockNode) {
 			c.w("\n\tret")
 		}
 	default:
-		c.w("%s", source(n.Jump))
+		c.w("\t%s", source(n.Jump))
 	}
 }
 
@@ -358,16 +370,16 @@ func (c *cnv) typeTag(t goabi0.Type) string {
 	case t.Len() >= 0:
 		panic(todo(""))
 	case t.Elem() != nil:
+		panic(todo(""))
+	default:
 		switch t.Sizeof() {
 		case 4:
 			return "w"
 		case 8:
 			return "l"
 		default:
-			panic(todo("", t.Sizeof()))
+			panic(todo(""))
 		}
-	default:
-		panic(todo(""))
 	}
 }
 
@@ -446,19 +458,13 @@ func (c *cnv) call2(n *parser.CallNode) {
 	for _, v := range n.Args {
 		c.callArg2(v, &seenDots, &spSlot, &vaSlot)
 	}
-
-	switch p := n.InstPreambleNode; {
-	case p.Dst.IsValid():
-		c.w("%s", p.Dst.Sep())
+	if p := n.InstPreambleNode; p.Dst.IsValid() {
 		defer func() {
 			//TODO :type
-			c.w("%s load%s $.sp.%v", source(p.Dst, p.Eq, p.Type), p.Type.Src(), 8*(c.spSlots-1))
+			c.w("\n\t%s load%s $.sp.%v", source(p.Dst, p.Eq, p.Type), p.Type.Src(), 8*(c.spSlots-1))
 		}()
-	default:
-		c.w("\n\t")
 	}
-	c.w("%s", n.Inst.Src())
-	c.w("%s()", source(n.Val))
+	c.w("\n\t%s%s()", strings.TrimSpace(string(n.Inst.Src())), source(n.Val))
 }
 
 func (c *cnv) slots(typ parser.Tok) int {
@@ -515,4 +521,44 @@ func (c *cnv) callArg2(n parser.Node, seenDots *bool, spSlot, vaSlot *int) {
 	default:
 		panic(todo("%v: %T (%v:)", n.Position(), x, origin(1)))
 	}
+}
+
+type typ0 struct{ goabi0.Type }
+
+func dump0(b *strings.Builder, n any) {
+	switch x := n.(type) {
+	case []goabi0.Slot:
+		b.WriteString("[")
+		for i, v := range x {
+			if i != 0 {
+				b.WriteString(", ")
+			}
+			dump0(b, v)
+		}
+		b.WriteString("]")
+	case goabi0.Slot:
+		fmt.Fprintf(b, "{off=%v name=%v type={", x.Offset(), x.Name())
+		dump0(b, typ0{x})
+		fmt.Fprintf(b, "}}")
+	case typ0:
+		switch {
+		case x.Fields() != nil: // Returns a nil slice if not a struct type.
+			b.WriteString("struct")
+		case x.Len() >= 0: // Returns a negative value if not an array type.
+			b.WriteString("array")
+		case x.Elem() != nil: // Returns nil if not an array or pointer type.
+			b.WriteString("pointer to ")
+			dump0(b, typ0{x.Elem()})
+		default:
+			fmt.Fprintf(b, "scalar align=%v size=%v", x.Alignof(), x.Sizeof())
+		}
+	default:
+		panic(todo("%T", x))
+	}
+}
+
+func dump(n any) string {
+	var b strings.Builder
+	dump0(&b, n)
+	return b.String()
 }

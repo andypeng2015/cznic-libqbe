@@ -2332,7 +2332,7 @@ static void goabi0_emitfn(Fn *fn, FILE *f) {
 	} else
 		e->fp = RSP;
 	framesz(e);
-	fprintf(f, "TEXT ·");
+	fprintf(f, "TEXT ");
 	int dot, frame, args;
 	char *name = fn->name;
 	if (*name == '.') {

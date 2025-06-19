@@ -345,8 +345,8 @@ data $.ts.1 = { b "%d, %d\n\x00" }
 
 	// Output:
 	// #include "textflag.h"
-	//
-	// TEXT ·__qbe_main(SB),$48-28
+	// 
+	// TEXT main(SB),$32-12
 	// 	MOVQ tls+0(FP), AX
 	// 	MOVQ AX, 0(SP)
 	// 	MOVQ $24, 8(SP)
@@ -382,19 +382,19 @@ data $.ts.1 = { b "%d, %d\n\x00" }
 	// 	MOVL $12, 8(AX)
 	// 	MOVL $34, 16(AX)
 	// 	CALL printf(SB)
-	// 	MOVL $0, ret+24(FP)
+	// 	MOVL $0, ret+8(FP)
 	// 	MOVQ tls+0(FP), AX
 	// 	MOVQ AX, 0(SP)
 	// 	MOVQ $0, 8(SP)
 	// 	CALL modernc·org∕libc·TLSFree(SB)
 	// 	RET
-	//
+	// 
 	// DATA ·ts·0<>+0(SB)/1, $37	// '%'
 	// DATA ·ts·0<>+1(SB)/1, $100	// 'd'
 	// DATA ·ts·0<>+2(SB)/1, $10
 	// DATA ·ts·0<>+3(SB)/1, $0
 	// GLOBL ·ts·0<>+0(SB), RODATA, $4
-	//
+	// 
 	// DATA ·ts·1<>+0(SB)/1, $37	// '%'
 	// DATA ·ts·1<>+1(SB)/1, $100	// 'd'
 	// DATA ·ts·1<>+2(SB)/1, $44	// ','
