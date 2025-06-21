@@ -1670,16 +1670,12 @@ static char isFp(char *s) {
 	return (s[0] == '.' && s[1] == 'f' && s[2] == 'p' && s[3] == '.');
 }
 
-static char isSp(char *s) {
-	return (s[0] == '.' && s[1] == 's' && s[2] == 'p' && s[3] == '.');
+static char isTs(char *s) {
+	return (s[0] == '.' && s[1] == 't' && s[2] == 's' && s[3] == '.');
 }
 
 static char isFpSp(char *s) {
 	return (s[0] == '.' && (s[1] == 'f' || s[1] == 's') && s[2] == 'p' && s[3] == '.');
-}
-
-static char isZeroDot(char *s) {
-	return s[0] == '0' && s[1] == 0;
 }
 
 static void putFpSp(char *s, FILE *f) {
@@ -1721,6 +1717,43 @@ static void putB7(char *s, FILE *f) {
 			fputc(*s, f);
 		}
 	}
+}
+
+static char emitconSB(Con *con, E *e) {
+	char *p, *l;
+
+	char ret = 0;
+	switch (con->type) {
+	case CAddr:
+		l = str(con->sym.id);
+		p = l[0] == '"' ? "" : T.assym;
+		if (con->sym.type == SThr) {
+			if (T.apple)
+				fprintf(e->f, "%s%s@TLVP", p, l);
+			else
+				fprintf(e->f, "%%fs:%s%s@tpoff", p, l);
+		} else {
+			ret = isFpSp(l);
+			if (ret) {
+				putFpSp(l, e->f);
+			} else {
+				/// fprintf(e->f, "%s%s", p, l);
+				fprintf(e->f, "%s", p);
+				putB7(l, e->f);
+			}
+		}
+		// if (con->bits.i)
+		if (!ret) {
+			fprintf(e->f, "<>%+"PRId64"(SB)", con->bits.i);
+		}
+		break;
+	case CBits:
+		fprintf(e->f, "%"PRId64, con->bits.i);
+		break;
+	default:
+		die("unreachable");
+	}
+	return ret;
 }
 
 static char emitcon(Con *con, E *e) {
@@ -1891,15 +1924,15 @@ Next:
 		case RCon:
 			off = e->fn->con[ref.val];
 			char fpsp;
-			fpsp = emitcon(&off, e);
-			if (off.type == CAddr) {
-				if (off.sym.type != SThr || T.apple) {
-					if (!fpsp) {
-						/// fprintf(e->f, "(%%rip)");
-						fprintf(e->f, "<>+0(SB)");
-					}
-				}
-			}
+			emitconSB(&off, e);
+			// if (off.type == CAddr) {
+			// 	if (off.sym.type != SThr || T.apple) {
+			// 		if (!fpsp) {
+			// 			/// fprintf(e->f, "(%%rip)");
+			// 			fprintf(e->f, "(SB)");
+			// 		}
+			// 	}
+			// }
 			break;
 		case RTmp:
 			assert(isreg(ref));
@@ -2236,50 +2269,6 @@ static int dotNum(char *s, int *dot) {
 	return i;
 }
 
-static void goabi0_emitlnk(char *n, Lnk *l, int s, FILE *f) {
-	static char *sec[2][3] = {
-		[0][SecText] = "/// .text",
-		[0][SecData] = ".data",
-		[0][SecBss] = ".bss",
-		[1][SecText] = ".abort \"unreachable\"",
-		[1][SecData] = ".section .tdata,\"awT\"",
-		[1][SecBss] = ".section .tbss,\"awT\"",
-	};
-	char *pfx, *sfx;
-
-	pfx = n[0] == '"' ? "" : T.assym;
-	sfx = "";
-	if (T.apple && l->thread) {
-		l->sec = "__DATA";
-		l->secf = "__thread_data,thread_local_regular";
-		sfx = "$tlv$init";
-		fputs(
-			".section __DATA,__thread_vars,"
-			"thread_local_variables\n",
-			f
-		);
-		fprintf(f, "%s%s:\n", pfx, n);
-		fprintf(f,
-			"\t.quad __tlv_bootstrap\n"
-			"\t.quad 0\n"
-			"\t.quad %s%s%s\n\n",
-			pfx, n, sfx
-		);
-	}
-	if (l->sec) {
-		fprintf(f, ".section %s", l->sec);
-		if (l->secf)
-			fprintf(f, ",%s", l->secf);
-	} else
-		fputs(sec[l->thread != 0][s], f);
-	fputc('\n', f);
-	/// if (l->align)
-	/// 	fprintf(f, "/// .balign %d\n", l->align);
-	/// if (l->export)
-	/// 	fprintf(f, "/// .globl %s%s\n", pfx, n);
-	/// fprintf(f, "/// %s%s%s:\n", pfx, n, sfx);
-}
-
 static void goabi0_emitfnlnk(char *n, Lnk *l, FILE *f) {
 	/// goabi0_emitlnk(n, l, SecText, f);
 }
@@ -2304,11 +2293,11 @@ static int roundUp(int n, int to) {
 	return n;
 }
 
-static char firstFn = 1;
+extern char includeEmited;
 
 static void goabi0_emitfn(Fn *fn, FILE *f) {
-	if (firstFn) {
-		firstFn = 0;
+	if (!includeEmited) {
+		includeEmited = 1;
 		fprintf(f, "#include \"textflag.h\"\n\n");
 	}
 	static char *ctoa[] = {

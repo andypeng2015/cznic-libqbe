@@ -74,7 +74,22 @@ static void putB7(char *s, FILE *f) {
 	}
 }
 
+int64_t roundUp(int64_t n, int64_t to) {
+	int64_t m;
+	m = n%to;
+	if (m) {
+		n += to-m;
+	}
+	return n;
+}
+
+char includeEmited;
+
 void amd64_goabi0_emitdat(Dat *d, FILE *f) {
+	if (!includeEmited) {
+		includeEmited = 1;
+		fprintf(f, "#include \"textflag.h\"\n\n");
+	}
 	static int64_t n;
 
 	switch (d->type) {
@@ -89,8 +104,11 @@ void amd64_goabi0_emitdat(Dat *d, FILE *f) {
 			fprintf(f, "<>+0(SB), ");
 			if (isTs(d->name)) {
 				fprintf(f, "RODATA, ");
+				fprintf(f, "$%lu", n);
+			} else {
+				fprintf(f, "NOPTR, ");
+				fprintf(f, "$%lu", roundUp(n, d->lnk->align));
 			}
-			fprintf(f, "$%lu", n);
 			break;
 		default:
 			die("TODO");
@@ -99,7 +117,15 @@ void amd64_goabi0_emitdat(Dat *d, FILE *f) {
 		fprintf(f, "\n");
 		break;
 	case DZ:
-		die("TODO");
+		switch (*d->name) {
+		case '.':
+			n += d->u.num;
+			break;
+		default:
+			die("TODO");
+			// fprintf(f, ".%s", d->name);
+		}
+		break;
 	default:
 		fprintf(f, "DATA ");
 		switch (*d->name) {

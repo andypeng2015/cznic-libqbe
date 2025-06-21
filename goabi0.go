@@ -182,40 +182,62 @@ func (c *cnv) def(n parser.Node) {
 		c.funcDef(x)
 	case *parser.DataDefNode:
 		data := bytes.NewBuffer(nil)
+		allZero := true
+		var nZeros int64
 		for _, v := range x.Items {
 			switch y := v.(type) {
-			case parser.DataItemsNode:
-				for _, v := range y.Items {
-					switch z := v.(type) {
-					case *parser.DataItemStringNode:
-						switch z.Type.Ch {
-						case parser.B:
-							val := z.Val.Src()
-							s, err := strconv.Unquote(string(val))
-							if err != nil {
-								panic(todo("%v: `%s`: %v (%v:)", z.Position(), val, err, origin(1)))
-							}
-
-							data.WriteString(s)
-						default:
-							panic(todo("%v: %#+U (%v:)", z.Position(), z.Type.Ch, origin(1)))
-						}
-					default:
-						panic(todo("%v: %T (%v:)", z.Position(), z, origin(1)))
-					}
+			case *parser.DataItemZeroNode:
+				n, err := strconv.ParseUint(string(y.Number.Src()), 0, 64)
+				if err != nil {
+					panic(todo("%v: %T (%v:)", y.Position(), y, origin(1)))
 				}
-			default:
-				panic(todo("%v: %T (%v:)", y.Position(), y, origin(1)))
+
+				nZeros += int64(n)
+				continue
 			}
+
+			allZero = false
+			break
 		}
-		c.w("%s { b", source(x.Linkage, x.Data, x.Global, x.Eq, x.Align, x.Number))
-		for i, v := range data.Bytes() {
-			if i != 0 && i%16 == 0 {
-				c.w("\n")
+		switch {
+		case allZero:
+			c.w("%s { z %v }", source(x.Linkage, x.Data, x.Global, x.Eq, x.Align, x.Number), nZeros)
+		default:
+			for _, v := range x.Items {
+				switch y := v.(type) {
+				case parser.DataItemsNode:
+					for _, v := range y.Items {
+						switch z := v.(type) {
+						case *parser.DataItemStringNode:
+							switch z.Type.Ch {
+							case parser.B:
+								val := z.Val.Src()
+								s, err := strconv.Unquote(string(val))
+								if err != nil {
+									panic(todo("%v: `%s`: %v (%v:)", z.Position(), val, err, origin(1)))
+								}
+
+								data.WriteString(s)
+							default:
+								panic(todo("%v: %#+U (%v:)", z.Position(), z.Type.Ch, origin(1)))
+							}
+						default:
+							panic(todo("%v: %T (%v:)", z.Position(), z, origin(1)))
+						}
+					}
+				default:
+					panic(todo("%v: %T (%v:)", y.Position(), y, origin(1)))
+				}
 			}
-			c.w(" %v", v)
+			c.w("%s { b", source(x.Linkage, x.Data, x.Global, x.Eq, x.Align, x.Number))
+			for i, v := range data.Bytes() {
+				if i != 0 && i%16 == 0 {
+					c.w("\n")
+				}
+				c.w(" %v", v)
+			}
+			c.w(" }")
 		}
-		c.w(" }")
 	default:
 		panic(todo("%v: %T (%v:)", n.Position(), x, origin(1)))
 	}
