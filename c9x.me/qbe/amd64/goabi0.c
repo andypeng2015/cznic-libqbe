@@ -1539,8 +1539,8 @@ static void goabi0_isel(Fn *fn) {
 	X(Cisge,      "GE") \
 	X(Ciugt,      "A")  \
 	X(Ciuge,      "AE") \
-	X(Cieq,       "Z")  \
-	X(Cine,       "NZ") \
+	X(Cieq,       "EQ")  \
+	X(Cine,       "NE") \
 	X(NCmpI+Cfle, "BE") \
 	X(NCmpI+Cflt, "B")  \
 	X(NCmpI+Cfgt, "A")  \
@@ -1580,14 +1580,14 @@ static void framesz(E *e) {
 }
 
 static char *rname[][4] = {
-	[RAX] = {"AX", "AX", "ax", "al"},
-	[RBX] = {"BX", "BX", "bx", "bl"},
-	[RCX] = {"CX", "CX", "cx", "cl"},
-	[RDX] = {"DX", "DX", "dx", "dl"},
-	[RSI] = {"SI", "SI", "si", "sil"},
-	[RDI] = {"DI", "DI", "di", "dil"},
-	[RBP] = {"BP", "BP", "bp", "bpl"},
-	[RSP] = {"SP", "SP", "sp", "spl"},
+	[RAX] = {"AX", "AX", "AX", "AX"},
+	[RBX] = {"BX", "BX", "BX", "BX"},
+	[RCX] = {"CX", "CX", "CX", "CX"},
+	[RDX] = {"DX", "DX", "DX", "DX"},
+	[RSI] = {"SI", "SI", "SI", "sil"},
+	[RDI] = {"DI", "DI", "DI", "dil"},
+	[RBP] = {"BP", "BP", "BP", "bpl"},
+	[RSP] = {"SP", "SP", "SP", "spl"},
 	[R8 ] = {"R8" , "r8d", "r8w", "r8b"},
 	[R9 ] = {"R9" , "r9d", "r9w", "r9b"},
 	[R10] = {"R10", "r10d", "r10w", "r10b"},
@@ -2024,7 +2024,7 @@ static struct {
 	{ Oaddr,   Ki, "LEA%k %M0, %=" },
 	{ Oswap,   Ki, "xchg%k %0, %1" },
 	{ Osign,   Kl, "cqto" },
-	{ Osign,   Kw, "cltd" },
+	{ Osign,   Kw, "CDQ" },
 	{ Oxdiv,   Ki, "DIV%k %0" },
 	{ Oxidiv,  Ki, "IDIV%k %0" },
 	{ Oxcmp,   Ks, "ucomiss %S0, %S1" },
@@ -2033,7 +2033,7 @@ static struct {
 	{ Oxcmp,   Ki, "CMP%k %1, %0" },
 	{ Oxtest,  Ki, "TEST%k %0, %1" },
 #define X(c, s) \
-	{ Oflag+c, Ki, "set" s " %B=\n\tmovzb%k %B=, %=" },
+	{ Oflag+c, Ki, "SET" s " %B=\n\tMOVB%kZX %B=, %=" },
 	CMP(X)
 #undef X
 	{ NOp, 0, 0 }
