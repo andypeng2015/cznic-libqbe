@@ -40,6 +40,8 @@ type typ struct {
 	fields  []goabi0.Slot
 	len     int64
 	sizeof  int64
+
+	tag string
 }
 
 func (t *typ) Alignof() int64 {
@@ -82,6 +84,7 @@ type stackLayout struct {
 	frame    int64
 	stackIn  []goabi0.Slot
 	stackOut []goabi0.Slot
+	typesIn  []*typ
 	vaSlots  int64
 }
 
@@ -105,25 +108,25 @@ type cnv struct {
 }
 
 func newCnv(ast *parser.CST, wordSize int64) (r *cnv) {
-	typePtr := &typ{alignof: wordSize, sizeof: wordSize, len: -1}
-	typeW := &typ{alignof: 4, sizeof: 4, len: -1}
-	paramArgc := &param{Type: typeW, name: "%argc"}
-	paramArgv := &param{Type: typePtr, name: "%argv"}
-	paramTLS := &param{Type: typePtr, name: "%tls"}
 	wordTag := "l"
 	if wordSize == 4 {
 		wordTag = "w"
 	}
+	typePtr := &typ{alignof: wordSize, sizeof: wordSize, len: -1, tag: wordTag}
+	typeW := &typ{alignof: 4, sizeof: 4, len: -1, tag: "w"}
+	paramArgc := &param{Type: typeW, name: "%argc"}
+	paramArgv := &param{Type: typePtr, name: "%argv"}
+	paramTLS := &param{Type: typePtr, name: "%tls"}
 	return &cnv{
 		ast:       ast,
 		buf:       bytes.NewBuffer(nil),
 		paramMain: []goabi0.Param{paramTLS, paramArgc, paramArgv},
 		paramTLS:  paramTLS,
 		paramVa:   &param{Type: typePtr, name: "va_list"},
-		typeD:     &typ{alignof: wordSize, sizeof: 8, len: -1},
-		typeL:     &typ{alignof: wordSize, sizeof: 8, len: -1},
+		typeD:     &typ{alignof: wordSize, sizeof: 8, len: -1, tag: "d"},
+		typeL:     &typ{alignof: wordSize, sizeof: 8, len: -1, tag: "l"},
 		typePtr:   typePtr,
-		typeS:     &typ{alignof: 4, sizeof: 4, len: -1},
+		typeS:     &typ{alignof: 4, sizeof: 4, len: -1, tag: "s"},
 		typeW:     typeW,
 		wordSize:  wordSize,
 		wordTag:   wordTag,
@@ -278,17 +281,18 @@ func (c *cnv) typ(n goabi0.Type) string {
 
 func (c *cnv) funcDef(n *parser.FuncDefNode) {
 	c.vaSlots = 0
-	c.fn = c.newStackLayout(n)
 	for _, v := range n.Blocks {
 		c.block1(v)
 	}
 	s := source(n.Export, n.Function, n.Global)
-	switch nm := string(n.Global.Src()); {
+	nm := string(n.Global.Src())
+	switch {
 	case n.Export.IsValid() && nm == "$.main":
 		c.w("%s", strings.Replace(s, "$.main", "$.__qbe_main", 1))
 	default:
 		c.w("%s", s)
 	}
+	c.fn = c.newStackLayout(n)
 	c.w(".%v.%v() {", roundUp(c.fn.frame+c.callFrame, 8), c.fn.args)
 	c.w("\n# allocs=%v vaSlots=%v", c.allocs, c.vaSlots)
 	c.w("\n#  stackIn=%s", dump(c.fn.stackIn))
@@ -331,8 +335,8 @@ func (c *cnv) block2(i int, n *parser.BlockNode) {
 			c.w("\tcall $\"modernc·org∕libc·TLSAlloc\"()\n")
 			c.w("\t%%.bp. =%s load%[1]s $.sp.%v", c.wordTag, 2*c.wordSize)
 		}
-		for _, v := range c.fn.stackIn[1:] { // skip tls at [0]
-			c.w("\n\t%%%s =%s load%[2]s $.fp.%[1]s.%[3]v", v.Name()[1:], c.typeTag(v), v.Offset())
+		for i, v := range c.fn.stackIn[1:] { // skip tls at [0]
+			c.w("\n\t%%%s =%s load%[2]s $.fp.%[1]s.%[3]v", v.Name()[1:], c.typeTag(c.fn.typesIn[i+1]), v.Offset())
 		}
 	}
 	for _, v := range n.Insts {
@@ -374,6 +378,10 @@ func (c *cnv) typeTag(t goabi0.Type) string {
 	case t.Elem() != nil:
 		panic(todo(""))
 	default:
+		if x, ok := t.(*typ); ok && x.tag != "" {
+			return x.tag
+		}
+
 		switch t.Sizeof() {
 		case 4:
 			return "w"
@@ -573,6 +581,10 @@ func (c *cnv) newStackLayout(n parser.Node) (r *stackLayout) {
 					panic(todo("%T", x))
 				}
 			}
+		}
+		for _, v := range r.fnIn {
+			t := v.(*param).Type.(*typ)
+			r.typesIn = append(r.typesIn, t)
 		}
 	case *parser.CallNode:
 		if p := x.InstPreambleNode; p.Dst.IsValid() {

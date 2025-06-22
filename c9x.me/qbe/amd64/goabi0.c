@@ -1534,8 +1534,8 @@ static void goabi0_isel(Fn *fn) {
 	X(Ciule,      "BE") \
 	X(Ciult,      "B")  \
 	X(Cisle,      "LE") \
-	X(Cislt,      "L")  \
-	X(Cisgt,      "G")  \
+	X(Cislt,      "LT")  \
+	X(Cisgt,      "GT")  \
 	X(Cisge,      "GE") \
 	X(Ciugt,      "A")  \
 	X(Ciuge,      "AE") \
@@ -1793,7 +1793,7 @@ static char emitcon(Con *con, E *e) {
 
 static void emitf(char *s, Ins *i, E *e) {
 	/// static char clstoa[][3] = {"l", "q", "ss", "sd"};
-	static char clstoa[][3] = {"L", "Q", "ss", "Q"};
+	static char clstoa[][3] = {"L", "Q", "L", "Q"};
 	char c;
 	int sz;
 	Ref ref;
@@ -2015,7 +2015,7 @@ static struct {
 	{ Oextsb,  Ki, "MOVB%kSX %B0, %=" },
 	{ Oextub,  Ki, "movzb%k %B0, %=" },
 
-	{ Oexts,   Kd, "cvtss2sd %0, %=" },
+	{ Oexts,   Kd, "CVTSS2SD %0, %=" },
 	{ Otruncd, Ks, "cvtsd2ss %0, %=" },
 	{ Ostosi,  Ki, "cvttss2si%k %0, %=" },
 	{ Odtosi,  Ki, "cvttsd2si%k %0, %=" },
@@ -2025,7 +2025,7 @@ static struct {
 	{ Ocast,   Ka, "movq %L0, %D=" },
 
 	{ Oaddr,   Ki, "LEA%k %M0, %=" },
-	{ Oswap,   Ki, "xchg%k %0, %1" },
+	{ Oswap,   Ki, "XCHG%k %0, %1" },
 	{ Osign,   Kl, "cqto" },
 	{ Osign,   Kw, "CDQ" },
 	{ Oxdiv,   Ki, "DIV%k %0" },
@@ -2091,7 +2091,8 @@ static void emitins(Ins i, E *e)
 		if (KBASE(i.cls) == 0 /* only available for ints */
 		&& rtype(i.arg[0]) == RCon
 		&& rtype(i.arg[1]) == RTmp) {
-			emitf("imul%k %0, %1, %=", &i, e);
+			/// emitf("imul%k %0, %1, %=", &i, e);
+			emitf("IMUL%k %0, %1", &i, e);
 			break;
 		}
 		goto Table;
