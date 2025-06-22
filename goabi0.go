@@ -94,8 +94,10 @@ type cnv struct {
 	paramMain []goabi0.Param
 	paramTLS  *param
 	paramVa   *param
+	typeD     *typ
 	typeL     *typ
 	typePtr   *typ
+	typeS     *typ
 	typeW     *typ
 	vaSlots   int64
 	wordSize  int64
@@ -118,8 +120,10 @@ func newCnv(ast *parser.CST, wordSize int64) (r *cnv) {
 		paramMain: []goabi0.Param{paramTLS, paramArgc, paramArgv},
 		paramTLS:  paramTLS,
 		paramVa:   &param{Type: typePtr, name: "va_list"},
+		typeD:     &typ{alignof: wordSize, sizeof: 8, len: -1},
 		typeL:     &typ{alignof: wordSize, sizeof: 8, len: -1},
 		typePtr:   typePtr,
+		typeS:     &typ{alignof: 4, sizeof: 4, len: -1},
 		typeW:     typeW,
 		wordSize:  wordSize,
 		wordTag:   wordTag,
@@ -168,6 +172,10 @@ func (c *cnv) typeof(t any) *typ {
 			return c.typeW
 		case parser.L:
 			return c.typeL
+		case parser.S:
+			return c.typeS
+		case parser.D:
+			return c.typeD
 		default:
 			panic(todo("%q", x.Src()))
 		}

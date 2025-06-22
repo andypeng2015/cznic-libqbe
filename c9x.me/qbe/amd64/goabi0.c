@@ -1584,18 +1584,18 @@ static char *rname[][4] = {
 	[RBX] = {"BX", "BX", "BX", "BX"},
 	[RCX] = {"CX", "CX", "CX", "CX"},
 	[RDX] = {"DX", "DX", "DX", "DX"},
-	[RSI] = {"SI", "SI", "SI", "sil"},
-	[RDI] = {"DI", "DI", "DI", "dil"},
-	[RBP] = {"BP", "BP", "BP", "bpl"},
-	[RSP] = {"SP", "SP", "SP", "spl"},
-	[R8 ] = {"R8" , "r8d", "r8w", "r8b"},
-	[R9 ] = {"R9" , "r9d", "r9w", "r9b"},
-	[R10] = {"R10", "r10d", "r10w", "r10b"},
-	[R11] = {"R11", "r11d", "r11w", "r11b"},
-	[R12] = {"R12", "r12d", "r12w", "r12b"},
-	[R13] = {"R13", "r13d", "r13w", "r13b"},
-	[R14] = {"R14", "r14d", "r14w", "r14b"},
-	[R15] = {"R15", "r15d", "r15w", "r15b"},
+	[RSI] = {"SI", "SI", "SI", "SI"},
+	[RDI] = {"DI", "DI", "DI", "DI"},
+	[RBP] = {"BP", "BP", "BP", "BP"},
+	[RSP] = {"SP", "SP", "SP", "SP"},
+	[R8 ] = {"R8" , "R8", "r8w", "r8b"},
+	[R9 ] = {"R9" , "R9", "r9w", "r9b"},
+	[R10] = {"R10", "R10", "r10w", "r10b"},
+	[R11] = {"R11", "R11", "r11w", "r11b"},
+	[R12] = {"R12", "R12", "r12w", "r12b"},
+	[R13] = {"R13", "R13", "r13w", "r13b"},
+	[R14] = {"R14", "R14", "r14w", "r14b"},
+	[R15] = {"R15", "R15", "r15w", "r15b"},
 };
 
 static void emitins(Ins i, E *e);
@@ -1640,7 +1640,7 @@ static char * regtoa(int reg, int sz) {
 
 	assert(reg <= XMM15);
 	if (reg >= XMM0) {
-		sprintf(buf, "xmm%d", reg-XMM0);
+		sprintf(buf, "X%d", reg-XMM0);
 		return buf;
 	} else
 		return rname[reg][sz];
@@ -1793,7 +1793,7 @@ static char emitcon(Con *con, E *e) {
 
 static void emitf(char *s, Ins *i, E *e) {
 	/// static char clstoa[][3] = {"l", "q", "ss", "sd"};
-	static char clstoa[][3] = {"L", "Q", "ss", "sd"};
+	static char clstoa[][3] = {"L", "Q", "ss", "Q"};
 	char c;
 	int sz;
 	Ref ref;
@@ -1994,22 +1994,25 @@ static struct {
 	{ Ostorel, Ka, "MOVQ %L0, %M1" },
 	{ Ostorew, Ka, "MOVL %W0, %M1" },
 	{ Ostoreh, Ka, "movw %H0, %M1" },
-	{ Ostoreb, Ka, "movb %B0, %M1" },
+	{ Ostoreb, Ka, "MOVB %B0, %M1" },
 	{ Ostores, Ka, "movss %S0, %M1" },
-	{ Ostored, Ka, "movsd %D0, %M1" },
+	//{ Ostored, Ka, "movsd %D0, %M1" },
+	{ Ostored, Ka, "MOVQ %D0, %M1" },
 	{ Oload,   Ka, "MOV%k %M0, %=" },
 	{ Oloadsw, Kl, "MOVLQSX %M0, %L=" },
 	{ Oloadsw, Kw, "MOVL %M0, %W=" },
 	{ Oloaduw, Ki, "MOVL %M0, %W=" },
 	{ Oloadsh, Ki, "movsw%k %M0, %=" },
 	{ Oloaduh, Ki, "movzw%k %M0, %=" },
-	{ Oloadsb, Ki, "movsb%k %M0, %=" },
+	//{ Oloadsb, Ki, "movsb%k %M0, %=" },
+	{ Oloadsb, Ki, "MOVB%kSX %M0, %=" },
 	{ Oloadub, Ki, "movzb%k %M0, %=" },
 	{ Oextsw,  Kl, "MOVLQSX %W0, %L=" },
 	{ Oextuw,  Kl, "MOVL %W0, %W=" },
 	{ Oextsh,  Ki, "movsw%k %H0, %=" },
 	{ Oextuh,  Ki, "movzw%k %H0, %=" },
-	{ Oextsb,  Ki, "movsb%k %B0, %=" },
+	//{ Oextsb,  Ki, "movsb%k %B0, %=" },
+	{ Oextsb,  Ki, "MOVB%kSX %B0, %=" },
 	{ Oextub,  Ki, "movzb%k %B0, %=" },
 
 	{ Oexts,   Kd, "cvtss2sd %0, %=" },
