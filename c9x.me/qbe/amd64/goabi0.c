@@ -2146,13 +2146,13 @@ static void emitins(Ins i, E *e)
 			val = e->fn->con[i.arg[0].val].bits.i;
 			if (isreg(i.to))
 			if (val >= 0 && val <= UINT32_MAX) {
-				emitf("movl %W0, %W=", &i, e);
+				emitf("MOVL %W0, %W=", &i, e);
 				break;
 			}
 			if (rtype(i.to) == RSlot)
 			if (val < INT32_MIN || val > INT32_MAX) {
-				emitf("movl %0, %=", &i, e);
-				emitf("movl %0>>32, 4+%=", &i, e);
+				emitf("MOVL %0, %=", &i, e);
+				emitf("MOVL %0>>32, 4+%=", &i, e);
 				break;
 			}
 		}
