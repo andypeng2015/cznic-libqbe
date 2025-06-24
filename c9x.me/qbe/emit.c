@@ -88,6 +88,7 @@ char includeEmited;
 void amd64_goabi0_emitdat(Dat *d, FILE *f) {
 	if (!includeEmited) {
 		includeEmited = 1;
+		fprintf(f, "#include \"funcdata.h\"\n");
 		fprintf(f, "#include \"textflag.h\"\n\n");
 	}
 	static int64_t n;

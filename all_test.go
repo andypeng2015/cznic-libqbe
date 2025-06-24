@@ -344,9 +344,12 @@ data $.ts.1 = { b "%d, %d\n\x00" }
 	fmt.Printf("%s", asm.Bytes())
 
 	// Output:
+	// #include "funcdata.h"
 	// #include "textflag.h"
 	//
 	// TEXT main(SB),$64-12
+	// 	GO_ARGS
+	// 	NO_LOCAL_POINTERS
 	// 	MOVQ tls+0(FP), AX
 	// 	MOVQ AX, 0(SP)
 	// 	MOVQ $24, 8(SP)

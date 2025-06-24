@@ -2302,6 +2302,7 @@ extern char includeEmited;
 static void goabi0_emitfn(Fn *fn, FILE *f) {
 	if (!includeEmited) {
 		includeEmited = 1;
+		fprintf(f, "#include \"funcdata.h\"\n");
 		fprintf(f, "#include \"textflag.h\"\n\n");
 	}
 	static char *ctoa[] = {
@@ -2336,6 +2337,8 @@ static void goabi0_emitfn(Fn *fn, FILE *f) {
 	frame = dotNum(name, &dot);
 	args = dotNum(name, &dot);
 	fprintf(f, "(SB),$%i-%i\n", frame+roundUp(e->fsz, 8), args);
+	fprintf(f, "\tGO_ARGS\n");
+	fprintf(f, "\tNO_LOCAL_POINTERS\n");
 	//fprintf(f, "// frame=%i args=%i fsz=%li\n", frame, args, e->fsz);
 	/// if (e->fp == RBP) {
 	/// 	fputs("\t/// pushq %rbp\n\t/// movq %rsp, %rbp\n", f);
