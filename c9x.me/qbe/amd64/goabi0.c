@@ -2207,7 +2207,7 @@ static void emitins(Ins i, E *e)
 			fprintf(e->f, "(SB)\n");
 			break;
 		case RTmp:
-			emitf("callq *%L0", &i, e);
+			emitf("CALL *%L0", &i, e);
 			break;
 		default:
 			die("invalid call argument");
