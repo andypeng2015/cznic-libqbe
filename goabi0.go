@@ -210,10 +210,12 @@ func (c *cnv) def(n parser.Node) {
 			allZero = false
 			break
 		}
+		c.w("\n%s { ", source(x.Linkage, x.Data, x.Global, x.Eq, x.Align, x.Number))
 		switch {
 		case allZero:
-			c.w("%s { z %v }", source(x.Linkage, x.Data, x.Global, x.Eq, x.Align, x.Number), nZeros)
+			c.w("z %v", nZeros)
 		default:
+			dataDisabled := false
 			for _, v := range x.Items {
 				switch y := v.(type) {
 				case parser.DataItemsNode:
@@ -232,23 +234,42 @@ func (c *cnv) def(n parser.Node) {
 							default:
 								panic(todo("%v: %#+U (%v:)", z.Position(), z.Type.Ch, origin(1)))
 							}
+						case *parser.DataItemGlobalNode:
+							dataDisabled = true
+							c.w("%s %s", z.Type.Src(), z.Global.Src())
+							if z.Plus.IsValid() {
+								panic(todo("%v: %T (%v:)", z.Position(), z, origin(1)))
+							}
 						default:
 							panic(todo("%v: %T (%v:)", z.Position(), z, origin(1)))
 						}
+					}
+				case *parser.Tok:
+					switch string(y.Src()) {
+					case ",":
+						c.w(",\n")
+					default:
+						panic(todo("%v: %q (%v:)", y.Src(), y, origin(1)))
 					}
 				default:
 					panic(todo("%v: %T (%v:)", y.Position(), y, origin(1)))
 				}
 			}
-			c.w("%s { b", source(x.Linkage, x.Data, x.Global, x.Eq, x.Align, x.Number))
-			for i, v := range data.Bytes() {
-				if i != 0 && i%16 == 0 {
-					c.w("\n")
+			if data.Len() != 0 {
+				if dataDisabled {
+					panic(todo("%v: %T (%v:)", n.Position(), x, origin(1)))
 				}
-				c.w(" %v", v)
+
+				c.w("b")
+				for i, v := range data.Bytes() {
+					if i != 0 && i%16 == 0 {
+						c.w("\n")
+					}
+					c.w(" %v", v)
+				}
 			}
-			c.w(" }")
 		}
+		c.w(" }\n")
 	default:
 		panic(todo("%v: %T (%v:)", n.Position(), x, origin(1)))
 	}
@@ -313,6 +334,10 @@ func (c *cnv) funcDef(n *parser.FuncDefNode) {
 
 func source(n ...parser.Node) string {
 	return parser.NodeSource(n...)
+}
+
+func trimSource(n ...parser.Node) string {
+	return strings.TrimSpace(parser.NodeSource(n...))
 }
 
 func (c *cnv) block1(n *parser.BlockNode) {
@@ -462,13 +487,13 @@ func (c *cnv) call2(n *parser.CallNode) {
 			case seenDots:
 				//TODO :type
 				vaSlot++
-				c.w("\n\t%%._%s =%[1]s copy %s", source(x.Type), source(x.Val))
+				c.w("\n\t%%._%s =%[1]s copy %s", trimSource(x.Type), source(x.Val))
 				c.w("\n\t%%.va =l add %%.bp., %v", c.allocs+int64(8*vaSlot))
-				c.w("\n\tstore%s %%._%[1]s, %%.va", source(x.Type))
+				c.w("\n\tstore%s %%._%[1]s, %%.va", trimSource(x.Type))
 			default:
 				//TODO :type
-				c.w("\n\t%%._%s =%[1]s copy %s", source(x.Type), source(x.Val))
-				c.w("\n\tstore%s %%._%[1]s, $.sp.%v", source(x.Type), ly.stackIn[i+1].Offset())
+				c.w("\n\t%%._%s =%[1]s copy %s", trimSource(x.Type), source(x.Val))
+				c.w("\n\tstore%s %%._%[1]s, $.sp.%v", trimSource(x.Type), ly.stackIn[i+1].Offset())
 			}
 		case *parser.VariadicMarkerNode:
 			seenDots = true
