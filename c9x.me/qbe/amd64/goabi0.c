@@ -1705,19 +1705,7 @@ static void putFpSp(char *s, FILE *f) {
 	fputc(')', f);
 }
 
-static void putB7(char *s, FILE *f) {
-	for (; *s; s++) {
-		switch (*s) {
-		case '.':
-			fprintf(f, "·");
-			break;
-		case '"':
-			break;
-		default:
-			fputc(*s, f);
-		}
-	}
-}
+void putB7(char *s, FILE *f);
 
 static char emitconSB(Con *con, E *e) {
 	char *p, *l;
@@ -1744,7 +1732,7 @@ static char emitconSB(Con *con, E *e) {
 		}
 		// if (con->bits.i)
 		if (!ret) {
-			fprintf(e->f, "<>%+"PRId64"(SB)", con->bits.i);
+			fprintf(e->f, "%+"PRId64"(SB)", con->bits.i);
 		}
 		break;
 	case CBits:
@@ -2326,7 +2314,7 @@ static void goabi0_emitfn(Fn *fn, FILE *f) {
 	} else
 		e->fp = RSP;
 	framesz(e);
-	fprintf(f, "TEXT ");
+	fprintf(f, "TEXT ·");
 	int dot, frame, args;
 	char *name = fn->name;
 	if (*name == '.') {

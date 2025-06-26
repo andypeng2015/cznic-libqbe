@@ -62,15 +62,24 @@ static char isTs(char *s) {
 	return (s[0] == '.' && s[1] == 't' && s[2] == 's' && s[3] == '.');
 }
 
-static void putB7(char *s, FILE *f) {
+void putB7(char *s, FILE *f) {
+	int dot = *s == '.';
+	if (*s != '"') {
+		fprintf(f, "·");
+	}
 	for (; *s; s++) {
 		switch (*s) {
 		case '.':
 			fprintf(f, "·");
 			break;
+		case '"':
+			break;
 		default:
 			fputc(*s, f);
 		}
+	}
+	if (dot) {
+		fprintf(f, "<>");
 	}
 }
 
@@ -93,16 +102,16 @@ void amd64_goabi0_emitdat(Dat *d, FILE *f) {
 	}
 	static int64_t n;
 
+	int export = d->lnk->export;
 	switch (d->type) {
 	case DStart:
 		n = 0;
 		break;
 	case DEnd:
-		fprintf(f, "GLOBL ");
-		switch (*d->name) {
-		case '.':
+		if (export) {
+			fprintf(f, "GLOBL ");
 			putB7(d->name, f);
-			fprintf(f, "<>+0(SB), ");
+			fprintf(f, "(SB), ");
 			if (isTs(d->name)) {
 				fprintf(f, "RODATA, ");
 				fprintf(f, "$%lu", n);
@@ -110,36 +119,47 @@ void amd64_goabi0_emitdat(Dat *d, FILE *f) {
 				fprintf(f, "NOPTR, ");
 				fprintf(f, "$%lu", roundUp(n, d->lnk->align));
 			}
+			fprintf(f, "\n");
 			break;
-		default:
-			die("TODO");
-			// fprintf(f, ".%s", d->name);
+		}
+
+		fprintf(f, "GLOBL ");
+		putB7(d->name, f);
+		fprintf(f, "+0(SB), ");
+		if (isTs(d->name)) {
+			fprintf(f, "RODATA, ");
+			fprintf(f, "$%lu", n);
+		} else {
+			fprintf(f, "NOPTR, ");
+			fprintf(f, "$%lu", roundUp(n, d->lnk->align));
 		}
 		fprintf(f, "\n");
 		break;
 	case DZ:
-		switch (*d->name) {
-		case '.':
-			n += d->u.num;
-			break;
-		default:
-			die("TODO");
-			// fprintf(f, ".%s", d->name);
-		}
+		n += d->u.num;
 		break;
 	default:
-		fprintf(f, "DATA ");
-		switch (*d->name) {
-		case '.':
+		if (d->isref) {
+			fprintf(f, "DATA ");
 			putB7(d->name, f);
-			fprintf(f, "<>+%li(SB)/1, $%lu", n++, d->u.num);
-			if (d->u.num >= ' ' && d->u.num < 0x7f) {
-				fprintf(f, "\t// '%c'", (int)d->u.num);
-			}
+			int align = d->lnk->align;
+			fprintf(f, "+%li(SB)/%i, $", n, align);
+			n += align;
+			putB7(d->u.ref.name, f);
+			fprintf(f, "(SB)\n");
 			break;
-		default:
-			die("TODO");
-			// fprintf(f, ".%s", d->name);
+		}
+
+		fprintf(f, "DATA ");
+		putB7(d->name, f);
+		int align = d->lnk->align;
+		if (isTs(d->name)) {
+			align = 1;
+		}
+		fprintf(f, "+%li(SB)/%i, $%lu", n, align, d->u.num);
+		n += align;
+		if (d->u.num >= ' ' && d->u.num < 0x7f) {
+			fprintf(f, "\t// '%c'", (int)d->u.num);
 		}
 		fprintf(f, "\n");
 	}
