@@ -286,26 +286,6 @@ func (c *cnv) def(n parser.Node) {
 	}
 }
 
-//TODO-	// DataDefNode is a CST node for:
-//TODO-	//
-//TODO-	//	DATADEF :=
-//TODO-	//	    ['export' | 'thread' ] 'data' $IDENT '=' ['align' NUMBER]
-//TODO-	//	    '{'
-//TODO-	//	        ( EXTTY DATAITEM+
-//TODO-	//	        | 'z'   NUMBER ),
-//TODO-	//	    '}';
-//TODO-	type DataDefNode struct {
-//TODO-		Linkage Tok
-//TODO-		Data    Tok
-//TODO-		Global  Tok
-//TODO-		Eq      Tok
-//TODO-		Align   Tok
-//TODO-		Number  Tok
-//TODO-		LBrace  Tok
-//TODO-		Items   []Node
-//TODO-		RBrace  Tok
-//TODO-	}
-
 func (c *cnv) dataDef(n *parser.DataDefNode) {
 	c.w("\n%s {", source(n.Linkage, n.Data, n.Global, n.Eq, n.Align, n.Number))
 
@@ -333,6 +313,8 @@ func (c *cnv) dataDef(n *parser.DataDefNode) {
 						panic(todo("%q", y.Type.Src()))
 					}
 				case *parser.DataItemGlobalNode:
+					c.w("%s", source(y))
+				case *parser.DataItemConstNode:
 					c.w("%s", source(y))
 				default:
 					panic(todo("%T", y))
