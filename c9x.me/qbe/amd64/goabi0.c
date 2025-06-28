@@ -1987,6 +1987,7 @@ static struct {
 	//{ Ostored, Ka, "movsd %D0, %M1" },
 	{ Ostored, Ka, "MOVQ %D0, %M1" },
 	{ Oload,   Ka, "MOV%k %M0, %=" },
+	//{ Oloadsw, Kl, "movslq %M0, %L=" },
 	{ Oloadsw, Kl, "MOVLQSX %M0, %L=" },
 	{ Oloadsw, Kw, "MOVL %M0, %W=" },
 	{ Oloaduw, Ki, "MOVL %M0, %W=" },
@@ -1998,6 +1999,7 @@ static struct {
 	{ Oloadsb, Ki, "MOVB%kSX %M0, %=" },
 	//{ Oloadub, Ki, "movzb%k %M0, %=" },
 	{ Oloadub, Ki, "MOVB%kZX %M0, %=" },
+	// { Oextsw,  Kl, "movslq %W0, %L=" },
 	{ Oextsw,  Kl, "MOVLQSX %W0, %L=" },
 	{ Oextuw,  Kl, "MOVL %W0, %W=" },
 	//{ Oextsh,  Ki, "movsw%k %H0, %=" },
@@ -2086,7 +2088,7 @@ static void emitins(Ins i, E *e)
 		&& rtype(i.arg[0]) == RCon
 		&& rtype(i.arg[1]) == RTmp) {
 			/// emitf("imul%k %0, %1, %=", &i, e);
-			emitf("IMUL%k %0, %1", &i, e);
+			emitf("IMUL3%k %0, %1, %=", &i, e);
 			break;
 		}
 		goto Table;
