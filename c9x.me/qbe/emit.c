@@ -262,6 +262,48 @@ stashbits(bits n, int size)
 	return i;
 }
 
+void amd64_goabi0_emitfin(FILE *f)
+{
+	Asmbits *b;
+	int lg, i;
+	union { int32_t i; float f; } u;
+
+	if (!stash)
+		return;
+	fprintf(f, "/* floating point constants */\n");
+	for (lg=4; lg>=2; lg--)
+		for (b=stash, i=0; b; b=b->link, i++) {
+			if (b->size == (1<<lg)) {
+				if (lg == 4) {
+					fprintf(f,
+						"\n\t.quad %"PRId64
+						"\n\t.quad 0\n\n",
+						(int64_t)b->n);
+				} else if (lg == 3) {
+					fprintf(f, "DATA ··fc·%d<>(SB)/8, ", i);
+					fprintf(f,
+						"$%"PRId64
+						" /* %f */\n",
+						(int64_t)b->n,
+						*(double *)&b->n);
+					fprintf(f, "GLOBL ··fc·%d<>(SB), RODATA, $8\n", i);
+				} else if (lg == 2) {
+					fprintf(f, "DATA ··fc·%d<>(SB)/4, ", i);
+					u.i = b->n;
+					fprintf(f,
+						"$ %"PRId32
+						" /* %f */\n",
+						u.i, (double)u.f);
+					fprintf(f, "GLOBL ··fc·%d<>(SB)/4, RODATA, $4\n", i);
+				}
+			}
+		}
+	while ((b=stash)) {
+		stash = b->link;
+		free(b);
+	}
+}
+
 static void
 emitfin(FILE *f, char *sec[3])
 {

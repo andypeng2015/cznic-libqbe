@@ -823,7 +823,8 @@ static void fixarg(Ref *r, int k, Ins *i, Fn *fn) {
 		 * add symbol prefixes on the apple
 		 * target variant
 		 */
-		sprintf(buf, "\"%sfp%d\"", T.asloc, n);
+		/// sprintf(buf, "\"%sfp%d\"", T.asloc, n);
+		sprintf(buf, "·fc·%d<>", n);
 		a.offset.sym.id = intern(buf);
 		fn->mem[fn->nmem-1] = a;
 	}
@@ -1884,8 +1885,10 @@ Next:
 				fprintf(e->f, "%s",
 					regtoa(m->base.val, SLong)
 				);
+			// else if (m->offset.type == CAddr)
+			// 	fprintf(e->f, "%%rip");
 			else if (m->offset.type == CAddr)
-				fprintf(e->f, "%%rip");
+				fprintf(e->f, "SB");
 			if (!req(m->index, R))
 				/// fprintf(e->f, ", %%%s, %d",
 				/// 	regtoa(m->index.val, SLong),
@@ -1996,12 +1999,12 @@ static struct {
 	{ Oshr,    Ki, "-SHR%k %B1, %=" },
 	{ Oshl,    Ki, "-SHL%k %B1, %=" },
 	{ Omul,    Ki, "+IMUL%k %1, %=" },
-	{ Omul,    Ks, "+mulss %1, %=" },
-	{ Omul,    Kd, "+mulsd %1, %=" },
+	{ Omul,    Ks, "+MULSS %1, %=" },
+	{ Omul,    Kd, "+MULSD %1, %=" },
 	{ Odiv,    Ka, "-DIV%k %1, %=" },
 	{ Ostorel, Ka, "MOVQ %L0, %M1" },
 	{ Ostorew, Ka, "MOVL %W0, %M1" },
-	{ Ostoreh, Ka, "movw %H0, %M1" },
+	{ Ostoreh, Ka, "MOVW %H0, %M1" },
 	{ Ostoreb, Ka, "MOVB %B0, %M1" },
 	{ Ostores, Ka, "MOVSS %S0, %M1" },
 	//{ Ostored, Ka, "movsd %D0, %M1" },
@@ -2032,9 +2035,11 @@ static struct {
 	{ Oextub,  Ki, "MOVB%kZX %B0, %=" },
 
 	{ Oexts,   Kd, "CVTSS2SD %0, %=" },
-	{ Otruncd, Ks, "cvtsd2ss %0, %=" },
-	{ Ostosi,  Ki, "cvttss2si%k %0, %=" },
-	{ Odtosi,  Ki, "cvttsd2si%k %0, %=" },
+	{ Otruncd, Ks, "CVTSD2SS %0, %=" },
+	// { Ostosi,  Ki, "cvttss2si%k %0, %=" },
+	{ Ostosi,  Ki, "CVTTSS2SL %0, %=" },
+	// { Odtosi,  Ki, "cvttsd2si%k %0, %=" },
+	{ Odtosi,  Ki, "CVTTSD2SL %0, %=" },
 	// { Oswtof,  Ka, "cvtsi2%k %W0, %=" },
 	{ Oswtof,  Ka, "CVTSL2%k %W0, %=" },
 	{ Osltof,  Ka, "CVTSQ2%k %L0, %=" },
@@ -2043,7 +2048,8 @@ static struct {
 
 	{ Oaddr,   Ki, "LEA%k %M0, %=" },
 	{ Oswap,   Ki, "XCHG%k %0, %1" },
-	{ Osign,   Kl, "cqto" },
+	//{ Osign,   Kl, "cqto" },
+	{ Osign,   Kl, "CQO" },
 	{ Osign,   Kw, "CDQ" },
 	{ Oxdiv,   Ki, "DIV%k %0" },
 	{ Oxidiv,  Ki, "IDIV%k %0" },
@@ -2299,10 +2305,12 @@ static void goabi0_elf_emitfnfin(char *fn, FILE *f) {
 	/// fprintf(f, "/// .size %s, .-%s\n", fn, fn);
 }
 
+void amd64_goabi0_emitfin(FILE *f);
+
 static void goabi0_elf_emitfin(FILE *f) {
 	/// static char *sec[3] = { ".rodata", ".rodata", ".rodata" };
 
-	/// emitfin(f ,sec);
+	amd64_goabi0_emitfin(f);
 	/// fprintf(f, ".section .note.GNU-stack,\"\",@progbits\n");
 }
 
