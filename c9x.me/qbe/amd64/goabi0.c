@@ -1530,25 +1530,45 @@ static void goabi0_isel(Fn *fn) {
 	}
 }
 
+// #define CMP(X) \
+// 	X(Ciule,      "be") \
+// 	X(Ciult,      "b")  \
+// 	X(Cisle,      "le") \
+// 	X(Cislt,      "l")  \
+// 	X(Cisgt,      "g")  \
+// 	X(Cisge,      "ge") \
+// 	X(Ciugt,      "a")  \
+// 	X(Ciuge,      "ae") \
+// 	X(Cieq,       "z")  \
+// 	X(Cine,       "nz") \
+// 	X(NCmpI+Cfle, "be") \
+// 	X(NCmpI+Cflt, "b")  \
+// 	X(NCmpI+Cfgt, "a")  \
+// 	X(NCmpI+Cfge, "ae") \
+// 	X(NCmpI+Cfeq, "z")  \
+// 	X(NCmpI+Cfne, "nz") \
+// 	X(NCmpI+Cfo,  "np") \
+// 	X(NCmpI+Cfuo, "p")
+
 #define CMP(X) \
-	X(Ciule,      "BE") \
-	X(Ciult,      "B")  \
+	X(Ciule,      "LS") \
+	X(Ciult,      "CS") \
 	X(Cisle,      "LE") \
-	X(Cislt,      "LT")  \
-	X(Cisgt,      "GT")  \
+	X(Cislt,      "LT") \
+	X(Cisgt,      "GT") \
 	X(Cisge,      "GE") \
-	X(Ciugt,      "A")  \
-	X(Ciuge,      "AE") \
-	X(Cieq,       "EQ")  \
+	X(Ciugt,      "HI") \
+	X(Ciuge,      "CC") \
+	X(Cieq,       "EQ") \
 	X(Cine,       "NE") \
-	X(NCmpI+Cfle, "BE") \
-	X(NCmpI+Cflt, "B")  \
-	X(NCmpI+Cfgt, "A")  \
+	X(NCmpI+Cfle, "LS") \
+	X(NCmpI+Cflt, "CS") \
+	X(NCmpI+Cfgt, "HI") \
 	X(NCmpI+Cfge, "AE") \
-	X(NCmpI+Cfeq, "Z")  \
-	X(NCmpI+Cfne, "NZ") \
-	X(NCmpI+Cfo,  "NP") \
-	X(NCmpI+Cfuo, "P")
+	X(NCmpI+Cfeq, "EQ") \
+	X(NCmpI+Cfne, "NE") \
+	X(NCmpI+Cfo,  "PC") \
+	X(NCmpI+Cfuo, "PS")
 
 typedef struct E E;
 
@@ -1781,7 +1801,7 @@ static char emitcon(Con *con, E *e) {
 
 static void emitf(char *s, Ins *i, E *e) {
 	/// static char clstoa[][3] = {"l", "q", "ss", "sd"};
-	static char clstoa[][3] = {"L", "Q", "L", "Q"};
+	static char clstoa[][3] = {"L", "Q", "SS", "SD"};
 	char c;
 	int sz;
 	Ref ref;
@@ -1983,7 +2003,7 @@ static struct {
 	{ Ostorew, Ka, "MOVL %W0, %M1" },
 	{ Ostoreh, Ka, "movw %H0, %M1" },
 	{ Ostoreb, Ka, "MOVB %B0, %M1" },
-	{ Ostores, Ka, "movss %S0, %M1" },
+	{ Ostores, Ka, "MOVSS %S0, %M1" },
 	//{ Ostored, Ka, "movsd %D0, %M1" },
 	{ Ostored, Ka, "MOVQ %D0, %M1" },
 	{ Oload,   Ka, "MOV%k %M0, %=" },
@@ -2015,8 +2035,9 @@ static struct {
 	{ Otruncd, Ks, "cvtsd2ss %0, %=" },
 	{ Ostosi,  Ki, "cvttss2si%k %0, %=" },
 	{ Odtosi,  Ki, "cvttsd2si%k %0, %=" },
-	{ Oswtof,  Ka, "cvtsi2%k %W0, %=" },
-	{ Osltof,  Ka, "cvtsi2%k %L0, %=" },
+	// { Oswtof,  Ka, "cvtsi2%k %W0, %=" },
+	{ Oswtof,  Ka, "CVTSL2%k %W0, %=" },
+	{ Osltof,  Ka, "CVTSQ2%k %L0, %=" },
 	{ Ocast,   Ki, "movq %D0, %L=" },
 	{ Ocast,   Ka, "movq %L0, %D=" },
 
@@ -2026,8 +2047,8 @@ static struct {
 	{ Osign,   Kw, "CDQ" },
 	{ Oxdiv,   Ki, "DIV%k %0" },
 	{ Oxidiv,  Ki, "IDIV%k %0" },
-	{ Oxcmp,   Ks, "ucomiss %S0, %S1" },
-	{ Oxcmp,   Kd, "ucomisd %D0, %D1" },
+	{ Oxcmp,   Ks, "UCOMISS %S0, %S1" },
+	{ Oxcmp,   Kd, "UCOMISD %D0, %D1" },
 	///{ Oxcmp,   Ki, "CMP%k %0, %1" },
 	{ Oxcmp,   Ki, "CMP%k %1, %0" },
 	{ Oxtest,  Ki, "TEST%k %0, %1" },
@@ -2098,7 +2119,7 @@ static void emitins(Ins i, E *e)
 		if (req(i.to, i.arg[1]) && !req(i.arg[0], i.to)) {
 			ineg = (Ins){Oneg, i.cls, i.to, {i.to}};
 			emitins(ineg, e);
-			emitf("add%k %0, %=", &i, e);
+			emitf("ADD%k %0, %=", &i, e);
 			break;
 		}
 		goto Table;
@@ -2106,7 +2127,7 @@ static void emitins(Ins i, E *e)
 		if (!req(i.to, i.arg[0]))
 			emitf("MOV%k %0, %=", &i, e);
 		if (KBASE(i.cls) == 0)
-			emitf("neg%k %=", &i, e);
+			emitf("NEG%k %=", &i, e);
 		else
 			fprintf(e->f,
 				"\txorp%c %sfp%d(%%rip), %%%s\n",
@@ -2382,12 +2403,12 @@ static void goabi0_emitfn(Fn *fn, FILE *f) {
 					itmp.arg[0] = TMP(*r);
 					emitf("popq %L0", &itmp, e);
 				}
-			if (e->fp == RBP)
-				;/// fputs("\t/// leave\n", f);
-			else if (e->fsz)
-				fprintf(f,
-					"\taddq $%"PRIu64", %%rsp\n",
-					e->fsz);
+			/// if (e->fp == RBP)
+			/// 	;/// fputs("\t/// leave\n", f);
+			/// else if (e->fsz)
+			/// 	fprintf(f,
+			/// 		"\taddq $%"PRIu64", %%rsp\n",
+			/// 		e->fsz);
 			fputs("\tRET\n", f);
 			break;
 		case Jjmp:
