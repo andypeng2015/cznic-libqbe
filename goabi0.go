@@ -187,94 +187,6 @@ func (c *cnv) typeof(t any) *typ {
 	}
 }
 
-//TODO- func (c *cnv) def(n parser.Node) {
-//TODO- 	switch x := n.(type) {
-//TODO- 	case *parser.FuncDefNode:
-//TODO- 		c.funcDef(x)
-//TODO- 	case *parser.DataDefNode:
-//TODO- 		data := bytes.NewBuffer(nil)
-//TODO- 		allZero := true
-//TODO- 		var nZeros int64
-//TODO- 		for _, v := range x.Items {
-//TODO- 			switch y := v.(type) {
-//TODO- 			case *parser.DataItemZeroNode:
-//TODO- 				n, err := strconv.ParseUint(string(y.Number.Src()), 0, 64)
-//TODO- 				if err != nil {
-//TODO- 					panic(todo("%v: %T (%v:)", y.Position(), y, origin(1)))
-//TODO- 				}
-//TODO-
-//TODO- 				nZeros += int64(n)
-//TODO- 				continue
-//TODO- 			}
-//TODO-
-//TODO- 			allZero = false
-//TODO- 			break
-//TODO- 		}
-//TODO- 		c.w("\n%s { ", source(x.Linkage, x.Data, x.Global, x.Eq, x.Align, x.Number))
-//TODO- 		switch {
-//TODO- 		case allZero:
-//TODO- 			c.w("z %v", nZeros)
-//TODO- 		default:
-//TODO- 			dataDisabled := false
-//TODO- 			for _, v := range x.Items {
-//TODO- 				switch y := v.(type) {
-//TODO- 				case parser.DataItemsNode:
-//TODO- 					for _, v := range y.Items {
-//TODO- 						switch z := v.(type) {
-//TODO- 						case *parser.DataItemStringNode:
-//TODO- 							switch z.Type.Ch {
-//TODO- 							case parser.B:
-//TODO- 								val := z.Val.Src()
-//TODO- 								s, err := strconv.Unquote(string(val))
-//TODO- 								if err != nil {
-//TODO- 									panic(todo("%v: `%s`: %v (%v:)", z.Position(), val, err, origin(1)))
-//TODO- 								}
-//TODO-
-//TODO- 								data.WriteString(s)
-//TODO- 							default:
-//TODO- 								panic(todo("%v: %#+U (%v:)", z.Position(), z.Type.Ch, origin(1)))
-//TODO- 							}
-//TODO- 						case *parser.DataItemGlobalNode:
-//TODO- 							dataDisabled = true
-//TODO- 							c.w("%s %s", z.Type.Src(), z.Global.Src())
-//TODO- 							if z.Plus.IsValid() {
-//TODO- 								panic(todo("%v: %T (%v:)", z.Position(), z, origin(1)))
-//TODO- 							}
-//TODO- 						default:
-//TODO- 							panic(todo("%v: %T (%v:)", z.Position(), z, origin(1)))
-//TODO- 						}
-//TODO- 					}
-//TODO- 				case *parser.Tok:
-//TODO- 					switch string(y.Src()) {
-//TODO- 					case ",":
-//TODO- 						c.w(",\n")
-//TODO- 					default:
-//TODO- 						panic(todo("%v: %q (%v:)", y.Src(), y, origin(1)))
-//TODO- 					}
-//TODO- 				default:
-//TODO- 					panic(todo("%v: %T (%v:)", y.Position(), y, origin(1)))
-//TODO- 				}
-//TODO- 			}
-//TODO- 			if data.Len() != 0 {
-//TODO- 				if dataDisabled {
-//TODO- 					panic(todo("%v: %T (%v:)", n.Position(), x, origin(1)))
-//TODO- 				}
-//TODO-
-//TODO- 				c.w("b")
-//TODO- 				for i, v := range data.Bytes() {
-//TODO- 					if i != 0 && i%16 == 0 {
-//TODO- 						c.w("\n")
-//TODO- 					}
-//TODO- 					c.w(" %v", v)
-//TODO- 				}
-//TODO- 			}
-//TODO- 		}
-//TODO- 		c.w(" }\n")
-//TODO- 	default:
-//TODO- 		panic(todo("%v: %T (%v:)", n.Position(), x, origin(1)))
-//TODO- 	}
-//TODO- }
-
 func (c *cnv) def(n parser.Node) {
 	switch x := n.(type) {
 	case *parser.FuncDefNode:
@@ -356,6 +268,7 @@ func (c *cnv) typ(n goabi0.Type) string {
 }
 
 func (c *cnv) funcDef(n *parser.FuncDefNode) {
+	c.allocs = 0
 	c.vaSlots = 0
 	for _, v := range n.Blocks {
 		c.block1(v)
