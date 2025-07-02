@@ -233,6 +233,7 @@ func Main(target, name string, r io.Reader, w io.Writer, opts *Options) (err err
 
 		// ok
 	case "amd64_goabi0":
+		wordSize = 8
 		b, err := io.ReadAll(r)
 		if err != nil {
 			return err
