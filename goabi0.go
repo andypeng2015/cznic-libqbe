@@ -21,6 +21,14 @@ type param struct {
 	name string
 }
 
+func (p *param) String() string {
+	return fmt.Sprintf("%T{name:%s type:%s}", p, p.name, p.Type)
+}
+
+func (p *param) GetType() goabi0.Type {
+	return p.Type
+}
+
 func (p *param) Name() string {
 	return p.name
 }
@@ -28,6 +36,10 @@ func (p *param) Name() string {
 type slot struct {
 	goabi0.Param
 	offset int64
+}
+
+func (s *slot) String() string {
+	return fmt.Sprintf("%T{param:%s offset:%v}", s, s.Param, s.offset)
 }
 
 func (s *slot) Offset() int64 {
@@ -44,8 +56,16 @@ type typ struct {
 	tag string
 }
 
+func (t *typ) String() string {
+	return fmt.Sprintf("%T{align:%v elem:%s fields: %v len:%v sizeof:%v tag:%q }", t, t.alignof, t.elem, t.fields, t.len, t.sizeof, t.tag)
+}
+
 func (t *typ) Alignof() int64 {
 	return t.alignof
+}
+
+func (t *typ) Kind() goabi0.Kind {
+	return goabi0.Kindof(t)
 }
 
 func (t *typ) Elem() goabi0.Type {
@@ -243,12 +263,12 @@ func (c *cnv) dataDef(n *parser.DataDefNode) {
 }
 
 func (c *cnv) typ(n goabi0.Type) string {
-	switch {
-	case n.Fields() != nil: // Returns a nil slice if not a struct type.
+	switch n.Kind() {
+	case goabi0.Struct:
 		panic(todo("struct"))
-	case n.Len() >= 0: // Returns a negative value if not an array type.
+	case goabi0.Array: // Returns a negative value if not an array type.
 		panic(todo("array"))
-	case n.Elem() != nil: // Returns nil if not an array or pointer type.
+	case goabi0.Pointer: // Returns nil if not an array or pointer type.
 		switch c.wordSize {
 		case 4:
 			return "w"
@@ -363,16 +383,23 @@ func (c *cnv) block2(i int, n *parser.BlockNode) {
 }
 
 func (c *cnv) typeTag(t goabi0.Type) string {
-	switch {
-	case t.Fields() != nil:
+	switch t.Kind() {
+	case goabi0.Struct:
 		panic(todo(""))
-	case t.Len() >= 0:
+	case goabi0.Array:
 		panic(todo(""))
-	case t.Elem() != nil:
+	case goabi0.Pointer:
 		panic(todo(""))
 	default:
-		if x, ok := t.(*typ); ok && x.tag != "" {
+		switch x := t.(type) {
+		case *typ:
 			return x.tag
+		case goabi0.Param:
+			return c.typeTag(x.GetType())
+		case goabi0.Slot:
+			return c.typeTag(x.GetType())
+		default:
+			panic(todo(""))
 		}
 
 		switch t.Sizeof() {
@@ -528,12 +555,12 @@ func dump0(b *strings.Builder, n any) {
 		dump0(b, typ0{x})
 		fmt.Fprintf(b, "}}")
 	case typ0:
-		switch {
-		case x.Fields() != nil: // Returns a nil slice if not a struct type.
+		switch x.Kind() {
+		case goabi0.Struct: // Returns a nil slice if not a struct type.
 			b.WriteString("struct")
-		case x.Len() >= 0: // Returns a negative value if not an array type.
+		case goabi0.Array: // Returns a negative value if not an array type.
 			b.WriteString("array")
-		case x.Elem() != nil: // Returns nil if not an array or pointer type.
+		case goabi0.Pointer: // Returns nil if not an array or pointer type.
 			b.WriteString("pointer to ")
 			dump0(b, typ0{x.Elem()})
 		default:
