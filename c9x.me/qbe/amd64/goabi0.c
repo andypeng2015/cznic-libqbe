@@ -2043,8 +2043,8 @@ static struct {
 	// { Oswtof,  Ka, "cvtsi2%k %W0, %=" },
 	{ Oswtof,  Ka, "CVTSL2%k %W0, %=" },
 	{ Osltof,  Ka, "CVTSQ2%k %L0, %=" },
-	{ Ocast,   Ki, "movq %D0, %L=" },
-	{ Ocast,   Ka, "movq %L0, %D=" },
+	{ Ocast,   Ki, "MOVQ %D0, %L=" },
+	{ Ocast,   Ka, "MOVQ %L0, %D=" },
 
 	{ Oaddr,   Ki, "LEA%k %M0, %=" },
 	{ Oswap,   Ki, "XCHG%k %0, %1" },
@@ -2135,10 +2135,16 @@ static void emitins(Ins i, E *e)
 		if (KBASE(i.cls) == 0)
 			emitf("NEG%k %=", &i, e);
 		else
+			// fprintf(e->f,
+			// 	"\txorp%c %sfp%d(%%rip), %%%s\n",
+			// 	"xxsd"[i.cls],
+			// 	T.asloc,
+			// 	stashbits(negmask[i.cls], 16),
+			// 	regtoa(i.to.val, SLong)
+			// );
 			fprintf(e->f,
-				"\txorp%c %sfp%d(%%rip), %%%s\n",
-				"xxsd"[i.cls],
-				T.asloc,
+				"\tXORP%c ··fc·%d<>(SB), %s\n",
+				"XXSD"[i.cls],
 				stashbits(negmask[i.cls], 16),
 				regtoa(i.to.val, SLong)
 			);
