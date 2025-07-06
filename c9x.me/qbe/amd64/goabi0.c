@@ -1565,7 +1565,7 @@ static void goabi0_isel(Fn *fn) {
 	X(NCmpI+Cfle, "LS") \
 	X(NCmpI+Cflt, "CS") \
 	X(NCmpI+Cfgt, "HI") \
-	X(NCmpI+Cfge, "AE") \
+	X(NCmpI+Cfge, "CC") \
 	X(NCmpI+Cfeq, "EQ") \
 	X(NCmpI+Cfne, "NE") \
 	X(NCmpI+Cfo,  "PC") \
@@ -2008,7 +2008,7 @@ static struct {
 	{ Ostoreb, Ka, "MOVB %B0, %M1" },
 	{ Ostores, Ka, "MOVSS %S0, %M1" },
 	//{ Ostored, Ka, "movsd %D0, %M1" },
-	{ Ostored, Ka, "MOVQ %D0, %M1" },
+	{ Ostored, Ka, "MOVSD %D0, %M1" },
 	{ Oload,   Ka, "MOV%k %M0, %=" },
 	//{ Oloadsw, Kl, "movslq %M0, %L=" },
 	{ Oloadsw, Kl, "MOVLQSX %M0, %L=" },

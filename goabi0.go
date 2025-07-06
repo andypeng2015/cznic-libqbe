@@ -109,11 +109,12 @@ type stackLayout struct {
 }
 
 type cnv struct {
-	callFrame int64
 	allocs    int64 // N from '%.bp. =l alloc N'
 	ast       *parser.CST
 	buf       *bytes.Buffer
+	callFrame int64
 	fn        *stackLayout // For currently compiled func
+	nextID    int
 	paramMain []goabi0.Param
 	paramTLS  *param
 	paramVa   *param
@@ -151,6 +152,12 @@ func newCnv(ast *parser.CST, wordSize int64) (r *cnv) {
 		wordSize:  wordSize,
 		wordTag:   wordTag,
 	}
+}
+
+func (c *cnv) id() (r int) {
+	r = c.nextID
+	c.nextID++
+	return r
 }
 
 func (c *cnv) w(s string, args ...any) {
@@ -288,6 +295,7 @@ func (c *cnv) typ(n goabi0.Type) string {
 }
 
 func (c *cnv) funcDef(n *parser.FuncDefNode) {
+	c.nextID = 0
 	c.allocs = 0
 	c.vaSlots = 0
 	for _, v := range n.Blocks {
@@ -302,7 +310,7 @@ func (c *cnv) funcDef(n *parser.FuncDefNode) {
 		c.w("%s", s)
 	}
 	c.fn = c.newStackLayout(n)
-	c.w(".%v.%v() {", roundUp(c.fn.frame+c.callFrame, 8), c.fn.args)
+	c.w(".%v.%v() {", roundUp(c.fn.frame+c.callFrame, 8)+8, c.fn.args) // +8 fixes 930930-2.c
 	c.w("\n# allocs=%v vaSlots=%v", c.allocs, c.vaSlots)
 	c.w("\n#  stackIn=%s", dump(c.fn.stackIn))
 	c.w("\n# stackOut=%s", dump(c.fn.stackOut))
@@ -311,8 +319,9 @@ func (c *cnv) funcDef(n *parser.FuncDefNode) {
 	}
 	if c.vaSlots != 0 {
 		c.w("\n@.defer.\n")
-		c.w("\t%%._%s =%[1]s load%[1]s $.fp.tls.0\n", c.wordTag)
-		c.w("\tstorel %%._%s, $.sp.0\n", c.wordTag)
+		id := c.id()
+		c.w("\t%%._%v =%s load%[2]s $.fp.tls.0\n", id, c.wordTag)
+		c.w("\tstorel %%._%v, $.sp.0\n", id)
 		c.w("\tstore%s 0, $.sp.%v\n", c.wordTag, c.wordSize)
 		c.w("\tcall $\"modernc·org∕libc·TLSFree\"()\n")
 		c.w("\tret")
@@ -342,8 +351,9 @@ func (c *cnv) block2(i int, n *parser.BlockNode) {
 			sz += 8 * int64(c.vaSlots+1)
 		}
 		if sz != 0 {
-			c.w("\n\t%%._%s =%[1]s load%[1]s $.fp.tls.0\n", c.wordTag)
-			c.w("\tstorel %%._%s, $.sp.0\n", c.wordTag)
+			id := c.id()
+			c.w("\n\t%%._%v =%s load%[2]s $.fp.tls.0\n", id, c.wordTag)
+			c.w("\tstorel %%._%v, $.sp.0\n", id)
 			c.w("\tstore%s %v, $.sp.%v\n", c.wordTag, sz, c.wordSize)
 			c.w("\tcall $\"modernc·org∕libc·TLSAlloc\"()\n")
 			c.w("\t%%.bp. =%s load%[1]s $.sp.%v", c.wordTag, 2*c.wordSize)
@@ -366,8 +376,9 @@ func (c *cnv) block2(i int, n *parser.BlockNode) {
 			}
 
 			//TODO :type
-			c.w("\n\t%%._%s =%[1]s copy %s\n", c.typeTag(c.fn.stackOut[0]), source(x.Val))
-			c.w("\tstore%s %%._%[1]s, $.fp.ret.%v", c.typeTag(c.fn.stackOut[0]), c.fn.stackOut[0].Offset())
+			id := c.id()
+			c.w("\n\t%%._%v =%s copy %s\n", id, c.typeTag(c.fn.stackOut[0]), source(x.Val))
+			c.w("\tstore%s %%._%v, $.fp.ret.%v", c.typeTag(c.fn.stackOut[0]), id, c.fn.stackOut[0].Offset())
 		default:
 			panic(todo("", len(c.fn.fnOut)))
 		}
@@ -470,8 +481,9 @@ func (c *cnv) call1(n *parser.CallNode) {
 }
 
 func (c *cnv) call2(n *parser.CallNode) {
-	c.w("\n\t%%._%s =%[1]s load%[1]s $.fp.tls.0", c.wordTag)
-	c.w("\n\tstore%s %%._%[1]s, $.sp.0", c.wordTag)
+	id := c.id()
+	c.w("\n\t%%._%v =%s load%[2]s $.fp.tls.0", id, c.wordTag)
+	c.w("\n\tstore%s %%._%v, $.sp.0", c.wordTag, id)
 	ly := c.newStackLayout(n)
 	seenDots := false
 	vaSlot := 0
@@ -482,18 +494,21 @@ func (c *cnv) call2(n *parser.CallNode) {
 			case seenDots:
 				//TODO :type
 				vaSlot++
-				c.w("\n\t%%._%s =%[1]s copy %s", trimSource(x.Type), source(x.Val))
+				id := c.id()
+				c.w("\n\t%%._%d =%s copy %s", id, trimSource(x.Type), source(x.Val))
 				c.w("\n\t%%.va =l add %%.bp., %v", c.allocs+int64(8*vaSlot))
-				c.w("\n\tstore%s %%._%[1]s, %%.va", trimSource(x.Type))
+				c.w("\n\tstore%s %%._%v, %%.va", trimSource(x.Type), id)
 			default:
 				//TODO :type
-				c.w("\n\t%%._%s =%[1]s copy %s", trimSource(x.Type), source(x.Val))
-				c.w("\n\tstore%s %%._%[1]s, $.sp.%v", trimSource(x.Type), ly.stackIn[i+1].Offset())
+				id := c.id()
+				c.w("\n\t%%._%d =%s copy %s", id, trimSource(x.Type), source(x.Val))
+				c.w("\n\tstore%s %%._%v, $.sp.%v", trimSource(x.Type), id, ly.stackIn[i+1].Offset())
 			}
 		case *parser.VariadicMarkerNode:
 			seenDots = true
-			c.w("\n\t%%._l =l add %%.bp., %v", c.allocs+8)
-			c.w("\n\tstorel %%._l, $.sp.%v", ly.stackIn[i+1].Offset())
+			id := c.id()
+			c.w("\n\t%%._%v =l add %%.bp., %v", id, c.allocs+8)
+			c.w("\n\tstorel %%._%v, $.sp.%v", id, ly.stackIn[i+1].Offset())
 		default:
 			panic(todo("%v: %T (%v:)", n.Position(), x, origin(1)))
 		}

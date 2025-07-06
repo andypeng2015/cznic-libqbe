@@ -347,7 +347,7 @@ data $.ts.1 = { b "%d, %d\n\x00" }
 	// #include "funcdata.h"
 	// #include "textflag.h"
 	//
-	// TEXT ·__qbe_main(SB),$80-28
+	// TEXT ·__qbe_main(SB),$88-28
 	// 	GO_ARGS
 	// 	NO_LOCAL_POINTERS
 	// 	MOVQ tls+0(FP), AX
