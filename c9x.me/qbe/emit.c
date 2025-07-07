@@ -296,29 +296,25 @@ void amd64_goabi0_emitfin(FILE *f)
 		for (b=stash, i=0; b; b=b->link, i++) {
 			if (b->size == (1<<lg)) {
 				if (lg == 4) {
-					// fprintf(f,
-					// 	"\n\t.quad %"PRId64
-					// 	"\n\t.quad 0\n\n",
-					// 	(int64_t)b->n);
 					fprintf(f, "DATA ··fc·%d<>(SB)/8, ", i);
 					fprintf(f,
 						"$0x%lx\n",
 						(int64_t)b->n);
-					fprintf(f, "GLOBL ··fc·%d<>(SB), RODATA, $8\n", i);
+					fprintf(f, "GLOBL ··fc·%d<>(SB), RODATA, $16\n", i);
 				} else if (lg == 3) {
 					fprintf(f, "DATA ··fc·%d<>(SB)/8, ", i);
 					fprintf(f,
 						"$0x%lx /* %f */\n",
 						(int64_t)b->n,
 						*(double *)&b->n);
-					fprintf(f, "GLOBL ··fc·%d<>(SB), RODATA, $8\n", i);
+					fprintf(f, "GLOBL ··fc·%d<>(SB), RODATA, $16\n", i);
 				} else if (lg == 2) {
 					fprintf(f, "DATA ··fc·%d<>(SB)/4, ", i);
 					u.i = b->n;
 					fprintf(f,
 						"$0x%x /* %f */\n",
 						u.i, (double)u.f);
-					fprintf(f, "GLOBL ··fc·%d<>(SB), RODATA, $4\n", i);
+					fprintf(f, "GLOBL ··fc·%d<>(SB), RODATA, $16\n", i);
 				}
 			}
 		}
