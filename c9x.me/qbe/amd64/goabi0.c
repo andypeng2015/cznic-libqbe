@@ -2134,7 +2134,7 @@ static void emitins(Ins i, E *e)
 			emitf("MOV%k %0, %=", &i, e);
 		if (KBASE(i.cls) == 0)
 			emitf("NEG%k %=", &i, e);
-		else
+		else {
 			// fprintf(e->f,
 			// 	"\txorp%c %sfp%d(%%rip), %%%s\n",
 			// 	"xxsd"[i.cls],
@@ -2142,12 +2142,43 @@ static void emitins(Ins i, E *e)
 			// 	stashbits(negmask[i.cls], 16),
 			// 	regtoa(i.to.val, SLong)
 			// );
-			fprintf(e->f,
-				"\tXORP%c ··fc·%d<>(SB), %s\n",
-				"XXSD"[i.cls],
-				stashbits(negmask[i.cls], 16),
-				regtoa(i.to.val, SLong)
-			);
+
+			// https://g.co/gemini/share/77ed63a54c6d
+			//TODO if (i.cls == Ks) {
+			//TODO 	fprintf(e->f,
+			//TODO 		"\tXORP%c ··fc·%d<>(SB), %s\n",
+			//TODO 		"XXSD"[i.cls],
+			//TODO 		stashbits(negmask[i.cls], 16),
+			//TODO 		regtoa(i.to.val, SLong)
+			//TODO 	);
+			//TODO 	break;
+			//TODO }
+
+			char *tmp = "X1";
+			if (i.to.val == XMM1) {
+				tmp = "X0";
+			};
+			switch (i.cls) {
+			case Ks:
+				fprintf(e->f, "\tSUBQ $16, SP\n");
+				fprintf(e->f, "\tMOVSS %s, (SP)\n", tmp);
+				fprintf(e->f, "\tMOVSS ··fc·%d<>(SB), %s\n", stashbits(negmask[i.cls], 16), tmp);
+				fprintf(e->f, "\tXORPS %s, %s\n", tmp, regtoa(i.to.val, SLong));
+				fprintf(e->f, "\tMOVSS (SP), %s\n", tmp);
+				fprintf(e->f, "\tADDQ $16, SP\n");
+				break;
+			case Kd:
+				fprintf(e->f, "\tSUBQ $16, SP\n");
+				fprintf(e->f, "\tMOVSD %s, (SP)\n", tmp);
+				fprintf(e->f, "\tMOVSD ··fc·%d<>(SB), %s\n", stashbits(negmask[i.cls], 16), tmp);
+				fprintf(e->f, "\tXORPD %s, %s\n", tmp, regtoa(i.to.val, SLong));
+				fprintf(e->f, "\tMOVSD (SP), %s\n", tmp);
+				fprintf(e->f, "\tADDQ $16, SP\n");
+				break;
+			default:
+				die("internal error: goqabi0.c:2179");
+			}
+		}
 		break;
 	case Odiv:
 		/* use xmm15 to adjust the instruction when the

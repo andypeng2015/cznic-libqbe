@@ -113,6 +113,7 @@ type cnv struct {
 	ast       *parser.CST
 	buf       *bytes.Buffer
 	callFrame int64
+	deferFree bool
 	fn        *stackLayout // For currently compiled func
 	nextID    int
 	paramMain []goabi0.Param
@@ -143,7 +144,7 @@ func newCnv(ast *parser.CST, wordSize int64) (r *cnv) {
 		buf:       bytes.NewBuffer(nil),
 		paramMain: []goabi0.Param{paramTLS, paramArgc, paramArgv},
 		paramTLS:  paramTLS,
-		paramVa:   &param{Type: typePtr, name: "va_list"},
+		paramVa:   &param{Type: typePtr, name: "%__qbe_va"},
 		typeD:     &typ{alignof: wordSize, sizeof: 8, len: -1, tag: "d"},
 		typeL:     &typ{alignof: wordSize, sizeof: 8, len: -1, tag: "l"},
 		typePtr:   typePtr,
@@ -298,6 +299,7 @@ func (c *cnv) funcDef(n *parser.FuncDefNode) {
 	c.nextID = 0
 	c.allocs = 0
 	c.vaSlots = 0
+	c.deferFree = false
 	for _, v := range n.Blocks {
 		c.block1(v)
 	}
@@ -310,14 +312,14 @@ func (c *cnv) funcDef(n *parser.FuncDefNode) {
 		c.w("%s", s)
 	}
 	c.fn = c.newStackLayout(n)
-	c.w(".%v.%v() {", roundUp(c.fn.frame+c.callFrame, 8)+8, c.fn.args) // +8 fixes 930930-2.c
-	c.w("\n# allocs=%v vaSlots=%v", c.allocs, c.vaSlots)
-	c.w("\n#  stackIn=%s", dump(c.fn.stackIn))
-	c.w("\n# stackOut=%s", dump(c.fn.stackOut))
+	c.w(".%v.%v() {", roundUp(c.fn.frame+c.callFrame, 8)+8, c.fn.args) // +8: fixes 930930-2.c
+	// c.w("\n# allocs=%v vaSlots=%v", c.allocs, c.vaSlots)
+	// c.w("\n#  stackIn=%s", dump(c.fn.stackIn))
+	// c.w("\n# stackOut=%s", dump(c.fn.stackOut))
 	for i, v := range n.Blocks {
 		c.block2(i, v)
 	}
-	if c.vaSlots != 0 {
+	if c.deferFree {
 		c.w("\n@.defer.\n")
 		id := c.id()
 		c.w("\t%%._%v =%s load%[2]s $.fp.tls.0\n", id, c.wordTag)
@@ -351,6 +353,7 @@ func (c *cnv) block2(i int, n *parser.BlockNode) {
 			sz += 8 * int64(c.vaSlots+1)
 		}
 		if sz != 0 {
+			c.deferFree = true
 			id := c.id()
 			c.w("\n\t%%._%v =%s load%[2]s $.fp.tls.0\n", id, c.wordTag)
 			c.w("\tstorel %%._%v, $.sp.0\n", id)
@@ -383,7 +386,7 @@ func (c *cnv) block2(i int, n *parser.BlockNode) {
 			panic(todo("", len(c.fn.fnOut)))
 		}
 		switch {
-		case c.vaSlots != 0:
+		case c.deferFree:
 			c.w("\n\tjmp @.defer.")
 		default:
 			c.w("\n\tret")
@@ -467,6 +470,16 @@ func (c *cnv) inst2(n parser.Node) {
 		c.call2(x)
 	case *parser.AllocNode:
 		// skip
+	case *parser.VaStartNode:
+		c.w("\n\tstore%s %%__qbe_va,%s", c.wordTag, source(x.Arg))
+	case *parser.VaArgNode:
+		p := x.InstPreambleNode
+		va := source(x.Val)
+		id := c.id()
+		c.w("\n\t%%._%d =%s load%[2]s %s", id, c.wordTag, va)
+		c.w("%s =%s load%[2]s %%._%d", source(p.Dst), source(p.Type), id)
+		c.w("\n\t%%._%d =%s add %%._%[1]d, 8", id, c.wordTag, va)
+		c.w("\n\tstore%s %%._%d, %s", c.wordTag, id, va)
 	default:
 		c.w("%s", source(n))
 	}
@@ -601,7 +614,12 @@ func (c *cnv) newStackLayout(n parser.Node) (r *stackLayout) {
 		}
 		switch nm := string(x.Global.Src()); {
 		case x.Export.IsValid() && nm == "$main":
-			r.fnIn = append(r.fnIn, c.paramMain...) // tls, argc, argv, ret
+			if len(x.Params) != 2 {
+				r.fnIn = append(r.fnIn, c.paramMain...) // tls, argc, argv, ret
+				break
+			}
+
+			fallthrough
 		default:
 			r.fnIn = append(r.fnIn, c.paramTLS)
 			for _, v := range x.Params {
