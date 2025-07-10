@@ -508,13 +508,19 @@ func (c *cnv) call2(n *parser.CallNode) {
 				//TODO :type
 				vaSlot++
 				id := c.id()
+				id2 := c.id()
 				c.w("\n\t%%._%d =%s copy %s", id, trimSource(x.Type), source(x.Val))
-				c.w("\n\t%%.va =l add %%.bp., %v", c.allocs+int64(8*vaSlot))
-				c.w("\n\tstore%s %%._%v, %%.va", trimSource(x.Type), id)
+				c.w("\n\t%%._%d =l add %%.bp., %v", id2, c.allocs+int64(8*vaSlot))
+				c.w("\n\tstore%s %%._%v, %%._%v", trimSource(x.Type), id, id2)
 			default:
 				//TODO :type
 				id := c.id()
-				c.w("\n\t%%._%d =%s copy %s", id, trimSource(x.Type), source(x.Val))
+				switch src := strings.TrimSpace(source(x.Val)); {
+				case strings.HasPrefix(src, "%._va"):
+					c.w("\n\t%%._%d =%s load%[2]s %s", id, trimSource(x.Type), src)
+				default:
+					c.w("\n\t%%._%d =%s copy %s", id, trimSource(x.Type), src)
+				}
 				c.w("\n\tstore%s %%._%v, $.sp.%v", trimSource(x.Type), id, ly.stackIn[i+1].Offset())
 			}
 		case *parser.VariadicMarkerNode:
