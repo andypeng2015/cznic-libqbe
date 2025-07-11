@@ -474,12 +474,25 @@ func (c *cnv) inst2(n parser.Node) {
 		c.w("\n\tstore%s %%__qbe_va,%s", c.wordTag, source(x.Arg))
 	case *parser.VaArgNode:
 		p := x.InstPreambleNode
-		va := source(x.Val)
-		id := c.id()
-		c.w("\n\t%%._%d =%s load%[2]s %s", id, c.wordTag, va)
-		c.w("%s =%s load%[2]s %%._%d", source(p.Dst), source(p.Type), id)
-		c.w("\n\t%%._%d =%s add %%._%[1]d, 8", id, c.wordTag, va)
-		c.w("\n\tstore%s %%._%d, %s", c.wordTag, id, va)
+		va := c.id()
+		vaListPtr := trimSource(x.Val)
+		c.w("\n\t%%._%d =%s load%[2]s %s", va, c.wordTag, vaListPtr)
+		dst := trimSource(p.Dst)
+		switch {
+		case strings.HasPrefix(dst, "%"):
+			c.w("\n\t%s =%s load%[2]s %%._%d", dst, source(p.Type), va) // va_list[0] is the va
+		default:
+			panic(todo("%q", dst))
+		}
+		c.w("\n\t%%._%d =%s add %%._%[1]d, 8", va, c.wordTag)
+		c.w("\n\tstore%s %%._%d, %s", c.wordTag, va, vaListPtr)
+	// case *parser.CopyNode:
+	// 	switch dst := trimSource(&x.InstPreambleNode.Dst); {
+	// 	case strings.HasPrefix(dst, "%._va"):
+	// 		c.w("\n\t%s =%s load%[2]s %s", dst, c.wordTag, trimSource(x.Val))
+	// 	default:
+	// 		c.w("%s", source(n))
+	// 	}
 	default:
 		c.w("%s", source(n))
 	}
@@ -515,13 +528,10 @@ func (c *cnv) call2(n *parser.CallNode) {
 			default:
 				//TODO :type
 				id := c.id()
-				switch src := strings.TrimSpace(source(x.Val)); {
-				case strings.HasPrefix(src, "%._va"):
-					c.w("\n\t%%._%d =%s load%[2]s %s", id, trimSource(x.Type), src)
-				default:
-					c.w("\n\t%%._%d =%s copy %s", id, trimSource(x.Type), src)
-				}
-				c.w("\n\tstore%s %%._%v, $.sp.%v", trimSource(x.Type), id, ly.stackIn[i+1].Offset())
+				src := trimSource(x.Val)
+				t := trimSource(x.Type)
+				c.w("\n\t%%._%d =%s copy %s", id, t, src)
+				c.w("\n\tstore%s %%._%v, $.sp.%v", t, id, ly.stackIn[i+1].Offset())
 			}
 		case *parser.VariadicMarkerNode:
 			seenDots = true
