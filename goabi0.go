@@ -144,7 +144,7 @@ func newCnv(ast *parser.CST, wordSize int64) (r *cnv) {
 		buf:       bytes.NewBuffer(nil),
 		paramMain: []goabi0.Param{paramTLS, paramArgc, paramArgv},
 		paramTLS:  paramTLS,
-		paramVa:   &param{Type: typePtr, name: "%__qbe_va"},
+		paramVa:   &param{Type: typePtr, name: "%__qbe_va_arg"},
 		typeD:     &typ{alignof: wordSize, sizeof: 8, len: -1, tag: "d"},
 		typeL:     &typ{alignof: wordSize, sizeof: 8, len: -1, tag: "l"},
 		typePtr:   typePtr,
@@ -471,21 +471,34 @@ func (c *cnv) inst2(n parser.Node) {
 	case *parser.AllocNode:
 		// skip
 	case *parser.VaStartNode:
-		c.w("\n\tstore%s %%__qbe_va,%s", c.wordTag, source(x.Arg))
+		c.w("\n\tstore%s %%__qbe_va_arg, %s", c.wordTag, trimSource(x.Arg))
 	case *parser.VaArgNode:
-		p := x.InstPreambleNode
-		va := c.id()
-		vaListPtr := trimSource(x.Val)
-		c.w("\n\t%%._%d =%s load%[2]s %s", va, c.wordTag, vaListPtr)
-		dst := trimSource(p.Dst)
-		switch {
-		case strings.HasPrefix(dst, "%"):
-			c.w("\n\t%s =%s load%[2]s %%._%d", dst, source(p.Type), va) // va_list[0] is the va
+		switch vaList := trimSource(x.Val); {
+		case strings.HasPrefix(vaList, "%__qbe_va_list"):
+			p := x.InstPreambleNode
+			vaArg := vaList // va lists are passed around "naked" in Go ABI0, just the va_arg value.
+			dst := trimSource(p.Dst)
+			switch {
+			case strings.HasPrefix(dst, "%"):
+				c.w("\n\t%s =%s load%[2]s %s", dst, source(p.Type), vaArg) // va_list is the vaArg when it's a fn param
+			default:
+				panic(todo("%q", dst))
+			}
+			c.w("\n\t%s =%s add %[1]s, 8", vaArg, c.wordTag)
 		default:
-			panic(todo("%q", dst))
+			p := x.InstPreambleNode
+			vaArg := c.id()
+			c.w("\n\t%%._%d =%s load%[2]s %s", vaArg, c.wordTag, vaList)
+			dst := trimSource(p.Dst)
+			switch {
+			case strings.HasPrefix(dst, "%"):
+				c.w("\n\t%s =%s load%[2]s %%._%d", dst, source(p.Type), vaArg) // va_list[0] is the vaArg
+			default:
+				panic(todo("%q", dst))
+			}
+			c.w("\n\t%%._%d =%s add %%._%[1]d, 8", vaArg, c.wordTag)
+			c.w("\n\tstore%s %%._%d, %s", c.wordTag, vaArg, vaList)
 		}
-		c.w("\n\t%%._%d =%s add %%._%[1]d, 8", va, c.wordTag)
-		c.w("\n\tstore%s %%._%d, %s", c.wordTag, va, vaListPtr)
 	// case *parser.CopyNode:
 	// 	switch dst := trimSource(&x.InstPreambleNode.Dst); {
 	// 	case strings.HasPrefix(dst, "%._va"):
@@ -506,6 +519,14 @@ func (c *cnv) call1(n *parser.CallNode) {
 	c.vaSlots = max(c.vaSlots, ly.vaSlots)
 }
 
+func (c *cnv) vaCopyToParam(n *parser.CallNode, param string) {
+	c.w("\n\t%s =%s load%[2]s %s", param, c.wordTag, trimSource(n.Args[1].(*parser.RegularArgNode).Val))
+}
+
+func (c *cnv) vaCopyFromParam(n *parser.CallNode, param string) {
+	c.w("\n\tstore%s %s, %s", c.wordTag, param, trimSource(n.Args[0].(*parser.RegularArgNode).Val))
+}
+
 func (c *cnv) call2(n *parser.CallNode) {
 	id := c.id()
 	c.w("\n\t%%._%v =%s load%[2]s $.fp.tls.0", id, c.wordTag)
@@ -513,6 +534,23 @@ func (c *cnv) call2(n *parser.CallNode) {
 	ly := c.newStackLayout(n)
 	seenDots := false
 	vaSlot := 0
+	if val := trimSource(n.Val); val == "$\"modernc·org∕libc·Ymemcpy\"" && len(n.Args) == 3 {
+		a := strings.Fields(trimSource(n.Args[0]))
+		switch arg0 := strings.TrimRight(a[1], ","); {
+		case strings.HasPrefix(arg0, "%__qbe_va_list_"):
+			c.vaCopyToParam(n, arg0)
+			return
+		}
+
+		a = strings.Fields(trimSource(n.Args[1]))
+		switch arg1 := strings.TrimRight(a[1], ","); {
+		case strings.HasPrefix(arg1, "%__qbe_va_list_"):
+			c.vaCopyFromParam(n, arg1)
+			return
+		}
+
+		//TODO va_copy(va_list param1, va_list param2)
+	}
 	for i, v := range n.Args {
 		switch x := v.(type) {
 		case *parser.RegularArgNode:
@@ -531,13 +569,16 @@ func (c *cnv) call2(n *parser.CallNode) {
 				src := trimSource(x.Val)
 				t := trimSource(x.Type)
 				c.w("\n\t%%._%d =%s copy %s", id, t, src)
+				if strings.HasPrefix(src, "%._va_list") {
+					c.w("\n\t%%._%d =%s loadl %%._%[1]d", id, t)
+				}
 				c.w("\n\tstore%s %%._%v, $.sp.%v", t, id, ly.stackIn[i+1].Offset())
 			}
 		case *parser.VariadicMarkerNode:
 			seenDots = true
-			id := c.id()
-			c.w("\n\t%%._%v =l add %%.bp., %v", id, c.allocs+8)
-			c.w("\n\tstorel %%._%v, $.sp.%v", id, ly.stackIn[i+1].Offset())
+			nm := fmt.Sprintf("%%._va_arg%v", c.id())
+			c.w("\n\t%s =l add %%.bp., %v", nm, c.allocs+8)
+			c.w("\n\tstorel %s, $.sp.%v", nm, ly.stackIn[i+1].Offset())
 		default:
 			panic(todo("%v: %T (%v:)", n.Position(), x, origin(1)))
 		}
