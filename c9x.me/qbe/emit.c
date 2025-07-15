@@ -169,7 +169,7 @@ void amd64_goabi0_emitdat(Dat *d, FILE *f) {
 			fprintf(f, "+%li(SB)/%i, $", off, align);
 			off += align;
 			putB7(d->u.ref.name, f);
-			fprintf(f, "(SB)\n");
+			fprintf(f, "%+" PRId64 "(SB)\n", d->u.ref.off);
 			break;
 		}
 
