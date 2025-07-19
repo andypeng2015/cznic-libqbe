@@ -191,7 +191,7 @@ func (c *cnv) defCollectTypes(n parser.Node) {
 
 		// ok
 	case *parser.TypeDefNode:
-		panic(todo("%v: %T (%v:)", n.Position(), x, origin(1)))
+		//TODO panic(todo("%v: %T (%v:)", n.Position(), x, origin(1)))
 	default:
 		panic(todo("%v: %T (%v:)", n.Position(), x, origin(1)))
 	}
