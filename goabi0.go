@@ -190,6 +190,8 @@ func (c *cnv) defCollectTypes(n parser.Node) {
 		*parser.FuncDefNode:
 
 		// ok
+	case *parser.TypeDefNode:
+		panic(todo("%v: %T (%v:)", n.Position(), x, origin(1)))
 	default:
 		panic(todo("%v: %T (%v:)", n.Position(), x, origin(1)))
 	}
@@ -221,9 +223,15 @@ func (c *cnv) def(n parser.Node) {
 		c.funcDef(x)
 	case *parser.DataDefNode:
 		c.dataDef(x)
+	case *parser.TypeDefNode:
+		c.typeDef(x)
 	default:
 		panic(todo("%v: %T (%v:)", n.Position(), x, origin(1)))
 	}
+}
+
+func (c *cnv) typeDef(n *parser.TypeDefNode) {
+	c.w("\n%s", source(n))
 }
 
 func (c *cnv) dataDef(n *parser.DataDefNode) {
