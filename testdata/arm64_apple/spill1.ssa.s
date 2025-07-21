@@ -77,5 +77,4 @@ L2:
 	ldr	x19, [x29, 24]
 	ldp	x29, x30, [sp], 32
 	ret
-/* end function f */
 

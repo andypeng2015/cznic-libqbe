@@ -37,5 +37,4 @@ Lbb6:
 	popq %rbx
 	leave
 	ret
-/* end function main */
 

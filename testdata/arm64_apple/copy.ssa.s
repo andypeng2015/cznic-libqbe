@@ -13,5 +13,4 @@ _f:
 	cset	w0, eq
 	ldp	x29, x30, [sp], 16
 	ret
-/* end function f */
 

@@ -3,7 +3,6 @@
 _dfmt:
 	.ascii "double: %g\n"
 	.byte 0
-/* end data */
 
 .text
 .balign 16
@@ -40,5 +39,4 @@ _f:
 	callq _printf
 	leave
 	ret
-/* end function f */
 

@@ -16,7 +16,6 @@ ifmv:
 	ret
 .type ifmv, @function
 .size ifmv, .-ifmv
-/* end function ifmv */
 
 .text
 .balign 16
@@ -39,7 +38,6 @@ hoist1:
 	ret
 .type hoist1, @function
 .size hoist1, .-hoist1
-/* end function hoist1 */
 
 .text
 .balign 16
@@ -61,6 +59,5 @@ hoist2:
 	ret
 .type hoist2, @function
 .size hoist2, .-hoist2
-/* end function hoist2 */
 
 .section .note.GNU-stack,"",@progbits

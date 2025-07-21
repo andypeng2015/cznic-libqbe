@@ -13,5 +13,4 @@ L2:
 L4:
 	ldp	x29, x30, [sp], 16
 	ret
-/* end function test */
 

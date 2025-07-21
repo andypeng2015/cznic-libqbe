@@ -49,5 +49,4 @@ L6:
 	ldr	x20, [x29, 32]
 	ldp	x29, x30, [sp], 48
 	ret
-/* end function main */
 

@@ -12,7 +12,6 @@ Lbb2:
 	jl Lbb2
 	imull $2, %eax, %eax
 	ret
-/* end function gcm_test */
 
 .text
 .balign 16
@@ -34,5 +33,4 @@ Lbb11:
 	jmp Lbb7
 Lbb12:
 	ret
-/* end function gcm_test2 */
 

@@ -59,7 +59,6 @@ Lbb6:
 	movsd (%rax), %xmm0
 	leave
 	ret
-/* end function f */
 
 .text
 .balign 16
@@ -95,5 +94,4 @@ _g:
 	callq _print
 	leave
 	ret
-/* end function g */
 

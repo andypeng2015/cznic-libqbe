@@ -68,5 +68,4 @@ L14:
 	ldp	x29, x30, [sp], 16
 	add	sp, sp, #4000
 	ret
-/* end function test */
 

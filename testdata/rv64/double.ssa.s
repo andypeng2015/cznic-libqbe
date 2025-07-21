@@ -21,7 +21,6 @@ test:
 	ret
 .type test, @function
 .size test, .-test
-/* end function test */
 
 /* floating point constants */
 .section .rodata

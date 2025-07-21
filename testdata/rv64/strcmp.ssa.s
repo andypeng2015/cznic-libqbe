@@ -31,6 +31,5 @@ strcmp:
 	ret
 .type strcmp, @function
 .size strcmp, .-strcmp
-/* end function strcmp */
 
 .section .note.GNU-stack,"",@progbits

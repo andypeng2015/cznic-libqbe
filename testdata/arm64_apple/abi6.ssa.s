@@ -3,7 +3,6 @@
 _dfmt:
 	.ascii "double: %g\n"
 	.byte 0
-/* end data */
 
 .text
 .balign 4
@@ -103,5 +102,4 @@ _f:
 	ldr	d9, [x29, 48]
 	ldp	x29, x30, [sp], 64
 	ret
-/* end function f */
 

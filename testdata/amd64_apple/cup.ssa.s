@@ -10,5 +10,4 @@ Lbb2:
 	cmpq $1991, %rax
 	jl Lbb2
 	ret
-/* end function test */
 

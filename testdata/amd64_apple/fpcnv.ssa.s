@@ -7,7 +7,6 @@ _fneg:
 	xorl $2147483648, %eax
 	movq %rax, %xmm0
 	ret
-/* end function fneg */
 
 .text
 .balign 16
@@ -17,7 +16,6 @@ _ftrunc:
 	cvttsd2sil %xmm0, %eax
 	cvtsi2sd %eax, %xmm0
 	ret
-/* end function ftrunc */
 
 .text
 .balign 16
@@ -27,7 +25,6 @@ _wtos:
 	movl %edi, %eax
 	cvtsi2ss %rax, %xmm0
 	ret
-/* end function wtos */
 
 .text
 .balign 16
@@ -37,7 +34,6 @@ _wtod:
 	movl %edi, %eax
 	cvtsi2sd %rax, %xmm0
 	ret
-/* end function wtod */
 
 .text
 .balign 16
@@ -59,7 +55,6 @@ _ltos:
 	addl %ecx, %eax
 	movq %rax, %xmm0
 	ret
-/* end function ltos */
 
 .text
 .balign 16
@@ -81,7 +76,6 @@ _ltod:
 	addq %rcx, %rax
 	movq %rax, %xmm0
 	ret
-/* end function ltod */
 
 .text
 .balign 16
@@ -90,7 +84,6 @@ _stow:
 	endbr64
 	cvttss2siq %xmm0, %rax
 	ret
-/* end function stow */
 
 .text
 .balign 16
@@ -99,7 +92,6 @@ _dtow:
 	endbr64
 	cvttsd2siq %xmm0, %rax
 	ret
-/* end function dtow */
 
 .text
 .balign 16
@@ -114,7 +106,6 @@ _stol:
 	andq %rdx, %rcx
 	orq %rcx, %rax
 	ret
-/* end function stol */
 
 .text
 .balign 16
@@ -129,7 +120,6 @@ _dtol:
 	andq %rdx, %rcx
 	orq %rcx, %rax
 	ret
-/* end function dtol */
 
 /* floating point constants */
 .section __TEXT,__literal8,8byte_literals

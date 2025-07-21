@@ -17,5 +17,4 @@ L4:
 	mov	w0, w2
 	ldp	x29, x30, [sp], 16
 	ret
-/* end function f */
 

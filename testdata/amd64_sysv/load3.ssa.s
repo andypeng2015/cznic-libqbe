@@ -6,7 +6,6 @@ rand:
 	ret
 .type rand, @function
 .size rand, .-rand
-/* end function rand */
 
 .text
 .balign 16
@@ -23,7 +22,6 @@ chk:
 	ret
 .type chk, @function
 .size chk, .-chk
-/* end function chk */
 
 .text
 .balign 16
@@ -44,6 +42,5 @@ main:
 	ret
 .type main, @function
 .size main, .-main
-/* end function main */
 
 .section .note.GNU-stack,"",@progbits

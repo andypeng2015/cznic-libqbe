@@ -17,5 +17,4 @@ Lbb5:
 	subl $1, %ecx
 	jnz Lbb2
 	ret
-/* end function test */
 

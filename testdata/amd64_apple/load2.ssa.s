@@ -24,5 +24,4 @@ _f:
 	callq _px
 	leave
 	ret
-/* end function f */
 

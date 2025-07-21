@@ -11,5 +11,4 @@ _test:
 	movzbl %al, %eax
 	addq $16, %rsp
 	ret
-/* end function test */
 

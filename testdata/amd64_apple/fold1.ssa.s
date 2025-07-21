@@ -5,7 +5,6 @@ _f1:
 	endbr64
 	movl $4294967295, %eax
 	ret
-/* end function f1 */
 
 .text
 .balign 16
@@ -17,7 +16,6 @@ _f2:
 	cltd
 	idivl %ecx
 	ret
-/* end function f2 */
 
 .text
 .balign 16
@@ -30,7 +28,6 @@ _f3:
 	idivl %ecx
 	movl %edx, %eax
 	ret
-/* end function f3 */
 
 .text
 .balign 16
@@ -39,7 +36,6 @@ _f4:
 	endbr64
 	movl $0, %eax
 	ret
-/* end function f4 */
 
 .text
 .balign 16
@@ -49,7 +45,6 @@ _f5:
 	movl $1, %eax
 	shrl $0, %eax
 	ret
-/* end function f5 */
 
 .text
 .balign 16
@@ -62,5 +57,4 @@ _f6:
 	divl %ecx
 	movl %edx, %eax
 	ret
-/* end function f6 */
 

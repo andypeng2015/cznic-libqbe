@@ -92,5 +92,4 @@ Lbb4:
 	popq %rbx
 	addq $48, %rsp
 	ret
-/* end function f */
 

@@ -26,5 +26,4 @@ L5:
 	bne	L2
 	ldp	x29, x30, [sp], 16
 	ret
-/* end function test */
 

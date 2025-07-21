@@ -9,7 +9,6 @@ _lt:
 	cset	w0, mi
 	ldp	x29, x30, [sp], 16
 	ret
-/* end function lt */
 
 .text
 .balign 4
@@ -22,7 +21,6 @@ _le:
 	cset	w0, ls
 	ldp	x29, x30, [sp], 16
 	ret
-/* end function le */
 
 .text
 .balign 4
@@ -35,7 +33,6 @@ _gt:
 	cset	w0, gt
 	ldp	x29, x30, [sp], 16
 	ret
-/* end function gt */
 
 .text
 .balign 4
@@ -48,7 +45,6 @@ _ge:
 	cset	w0, ge
 	ldp	x29, x30, [sp], 16
 	ret
-/* end function ge */
 
 .text
 .balign 4
@@ -61,7 +57,6 @@ _eq1:
 	cset	w0, eq
 	ldp	x29, x30, [sp], 16
 	ret
-/* end function eq1 */
 
 .text
 .balign 4
@@ -79,7 +74,6 @@ L12:
 L13:
 	ldp	x29, x30, [sp], 16
 	ret
-/* end function eq2 */
 
 .text
 .balign 4
@@ -98,7 +92,6 @@ L16:
 L17:
 	ldp	x29, x30, [sp], 16
 	ret
-/* end function eq3 */
 
 .text
 .balign 4
@@ -111,7 +104,6 @@ _ne1:
 	cset	w0, ne
 	ldp	x29, x30, [sp], 16
 	ret
-/* end function ne1 */
 
 .text
 .balign 4
@@ -129,7 +121,6 @@ L22:
 L23:
 	ldp	x29, x30, [sp], 16
 	ret
-/* end function ne2 */
 
 .text
 .balign 4
@@ -148,7 +139,6 @@ L26:
 L27:
 	ldp	x29, x30, [sp], 16
 	ret
-/* end function ne3 */
 
 .text
 .balign 4
@@ -161,7 +151,6 @@ _o:
 	cset	w0, vc
 	ldp	x29, x30, [sp], 16
 	ret
-/* end function o */
 
 .text
 .balign 4
@@ -174,5 +163,4 @@ _uo:
 	cset	w0, vs
 	ldp	x29, x30, [sp], 16
 	ret
-/* end function uo */
 

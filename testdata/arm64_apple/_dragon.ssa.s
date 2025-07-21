@@ -6,5 +6,4 @@ _dragon:
 	mov	x29, sp
 L1:
 	b	L1
-/* end function dragon */
 

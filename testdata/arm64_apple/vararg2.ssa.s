@@ -73,7 +73,6 @@ L5:
 	ldr	x19, [x29, 72]
 	ldp	x29, x30, [sp], 80
 	ret
-/* end function qbeprint0 */
 
 .text
 .balign 4
@@ -91,7 +90,6 @@ _qbecall0:
 	bl	_print
 	ldp	x29, x30, [sp], 48
 	ret
-/* end function qbecall0 */
 
 .text
 .balign 4
@@ -168,7 +166,6 @@ L14:
 	ldr	x19, [x29, 72]
 	ldp	x29, x30, [sp], 80
 	ret
-/* end function qbeprint1 */
 
 .text
 .balign 4
@@ -187,7 +184,6 @@ _qbecall1:
 	bl	_print
 	ldp	x29, x30, [sp], 48
 	ret
-/* end function qbecall1 */
 
 .text
 .balign 4
@@ -264,7 +260,6 @@ L23:
 	ldr	x19, [x29, 72]
 	ldp	x29, x30, [sp], 80
 	ret
-/* end function qbeprint2 */
 
 .text
 .balign 4
@@ -282,7 +277,6 @@ _qbecall2:
 	bl	_print
 	ldp	x29, x30, [sp], 48
 	ret
-/* end function qbecall2 */
 
 .text
 .balign 4
@@ -359,7 +353,6 @@ L32:
 	ldr	x19, [x29, 72]
 	ldp	x29, x30, [sp], 80
 	ret
-/* end function qbeprint3 */
 
 .text
 .balign 4
@@ -378,7 +371,6 @@ _qbecall3:
 	bl	_print
 	ldp	x29, x30, [sp], 48
 	ret
-/* end function qbecall3 */
 
 .text
 .balign 4
@@ -455,7 +447,6 @@ L41:
 	ldr	x19, [x29, 72]
 	ldp	x29, x30, [sp], 80
 	ret
-/* end function qbeprint4 */
 
 .text
 .balign 4
@@ -473,7 +464,6 @@ _qbecall4:
 	bl	_print
 	ldp	x29, x30, [sp], 48
 	ret
-/* end function qbecall4 */
 
 .text
 .balign 4
@@ -550,7 +540,6 @@ L50:
 	ldr	x19, [x29, 72]
 	ldp	x29, x30, [sp], 80
 	ret
-/* end function qbeprint5 */
 
 .text
 .balign 4
@@ -569,7 +558,6 @@ _qbecall5:
 	bl	_print
 	ldp	x29, x30, [sp], 48
 	ret
-/* end function qbecall5 */
 
 .text
 .balign 4
@@ -647,7 +635,6 @@ L59:
 	ldr	x19, [x29, 72]
 	ldp	x29, x30, [sp], 80
 	ret
-/* end function qbeprint6 */
 
 .text
 .balign 4
@@ -667,7 +654,6 @@ _qbecall6:
 	bl	_print
 	ldp	x29, x30, [sp], 48
 	ret
-/* end function qbecall6 */
 
 .text
 .balign 4
@@ -745,7 +731,6 @@ L68:
 	ldr	x19, [x29, 72]
 	ldp	x29, x30, [sp], 80
 	ret
-/* end function qbeprint7 */
 
 .text
 .balign 4
@@ -765,5 +750,4 @@ _qbecall7:
 	bl	_print
 	ldp	x29, x30, [sp], 48
 	ret
-/* end function qbecall7 */
 

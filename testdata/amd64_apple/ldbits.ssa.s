@@ -8,5 +8,4 @@ _tests:
 	movl $3, _a(%rip)
 	movl $0, _a(%rip)
 	ret
-/* end function tests */
 

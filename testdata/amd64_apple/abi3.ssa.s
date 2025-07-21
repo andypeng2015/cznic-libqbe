@@ -2,7 +2,6 @@
 .balign 8
 _z:
 	.int 0
-/* end data */
 
 .text
 .balign 16
@@ -37,5 +36,4 @@ _test:
 	popq %rbx
 	leave
 	ret
-/* end function test */
 

@@ -2,7 +2,6 @@
 .balign 8
 _ret:
 	.quad 0
-/* end data */
 
 .text
 .balign 4
@@ -35,5 +34,4 @@ _test:
 L2:
 	ldp	x29, x30, [sp], 16
 	ret
-/* end function test */
 

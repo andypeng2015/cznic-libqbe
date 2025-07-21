@@ -9,7 +9,6 @@ _slt:
 	cset	w0, lt
 	ldp	x29, x30, [sp], 16
 	ret
-/* end function slt */
 
 .text
 .balign 4
@@ -22,7 +21,6 @@ _sle:
 	cset	w0, le
 	ldp	x29, x30, [sp], 16
 	ret
-/* end function sle */
 
 .text
 .balign 4
@@ -35,7 +33,6 @@ _sgt:
 	cset	w0, gt
 	ldp	x29, x30, [sp], 16
 	ret
-/* end function sgt */
 
 .text
 .balign 4
@@ -48,7 +45,6 @@ _sge:
 	cset	w0, ge
 	ldp	x29, x30, [sp], 16
 	ret
-/* end function sge */
 
 .text
 .balign 4
@@ -61,7 +57,6 @@ _ult:
 	cset	w0, cc
 	ldp	x29, x30, [sp], 16
 	ret
-/* end function ult */
 
 .text
 .balign 4
@@ -74,7 +69,6 @@ _ule:
 	cset	w0, ls
 	ldp	x29, x30, [sp], 16
 	ret
-/* end function ule */
 
 .text
 .balign 4
@@ -87,7 +81,6 @@ _ugt:
 	cset	w0, hi
 	ldp	x29, x30, [sp], 16
 	ret
-/* end function ugt */
 
 .text
 .balign 4
@@ -100,7 +93,6 @@ _uge:
 	cset	w0, cs
 	ldp	x29, x30, [sp], 16
 	ret
-/* end function uge */
 
 .text
 .balign 4
@@ -113,7 +105,6 @@ _eq:
 	cset	w0, eq
 	ldp	x29, x30, [sp], 16
 	ret
-/* end function eq */
 
 .text
 .balign 4
@@ -126,5 +117,4 @@ _ne:
 	cset	w0, ne
 	ldp	x29, x30, [sp], 16
 	ret
-/* end function ne */
 

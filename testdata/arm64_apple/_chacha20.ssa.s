@@ -336,5 +336,4 @@ L2:
 	ldr	x21, [x29, 24]
 	ldp	x29, x30, [sp], 48
 	ret
-/* end function chacha20_rounds_qbe */
 

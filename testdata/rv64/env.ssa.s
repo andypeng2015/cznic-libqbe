@@ -12,7 +12,6 @@ epar:
 	ret
 .type epar, @function
 .size epar, .-epar
-/* end function epar */
 
 .text
 .balign 16
@@ -33,6 +32,5 @@ earg:
 	ret
 .type earg, @function
 .size earg, .-earg
-/* end function earg */
 
 .section .note.GNU-stack,"",@progbits

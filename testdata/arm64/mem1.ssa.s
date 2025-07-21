@@ -60,6 +60,5 @@ blit:
 	ret
 .type blit, @function
 .size blit, .-blit
-/* end function blit */
 
 .section .note.GNU-stack,"",@progbits

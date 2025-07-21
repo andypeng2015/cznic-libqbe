@@ -11,7 +11,6 @@ _fneg:
 	fmov	s0, w0
 	ldp	x29, x30, [sp], 16
 	ret
-/* end function fneg */
 
 .text
 .balign 4
@@ -24,7 +23,6 @@ _ftrunc:
 	scvtf	d0, w0
 	ldp	x29, x30, [sp], 16
 	ret
-/* end function ftrunc */
 
 .text
 .balign 4
@@ -36,7 +34,6 @@ _wtos:
 	ucvtf	s0, w0
 	ldp	x29, x30, [sp], 16
 	ret
-/* end function wtos */
 
 .text
 .balign 4
@@ -48,7 +45,6 @@ _wtod:
 	ucvtf	d0, w0
 	ldp	x29, x30, [sp], 16
 	ret
-/* end function wtod */
 
 .text
 .balign 4
@@ -60,7 +56,6 @@ _ltos:
 	ucvtf	s0, x0
 	ldp	x29, x30, [sp], 16
 	ret
-/* end function ltos */
 
 .text
 .balign 4
@@ -72,7 +67,6 @@ _ltod:
 	ucvtf	d0, x0
 	ldp	x29, x30, [sp], 16
 	ret
-/* end function ltod */
 
 .text
 .balign 4
@@ -84,7 +78,6 @@ _stow:
 	fcvtzu	w0, s0
 	ldp	x29, x30, [sp], 16
 	ret
-/* end function stow */
 
 .text
 .balign 4
@@ -96,7 +89,6 @@ _dtow:
 	fcvtzu	w0, d0
 	ldp	x29, x30, [sp], 16
 	ret
-/* end function dtow */
 
 .text
 .balign 4
@@ -108,7 +100,6 @@ _stol:
 	fcvtzu	x0, s0
 	ldp	x29, x30, [sp], 16
 	ret
-/* end function stol */
 
 .text
 .balign 4
@@ -120,5 +111,4 @@ _dtol:
 	fcvtzu	x0, d0
 	ldp	x29, x30, [sp], 16
 	ret
-/* end function dtol */
 

@@ -8,14 +8,12 @@ _i:
 .balign 4
 _i$tlv$init:
 	.int 42
-/* end data */
 
 .data
 .balign 1
 _fmti:
 	.ascii "i%d==%d\n"
 	.byte 0
-/* end data */
 
 .section __DATA,__thread_vars,thread_local_variables
 _x:
@@ -30,14 +28,12 @@ _x$tlv$init:
 	.int 2
 	.int 3
 	.int 4
-/* end data */
 
 .data
 .balign 1
 _fmtx:
 	.ascii "*(x+%d)==%d\n"
 	.byte 0
-/* end data */
 
 .text
 .balign 16
@@ -97,7 +93,6 @@ _main:
 	movl $0, %eax
 	leave
 	ret
-/* end function main */
 
 .text
 .balign 16
@@ -113,7 +108,6 @@ _thread:
 	callq *%rax
 	movslq (%rax), %rax
 	ret
-/* end function thread */
 
 .text
 .balign 16
@@ -123,7 +117,6 @@ _xaddr:
 	movq (%rdi), %rax
 	callq *%rax
 	ret
-/* end function xaddr */
 
 .text
 .balign 16
@@ -134,7 +127,6 @@ _xaddroff4:
 	callq *%rax
 	addq $4, %rax
 	ret
-/* end function xaddroff4 */
 
 .text
 .balign 16
@@ -149,7 +141,6 @@ _xaddroff:
 	addq %rdi, %rax
 	popq %rbx
 	ret
-/* end function xaddroff */
 
 .text
 .balign 16
@@ -164,5 +155,4 @@ _xvalcnt:
 	movl (%rax, %rdi, 4), %eax
 	popq %rbx
 	ret
-/* end function xvalcnt */
 

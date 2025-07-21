@@ -51,7 +51,6 @@ func:
 	ret
 .type func, @function
 .size func, .-func
-/* end function func */
 
 .text
 .balign 16
@@ -75,6 +74,5 @@ main:
 	ret
 .type main, @function
 .size main, .-main
-/* end function main */
 
 .section .note.GNU-stack,"",@progbits

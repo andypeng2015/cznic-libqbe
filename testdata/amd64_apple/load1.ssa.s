@@ -16,5 +16,4 @@ Lbb3:
 	movl 0(%rsp), %eax
 	addq $16, %rsp
 	ret
-/* end function f */
 

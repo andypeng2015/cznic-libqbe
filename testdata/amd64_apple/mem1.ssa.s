@@ -18,5 +18,4 @@ _blit:
 	movq 8(%rsp), %rdx
 	addq $16, %rsp
 	ret
-/* end function blit */
 

@@ -17,5 +17,4 @@ _test:
 	ldr	x0, [x0]
 	ldp	x29, x30, [sp], 16
 	ret
-/* end function test */
 

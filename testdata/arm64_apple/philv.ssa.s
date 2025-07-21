@@ -17,7 +17,6 @@ L2:
 	mov	w0, w1
 	ldp	x29, x30, [sp], 16
 	ret
-/* end function t0 */
 
 .text
 .balign 4
@@ -38,5 +37,4 @@ L7:
 	mov	w0, w1
 	ldp	x29, x30, [sp], 16
 	ret
-/* end function t1 */
 

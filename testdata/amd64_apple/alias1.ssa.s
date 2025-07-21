@@ -16,5 +16,4 @@ Lbb1:
 	movl $0, %eax
 	addq $16, %rsp
 	ret
-/* end function main */
 

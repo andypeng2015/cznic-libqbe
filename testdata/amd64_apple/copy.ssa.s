@@ -9,5 +9,4 @@ _f:
 	setz %al
 	movzbl %al, %eax
 	ret
-/* end function f */
 

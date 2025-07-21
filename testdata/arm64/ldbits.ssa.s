@@ -25,6 +25,5 @@ tests:
 	ret
 .type tests, @function
 .size tests, .-tests
-/* end function tests */
 
 .section .note.GNU-stack,"",@progbits

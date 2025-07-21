@@ -62,59 +62,127 @@ static char isTs(char *s) {
 	return (s[0] == '.' && s[1] == 't' && s[2] == 's' && s[3] == '.');
 }
 
-static void putB7(char *s, FILE *f) {
+void putB7(char *s, FILE *f) {
+	int dot = *s == '.';
+	if (*s != '"') {
+		fprintf(f, "·");
+	}
 	for (; *s; s++) {
 		switch (*s) {
 		case '.':
 			fprintf(f, "·");
 			break;
+		case '"':
+			break;
 		default:
 			fputc(*s, f);
 		}
 	}
+	if (dot) {
+		fprintf(f, "<>");
+	}
 }
 
+int64_t roundUp(int64_t n, int64_t to) {
+	int64_t m;
+	m = n%to;
+	if (m) {
+		n += to-m;
+	}
+	return n;
+}
+
+char includeEmited;
+
 void amd64_goabi0_emitdat(Dat *d, FILE *f) {
-	static int64_t n;
+	if (!includeEmited) {
+		includeEmited = 1;
+		fprintf(f, "#include \"funcdata.h\"\n");
+		fprintf(f, "#include \"textflag.h\"\n\n");
+	}
+
+	static int dtoa[] = {
+		[DB] = 1,
+		[DH] = 2,
+		[DW] = 4,
+		[DL] = 8
+	};
+
+	int export = d->lnk->export;
+	static int64_t zero, off;
+	char *p;
 
 	switch (d->type) {
 	case DStart:
-		n = 0;
+		zero = 0;
+		off = 0;
 		break;
 	case DEnd:
+		if (d->lnk->common) {
+			die("TODO common data definition");
+		}
+
+		if (zero != -1) {
+			off += zero;
+		}
 		fprintf(f, "GLOBL ");
-		switch (*d->name) {
-		case '.':
-			putB7(d->name, f);
-			fprintf(f, "<>+0(SB), ");
-			if (isTs(d->name)) {
-				fprintf(f, "RODATA, ");
-			}
-			fprintf(f, "$%lu", n);
-			break;
-		default:
-			die("TODO");
-			// fprintf(f, ".%s", d->name);
+		putB7(d->name, f);
+		if (export) {
+			fprintf(f, "(SB), ");
+		} else {
+			fprintf(f, "+0(SB), ");
+		}
+		if (isTs(d->name)) {
+			fprintf(f, "RODATA, ");
+			fprintf(f, "$%lu", off);
+		} else {
+			fprintf(f, "NOPTR, ");
+			fprintf(f, "$%lu", off);
 		}
 		fprintf(f, "\n");
 		break;
 	case DZ:
-		die("TODO");
+		if (zero != -1) {
+			zero += d->u.num;
+		} else {
+			off += d->u.num;
+		}
+		break;
 	default:
-		fprintf(f, "DATA ");
-		switch (*d->name) {
-		case '.':
-			putB7(d->name, f);
-			fprintf(f, "<>+%li(SB)/1, $%lu", n++, d->u.num);
-			if (d->u.num >= ' ' && d->u.num < 0x7f) {
-				fprintf(f, "\t// '%c'", (int)d->u.num);
+		if (zero != -1) {
+			if (zero > 0) {
+				off += zero;
 			}
+			zero = -1;
+		}
+		if (d->isstr) {
+			if (d->type != DB)
+				err("strings only supported for 'b' currently");
+			fprintf(f, "\t.ascii %s\n", d->u.str);
 			break;
-		default:
-			die("TODO");
-			// fprintf(f, ".%s", d->name);
+		}
+
+		fprintf(f, "DATA ");
+		putB7(d->name, f);
+		int align = dtoa[d->type];
+		if (d->isref) {
+			fprintf(f, "+%li(SB)/%i, $", off, align);
+			off += align;
+			putB7(d->u.ref.name, f);
+			fprintf(f, "%+" PRId64 "(SB)\n", d->u.ref.off);
+			break;
+		}
+
+		if (isTs(d->name)) {
+			align = 1;
+		}
+		fprintf(f, "+%li(SB)/%i, $%li", off, align, d->u.num);
+		off += align;
+		if (d->u.num >= ' ' && d->u.num < 0x7f) {
+			fprintf(f, "\t// '%c'", (int)d->u.num);
 		}
 		fprintf(f, "\n");
+		break;
 	}
 }
 
@@ -213,6 +281,47 @@ stashbits(bits n, int size)
 	b->link = 0;
 	*pb = b;
 	return i;
+}
+
+void amd64_goabi0_emitfin(FILE *f)
+{
+	Asmbits *b;
+	int lg, i;
+	union { int32_t i; float f; } u;
+
+	if (!stash)
+		return;
+	fprintf(f, "/* floating point constants */\n");
+	for (lg=4; lg>=2; lg--)
+		for (b=stash, i=0; b; b=b->link, i++) {
+			if (b->size == (1<<lg)) {
+				if (lg == 4) {
+					fprintf(f, "DATA ··fc·%d<>(SB)/8, ", i);
+					fprintf(f,
+						"$0x%lx\n",
+						(int64_t)b->n);
+					fprintf(f, "GLOBL ··fc·%d<>(SB), RODATA, $16\n", i);
+				} else if (lg == 3) {
+					fprintf(f, "DATA ··fc·%d<>(SB)/8, ", i);
+					fprintf(f,
+						"$0x%lx /* %f */\n",
+						(int64_t)b->n,
+						*(double *)&b->n);
+					fprintf(f, "GLOBL ··fc·%d<>(SB), RODATA, $16\n", i);
+				} else if (lg == 2) {
+					fprintf(f, "DATA ··fc·%d<>(SB)/4, ", i);
+					u.i = b->n;
+					fprintf(f,
+						"$0x%x /* %f */\n",
+						u.i, (double)u.f);
+					fprintf(f, "GLOBL ··fc·%d<>(SB), RODATA, $16\n", i);
+				}
+			}
+		}
+	while ((b=stash)) {
+		stash = b->link;
+		free(b);
+	}
 }
 
 static void

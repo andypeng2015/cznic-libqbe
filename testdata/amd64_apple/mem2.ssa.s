@@ -10,7 +10,6 @@ _func:
 	movq 0(%rsp), %rax
 	addq $16, %rsp
 	ret
-/* end function func */
 
 .text
 .balign 16
@@ -30,5 +29,4 @@ Lbb4:
 	movl $0, %eax
 	leave
 	ret
-/* end function main */
 

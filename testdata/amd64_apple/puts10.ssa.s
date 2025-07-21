@@ -23,5 +23,4 @@ Lbb2:
 	popq %rbx
 	leave
 	ret
-/* end function main */
 

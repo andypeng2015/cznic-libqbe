@@ -11,7 +11,6 @@ _f0:
 	ldrb	w0, [x0]
 	ldp	x29, x30, [sp], 16
 	ret
-/* end function f0 */
 
 .text
 .balign 4
@@ -25,7 +24,6 @@ _f1:
 	ldrb	w0, [x0]
 	ldp	x29, x30, [sp], 16
 	ret
-/* end function f1 */
 
 .text
 .balign 4
@@ -43,7 +41,6 @@ _f2:
 	ldrb	w0, [x0]
 	ldp	x29, x30, [sp], 16
 	ret
-/* end function f2 */
 
 .text
 .balign 4
@@ -57,7 +54,6 @@ _f3:
 	add	x0, x0, x1
 	ldp	x29, x30, [sp], 16
 	ret
-/* end function f3 */
 
 .text
 .balign 4
@@ -73,7 +69,6 @@ _f4:
 	str	x0, [x1]
 	ldp	x29, x30, [sp], 16
 	ret
-/* end function f4 */
 
 .text
 .balign 4
@@ -87,5 +82,4 @@ _writeto0:
 	str	x0, [x1]
 	ldp	x29, x30, [sp], 16
 	ret
-/* end function writeto0 */
 

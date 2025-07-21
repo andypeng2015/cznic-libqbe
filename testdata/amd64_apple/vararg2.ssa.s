@@ -90,7 +90,6 @@ Lbb11:
 	popq %rbx
 	leave
 	ret
-/* end function qbeprint0 */
 
 .text
 .balign 16
@@ -126,7 +125,6 @@ _qbecall0:
 	callq _print
 	leave
 	ret
-/* end function qbecall0 */
 
 .text
 .balign 16
@@ -220,7 +218,6 @@ Lbb26:
 	popq %rbx
 	leave
 	ret
-/* end function qbeprint1 */
 
 .text
 .balign 16
@@ -257,7 +254,6 @@ _qbecall1:
 	callq _print
 	leave
 	ret
-/* end function qbecall1 */
 
 .text
 .balign 16
@@ -351,7 +347,6 @@ Lbb41:
 	popq %rbx
 	leave
 	ret
-/* end function qbeprint2 */
 
 .text
 .balign 16
@@ -387,7 +382,6 @@ _qbecall2:
 	callq _print
 	leave
 	ret
-/* end function qbecall2 */
 
 .text
 .balign 16
@@ -481,7 +475,6 @@ Lbb56:
 	popq %rbx
 	leave
 	ret
-/* end function qbeprint3 */
 
 .text
 .balign 16
@@ -518,7 +511,6 @@ _qbecall3:
 	callq _print
 	leave
 	ret
-/* end function qbecall3 */
 
 .text
 .balign 16
@@ -612,7 +604,6 @@ Lbb71:
 	popq %rbx
 	leave
 	ret
-/* end function qbeprint4 */
 
 .text
 .balign 16
@@ -648,7 +639,6 @@ _qbecall4:
 	callq _print
 	leave
 	ret
-/* end function qbecall4 */
 
 .text
 .balign 16
@@ -742,7 +732,6 @@ Lbb86:
 	popq %rbx
 	leave
 	ret
-/* end function qbeprint5 */
 
 .text
 .balign 16
@@ -779,7 +768,6 @@ _qbecall5:
 	callq _print
 	leave
 	ret
-/* end function qbecall5 */
 
 .text
 .balign 16
@@ -874,7 +862,6 @@ Lbb101:
 	popq %rbx
 	leave
 	ret
-/* end function qbeprint6 */
 
 .text
 .balign 16
@@ -912,7 +899,6 @@ _qbecall6:
 	callq _print
 	leave
 	ret
-/* end function qbecall6 */
 
 .text
 .balign 16
@@ -1007,7 +993,6 @@ Lbb116:
 	popq %rbx
 	leave
 	ret
-/* end function qbeprint7 */
 
 .text
 .balign 16
@@ -1045,5 +1030,4 @@ _qbecall7:
 	callq _print
 	leave
 	ret
-/* end function qbecall7 */
 

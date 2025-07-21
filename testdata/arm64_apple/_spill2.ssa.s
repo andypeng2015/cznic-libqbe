@@ -6,5 +6,4 @@ _test:
 	mov	x29, sp
 	ldp	x29, x30, [sp], 16
 	ret
-/* end function test */
 

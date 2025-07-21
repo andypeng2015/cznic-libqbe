@@ -27,5 +27,4 @@ L2:
 	ldr	x19, [x29, 40]
 	ldp	x29, x30, [sp], 48
 	ret
-/* end function main */
 

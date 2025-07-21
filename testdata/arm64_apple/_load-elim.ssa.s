@@ -9,5 +9,4 @@ _f:
 	mov	w0, #0
 	ldp	x29, x30, [sp], 16
 	ret
-/* end function f */
 

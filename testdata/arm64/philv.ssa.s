@@ -19,7 +19,6 @@ t0:
 	ret
 .type t0, @function
 .size t0, .-t0
-/* end function t0 */
 
 .text
 .balign 16
@@ -42,6 +41,5 @@ t1:
 	ret
 .type t1, @function
 .size t1, .-t1
-/* end function t1 */
 
 .section .note.GNU-stack,"",@progbits

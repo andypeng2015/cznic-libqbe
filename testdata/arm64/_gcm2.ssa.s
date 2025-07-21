@@ -17,7 +17,6 @@ gcm_test:
 	ret
 .type gcm_test, @function
 .size gcm_test, .-gcm_test
-/* end function gcm_test */
 
 .text
 .balign 16
@@ -44,6 +43,5 @@ gcm_test2:
 	ret
 .type gcm_test2, @function
 .size gcm_test2, .-gcm_test2
-/* end function gcm_test2 */
 
 .section .note.GNU-stack,"",@progbits

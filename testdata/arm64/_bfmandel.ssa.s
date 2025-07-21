@@ -11142,6 +11142,5 @@ main:
 	b	.L17
 .type main, @function
 .size main, .-main
-/* end function main */
 
 .section .note.GNU-stack,"",@progbits

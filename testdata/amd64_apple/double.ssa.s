@@ -14,7 +14,6 @@ Lbb2:
 	jae Lbb2
 	movl %eax, _a(%rip)
 	ret
-/* end function test */
 
 /* floating point constants */
 .section __TEXT,__literal8,8byte_literals

@@ -35,6 +35,5 @@ strspn_:
 	ret
 .type strspn_, @function
 .size strspn_, .-strspn_
-/* end function strspn_ */
 
 .section .note.GNU-stack,"",@progbits

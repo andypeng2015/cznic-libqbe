@@ -48,5 +48,4 @@ Lbb14:
 	movl %esi, _a(%rip)
 	addq $4000, %rsp
 	ret
-/* end function test */
 

@@ -4,7 +4,6 @@ _rand:
 	endbr64
 	movl $0, %eax
 	ret
-/* end function rand */
 
 .text
 .balign 16
@@ -19,7 +18,6 @@ _chk:
 	andl %ecx, %eax
 	xorl $1, %eax
 	ret
-/* end function chk */
 
 .text
 .balign 16
@@ -38,5 +36,4 @@ _main:
 	callq _chk
 	leave
 	ret
-/* end function main */
 

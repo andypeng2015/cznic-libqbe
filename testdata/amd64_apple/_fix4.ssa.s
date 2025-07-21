@@ -30,5 +30,4 @@ Lbb8:
 Lbb9:
 	movl %ecx, _a(%rip)
 	ret
-/* end function test */
 

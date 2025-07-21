@@ -13,7 +13,6 @@ Lbb3:
 	addl %edx, %eax
 Lbb4:
 	ret
-/* end function ifmv */
 
 .text
 .balign 16
@@ -31,7 +30,6 @@ Lbb7:
 	addl %edx, %ecx
 	addl %ecx, %eax
 	ret
-/* end function hoist1 */
 
 .text
 .balign 16
@@ -49,5 +47,4 @@ Lbb13:
 	jnz Lbb13
 	addl %ecx, %eax
 	ret
-/* end function hoist2 */
 

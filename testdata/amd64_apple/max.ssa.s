@@ -7,7 +7,6 @@ _arr:
 	.byte 100
 	.byte 200
 	.byte 0
-/* end data */
 
 .text
 .balign 16
@@ -33,5 +32,4 @@ Lbb2:
 Lbb5:
 	movl %eax, _a(%rip)
 	ret
-/* end function test */
 

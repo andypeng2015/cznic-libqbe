@@ -3,77 +3,66 @@
 fmt1:
 	.ascii "t1: %s\n"
 	.byte 0
-/* end data */
 
 .data
 .balign 8
 fmt2:
 	.ascii "t2: %d\n"
 	.byte 0
-/* end data */
 
 .data
 .balign 8
 fmt3:
 	.ascii "t3: %f %d\n"
 	.byte 0
-/* end data */
 
 .data
 .balign 8
 fmt4:
 	.ascii "t4: %d %f\n"
 	.byte 0
-/* end data */
 
 .data
 .balign 8
 fmt5:
 	.ascii "t5: %f %lld\n"
 	.byte 0
-/* end data */
 
 .data
 .balign 8
 fmt6:
 	.ascii "t6: %s\n"
 	.byte 0
-/* end data */
 
 .data
 .balign 8
 fmt7:
 	.ascii "t7: %f %f\n"
 	.byte 0
-/* end data */
 
 .data
 .balign 8
 fmt8:
 	.ascii "t8: %d %d %d %d\n"
 	.byte 0
-/* end data */
 
 .data
 .balign 8
 fmt9:
 	.ascii "t9: %d %f\n"
 	.byte 0
-/* end data */
 
 .data
 .balign 8
 fmta:
 	.ascii "ta: %d %f\n"
 	.byte 0
-/* end data */
 
 .data
 .balign 8
 fmtb:
 	.ascii "tb: %d %d %f\n"
 	.byte 0
-/* end data */
 
 .text
 .balign 16
@@ -261,6 +250,5 @@ test:
 	ret
 .type test, @function
 .size test, .-test
-/* end function test */
 
 .section .note.GNU-stack,"",@progbits

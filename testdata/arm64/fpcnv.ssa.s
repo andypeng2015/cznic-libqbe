@@ -13,7 +13,6 @@ fneg:
 	ret
 .type fneg, @function
 .size fneg, .-fneg
-/* end function fneg */
 
 .text
 .balign 16
@@ -28,7 +27,6 @@ ftrunc:
 	ret
 .type ftrunc, @function
 .size ftrunc, .-ftrunc
-/* end function ftrunc */
 
 .text
 .balign 16
@@ -42,7 +40,6 @@ wtos:
 	ret
 .type wtos, @function
 .size wtos, .-wtos
-/* end function wtos */
 
 .text
 .balign 16
@@ -56,7 +53,6 @@ wtod:
 	ret
 .type wtod, @function
 .size wtod, .-wtod
-/* end function wtod */
 
 .text
 .balign 16
@@ -70,7 +66,6 @@ ltos:
 	ret
 .type ltos, @function
 .size ltos, .-ltos
-/* end function ltos */
 
 .text
 .balign 16
@@ -84,7 +79,6 @@ ltod:
 	ret
 .type ltod, @function
 .size ltod, .-ltod
-/* end function ltod */
 
 .text
 .balign 16
@@ -98,7 +92,6 @@ stow:
 	ret
 .type stow, @function
 .size stow, .-stow
-/* end function stow */
 
 .text
 .balign 16
@@ -112,7 +105,6 @@ dtow:
 	ret
 .type dtow, @function
 .size dtow, .-dtow
-/* end function dtow */
 
 .text
 .balign 16
@@ -126,7 +118,6 @@ stol:
 	ret
 .type stol, @function
 .size stol, .-stol
-/* end function stol */
 
 .text
 .balign 16
@@ -140,6 +131,5 @@ dtol:
 	ret
 .type dtol, @function
 .size dtol, .-dtol
-/* end function dtol */
 
 .section .note.GNU-stack,"",@progbits

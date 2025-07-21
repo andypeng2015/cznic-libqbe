@@ -11,5 +11,4 @@ _test:
 	cset	w0, ne
 	ldp	x29, x30, [sp], 32
 	ret
-/* end function test */
 

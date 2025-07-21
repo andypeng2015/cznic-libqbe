@@ -7,7 +7,6 @@ arr:
 	.byte 100
 	.byte 200
 	.byte 0
-/* end data */
 
 .text
 .balign 16
@@ -36,6 +35,5 @@ test:
 	ret
 .type test, @function
 .size test, .-test
-/* end function test */
 
 .section .note.GNU-stack,"",@progbits

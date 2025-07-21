@@ -5,5 +5,4 @@ _test:
 .p2align 4
 Lbb1:
 	jmp Lbb1
-/* end function test */
 

@@ -4,7 +4,6 @@ _epar:
 	endbr64
 	addq %rdi, %rax
 	ret
-/* end function epar */
 
 .text
 .balign 16
@@ -21,5 +20,4 @@ _earg:
 	callq _labs
 	leave
 	ret
-/* end function earg */
 
