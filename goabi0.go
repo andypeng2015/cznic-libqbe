@@ -123,6 +123,10 @@ type cnv struct {
 	typeL     *typ
 	typePtr   *typ
 	typeS     *typ
+	typeSB    *typ
+	typeSH    *typ
+	typeUB    *typ
+	typeUH    *typ
 	typeW     *typ
 	vaSlots   int64
 	wordSize  int64
@@ -149,6 +153,10 @@ func newCnv(ast *parser.CST, wordSize int64) (r *cnv) {
 		typeL:     &typ{alignof: wordSize, sizeof: 8, len: -1, tag: "l"},
 		typePtr:   typePtr,
 		typeS:     &typ{alignof: 4, sizeof: 4, len: -1, tag: "s"},
+		typeSB:    &typ{alignof: 1, sizeof: 1, len: -1, tag: "sb"},
+		typeSH:    &typ{alignof: 2, sizeof: 2, len: -1, tag: "sh"},
+		typeUB:    &typ{alignof: 1, sizeof: 1, len: -1, tag: "ub"},
+		typeUH:    &typ{alignof: 2, sizeof: 2, len: -1, tag: "uh"},
 		typeW:     typeW,
 		wordSize:  wordSize,
 		wordTag:   wordTag,
@@ -209,6 +217,14 @@ func (c *cnv) typeof(t any) *typ {
 			return c.typeS
 		case parser.D:
 			return c.typeD
+		case parser.SB:
+			return c.typeSB
+		case parser.SH:
+			return c.typeSH
+		case parser.UB:
+			return c.typeUB
+		case parser.UH:
+			return c.typeUH
 		default:
 			panic(todo("%q", x.Src()))
 		}
@@ -370,7 +386,7 @@ func (c *cnv) block2(i int, n *parser.BlockNode) {
 			c.w("\t%%.bp. =%s load%[1]s $.sp.%v", c.wordTag, 2*c.wordSize)
 		}
 		for i, v := range c.fn.stackIn[1:] { // skip tls at [0]
-			c.w("\n\t%%%s =%s load%[2]s $.fp.%[1]s.%[3]v", v.Name()[1:], c.typeTag(c.fn.typesIn[i+1]), v.Offset())
+			c.w("\n\t%%%s =%s load%s $.fp.%[1]s.%[4]v", v.Name()[1:], c.fixTypeTag(c.fn.typesIn[i+1]), c.typeTag(c.fn.typesIn[i+1]), v.Offset())
 		}
 	}
 	for _, v := range n.Insts {
@@ -388,8 +404,8 @@ func (c *cnv) block2(i int, n *parser.BlockNode) {
 
 			//TODO :type
 			id := c.id()
-			c.w("\n\t%%._%v =%s copy %s\n", id, c.typeTag(c.fn.stackOut[0]), source(x.Val))
-			c.w("\tstore%s %%._%v, $.fp.ret.%v", c.typeTag(c.fn.stackOut[0]), id, c.fn.stackOut[0].Offset())
+			c.w("\n\t%%._%v =%s copy %s\n", id, c.fixTypeTag(c.fn.stackOut[0]), source(x.Val))
+			c.w("\tstore%s %%._%v, $.fp.ret.%v", c.fixSubwordTypeTag(c.fn.stackOut[0]), id, c.fn.stackOut[0].Offset())
 		default:
 			panic(todo("", len(c.fn.fnOut)))
 		}
@@ -402,6 +418,26 @@ func (c *cnv) block2(i int, n *parser.BlockNode) {
 	default:
 		c.w("\t%s", source(n.Jump))
 	}
+}
+
+func (c *cnv) fixTypeTag(t goabi0.Type) (r string) {
+	switch r = c.typeTag(t); r {
+	case "sb", "ub", "sh", "uh":
+		return "w"
+	}
+
+	return r
+}
+
+func (c *cnv) fixSubwordTypeTag(t goabi0.Type) (r string) {
+	switch r = c.typeTag(t); r {
+	case "sb", "ub":
+		return "b"
+	case "sh", "uh":
+		return "h"
+	}
+
+	return r
 }
 
 func (c *cnv) typeTag(t goabi0.Type) string {
@@ -568,14 +604,15 @@ func (c *cnv) call2(n *parser.CallNode) {
 				vaSlot++
 				id := c.id()
 				id2 := c.id()
-				c.w("\n\t%%._%d =%s copy %s", id, trimSource(x.Type), source(x.Val))
+				t := c.fixSubwtype(trimSource(x.Type))
+				c.w("\n\t%%._%d =%s copy %s", id, t, source(x.Val))
 				c.w("\n\t%%._%d =l add %%.bp., %v", id2, c.allocs+int64(8*vaSlot))
-				c.w("\n\tstore%s %%._%v, %%._%v", trimSource(x.Type), id, id2)
+				c.w("\n\tstore%s %%._%v, %%._%v", t, id, id2)
 			default:
 				//TODO :type
 				id := c.id()
 				src := trimSource(x.Val)
-				t := trimSource(x.Type)
+				t := c.fixSubwtype(trimSource(x.Type))
 				c.w("\n\t%%._%d =%s copy %s", id, t, src)
 				if strings.HasPrefix(src, "%._va_list") {
 					c.w("\n\t%%._%d =%s loadl %%._%[1]d", id, t)
@@ -594,10 +631,19 @@ func (c *cnv) call2(n *parser.CallNode) {
 	if p := n.InstPreambleNode; p.Dst.IsValid() {
 		defer func() {
 			//TODO :type
-			c.w("\t%s load%s $.sp.%v", source(p.Dst, p.Eq, p.Type), p.Type.Src(), ly.stackOut[0].Offset())
+			c.w("\t%s%s load%s $.sp.%v", source(p.Dst, p.Eq), c.fixSubwtype(trimSource(p.Type)), p.Type.Src(), ly.stackOut[0].Offset())
 		}()
 	}
 	c.w("\n\t%s%s()", strings.TrimSpace(string(n.Inst.Src())), source(n.Val))
+}
+
+func (c *cnv) fixSubwtype(s string) (r string) {
+	switch s {
+	case "sb", "ub", "sh", "uh":
+		return "w"
+	}
+
+	return s
 }
 
 func (c *cnv) slots(typ parser.Tok) int {

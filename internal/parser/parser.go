@@ -1118,7 +1118,7 @@ func (p *parser) args() (r []Node) {
 	for {
 		comma := false
 		switch p.ch() {
-		case W, L, P, C, S, D, TYPENAME:
+		case W, L, P, C, S, D, SB, UB, SH, UH, TYPENAME:
 			r = append(r, &RegularArgNode{p.consume(), p.val(), p.commaOpt(&comma)})
 		case ENV:
 			r = append(r, &EnvArgNode{p.consume(), p.val(), p.commaOpt(&comma)})
@@ -1189,7 +1189,7 @@ func (p *parser) params() (r []Node) {
 	for {
 		comma := false
 		switch p.ch() {
-		case W, L, P, C, S, D, TYPENAME:
+		case W, L, P, C, S, D, SB, UB, SH, UH, TYPENAME:
 			r = append(r, &RegularParamNode{p.consume(), p.must(LOCAL), p.commaOpt(&comma)})
 		case ENV:
 			r = append(r, &EnvParamNode{p.consume(), p.must(LOCAL), p.commaOpt(&comma)})
@@ -1303,30 +1303,32 @@ func (p *parser) dst() Tok {
 	return p.consume()
 }
 
-// ABITY := BASETY | :IDENT
+// ABITY  := BASETY | SUBWTY | :IDENT
+// SUBWTY := 'sb' | 'ub' | 'sh' | 'uh'  # Sub-word types
 func (p *parser) abiType() Tok {
 	switch p.ch() {
-	case W, L, P, C, S, D, TYPENAME:
+	case W, L, P, C, S, D, SB, UB, SH, UH, TYPENAME:
 	default:
 		p.err(p.tok.off, 0, "expected ABI type")
 	}
 	return p.consume()
 }
 
-// ABITY := BASETY | :IDENT
+// ABITY  := BASETY | SUBWTY | :IDENT
+// SUBWTY := 'sb' | 'ub' | 'sh' | 'uh'  # Sub-word types
 func (p *parser) abiTypeOpt() Tok {
 	switch p.ch() {
-	case W, L, P, C, S, D, TYPENAME:
+	case W, L, P, C, S, D, SB, UB, SH, UH, TYPENAME:
 		return p.consume()
 	}
 
 	return Tok{}
 }
 
-// NodeSource returns the source form of s.
-func NodeSource(s ...Node) string {
+// NodeSource returns the source form of nodes.
+func NodeSource(nodes ...Node) string {
 	var a []tokener
-	for _, n := range s {
+	for _, n := range nodes {
 		nodeSource(n, &a)
 	}
 	sort.Slice(a, func(i, j int) bool { return a[i].Off() < a[j].Off() })
@@ -1384,6 +1386,7 @@ func nodeSource(n any, a *[]tokener) {
 			nodeSource(v.Index(i).Interface(), a)
 		}
 	default:
+		// ~/src/modernc.org/ccorpus2/assets/gcc-9.1.0/gcc/testsuite/gcc.c-torture/execute/20030216-1.c
 		panic(todo("", t.Kind()))
 	}
 }
