@@ -109,29 +109,31 @@ type stackLayout struct {
 }
 
 type cnv struct {
-	allocs    int64 // N from '%.bp. =l alloc N'
-	ast       *parser.CST
-	buf       *bytes.Buffer
-	callFrame int64
-	deferFree bool
-	fn        *stackLayout // For currently compiled func
-	nextID    int
-	paramMain []goabi0.Param
-	paramTLS  *param
-	paramVa   *param
-	typeB     *typ
-	typeD     *typ
-	typeL     *typ
-	typePtr   *typ
-	typeS     *typ
-	typeSB    *typ
-	typeSH    *typ
-	typeUB    *typ
-	typeUH    *typ
-	typeW     *typ
-	vaSlots   int64
-	wordSize  int64
-	wordTag   string
+	aggResult    bool
+	allocs       int64 // N from '%.bp. =l alloc N'
+	ast          *parser.CST
+	buf          *bytes.Buffer
+	callFrame    int64
+	deferFree    bool
+	fn           *stackLayout // For currently compiled func
+	nextID       int
+	paramMain    []goabi0.Param
+	paramTLS     *param
+	paramVa      *param
+	postCallFree int
+	typeB        *typ
+	typeD        *typ
+	typeL        *typ
+	typePtr      *typ
+	typeS        *typ
+	typeSB       *typ
+	typeSH       *typ
+	typeUB       *typ
+	typeUH       *typ
+	typeW        *typ
+	vaSlots      int64
+	wordSize     int64
+	wordTag      string
 }
 
 func newCnv(ast *parser.CST, wordSize int64) (r *cnv) {
@@ -309,6 +311,7 @@ func (c *cnv) funcDef(n *parser.FuncDefNode) {
 	c.allocs = 0
 	c.vaSlots = 0
 	c.deferFree = false
+	c.aggResult = strings.HasPrefix(trimSource(n.ABIType), ":")
 	for _, v := range n.Blocks {
 		c.block1(v)
 	}
@@ -362,7 +365,7 @@ func (c *cnv) block2(i int, n *parser.BlockNode) {
 			sz += 8 * int64(c.vaSlots+1)
 		}
 		if sz != 0 {
-			c.deferFree = true
+			c.deferFree = !c.aggResult
 			id := c.id()
 			c.w("\n\t%%._%v =%s load%[2]s $.fp.tls.0\n", id, c.wordTag)
 			c.w("\tstorel %%._%v, $.sp.0\n", id)
@@ -379,8 +382,8 @@ func (c *cnv) block2(i int, n *parser.BlockNode) {
 			}
 		}
 	}
-	for _, v := range n.Insts {
-		c.inst2(v)
+	for i, v := range n.Insts {
+		c.inst2(i, v)
 	}
 	switch x := n.Jump.(type) {
 	case *parser.RetNode:
@@ -511,10 +514,10 @@ func (c *cnv) inst1(n parser.Node) {
 	}
 }
 
-func (c *cnv) inst2(n parser.Node) {
+func (c *cnv) inst2(inst int, n parser.Node) {
 	switch x := n.(type) {
 	case *parser.CallNode:
-		c.call2(x)
+		c.call2(inst, x)
 	case *parser.AllocNode:
 		// skip
 	case *parser.VaStartNode:
@@ -546,13 +549,15 @@ func (c *cnv) inst2(n parser.Node) {
 			c.w("\n\t%%._%d =%s add %%._%[1]d, 8", vaArg, c.wordTag)
 			c.w("\n\tstore%s %%._%d, %s", c.wordTag, vaArg, vaList)
 		}
-	// case *parser.CopyNode:
-	// 	switch dst := trimSource(&x.InstPreambleNode.Dst); {
-	// 	case strings.HasPrefix(dst, "%._va"):
-	// 		c.w("\n\t%s =%s load%[2]s %s", dst, c.wordTag, trimSource(x.Val))
-	// 	default:
-	// 		c.w("%s", source(n))
-	// 	}
+	case *parser.BlitNode:
+		c.w("%s", source(n))
+		if inst == c.postCallFree+1 {
+			id := c.id()
+			c.w("\n\t%%._%v =%s load%[2]s $.fp.tls.0\n", id, c.wordTag)
+			c.w("\tstorel %%._%v, $.sp.0\n", id)
+			c.w("\tstore%s 0, $.sp.%v\n", c.wordTag, c.wordSize)
+			c.w("\tcall $\"modernc·org∕libc·TLSFree\"()\n")
+		}
 	default:
 		c.w("%s", source(n))
 	}
@@ -574,7 +579,8 @@ func (c *cnv) vaCopyFromParam(n *parser.CallNode, param string) {
 	c.w("\n\tstore%s %s, %s", c.wordTag, param, trimSource(n.Args[0].(*parser.RegularArgNode).Val))
 }
 
-func (c *cnv) call2(n *parser.CallNode) {
+func (c *cnv) call2(inst int, n *parser.CallNode) {
+	c.postCallFree = -1
 	id := c.id()
 	c.w("\n\t%%._%v =%s load%[2]s $.fp.tls.0", id, c.wordTag)
 	c.w("\n\tstore%s %%._%v, $.sp.0", c.wordTag, id)
@@ -633,8 +639,13 @@ func (c *cnv) call2(n *parser.CallNode) {
 	}
 	if p := n.InstPreambleNode; p.Dst.IsValid() {
 		defer func() {
-			//TODO :type
-			c.w("\t%s%s load%s $.sp.%v", source(p.Dst, p.Eq), c.fixArgTypeTag(trimSource(p.Type)), p.Type.Src(), ly.stackOut[0].Offset())
+			t := trimSource(p.Type)
+			ft := c.fixArgTypeTag(t)
+			if strings.HasPrefix(t, ":") {
+				c.postCallFree = inst
+				t = "l"
+			}
+			c.w("\t%s%s load%s $.sp.%v", source(p.Dst, p.Eq), ft, t, ly.stackOut[0].Offset())
 		}()
 	}
 	c.w("\n\t%s%s()", strings.TrimSpace(string(n.Inst.Src())), source(n.Val))
