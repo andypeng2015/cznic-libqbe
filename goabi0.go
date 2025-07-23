@@ -358,6 +358,7 @@ func (c *cnv) block1(n *parser.BlockNode) {
 }
 
 func (c *cnv) block2(i int, n *parser.BlockNode) {
+	c.postCallFree = -1
 	c.w("%s", source(n.Label))
 	if i == 0 {
 		sz := c.allocs
