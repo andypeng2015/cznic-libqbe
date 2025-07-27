@@ -109,31 +109,32 @@ type stackLayout struct {
 }
 
 type cnv struct {
-	aggResult    bool
-	allocs       int64 // N from '%.bp. =l alloc N'
-	ast          *parser.CST
-	buf          *bytes.Buffer
-	callFrame    int64
-	deferFree    bool
-	fn           *stackLayout // For currently compiled func
-	nextID       int
-	paramMain    []goabi0.Param
-	paramTLS     *param
-	paramVa      *param
-	postCallFree int
-	typeB        *typ
-	typeD        *typ
-	typeL        *typ
-	typePtr      *typ
-	typeS        *typ
-	typeSB       *typ
-	typeSH       *typ
-	typeUB       *typ
-	typeUH       *typ
-	typeW        *typ
-	vaSlots      int64
-	wordSize     int64
-	wordTag      string
+	aggResult       bool
+	allocs          int64 // N from '%.bp. =l alloc N'
+	ast             *parser.CST
+	buf             *bytes.Buffer
+	callFrame       int64
+	deferAllocaExit bool
+	deferTLSFree    bool
+	fn              *stackLayout // For currently compiled func
+	nextID          int
+	paramMain       []goabi0.Param
+	paramTLS        *param
+	paramVa         *param
+	postCallFree    int
+	typeB           *typ
+	typeD           *typ
+	typeL           *typ
+	typePtr         *typ
+	typeS           *typ
+	typeSB          *typ
+	typeSH          *typ
+	typeUB          *typ
+	typeUH          *typ
+	typeW           *typ
+	vaSlots         int64
+	wordSize        int64
+	wordTag         string
 }
 
 func newCnv(ast *parser.CST, wordSize int64) (r *cnv) {
@@ -310,7 +311,8 @@ func (c *cnv) funcDef(n *parser.FuncDefNode) {
 	c.nextID = 0
 	c.allocs = 0
 	c.vaSlots = 0
-	c.deferFree = false
+	c.deferAllocaExit = false
+	c.deferTLSFree = false
 	c.aggResult = strings.HasPrefix(trimSource(n.ABIType), ":")
 	for _, v := range n.Blocks {
 		c.block1(v)
@@ -331,13 +333,23 @@ func (c *cnv) funcDef(n *parser.FuncDefNode) {
 	for i, v := range n.Blocks {
 		c.block2(i, v)
 	}
-	if c.deferFree {
+	if c.deferTLSFree || c.deferAllocaExit {
 		c.w("\n@.defer.\n")
+	}
+	if c.deferAllocaExit {
+		id := c.id()
+		c.w("\t%%._%v =%s load%[2]s $.fp.tls.0\n", id, c.wordTag)
+		c.w("\tstorel %%._%v, $.sp.0\n", id)
+		c.w("\tcall $\"modernc·org∕libc·TLSAllocaExit\"()\n")
+	}
+	if c.deferTLSFree {
 		id := c.id()
 		c.w("\t%%._%v =%s load%[2]s $.fp.tls.0\n", id, c.wordTag)
 		c.w("\tstorel %%._%v, $.sp.0\n", id)
 		c.w("\tstore%s 0, $.sp.%v\n", c.wordTag, c.wordSize)
 		c.w("\tcall $\"modernc·org∕libc·TLSFree\"()\n")
+	}
+	if c.deferTLSFree || c.deferAllocaExit {
 		c.w("\tret")
 	}
 	c.w("\n}")
@@ -366,13 +378,19 @@ func (c *cnv) block2(i int, n *parser.BlockNode) {
 			sz += 8 * int64(c.vaSlots+1)
 		}
 		if sz != 0 {
-			c.deferFree = !c.aggResult
+			c.deferTLSFree = !c.aggResult
 			id := c.id()
 			c.w("\n\t%%._%v =%s load%[2]s $.fp.tls.0\n", id, c.wordTag)
 			c.w("\tstorel %%._%v, $.sp.0\n", id)
 			c.w("\tstore%s %v, $.sp.%v\n", c.wordTag, sz, c.wordSize)
 			c.w("\tcall $\"modernc·org∕libc·TLSAlloc\"()\n")
 			c.w("\t%%.bp. =%s load%[1]s $.sp.%v", c.wordTag, 2*c.wordSize)
+		}
+		if c.deferAllocaExit {
+			id := c.id()
+			c.w("\n\t%%._%v =%s load%[2]s $.fp.tls.0\n", id, c.wordTag)
+			c.w("\tstorel %%._%v, $.sp.0\n", id)
+			c.w("\tcall $\"modernc·org∕libc·TLSAllocaEntry\"()")
 		}
 		for i, v := range c.fn.stackIn[1:] { // skip tls at [0]
 			switch t := c.fn.typesIn[i+1]; {
@@ -404,7 +422,7 @@ func (c *cnv) block2(i int, n *parser.BlockNode) {
 			panic(todo("", len(c.fn.fnOut)))
 		}
 		switch {
-		case c.deferFree:
+		case c.deferTLSFree || c.deferAllocaExit:
 			c.w("\n\tjmp @.defer.")
 		default:
 			c.w("\n\tret")
@@ -508,7 +526,7 @@ func (c *cnv) inst1(n parser.Node) {
 				panic(todo("%T", y))
 			}
 		default:
-			panic(todo(""))
+			c.deferAllocaExit = true
 		}
 	default:
 		// ok
@@ -520,7 +538,18 @@ func (c *cnv) inst2(inst int, n parser.Node) {
 	case *parser.CallNode:
 		c.call2(inst, x)
 	case *parser.AllocNode:
-		// skip
+		switch s := string(x.InstPreambleNode.Dst.Src()); s {
+		case "%.bp.":
+			// skip
+		default:
+			id := c.id()
+			c.w("\n\t%%._%v =%s load%[2]s $.fp.tls.0\n", id, c.wordTag)
+			c.w("\tstorel %%._%v, $.sp.0\n", id)
+			c.w("\tstore%s %s, $.sp.%v\n", c.wordTag, trimSource(x.Val), c.wordSize)
+			c.w("\tcall $\"modernc·org∕libc·Xalloca\"()\n")
+			p := x.InstPreambleNode
+			c.w("\t%s loadl $.sp.%v", trimSource(p.Dst, p.Eq, p.Type), 2*c.wordSize)
+		}
 	case *parser.VaStartNode:
 		c.w("\n\tstore%s %%__qbe_va_arg, %s", c.wordTag, trimSource(x.Arg))
 	case *parser.VaArgNode:
