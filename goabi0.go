@@ -318,15 +318,16 @@ func (c *cnv) funcDef(n *parser.FuncDefNode) {
 		c.block1(v)
 	}
 	s := source(n.Export, n.Function, n.Global)
+	s = s[:len(s)-1]
 	nm := string(n.Global.Src())
 	switch {
-	case n.Export.IsValid() && nm == "$main":
-		c.w("%s", strings.Replace(s, "$main", "$__qbe_main", 1))
+	case n.Export.IsValid() && nm == "$\"main\"":
+		c.w("%s", strings.Replace(s, "$\"main", "$\"__qbe_main", 1))
 	default:
 		c.w("%s", s)
 	}
 	c.fn = c.newStackLayout(n)
-	c.w(".%v.%v() {", roundUp(c.fn.frame+c.callFrame, 8)+8, c.fn.args) // +8: fixes 930930-2.c
+	c.w(".%v.%v\"() {", roundUp(c.fn.frame+c.callFrame, 8)+8, c.fn.args) // +8: fixes 930930-2.c
 	// c.w("\n# allocs=%v vaSlots=%v", c.allocs, c.vaSlots)
 	// c.w("\n#  stackIn=%s", dump(c.fn.stackIn))
 	// c.w("\n# stackOut=%s", dump(c.fn.stackOut))
@@ -340,14 +341,14 @@ func (c *cnv) funcDef(n *parser.FuncDefNode) {
 		id := c.id()
 		c.w("\t%%._%v =%s load%[2]s $.fp.tls.0\n", id, c.wordTag)
 		c.w("\tstorel %%._%v, $.sp.0\n", id)
-		c.w("\tcall $\"modernc·org∕libc·TLSAllocaExit\"()\n")
+		c.w("\tcall $\"modernc.org/libc.TLSAllocaExit\"()\n")
 	}
 	if c.deferTLSFree {
 		id := c.id()
 		c.w("\t%%._%v =%s load%[2]s $.fp.tls.0\n", id, c.wordTag)
 		c.w("\tstorel %%._%v, $.sp.0\n", id)
 		c.w("\tstore%s 0, $.sp.%v\n", c.wordTag, c.wordSize)
-		c.w("\tcall $\"modernc·org∕libc·TLSFree\"()\n")
+		c.w("\tcall $\"modernc.org/libc.TLSFree\"()\n")
 	}
 	if c.deferTLSFree || c.deferAllocaExit {
 		c.w("\tret")
@@ -383,14 +384,14 @@ func (c *cnv) block2(i int, n *parser.BlockNode) {
 			c.w("\n\t%%._%v =%s load%[2]s $.fp.tls.0\n", id, c.wordTag)
 			c.w("\tstorel %%._%v, $.sp.0\n", id)
 			c.w("\tstore%s %v, $.sp.%v\n", c.wordTag, sz, c.wordSize)
-			c.w("\tcall $\"modernc·org∕libc·TLSAlloc\"()\n")
+			c.w("\tcall $\"modernc.org/libc.TLSAlloc\"()\n")
 			c.w("\t%%.bp. =%s load%[1]s $.sp.%v", c.wordTag, 2*c.wordSize)
 		}
 		if c.deferAllocaExit {
 			id := c.id()
 			c.w("\n\t%%._%v =%s load%[2]s $.fp.tls.0\n", id, c.wordTag)
 			c.w("\tstorel %%._%v, $.sp.0\n", id)
-			c.w("\tcall $\"modernc·org∕libc·TLSAllocaEntry\"()")
+			c.w("\tcall $\"modernc.org/libc.TLSAllocaEntry\"()")
 		}
 		for i, v := range c.fn.stackIn[1:] { // skip tls at [0]
 			switch t := c.fn.typesIn[i+1]; {
@@ -546,7 +547,7 @@ func (c *cnv) inst2(inst int, n parser.Node) {
 			c.w("\n\t%%._%v =%s load%[2]s $.fp.tls.0\n", id, c.wordTag)
 			c.w("\tstorel %%._%v, $.sp.0\n", id)
 			c.w("\tstore%s %s, $.sp.%v\n", c.wordTag, trimSource(x.Val), c.wordSize)
-			c.w("\tcall $\"modernc·org∕libc·Xalloca\"()\n")
+			c.w("\tcall $\"modernc.org/libc.Xalloca\"()\n")
 			p := x.InstPreambleNode
 			c.w("\t%s loadl $.sp.%v", trimSource(p.Dst, p.Eq, p.Type), 2*c.wordSize)
 		}
@@ -586,7 +587,7 @@ func (c *cnv) inst2(inst int, n parser.Node) {
 			c.w("\n\t%%._%v =%s load%[2]s $.fp.tls.0\n", id, c.wordTag)
 			c.w("\tstorel %%._%v, $.sp.0\n", id)
 			c.w("\tstore%s 0, $.sp.%v\n", c.wordTag, c.wordSize)
-			c.w("\tcall $\"modernc·org∕libc·TLSFree\"()\n")
+			c.w("\tcall $\"modernc.org/libc.TLSFree\"()\n")
 		}
 	default:
 		c.w("%s", source(n))
@@ -617,7 +618,7 @@ func (c *cnv) call2(inst int, n *parser.CallNode) {
 	ly := c.newStackLayout(n)
 	seenDots := false
 	vaSlot := 0
-	if val := trimSource(n.Val); val == "$\"modernc·org∕libc·Ymemcpy\"" && len(n.Args) == 3 {
+	if val := trimSource(n.Val); val == "$\"modernc.org/libc.Ymemcpy\"" && len(n.Args) == 3 {
 		a := strings.Fields(trimSource(n.Args[0]))
 		switch arg0 := strings.TrimRight(a[1], ","); {
 		case strings.HasPrefix(arg0, "%__qbe_va_list_"):
@@ -759,7 +760,7 @@ func (c *cnv) newStackLayout(n parser.Node) (r *stackLayout) {
 			r.fnOut = append(r.fnOut, &param{Type: c.typeof(x.ABIType)})
 		}
 		switch nm := string(x.Global.Src()); {
-		case x.Export.IsValid() && nm == "$main":
+		case x.Export.IsValid() && nm == "$\"main\"":
 			if len(x.Params) != 2 {
 				r.fnIn = append(r.fnIn, c.paramMain...) // tls, argc, argv, ret
 				break

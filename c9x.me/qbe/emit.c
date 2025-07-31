@@ -62,15 +62,30 @@ static char isTs(char *s) {
 	return (s[0] == '.' && s[1] == 't' && s[2] == 's' && s[3] == '.');
 }
 
+static int contains(char *s, char c) {
+	for (;*s;) {
+		if ((unsigned char)(*s++) == (unsigned char)(c)) {
+			return 1;
+		}
+	}
+	return 0;
+}
+
 void putB7(char *s, FILE *f) {
+	if (*s == '"') {
+		s++;
+	}
 	int dot = *s == '.';
-	if (*s != '"') {
+	if (!contains(s, '/')) {
 		fprintf(f, "·");
 	}
 	for (; *s; s++) {
 		switch (*s) {
 		case '.':
 			fprintf(f, "·");
+			break;
+		case '/':
+			fprintf(f, "\xe2\x88\x95");
 			break;
 		case '"':
 			break;

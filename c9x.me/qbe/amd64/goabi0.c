@@ -2297,7 +2297,7 @@ static int dotNum(char *s, int *dot) {
 	int i = 0;
 	for (; *s; s++, (*dot)++) {
 		int c = *s;
-		if (c == '.') {
+		if (c == '.' || c == '"') {
 			return i;
 		}
 
@@ -2363,7 +2363,7 @@ static void goabi0_emitfn(Fn *fn, FILE *f) {
 	framesz(e);
 	fprintf(f, "TEXT ·");
 	int dot, frame, args;
-	char *name = fn->name;
+	char *name = fn->name+1; // skip leading '"'
 	if (*name == '.') {
 		name++;
 		fprintf(f, "·");
