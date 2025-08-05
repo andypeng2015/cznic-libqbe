@@ -1,8 +1,11 @@
 package libqbe // import "modernc.org/libqbe"
 
 import (
+	"bufio"
 	"bytes"
 	"fmt"
+	"io"
+	"math"
 	"strconv"
 	"strings"
 
@@ -813,4 +816,54 @@ func (c *cnv) newStackLayout(n parser.Node) (r *stackLayout) {
 	}
 	r.frame, r.args, r.stackIn, r.stackOut = goabi0.StackLayout(c.wordSize, r.fnIn, r.fnOut)
 	return r
+}
+
+func fixAsm(dst io.Writer, src *bytes.Buffer) (err error) {
+	sc := bufio.NewScanner(src)
+	for sc.Scan() {
+		line := sc.Text()
+		switch {
+		case strings.Contains(line, ">>32,"):
+			// MOVL $-7393809974644860050>>32, 4+-64(BP)
+			a := strings.Fields(line)
+			if len(a) != 3 || a[0] != "MOVL" || !strings.HasSuffix(a[1], ">>32,") {
+				return fmt.Errorf("fixAsm %q", a)
+			}
+
+			s := a[1]
+			s = s[1:] // $
+			s = s[:len(s)-len(">>32,")]
+			n, err := strconv.ParseInt(s, 10, 64)
+			if err != nil {
+				return fmt.Errorf("fixAsm %q: %v", a, err)
+			}
+
+			n >>= 32
+			n &= math.MaxUint32
+			a[1] = fmt.Sprintf("$%v,", n)
+			fmt.Fprintf(dst, "\t%s\n", strings.Join(a, " "))
+		case strings.Contains(line, "MOVL $-"):
+			// MOVL $-7393809974644860050, -64(BP)
+			a := strings.Fields(line)
+			if len(a) != 3 || a[0] != "MOVL" || !strings.HasPrefix(a[1], "$-") {
+				return fmt.Errorf("fixAsm %q", a)
+			}
+
+			s := a[1]
+			s = s[1:] // $
+			s = s[:len(s)-len(",")]
+			n, err := strconv.ParseInt(s, 10, 64)
+			if err != nil {
+				return fmt.Errorf("fixAsm %q: %v", a, err)
+			}
+
+			n &= math.MaxUint32
+			a[1] = fmt.Sprintf("$%v,", n)
+			fmt.Fprintf(dst, "\t%s\n", strings.Join(a, " "))
+		default:
+			fmt.Fprintln(dst, line)
+		}
+
+	}
+	return sc.Err()
 }

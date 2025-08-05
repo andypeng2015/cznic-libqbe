@@ -233,6 +233,16 @@ func Main(target, name string, r io.Reader, w io.Writer, opts *Options) (err err
 
 		// ok
 	case "amd64_goabi0":
+		w0 := w
+		buf := bytes.NewBuffer(nil)
+		w = buf
+
+		defer func() {
+			if e := fixAsm(w0, buf); e != nil && err == nil {
+				err = e
+			}
+		}()
+
 		wordSize = 8
 		b, err := io.ReadAll(r)
 		if err != nil {
