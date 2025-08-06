@@ -818,45 +818,42 @@ func (c *cnv) newStackLayout(n parser.Node) (r *stackLayout) {
 	return r
 }
 
+var fixInstrL = map[string]bool{
+	"ADDL":  true,
+	"ANDL":  true,
+	"CMPL":  true,
+	"DIVL":  true,
+	"IMULL": true,
+	"MOVL":  true,
+	"ORL":   true,
+	"SUBL":  true,
+	"XORL":  true,
+}
+
 func fixAsm(dst io.Writer, src *bytes.Buffer) (err error) {
 	sc := bufio.NewScanner(src)
 	for sc.Scan() {
 		line := sc.Text()
+		line = strings.Replace(line, "()(", "(", 1)
+		a := strings.Fields(line)
 		switch {
-		case strings.Contains(line, ">>32,"):
-			// MOVL $-7393809974644860050>>32, 4+-64(BP)
-			a := strings.Fields(line)
-			if len(a) != 3 || a[0] != "MOVL" || !strings.HasSuffix(a[1], ">>32,") {
-				return fmt.Errorf("fixAsm %q", a)
-			}
-
+		case len(a) >= 2 && fixInstrL[a[0]] && strings.HasPrefix(a[1], "$") && strings.HasSuffix(a[1], ","):
 			s := a[1]
-			s = s[1:] // $
-			s = s[:len(s)-len(">>32,")]
+			s = s[1:]        // "$"
+			s = s[:len(s)-1] // ","
+			shift := false
+			if strings.HasSuffix(s, ">>32") {
+				shift = true
+				s = s[:len(s)-len(">>32")]
+			}
 			n, err := strconv.ParseInt(s, 10, 64)
 			if err != nil {
 				return fmt.Errorf("fixAsm %q: %v", a, err)
 			}
 
-			n >>= 32
-			n &= math.MaxUint32
-			a[1] = fmt.Sprintf("$%v,", n)
-			fmt.Fprintf(dst, "\t%s\n", strings.Join(a, " "))
-		case strings.Contains(line, "MOVL $-"):
-			// MOVL $-7393809974644860050, -64(BP)
-			a := strings.Fields(line)
-			if len(a) != 3 || a[0] != "MOVL" || !strings.HasPrefix(a[1], "$-") {
-				return fmt.Errorf("fixAsm %q", a)
+			if shift {
+				n >>= 32
 			}
-
-			s := a[1]
-			s = s[1:] // $
-			s = s[:len(s)-len(",")]
-			n, err := strconv.ParseInt(s, 10, 64)
-			if err != nil {
-				return fmt.Errorf("fixAsm %q: %v", a, err)
-			}
-
 			n &= math.MaxUint32
 			a[1] = fmt.Sprintf("$%v,", n)
 			fmt.Fprintf(dst, "\t%s\n", strings.Join(a, " "))
