@@ -330,7 +330,7 @@ func (c *cnv) funcDef(n *parser.FuncDefNode) {
 		c.w("%s", s)
 	}
 	c.fn = c.newStackLayout(n)
-	c.w(".%v.%v\"() {", roundUp(c.fn.frame+c.callFrame, 8)+8, c.fn.args) // +8: fixes 930930-2.c
+	c.w(".%v.%v\"() {", roundUp(c.fn.frame+c.callFrame, 16), c.fn.args)
 	// c.w("\n# allocs=%v vaSlots=%v", c.allocs, c.vaSlots)
 	// c.w("\n#  stackIn=%s", dump(c.fn.stackIn))
 	// c.w("\n# stackOut=%s", dump(c.fn.stackOut))
