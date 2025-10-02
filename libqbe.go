@@ -198,10 +198,16 @@ func fputs(t *libc.TLS, qbe *_QBE, s, stream uintptr) int32 {
 type Options struct {
 	// When the target is "*_goabi0" the SSA is rewritten. Dump the rewritten form.
 	DumpGoABI0SSA bool
+	// When the target is "*_goabi0" do not emit `#include "{funcdata,textflag}.h"`
+	SkipIncludes bool
 }
 
 func (o *Options) dumpGoABI0SSA() bool {
 	return o != nil && o.DumpGoABI0SSA
+}
+
+func (o *Options) skipIncludes() bool {
+	return o != nil && o.SkipIncludes
 }
 
 // Main compiles QBE SSA source code from 'r', pretending it comes from file
@@ -282,6 +288,9 @@ func Main(target, name string, r io.Reader, w io.Writer, opts *Options) (err err
 
 	var pinner runtime.Pinner
 	q := newQBE(&pinner)
+	if opts.skipIncludes() {
+		q.x_includeEmited = 1
+	}
 
 	defer pinner.Unpin()
 
