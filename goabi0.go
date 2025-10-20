@@ -13,10 +13,17 @@ import (
 	"modernc.org/libqbe/internal/parser"
 )
 
+const (
+	// GoABI0SSAVar is defined as zero for C ABI and non-zero for Go ABI0
+	GoABI0SSAVar = "%__qbecc_goabi0"
+)
+
 var (
 	_ goabi0.Param = (*param)(nil)
 	_ goabi0.Slot  = (*slot)(nil)
 	_ goabi0.Type  = (*typ)(nil)
+
+	byteGoABI0SSAVar = []byte(GoABI0SSAVar)
 )
 
 type param struct {
@@ -592,6 +599,13 @@ func (c *cnv) inst2(inst int, n parser.Node) {
 			c.w("\tstore%s 0, $.sp.%v\n", c.wordTag, c.wordSize)
 			c.w("\tcall $\"modernc.org/libc.TLSFree\"()\n")
 		}
+	case *parser.CopyNode:
+		if bytes.Equal(x.Dst.Src(), byteGoABI0SSAVar) {
+			c.w("\n\t%s =w copy 1\n", GoABI0SSAVar)
+			break
+		}
+
+		c.w("%s", source(n))
 	default:
 		c.w("%s", source(n))
 	}
