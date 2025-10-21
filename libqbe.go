@@ -292,7 +292,10 @@ func Main(target, name string, r io.Reader, w io.Writer, opts *Options) (err err
 		q.x_includeEmited = 1
 	}
 
-	defer pinner.Unpin()
+	defer func() {
+		*q = _QBE{}
+		pinner.Unpin()
+	}()
 
 	defer func() {
 		for k := range q.mallocs {
