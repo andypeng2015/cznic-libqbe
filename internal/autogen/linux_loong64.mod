@@ -4,8 +4,8 @@ go 1.24.0
 
 require (
 	github.com/pmezard/go-difflib v1.0.0
-	modernc.org/cc/v4 v4.26.5
-	modernc.org/ccgo/v4 v4.29.0
+	modernc.org/cc/v4 v4.27.1
+	modernc.org/ccgo/v4 v4.30.1
 	modernc.org/fileutil v1.3.40
 	modernc.org/gc/v3 v3.1.1
 	modernc.org/goabi0 v0.2.0
