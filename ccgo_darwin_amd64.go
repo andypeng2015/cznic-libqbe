@@ -22,8 +22,6 @@ const m___INT_MAX__ = 2147483647
 
 const m___SCHAR_MAX__ = 127
 
-type ___predefined_size_t = uint64
-
 type ___predefined_ptrdiff_t = int64
 
 type ___uint32_t = uint32
@@ -784,9 +782,9 @@ func s_dbgfile(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 func x_main(tls *libc.TLS, qbe *_QBE, f uintptr, target uintptr) (r int32) {
 	bp := tls.Alloc(16)
 	defer tls.Free(16)
-	var c int32
-	var hf, inf, sep, t uintptr
-	_, _, _, _, _ = c, hf, inf, sep, t
+
+	var inf, t uintptr
+	_, _ = inf, t
 	qbe.x_T = qbe.x_T_amd64_sysv
 	qbe.s_outf = libc.X__stdoutp
 	t = uintptr(unsafe.Pointer(&qbe.s_tlist))
@@ -966,7 +964,7 @@ func x_vgrow(tls *libc.TLS, qbe *_QBE, vp uintptr, len1 _ulong) {
 		return
 	}
 	v1 = x_vnew(tls, qbe, len1, (*_Vec)(unsafe.Pointer(v)).Fesz, (*_Vec)(unsafe.Pointer(v)).Fpool)
-	libc.X__builtin___memcpy_chk(tls, v1, v+uintptr(1)*32, (*_Vec)(unsafe.Pointer(v)).Fcap1*(*_Vec)(unsafe.Pointer(v)).Fesz, ^___predefined_size_t(0))
+	libc.Xmemcpy(tls, v1, v+uintptr(1)*32, (*_Vec)(unsafe.Pointer(v)).Fcap1*(*_Vec)(unsafe.Pointer(v)).Fesz)
 	x_vfree(tls, qbe, v+uintptr(1)*32)
 	*(*uintptr)(unsafe.Pointer(vp)) = v1
 }
@@ -989,7 +987,7 @@ func x_strf(tls *libc.TLS, qbe *_QBE, str uintptr, s uintptr, va uintptr) {
 	var ap _va_list
 	_ = ap
 	ap = va
-	libc.X__builtin___vsnprintf_chk(tls, str, uint64(_NString), 0, ^___predefined_size_t(0), s, ap)
+	libc.X__builtin_vsnprintf(tls, str, uint64(_NString), s, ap)
 	_ = ap
 }
 
@@ -1026,7 +1024,7 @@ func x_intern(tls *libc.TLS, qbe *_QBE, s uintptr) (r _uint32_t) {
 	}
 	*(*uintptr)(unsafe.Pointer((*_Bucket)(unsafe.Pointer(b)).Fstr + uintptr(n)*8)) = x_emalloc(tls, qbe, libc.Xstrlen(tls, s)+uint64(1))
 	(*_Bucket)(unsafe.Pointer(b)).Fnstr = n + uint32(1)
-	libc.X__builtin___strcpy_chk(tls, *(*uintptr)(unsafe.Pointer((*_Bucket)(unsafe.Pointer(b)).Fstr + uintptr(n)*8)), s, ^___predefined_size_t(0))
+	libc.Xstrcpy(tls, *(*uintptr)(unsafe.Pointer((*_Bucket)(unsafe.Pointer(b)).Fstr + uintptr(n)*8)), s)
 	return h + n<<int32(_IBits)
 }
 
@@ -1213,7 +1211,7 @@ func x_idup(tls *libc.TLS, qbe *_QBE, b uintptr, s uintptr, n _ulong) {
 
 func x_icpy(tls *libc.TLS, qbe *_QBE, d uintptr, s uintptr, n _ulong) (r uintptr) {
 	if n != 0 {
-		libc.X__builtin___memmove_chk(tls, d, s, n*uint64(16), ^___predefined_size_t(0))
+		libc.Xmemmove(tls, d, s, n*uint64(16))
 	}
 	return d + uintptr(n)*16
 }
@@ -1284,15 +1282,15 @@ func x_phiarg(tls *libc.TLS, qbe *_QBE, p uintptr, b uintptr) (r _Ref) {
 func x_newtmp(tls *libc.TLS, qbe *_QBE, prfx uintptr, k int32, fn uintptr) (r _Ref) {
 	bp := tls.Alloc(32)
 	defer tls.Free(32)
-	var t, v1, v3 int32
+	var t, v1 int32
 	var v2 uintptr
-	_, _, _, _ = t, v1, v2, v3
+	_, _, _ = t, v1, v2
 	v2 = fn + 32
 	v1 = *(*int32)(unsafe.Pointer(v2))
 	*(*int32)(unsafe.Pointer(v2)) = *(*int32)(unsafe.Pointer(v2)) + 1
 	t = v1
 	x_vgrow(tls, qbe, fn+8, libc.Uint64FromInt32((*_Fn)(unsafe.Pointer(fn)).Fntmp))
-	libc.X__builtin___memset_chk(tls, (*_Fn)(unsafe.Pointer(fn)).Ftmp+uintptr(t)*200, 0, uint64(200), ^___predefined_size_t(0))
+	libc.Xmemset(tls, (*_Fn)(unsafe.Pointer(fn)).Ftmp+uintptr(t)*200, 0, uint64(200))
 	if prfx != 0 {
 		qbe.s_n = qbe.s_n + 1
 		v1 = qbe.s_n
@@ -1671,7 +1669,7 @@ func x_bsequal(tls *libc.TLS, qbe *_QBE, a uintptr, b uintptr) (r int32) {
 }
 
 func x_bszero(tls *libc.TLS, qbe *_QBE, bs uintptr) {
-	libc.X__builtin___memset_chk(tls, (*_BSet)(unsafe.Pointer(bs)).Ft, 0, uint64((*_BSet)(unsafe.Pointer(bs)).Fnt)*uint64(8), ^___predefined_size_t(0))
+	libc.Xmemset(tls, (*_BSet)(unsafe.Pointer(bs)).Ft, 0, uint64((*_BSet)(unsafe.Pointer(bs)).Fnt)*uint64(8))
 }
 
 // C documentation
@@ -1728,9 +1726,9 @@ func x_runmatch(tls *libc.TLS, qbe *_QBE, code uintptr, tn uintptr, _ref _Ref, v
 	defer tls.Free(96)
 	*(*_Ref)(unsafe.Pointer(bp)) = _ref
 	var bc, i, n, nl, nr, v1 int32
-	var pc, s, stk, v2, v3, v4, v5, v7, v8 uintptr
+	var pc, s, stk, v2, v3 uintptr
 	var _ /* stkbuf at bp+4 */ [20]_Ref
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = bc, i, n, nl, nr, pc, s, stk, v1, v2, v3, v4, v5, v7, v8
+	_, _, _, _, _, _, _, _, _, _, _ = bc, i, n, nl, nr, pc, s, stk, v1, v2, v3
 	stk = bp + 4
 	pc = code
 	for {
@@ -2027,11 +2025,11 @@ func s_getint(tls *libc.TLS, qbe *_QBE) (r _int64_t) {
 func s_lex(tls *libc.TLS, qbe *_QBE) (r int32) {
 	bp := tls.Alloc(32)
 	defer tls.Free(32)
-	var c, esc, i, t, v1, v28, v31, v32, v37, v40, v44, v46, v47, v49, v5, v53, v55, v56, v58, v63, v66, v7, v8 int32
-	var v3, v34, v35, v42, v51, v60, v61 ___darwin_ct_rune_t
-	var v4, v43, v52 uint64
+	var c, esc, i, t, v1, v28, v31, v5, v7, v8 int32
+	var v3, v34, v35 ___darwin_ct_rune_t
+	var v4 uint64
 	var v64 bool
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = c, esc, i, t, v1, v28, v3, v31, v32, v34, v35, v37, v4, v40, v42, v43, v44, v46, v47, v49, v5, v51, v52, v53, v55, v56, v58, v60, v61, v63, v64, v66, v7, v8
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = c, esc, i, t, v1, v28, v3, v31, v34, v35, v4, v5, v64, v7, v8
 	for {
 		c = fgetc(tls, qbe, qbe.s_inf)
 		goto _10
@@ -2337,10 +2335,10 @@ func s_nextnl(tls *libc.TLS, qbe *_QBE) (r int32) {
 func s_expect(tls *libc.TLS, qbe *_QBE, t int32) {
 	bp := tls.Alloc(160)
 	defer tls.Free(160)
-	var s1, s2, v1, v2 uintptr
+	var s1, s2, v1 uintptr
 	var t1 int32
 	var _ /* buf at bp+0 */ [128]int8
-	_, _, _, _, _ = s1, s2, t1, v1, v2
+	_, _, _, _ = s1, s2, t1, v1
 	t1 = s_next(tls, qbe)
 	if t == t1 {
 		return
@@ -2357,7 +2355,7 @@ func s_expect(tls *libc.TLS, qbe *_QBE, t int32) {
 		v1 = __ccgo_ts + 1365
 	}
 	s2 = v1
-	libc.X__builtin___sprintf_chk(tls, bp, 0, ^___predefined_size_t(0), __ccgo_ts+1368, libc.VaList(bp+136, s1, s2))
+	libc.Xsprintf(tls, bp, __ccgo_ts+1368, libc.VaList(bp+136, s1, s2))
 	_err(tls, qbe, bp, 0)
 }
 
@@ -2414,7 +2412,7 @@ func s_tmpref(tls *libc.TLS, qbe *_QBE, v uintptr) (r _Ref) {
 	t = (*_Fn)(unsafe.Pointer(qbe.s_curf)).Fntmp
 	*(*int32)(unsafe.Pointer(qbe.s_tmph + uintptr(i)*4)) = t
 	x_newtmp(tls, qbe, uintptr(0), int32(_Kx), qbe.s_curf)
-	libc.X__builtin___strcpy_chk(tls, (*_Fn)(unsafe.Pointer(qbe.s_curf)).Ftmp+uintptr(t)*200, v, ^___predefined_size_t(0))
+	libc.Xstrcpy(tls, (*_Fn)(unsafe.Pointer(qbe.s_curf)).Ftmp+uintptr(t)*200, v)
 	return _Ref{
 		F__ccgo0: uint32(_RTmp)&0x7<<0 | libc.Uint32FromInt32(t)&0x1fffffff<<3,
 	}
@@ -2424,7 +2422,7 @@ func s_parseref(tls *libc.TLS, qbe *_QBE) (r _Ref) {
 	bp := tls.Alloc(32)
 	defer tls.Free(32)
 	var _ /* c at bp+0 */ _Con
-	libc.X__builtin___memset_chk(tls, bp, 0, uint64(32), ^___predefined_size_t(0))
+	libc.Xmemset(tls, bp, 0, uint64(32))
 	switch s_next(tls, qbe) {
 	default:
 		return _Ref{}
@@ -2504,11 +2502,11 @@ func s_parsecls(tls *libc.TLS, qbe *_QBE, tyn uintptr) (r int32) {
 func s_parserefl(tls *libc.TLS, qbe *_QBE, arg int32) (r int32) {
 	bp := tls.Alloc(16)
 	defer tls.Free(16)
-	var env, hasenv, k, vararg, v10, v3, v8 int32
-	var r1, v1, v2, v5, v6, v7 _Ref
+	var env, hasenv, k, vararg, v3, v8 int32
+	var r1, v1, v2, v5 _Ref
 	var v12 bool
 	var _ /* ty at bp+12 */ int32
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _ = env, hasenv, k, r1, vararg, v1, v10, v12, v2, v3, v5, v6, v7, v8
+	_, _, _, _, _, _, _, _, _, _, _ = env, hasenv, k, r1, vararg, v1, v12, v2, v3, v5, v8
 	hasenv = 0
 	vararg = 0
 	s_expect(tls, qbe, int32(_Tlparen))
@@ -2696,7 +2694,7 @@ func s_findblk(tls *libc.TLS, qbe *_QBE, name uintptr) (r uintptr) {
 	v2 = qbe.s_nblk
 	qbe.s_nblk = qbe.s_nblk + 1
 	(*_Blk)(unsafe.Pointer(b)).Fid = libc.Uint32FromInt32(v2)
-	libc.X__builtin___strcpy_chk(tls, b+180, name, ^___predefined_size_t(0))
+	libc.Xstrcpy(tls, b+180, name)
 	(*_Blk)(unsafe.Pointer(b)).Fdlink = qbe.s_blkh[h]
 	qbe.s_blkh[h] = b
 	return b
@@ -2712,13 +2710,13 @@ func s_parseline(tls *libc.TLS, qbe *_QBE, ps _PState) (r _PState) {
 	bp := tls.Alloc(800)
 	defer tls.Free(800)
 	var b1, c, phi uintptr
-	var i, k, op, t, v17, v21, v26, v35, v37, v39, v42 int32
-	var r2, v15, v16, v19, v20, v24, v25, v32, v33, v34 _Ref
+	var i, k, op, t, v17, v21 int32
+	var r2, v15, v16, v19 _Ref
 	var v41, v44 bool
 	var _ /* arg at bp+16 */ [63]_Ref
 	var _ /* blk at bp+272 */ [63]uintptr
 	var _ /* ty at bp+776 */ int32
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = b1, c, i, k, op, phi, r2, t, v15, v16, v17, v19, v20, v21, v24, v25, v26, v32, v33, v34, v35, v37, v39, v41, v42, v44
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = b1, c, i, k, op, phi, r2, t, v15, v16, v17, v19, v21, v41, v44
 	*(*[63]_Ref)(unsafe.Pointer(bp + 16)) = [63]_Ref{
 		0: {},
 	}
@@ -2977,9 +2975,9 @@ _28:
 	(*_Phi)(unsafe.Pointer(phi)).Fto = r2
 	(*_Phi)(unsafe.Pointer(phi)).Fcls = int16(k)
 	(*_Phi)(unsafe.Pointer(phi)).Farg = x_vnew(tls, qbe, libc.Uint64FromInt32(i), uint64(4), int32(_PFn))
-	libc.X__builtin___memcpy_chk(tls, (*_Phi)(unsafe.Pointer(phi)).Farg, bp+16, libc.Uint64FromInt32(i)*uint64(4), ^___predefined_size_t(0))
+	libc.Xmemcpy(tls, (*_Phi)(unsafe.Pointer(phi)).Farg, bp+16, libc.Uint64FromInt32(i)*uint64(4))
 	(*_Phi)(unsafe.Pointer(phi)).Fblk = x_vnew(tls, qbe, libc.Uint64FromInt32(i), uint64(8), int32(_PFn))
-	libc.X__builtin___memcpy_chk(tls, (*_Phi)(unsafe.Pointer(phi)).Fblk, bp+272, libc.Uint64FromInt32(i)*uint64(8), ^___predefined_size_t(0))
+	libc.Xmemcpy(tls, (*_Phi)(unsafe.Pointer(phi)).Fblk, bp+272, libc.Uint64FromInt32(i)*uint64(8))
 	(*_Phi)(unsafe.Pointer(phi)).Fnarg = libc.Uint32FromInt32(i)
 	*(*uintptr)(unsafe.Pointer(qbe.s_plink)) = phi
 	qbe.s_plink = phi + 40
@@ -2989,7 +2987,7 @@ _29:
 	if (int64(qbe.x_curi)-___predefined_ptrdiff_t(uintptr(unsafe.Pointer(&qbe.x_insb))))/16 >= int64(int32(_NIns)-libc.Int32FromInt32(1)) {
 		_err(tls, qbe, __ccgo_ts+1439, 0)
 	}
-	libc.X__builtin___memset_chk(tls, qbe.x_curi, 0, libc.Uint64FromInt32(2)*libc.Uint64FromInt64(16), ^___predefined_size_t(0))
+	libc.Xmemset(tls, qbe.x_curi, 0, libc.Uint64FromInt32(2)*libc.Uint64FromInt64(16))
 	libc.SetBitFieldPtr32Uint32(qbe.x_curi+0, uint32(_Oblit0), 0, 0x3fffffff)
 	*(*_Ref)(unsafe.Pointer(qbe.x_curi + 8)) = (*(*[63]_Ref)(unsafe.Pointer(bp + 16)))[0]
 	*(*_Ref)(unsafe.Pointer(qbe.x_curi + 8 + 1*4)) = (*(*[63]_Ref)(unsafe.Pointer(bp + 16)))[int32(1)]
@@ -3089,14 +3087,14 @@ _7:
 func s_typecheck(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 	bp := tls.Alloc(80)
 	defer tls.Free(80)
-	var b1, i, p, t, v36, v44, v45 uintptr
-	var k, v18, v25, v27, v32, v34, v40, v42, v7, v9 int32
+	var b1, i, p, t, v36 uintptr
+	var k, v7, v9 int32
 	var n, v17 _uint
-	var v22, v23, v24, v29, v30, v31, v37, v38, v39, v4, v5, v6 _Ref
+	var v4, v5, v6 _Ref
 	var _ /* pb at bp+16 */ [1]_BSet
 	var _ /* ppb at bp+32 */ [1]_BSet
 	var _ /* r at bp+12 */ _Ref
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = b1, i, k, n, p, t, v17, v18, v22, v23, v24, v25, v27, v29, v30, v31, v32, v34, v36, v37, v38, v39, v4, v40, v42, v44, v45, v5, v6, v7, v9
+	_, _, _, _, _, _, _, _, _, _, _, _, _ = b1, i, k, n, p, t, v17, v36, v4, v5, v6, v7, v9
 	x_fillpreds(tls, qbe, fn)
 	x_bsinit(tls, qbe, bp+16, (*_Fn)(unsafe.Pointer(fn)).Fnblk)
 	x_bsinit(tls, qbe, bp+32, (*_Fn)(unsafe.Pointer(fn)).Fnblk)
@@ -3393,7 +3391,7 @@ func s_parsefn(tls *libc.TLS, qbe *_QBE, lnk uintptr) (r uintptr) {
 	if s_next(tls, qbe) != int32(_Tglo) {
 		_err(tls, qbe, __ccgo_ts+2426, 0)
 	}
-	libc.X__builtin___strncpy_chk(tls, qbe.s_curf+83, qbe.s_tokval.Fstr, libc.Uint64FromInt32(int32(_NString)-libc.Int32FromInt32(1)), ^___predefined_size_t(0))
+	libc.Xstrncpy(tls, qbe.s_curf+83, qbe.s_tokval.Fstr, libc.Uint64FromInt32(int32(_NString)-libc.Int32FromInt32(1)))
 	(*_Fn)(unsafe.Pointer(qbe.s_curf)).Fvararg = int8(s_parserefl(tls, qbe, 0))
 	if s_nextnl(tls, qbe) != int32(_Tlbrace) {
 		_err(tls, qbe, __ccgo_ts+2449, 0)
@@ -3434,7 +3432,7 @@ func s_parsefn(tls *libc.TLS, qbe *_QBE, lnk uintptr) (r uintptr) {
 		;
 		i = i + 1
 	}
-	libc.X__builtin___memset_chk(tls, qbe.s_tmph, 0, libc.Uint64FromInt32(qbe.s_tmphcap)*uint64(4), ^___predefined_size_t(0))
+	libc.Xmemset(tls, qbe.s_tmph, 0, libc.Uint64FromInt32(qbe.s_tmphcap)*uint64(4))
 	s_typecheck(tls, qbe, qbe.s_curf)
 	return qbe.s_curf
 }
@@ -3539,9 +3537,9 @@ func s_parsefields(tls *libc.TLS, qbe *_QBE, fld uintptr, ty uintptr, t int32) {
 
 func s_parsetyp(tls *libc.TLS, qbe *_QBE) {
 	var al, t int32
-	var n, v1, v4, v5 _uint
+	var n, v1 _uint
 	var ty, v3 uintptr
-	_, _, _, _, _, _, _, _ = al, n, t, ty, v1, v3, v4, v5
+	_, _, _, _, _, _ = al, n, t, ty, v1, v3
 	/* be careful if extending the syntax
 	 * to handle nested types, any pointer
 	 * held to typ[] might be invalidated!
@@ -3557,7 +3555,7 @@ func s_parsetyp(tls *libc.TLS, qbe *_QBE) {
 	if s_nextnl(tls, qbe) != int32(_Ttyp) || s_nextnl(tls, qbe) != int32(_Teq) {
 		_err(tls, qbe, __ccgo_ts+2565, 0)
 	}
-	libc.X__builtin___strcpy_chk(tls, ty, qbe.s_tokval.Fstr, ^___predefined_size_t(0))
+	libc.Xstrcpy(tls, ty, qbe.s_tokval.Fstr)
 	t = s_nextnl(tls, qbe)
 	if t == int32(_Talign) {
 		if s_nextnl(tls, qbe) != int32(_Tint) {
@@ -3656,7 +3654,7 @@ func s_parsedat(tls *libc.TLS, qbe *_QBE, __ccgo_fp_cb uintptr, lnk uintptr) {
 	if s_nextnl(tls, qbe) != int32(_Tglo) || s_nextnl(tls, qbe) != int32(_Teq) {
 		_err(tls, qbe, __ccgo_ts+2734, 0)
 	}
-	libc.X__builtin___strncpy_chk(tls, bp, qbe.s_tokval.Fstr, libc.Uint64FromInt32(int32(_NString)-libc.Int32FromInt32(1)), ^___predefined_size_t(0))
+	libc.Xstrncpy(tls, bp, qbe.s_tokval.Fstr, libc.Uint64FromInt32(int32(_NString)-libc.Int32FromInt32(1)))
 	t = s_nextnl(tls, qbe)
 	(*_Lnk)(unsafe.Pointer(lnk)).Falign = int8(8)
 	if t == int32(_Talign) {
@@ -3703,7 +3701,7 @@ func s_parsedat(tls *libc.TLS, qbe *_QBE, __ccgo_fp_cb uintptr, lnk uintptr) {
 		for cond := true; cond; cond = t == int32(_Tint) || t == int32(_Tflts) || t == int32(_Tfltd) || t == int32(_Tstr) || t == int32(_Tglo) {
 			(*(*_Dat)(unsafe.Pointer(bp + 80))).Fisstr = 0
 			(*(*_Dat)(unsafe.Pointer(bp + 80))).Fisref = 0
-			libc.X__builtin___memset_chk(tls, bp+80+24, 0, uint64(16), ^___predefined_size_t(0))
+			libc.Xmemset(tls, bp+80+24, 0, uint64(16))
 			if t == int32(_Tflts) {
 				*(*float32)(unsafe.Pointer(bp + 80 + 24)) = qbe.s_tokval.Fflts
 			} else {
@@ -3897,10 +3895,10 @@ func x_printref(tls *libc.TLS, qbe *_QBE, _r _Ref, fn uintptr, f uintptr) {
 	bp := tls.Alloc(48)
 	defer tls.Free(48)
 	*(*_Ref)(unsafe.Pointer(bp + 16)) = _r
-	var i, v10, v12, v16, v20, v22, v4, v6 int32
+	var i, v4, v6 int32
 	var m uintptr
-	var v1, v14, v15, v18, v19, v2, v3, v8, v9 _Ref
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = i, m, v1, v10, v12, v14, v15, v16, v18, v19, v2, v20, v22, v3, v4, v6, v8, v9
+	var v1, v2, v3 _Ref
+	_, _, _, _, _, _, _ = i, m, v1, v2, v3, v4, v6
 	v1 = *(*_Ref)(unsafe.Pointer(bp + 16))
 	*(*_Ref)(unsafe.Pointer(bp + 8)) = v1
 	v2 = v1
@@ -4002,11 +4000,11 @@ func x_printfn(tls *libc.TLS, qbe *_QBE, fn uintptr, f uintptr) {
 	bp := tls.Alloc(32)
 	defer tls.Free(32)
 	var b1, i, p uintptr
-	var ii, v12, v16, v20, v24, v5, v8 int32
+	var ii, v5 int32
 	var n _uint
-	var v10, v11, v14, v15, v18, v19, v22, v23, v6, v7 _Ref
+	var v6, v7 _Ref
 	var v26 bool
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = b1, i, ii, n, p, v10, v11, v12, v14, v15, v16, v18, v19, v20, v22, v23, v24, v26, v5, v6, v7, v8
+	_, _, _, _, _, _, _, _, _ = b1, i, ii, n, p, v26, v5, v6, v7
 	fprintf(tls, qbe, f, __ccgo_ts+3267, libc.VaList(bp+16, fn+83))
 	b1 = (*_Fn)(unsafe.Pointer(fn)).Fstart
 	for {
@@ -4494,9 +4492,9 @@ func x_dom(tls *libc.TLS, qbe *_QBE, b1 uintptr, b2 uintptr) (r int32) {
 }
 
 func s_addfron(tls *libc.TLS, qbe *_QBE, a uintptr, b uintptr) {
-	var n, v2, v4 _uint
-	var v3, v5 uintptr
-	_, _, _, _, _ = n, v2, v3, v4, v5
+	var n, v2 _uint
+	var v3 uintptr
+	_, _, _ = n, v2, v3
 	n = uint32(0)
 	for {
 		if !(n < (*_Blk)(unsafe.Pointer(a)).Fnfron) {
@@ -4761,9 +4759,9 @@ func s_uffind(tls *libc.TLS, qbe *_QBE, pb uintptr, uf uintptr) {
 //
 //	/* requires rpo and no phis, breaks cfg */
 func x_simpljmp(tls *libc.TLS, qbe *_QBE, fn uintptr) {
-	var b, p, ret, uf, v2, v5 uintptr
+	var b, p, ret, uf, v2 uintptr
 	var v1 _uint
-	_, _, _, _, _, _, _ = b, p, ret, uf, v1, v2, v5
+	_, _, _, _, _, _ = b, p, ret, uf, v1, v2
 	ret = x_newblk(tls, qbe)
 	v2 = fn + 44
 	v1 = *(*_uint)(unsafe.Pointer(v2))
@@ -5145,12 +5143,12 @@ func s_maxrpo(tls *libc.TLS, qbe *_QBE, hd uintptr, b uintptr) {
 func x_coalesce(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 	bp := tls.Alloc(144)
 	defer tls.Free(144)
-	var arg, b1, br, i, ps, t, ts, u, v22, v24 uintptr
+	var arg, b1, br, i, ps, t, ts, u, v22 uintptr
 	var freed, fused, total _uint
-	var ip, m, n, nbl, nsl, sz, v10, v11, v12, v13, v16, v17, v2, v23, v26, v30, v32, v41, v44, v5, v8 int32
+	var ip, m, n, nbl, nsl, sz, v2 int32
 	var x _bits
 	var v15 uint64
-	var v28, v29, v39, v40 _Ref
+	var v28, v29 _Ref
 	var _ /* bl at bp+72 */ uintptr
 	var _ /* off0 at bp+80 */ _int64_t
 	var _ /* off1 at bp+88 */ _int64_t
@@ -5160,7 +5158,7 @@ func x_coalesce(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 	var _ /* sl at bp+40 */ uintptr
 	var _ /* stk at bp+96 */ uintptr
 	var _ /* succ at bp+48 */ [3]uintptr
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = arg, b1, br, freed, fused, i, ip, m, n, nbl, nsl, ps, sz, t, total, ts, u, x, v10, v11, v12, v13, v15, v16, v17, v2, v22, v23, v24, v26, v28, v29, v30, v32, v39, v40, v41, v44, v5, v8
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = arg, b1, br, freed, fused, i, ip, m, n, nbl, nsl, ps, sz, t, total, ts, u, x, v15, v2, v22, v28, v29
 	/* minimize the stack usage
 	 * by coalescing slots
 	 */
@@ -5771,10 +5769,10 @@ func x_filluse(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 	defer tls.Free(32)
 	var a1 _uint
 	var b1, i, p, tmp uintptr
-	var m, t, tp, w, v10, v15, v21, v23, v28, v30, v8 int32
-	var v13, v14, v18, v19, v20, v25, v26, v27, v5, v6, v7 _Ref
+	var m, t, tp, w, v10, v8 int32
+	var v5, v6, v7 _Ref
 	var _ /* x at bp+12 */ int32
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = a1, b1, i, m, p, t, tmp, tp, w, v10, v13, v14, v15, v18, v19, v20, v21, v23, v25, v26, v27, v28, v30, v5, v6, v7, v8
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _ = a1, b1, i, m, p, t, tmp, tp, w, v10, v5, v6, v7, v8
 	tmp = (*_Fn)(unsafe.Pointer(fn)).Ftmp
 	t = int32(_Tmp0)
 	for {
@@ -5956,15 +5954,15 @@ func s_refindex(tls *libc.TLS, qbe *_QBE, t int32, fn uintptr) (r _Ref) {
 func s_phiins(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 	bp1 := tls.Alloc(48)
 	defer tls.Free(48)
-	var a1, b1, be, blist, bp, i, p, use, v28, v38, v41, v51 uintptr
-	var defb, n, v22, v25, v3, v40, v42, v45, v48 _uint
-	var nt, ok, t, v12, v16, v20, v23, v26, v31, v35, v43, v46, v49, v8 int32
-	var r, v10, v11, v14, v15, v18, v19, v29, v30, v33, v34, v6, v7 _Ref
+	var a1, b1, be, blist, bp, i, p, use, v28 uintptr
+	var defb, n, v22, v3 _uint
+	var nt, ok, t, v12, v8 int32
+	var r, v10, v11, v6, v7 _Ref
 	var v37 bool
 	var _ /* defs at bp+24 */ [1]_BSet
 	var _ /* k at bp+40 */ int16
 	var _ /* u at bp+8 */ [1]_BSet
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = a1, b1, be, blist, bp, defb, i, n, nt, ok, p, r, t, use, v10, v11, v12, v14, v15, v16, v18, v19, v20, v22, v23, v25, v26, v28, v29, v3, v30, v31, v33, v34, v35, v37, v38, v40, v41, v42, v43, v45, v46, v48, v49, v51, v6, v7, v8
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = a1, b1, be, blist, bp, defb, i, n, nt, ok, p, r, t, use, v10, v11, v12, v22, v28, v3, v37, v6, v7, v8
 	x_bsinit(tls, qbe, bp1+8, (*_Fn)(unsafe.Pointer(fn)).Fnblk)
 	x_bsinit(tls, qbe, bp1+24, (*_Fn)(unsafe.Pointer(fn)).Fnblk)
 	blist = x_emalloc(tls, qbe, uint64((*_Fn)(unsafe.Pointer(fn)).Fnblk)*uint64(8))
@@ -6254,12 +6252,12 @@ func s_getstk(tls *libc.TLS, qbe *_QBE, t int32, b uintptr, stk uintptr) (r _Ref
 func s_renblk(tls *libc.TLS, qbe *_QBE, b1 uintptr, stk uintptr, fn uintptr) {
 	bp := tls.Alloc(48)
 	defer tls.Free(48)
-	var i, p, ps, s, v18, v20, v24 uintptr
-	var m, t, v14, v16, v22, v7, v9 int32
-	var v11, v12, v13, v4, v5, v6 _Ref
+	var i, p, ps, s, v18 uintptr
+	var m, t, v7, v9 int32
+	var v4, v5, v6 _Ref
 	var v23 _uint
 	var _ /* succ at bp+16 */ [3]uintptr
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = i, m, p, ps, s, t, v11, v12, v13, v14, v16, v18, v20, v22, v23, v24, v4, v5, v6, v7, v9
+	_, _, _, _, _, _, _, _, _, _, _, _, _ = i, m, p, ps, s, t, v18, v23, v4, v5, v6, v7, v9
 	p = (*_Blk)(unsafe.Pointer(b1)).Fphi
 	for {
 		if !(p != 0) {
@@ -6851,12 +6849,12 @@ func x_fillalias(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 	defer tls.Free(96)
 	var a1, b1, c, i, p uintptr
 	var n _uint
-	var sz, t, v12, v14, v18, v20, v7 int32
+	var sz, t, v12, v7 int32
 	var x _int64_t
-	var v10, v11, v16, v17, v5, v6, v9 _Ref
+	var v5, v6, v9 _Ref
 	var _ /* a0 at bp+16 */ _Alias
 	var _ /* a1 at bp+56 */ _Alias
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = a1, b1, c, i, n, p, sz, t, x, v10, v11, v12, v14, v16, v17, v18, v20, v5, v6, v7, v9
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _ = a1, b1, c, i, n, p, sz, t, x, v12, v5, v6, v7, v9
 	t = 0
 	for {
 		if !(t < (*_Fn)(unsafe.Pointer(fn)).Fntmp) {
@@ -7122,9 +7120,9 @@ func x_storesz(tls *libc.TLS, qbe *_QBE, s uintptr) (r int32) {
 
 func s_iins(tls *libc.TLS, qbe *_QBE, cls int32, op int32, a0 _Ref, a1 _Ref, l uintptr) (r _Ref) {
 	var ist uintptr
-	var v1, v2 _uint
+	var v1 _uint
 	var v3 _Ref
-	_, _, _, _ = ist, v1, v2, v3
+	_, _, _ = ist, v1, v3
 	qbe.s_nlog = qbe.s_nlog + 1
 	v1 = qbe.s_nlog
 	x_vgrow(tls, qbe, uintptr(unsafe.Pointer(&qbe.s_ilog)), uint64(v1))
@@ -7204,11 +7202,11 @@ func s_load1(tls *libc.TLS, qbe *_QBE, sl _Slice, msk _bits, l uintptr) (r _Ref)
 	bp := tls.Alloc(96)
 	defer tls.Free(96)
 	var a1 uintptr
-	var all, cls, ld, v1, v5, v7 int32
+	var all, cls, ld, v1, v5 int32
 	var r11, v2, v3, v4 _Ref
 	var _ /* c at bp+56 */ _Con
 	var _ /* r at bp+48 */ _Ref
-	_, _, _, _, _, _, _, _, _, _, _ = a1, all, cls, ld, r11, v1, v2, v3, v4, v5, v7
+	_, _, _, _, _, _, _, _, _, _ = a1, all, cls, ld, r11, v1, v2, v3, v4, v5
 	*(*[9]int32)(unsafe.Pointer(bp)) = [9]int32{
 		1: int32(_Oloadub),
 		2: int32(_Oloaduh),
@@ -7269,7 +7267,7 @@ _8:
 		case int32(_ACon):
 			fallthrough
 		case int32(_ASym):
-			libc.X__builtin___memset_chk(tls, bp+56, 0, uint64(32), ^___predefined_size_t(0))
+			libc.Xmemset(tls, bp+56, 0, uint64(32))
 			(*(*_Con)(unsafe.Pointer(bp + 56))).Ftype1 = int32(_CAddr)
 			(*(*_Con)(unsafe.Pointer(bp + 56))).Fsym = (*_Alias)(unsafe.Pointer(a1)).Fu.Fsym
 			*(*_int64_t)(unsafe.Pointer(bp + 56 + 16)) = (*_Alias)(unsafe.Pointer(a1)).Foffset
@@ -7289,9 +7287,9 @@ func s_killsl(tls *libc.TLS, qbe *_QBE, r1 _Ref, _sl _Slice) (r int32) {
 	defer tls.Free(32)
 	*(*_Slice)(unsafe.Pointer(bp + 12)) = _sl
 	var a1 uintptr
-	var v1, v2, v3, v8, v9 _Ref
-	var v10, v4, v6 int32
-	_, _, _, _, _, _, _, _, _ = a1, v1, v10, v2, v3, v4, v6, v8, v9
+	var v1, v2, v3 _Ref
+	var v4, v6 int32
+	_, _, _, _, _, _ = a1, v1, v2, v3, v4, v6
 	v1 = (*(*_Slice)(unsafe.Pointer(bp + 12))).Fref
 	*(*_Ref)(unsafe.Pointer(bp + 8)) = v1
 	v2 = v1
@@ -7352,15 +7350,15 @@ func s_def(tls *libc.TLS, qbe *_QBE, sl _Slice, msk _bits, b1 uintptr, i uintptr
 	bp1 := tls.Alloc(48)
 	defer tls.Free(48)
 	var bp, ist, p, v5 uintptr
-	var cls, cls1, ld, op, sz, v12, v17, v2, v22, v28, v3, v8 int32
+	var cls, cls1, ld, op, sz, v2 int32
 	var msk1, msks _bits
 	var np, oldl, oldt, v24 _uint
-	var r11, v10, v11, v15, v16, v20, v21, v26, v27, v6, v7 _Ref
+	var r11, v6, v7 _Ref
 	var _ /* l at bp+32 */ _Loc
 	var _ /* off at bp+24 */ int32
 	var _ /* r at bp+28 */ _Ref
 	var _ /* sl1 at bp+12 */ _Slice
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = bp, cls, cls1, ist, ld, msk1, msks, np, oldl, oldt, op, p, r11, sz, v10, v11, v12, v15, v16, v17, v2, v20, v21, v22, v24, v26, v27, v28, v3, v5, v6, v7, v8
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = bp, cls, cls1, ist, ld, msk1, msks, np, oldl, oldt, op, p, r11, sz, v2, v24, v5, v6, v7
 	/* invariants:
 	 * -1- b dominates il->blk; so we can use
 	 *     temporaries of b in il->blk
@@ -7654,8 +7652,8 @@ _1:
 
 func s_icmp(tls *libc.TLS, qbe *_QBE, pa uintptr, pb uintptr) (r int32) {
 	var a, b uintptr
-	var c, v1, v2 int32
-	_, _, _, _, _ = a, b, c, v1, v2
+	var c, v1 int32
+	_, _, _, _ = a, b, c, v1
 	a = pa
 	b = pb
 	v1 = libc.Int32FromUint32((*_Insert)(unsafe.Pointer(a)).Fbid - (*_Insert)(unsafe.Pointer(b)).Fbid)
@@ -7687,14 +7685,14 @@ func x_loadopt(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 	bp := tls.Alloc(32)
 	defer tls.Free(32)
 	var b1, i, ist, v6 uintptr
-	var ext, n, ni, nt, v13, v7 _uint
+	var ext, n, ni, nt, v7 _uint
 	var sl _Slice
 	var sz, v10 int32
 	var v12 bool
 	var v8, v9 _Ref
 	var _ /* ib at bp+8 */ uintptr
 	var _ /* l at bp+16 */ _Loc
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = b1, ext, i, ist, n, ni, nt, sl, sz, v10, v12, v13, v6, v7, v8, v9
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = b1, ext, i, ist, n, ni, nt, sl, sz, v10, v12, v6, v7, v8, v9
 	qbe.s_curf1 = fn
 	qbe.s_ilog = x_vnew(tls, qbe, uint64(0), uint64(40), int32(_PHeap))
 	qbe.s_nlog = uint32(0)
@@ -7888,13 +7886,13 @@ func s_usewidthle(tls *libc.TLS, qbe *_QBE, fn uintptr, _r _Ref, w int32) (r int
 	bp := tls.Alloc(32)
 	defer tls.Free(32)
 	*(*_Ref)(unsafe.Pointer(bp + 8)) = _r
-	var b1, v4, v9 int32
+	var b1, v4 int32
 	var i, p, t, u uintptr
-	var rc, v2, v3, v7, v8 _Ref
+	var rc, v2, v3 _Ref
 	var v6 bool
 	var _ /* e at bp+12 */ _Ext
 	var _ /* v at bp+16 */ _int64_t
-	_, _, _, _, _, _, _, _, _, _, _, _, _ = b1, i, p, rc, t, u, v2, v3, v4, v6, v7, v8, v9
+	_, _, _, _, _, _, _, _, _, _ = b1, i, p, rc, t, u, v2, v3, v4, v6
 	t = (*_Fn)(unsafe.Pointer(fn)).Ftmp + uintptr(int32(*(*uint32)(unsafe.Pointer(bp + 8 + 0))&0xfffffff8>>3))*200
 	u = (*_Tmp)(unsafe.Pointer(t)).Fuse
 	for {
@@ -7993,12 +7991,12 @@ func s_defwidthle(tls *libc.TLS, qbe *_QBE, fn uintptr, _r _Ref, w int32) (r int
 	*(*_Ref)(unsafe.Pointer(bp + 12)) = _r
 	var i, p, t uintptr
 	var n _uint
-	var v1, v10, v2, v3, v9 _Ref
-	var v11, v4, v6 int32
+	var v1, v2, v3 _Ref
+	var v4, v6 int32
 	var _ /* e at bp+18 */ _Ext
 	var _ /* v at bp+24 */ _int64_t
 	var _ /* x at bp+32 */ int32
-	_, _, _, _, _, _, _, _, _, _, _, _ = i, n, p, t, v1, v10, v11, v2, v3, v4, v6, v9
+	_, _, _, _, _, _, _, _, _ = i, n, p, t, v1, v2, v3, v4, v6
 	if x_isconbits(tls, qbe, fn, *(*_Ref)(unsafe.Pointer(bp + 12)), bp+24) != 0 && s_bitwidth(tls, qbe, libc.Uint64FromInt64(*(*_int64_t)(unsafe.Pointer(bp + 24)))) <= w {
 		return int32(1)
 	}
@@ -8216,13 +8214,13 @@ func x_copyref(tls *libc.TLS, qbe *_QBE, fn uintptr, b1 uintptr, i uintptr) (r _
 	bp := tls.Alloc(32)
 	defer tls.Free(32)
 	var t uintptr
-	var w, v13, v18, v24, v26, v3, v8 int32
-	var v1, v11, v12, v16, v17, v2, v21, v22, v23, v6, v7 _Ref
-	var v10, v15, v20, v28, v5 bool
+	var w, v3, v8 int32
+	var v1, v2, v6 _Ref
+	var v5 bool
 	var _ /* e at bp+12 */ _Ext
 	var _ /* v at bp+16 */ _int64_t
 	var _ /* z at bp+24 */ int32
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = t, w, v1, v10, v11, v12, v13, v15, v16, v17, v18, v2, v20, v21, v22, v23, v24, v26, v28, v3, v5, v6, v7, v8
+	_, _, _, _, _, _, _, _ = t, w, v1, v2, v3, v5, v6, v8
 	if int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0) == int32(_Ocopy) {
 		return *(*_Ref)(unsafe.Pointer(i + 8))
 	}
@@ -8366,9 +8364,9 @@ func x_phicopyref(tls *libc.TLS, qbe *_QBE, fn uintptr, b1 uintptr, p uintptr) (
 	defer tls.Free(32)
 	var c, n _uint
 	var d, p1, s uintptr
-	var v10, v2, v3, v9 _Ref
-	var v11, v4 int32
-	_, _, _, _, _, _, _, _, _, _, _ = c, d, n, p1, s, v10, v11, v2, v3, v4, v9
+	var v2, v3 _Ref
+	var v4 int32
+	_, _, _, _, _, _, _, _ = c, d, n, p1, s, v2, v3, v4
 	/* identical args */
 	n = uint32(0)
 	for {
@@ -8473,8 +8471,8 @@ func x_foldint(tls *libc.TLS, qbe *_QBE, res uintptr, op int32, w int32, cl uint
 	defer tls.Free(32)
 	var typ int32
 	var x _uint64_t
-	var v1, v10, v2, v3, v6, v8 int64
-	var v11, v4, v5, v7, v9 uint64
+	var v1 int64
+	var v4 uint64
 	var _ /* l at bp+0 */ struct {
 		Fu  [0]_uint64_t
 		Ffs [0]float32
@@ -8488,8 +8486,8 @@ func x_foldint(tls *libc.TLS, qbe *_QBE, res uintptr, op int32, w int32, cl uint
 		Fs  _int64_t
 	}
 	var _ /* sym at bp+16 */ _Sym
-	_, _, _, _, _, _, _, _, _, _, _, _, _ = typ, x, v1, v10, v11, v2, v3, v4, v5, v6, v7, v8, v9
-	libc.X__builtin___memset_chk(tls, bp+16, 0, uint64(8), ^___predefined_size_t(0))
+	_, _, _, _ = typ, x, v1, v4
+	libc.Xmemset(tls, bp+16, 0, uint64(8))
 	typ = int32(_CBits)
 	*(*_int64_t)(unsafe.Pointer(bp)) = *(*_int64_t)(unsafe.Pointer(cl + 16))
 	*(*_int64_t)(unsafe.Pointer(bp + 8)) = *(*_int64_t)(unsafe.Pointer(cr + 16))
@@ -8857,7 +8855,7 @@ func s_foldflt(tls *libc.TLS, qbe *_QBE, res uintptr, op int32, w int32, cl uint
 	*(*_Con)(unsafe.Pointer(res)) = _Con{
 		Ftype1: int32(_CBits),
 	}
-	libc.X__builtin___memset_chk(tls, res+16, 0, uint64(8), ^___predefined_size_t(0))
+	libc.Xmemset(tls, res+16, 0, uint64(8))
 	if w != 0 {
 		ld = *(*float64)(unsafe.Pointer(cl + 16))
 		rd = *(*float64)(unsafe.Pointer(cr + 16))
@@ -8950,10 +8948,10 @@ func x_foldref(tls *libc.TLS, qbe *_QBE, fn uintptr, i uintptr) (r _Ref) {
 	bp := tls.Alloc(16)
 	defer tls.Free(16)
 	var cl, cr uintptr
-	var v1, v10, v15, v16, v19, v2, v20, v21, v3, v8, v9 _Ref
-	var v11, v13, v17, v22, v24, v4, v6 int32
+	var v1, v2, v3 _Ref
+	var v4, v6 int32
 	var _ /* rr at bp+12 */ _Ref
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = cl, cr, v1, v10, v11, v13, v15, v16, v17, v19, v2, v20, v21, v22, v24, v3, v4, v6, v8, v9
+	_, _, _, _, _, _, _ = cl, cr, v1, v2, v3, v4, v6
 	v1 = (*_Ins)(unsafe.Pointer(i)).Fto
 	*(*_Ref)(unsafe.Pointer(bp + 8)) = v1
 	v2 = v1
@@ -9118,9 +9116,9 @@ func s_replaceuse(tls *libc.TLS, qbe *_QBE, fn uintptr, u uintptr, r1 _Ref, _r2 
 	defer tls.Free(32)
 	*(*_Ref)(unsafe.Pointer(bp + 12)) = _r2
 	var b1, i, p, pr, t2 uintptr
-	var n, v11, v16, v20, v4, v6 int32
-	var v1, v10, v14, v15, v18, v19, v2, v3, v9 _Ref
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = b1, i, n, p, pr, t2, v1, v10, v11, v14, v15, v16, v18, v19, v2, v20, v3, v4, v6, v9
+	var n, v4, v6 int32
+	var v1, v2, v3 _Ref
+	_, _, _, _, _, _, _, _, _, _, _ = b1, i, n, p, pr, t2, v1, v2, v3, v4, v6
 	t2 = uintptr(0)
 	v1 = *(*_Ref)(unsafe.Pointer(bp + 12))
 	*(*_Ref)(unsafe.Pointer(bp + 8)) = v1
@@ -9390,14 +9388,14 @@ func s_negcon(tls *libc.TLS, qbe *_QBE, cls int32, c uintptr) (r int32) {
 func s_assoccon(tls *libc.TLS, qbe *_QBE, fn uintptr, b1 uintptr, i1 uintptr) {
 	bp := tls.Alloc(128)
 	defer tls.Free(128)
-	var fail, op, v12, v14, v17, v21, v23, v4, v6 int32
+	var fail, op, v12, v14, v4, v6 int32
 	var i2, t2 uintptr
-	var v1, v10, v11, v18, v19, v2, v20, v3, v9 _Ref
-	var v16, v25, v8 bool
+	var v1, v10, v11, v2, v3, v9 _Ref
+	var v16, v8 bool
 	var _ /* c at bp+16 */ _Con
 	var _ /* c1 at bp+48 */ _Con
 	var _ /* c2 at bp+80 */ _Con
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = fail, i2, op, t2, v1, v10, v11, v12, v14, v16, v17, v18, v19, v2, v20, v21, v23, v25, v3, v4, v6, v8, v9
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = fail, i2, op, t2, v1, v10, v11, v12, v14, v16, v2, v3, v4, v6, v8, v9
 	op = int32(*(*uint32)(unsafe.Pointer(i1 + 0)) & 0x3fffffff >> 0)
 	if op == int32(_Osub) {
 		op = int32(_Oadd)
@@ -9506,9 +9504,9 @@ func s_dedupins(tls *libc.TLS, qbe *_QBE, fn uintptr, b1 uintptr, i uintptr) {
 	bp := tls.Alloc(16)
 	defer tls.Free(16)
 	var i1 uintptr
-	var r, v1, v2, v5, v6 _Ref
-	var v3, v7 int32
-	_, _, _, _, _, _, _, _ = i1, r, v1, v2, v3, v5, v6, v7
+	var r, v1, v2 _Ref
+	var v3 int32
+	_, _, _, _, _ = i1, r, v1, v2, v3
 	s_normins(tls, qbe, fn, i)
 	if int32(*(*uint32)(unsafe.Pointer(i + 0))&0x3fffffff>>0) == int32(_Onop) || x_pinned(tls, qbe, i) != 0 {
 		return
@@ -9550,9 +9548,9 @@ func x_cmpeqz(tls *libc.TLS, qbe *_QBE, fn uintptr, _r _Ref, arg uintptr, cls ui
 	defer tls.Free(16)
 	*(*_Ref)(unsafe.Pointer(bp + 12)) = _r
 	var i uintptr
-	var v1, v2, v3, v8, v9 _Ref
-	var v10, v4, v6 int32
-	_, _, _, _, _, _, _, _, _ = i, v1, v10, v2, v3, v4, v6, v8, v9
+	var v1, v2, v3 _Ref
+	var v4, v6 int32
+	_, _, _, _, _, _ = i, v1, v2, v3, v4, v6
 	v1 = *(*_Ref)(unsafe.Pointer(bp + 12))
 	*(*_Ref)(unsafe.Pointer(bp + 8)) = v1
 	v2 = v1
@@ -9622,12 +9620,12 @@ func x_zeroval(tls *libc.TLS, qbe *_QBE, fn uintptr, b1 uintptr, r _Ref, cls int
 	defer tls.Free(32)
 	var d uintptr
 	var v10 bool
-	var v2, v3, v6, v7 _Ref
-	var v4, v8 int32
+	var v2, v3 _Ref
+	var v4 int32
 	var _ /* arg at bp+8 */ _Ref
 	var _ /* cls1 at bp+12 */ int32
 	var _ /* eqval at bp+16 */ int32
-	_, _, _, _, _, _, _, _ = d, v10, v2, v3, v4, v6, v7, v8
+	_, _, _, _, _ = d, v10, v2, v3, v4
 	d = (*_Blk)(unsafe.Pointer(b1)).Fidom
 	for {
 		if !(d != 0) {
@@ -9671,9 +9669,9 @@ func x_zeroval(tls *libc.TLS, qbe *_QBE, fn uintptr, b1 uintptr, r _Ref, cls int
 func s_usecls(tls *libc.TLS, qbe *_QBE, u uintptr, r _Ref, cls int32) (r1 int32) {
 	bp := tls.Alloc(16)
 	defer tls.Free(16)
-	var k, v12, v3, v7, v9 int32
-	var v1, v10, v11, v2, v5, v6 _Ref
-	_, _, _, _, _, _, _, _, _, _, _ = k, v1, v10, v11, v12, v2, v3, v5, v6, v7, v9
+	var k, v3 int32
+	var v1, v2 _Ref
+	_, _, _, _ = k, v1, v2, v3
 	switch (*_Use)(unsafe.Pointer(u)).Ftype1 {
 	case int32(_UIns):
 		k = int32(_Kx) /* widest use */
@@ -9824,7 +9822,7 @@ func s_rebuildcfg(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 	_, _, _, _, _, _ = b, i, n, nblk, rpo, s
 	nblk = (*_Fn)(unsafe.Pointer(fn)).Fnblk
 	rpo = x_emalloc(tls, qbe, uint64(nblk)*uint64(8))
-	libc.X__builtin___memcpy_chk(tls, rpo, (*_Fn)(unsafe.Pointer(fn)).Frpo, uint64(nblk)*uint64(8), ^___predefined_size_t(0))
+	libc.Xmemcpy(tls, rpo, (*_Fn)(unsafe.Pointer(fn)).Frpo, uint64(nblk)*uint64(8))
 	x_fillcfg(tls, qbe, fn)
 	/* move instructions that were in
 	 * killed blocks and may be active
@@ -10649,7 +10647,7 @@ func x_gcm(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 func s_blit(tls *libc.TLS, qbe *_QBE, sd uintptr, sz int32, fn uintptr) {
 	bp := tls.Alloc(64)
 	defer tls.Free(64)
-	var fwd, n, off, v1, v4, v5 int32
+	var fwd, n, off, v1 int32
 	var p uintptr
 	var r, r1, ro _Ref
 	var _ /* tbl at bp+0 */ [4]struct {
@@ -10658,7 +10656,7 @@ func s_blit(tls *libc.TLS, qbe *_QBE, sd uintptr, sz int32, fn uintptr) {
 		Fcls  int32
 		Fsize int32
 	}
-	_, _, _, _, _, _, _, _, _, _ = fwd, n, off, p, r, r1, ro, v1, v4, v5
+	_, _, _, _, _, _, _, _ = fwd, n, off, p, r, r1, ro, v1
 	*(*[4]struct {
 		Fst   int32
 		Fld   int32
@@ -10774,11 +10772,11 @@ func s_ins(tls *libc.TLS, qbe *_QBE, pi uintptr, new1 uintptr, b1 uintptr, fn ui
 	bp := tls.Alloc(32)
 	defer tls.Free(32)
 	var c, i uintptr
-	var n, v1, v6, v8 int32
+	var n, v1, v6 int32
 	var ni _ulong
 	var v3, v4, v5 _Ref
 	var _ /* r at bp+16 */ _Ref
-	_, _, _, _, _, _, _, _, _, _ = c, i, n, ni, v1, v3, v4, v5, v6, v8
+	_, _, _, _, _, _, _, _, _ = c, i, n, ni, v1, v3, v4, v5, v6
 	i = *(*uintptr)(unsafe.Pointer(pi))
 	/* simplify more instructions here;
 	 * copy 0 into xor, bit rotations,
@@ -10881,9 +10879,9 @@ func x_liveon(tls *libc.TLS, qbe *_QBE, v uintptr, b1 uintptr, s uintptr) {
 	defer tls.Free(16)
 	var a1 _uint
 	var p uintptr
-	var v11, v12, v13, v2, v3, v4 _Ref
-	var v14, v16, v5, v7 int32
-	_, _, _, _, _, _, _, _, _, _, _, _ = a1, p, v11, v12, v13, v14, v16, v2, v3, v4, v5, v7
+	var v2, v3, v4 _Ref
+	var v5, v7 int32
+	_, _, _, _, _, _, _ = a1, p, v2, v3, v4, v5, v7
 	x_bscopy(tls, qbe, v, s+120)
 	p = (*_Blk)(unsafe.Pointer(s)).Fphi
 	for {
@@ -10963,9 +10961,9 @@ func s_bset(tls *libc.TLS, qbe *_QBE, _r _Ref, b1 uintptr, nlv uintptr, tmp uint
 	defer tls.Free(16)
 	*(*_Ref)(unsafe.Pointer(bp + 12)) = _r
 	var v1, v2, v3 _Ref
-	var v4, v6, v9 int32
+	var v4, v6 int32
 	var v8 _uint
-	_, _, _, _, _, _, _ = v1, v2, v3, v4, v6, v8, v9
+	_, _, _, _, _, _ = v1, v2, v3, v4, v6, v8
 	v1 = *(*_Ref)(unsafe.Pointer(bp + 12))
 	*(*_Ref)(unsafe.Pointer(bp + 8)) = v1
 	v2 = v1
@@ -11005,8 +11003,8 @@ func x_filllive(tls *libc.TLS, qbe *_QBE, f uintptr) {
 	bp := tls.Alloc(96)
 	defer tls.Free(96)
 	var b1, i, ma, v13 uintptr
-	var chg, k, n, v17, v19, v26, v29, v35, v37, v7, v9 int32
-	var v14, v15, v16, v24, v25, v32, v33, v34, v4, v5, v6 _Ref
+	var chg, k, n, v7, v9 int32
+	var v4, v5, v6 _Ref
 	var v21 bool
 	var v28 _uint
 	var _ /* m at bp+16 */ [2]int32
@@ -11014,7 +11012,7 @@ func x_filllive(tls *libc.TLS, qbe *_QBE, f uintptr) {
 	var _ /* t at bp+12 */ int32
 	var _ /* u at bp+32 */ [1]_BSet
 	var _ /* v at bp+48 */ [1]_BSet
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = b1, chg, i, k, ma, n, v13, v14, v15, v16, v17, v19, v21, v24, v25, v26, v28, v29, v32, v33, v34, v35, v37, v4, v5, v6, v7, v9
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _ = b1, chg, i, k, ma, n, v13, v21, v28, v4, v5, v6, v7, v9
 	x_bsinit(tls, qbe, bp+32, libc.Uint32FromInt32((*_Fn)(unsafe.Pointer(f)).Fntmp))
 	x_bsinit(tls, qbe, bp+48, libc.Uint32FromInt32((*_Fn)(unsafe.Pointer(f)).Fntmp))
 	b1 = (*_Fn)(unsafe.Pointer(f)).Fstart
@@ -11050,7 +11048,7 @@ Again:
 			x_bsunion(tls, qbe, b1+136, bp+48)
 		}
 		chg = chg | libc.BoolInt32(!(x_bsequal(tls, qbe, b1+136, bp+32) != 0))
-		libc.X__builtin___memset_chk(tls, bp+24, 0, uint64(8), ^___predefined_size_t(0))
+		libc.Xmemset(tls, bp+24, 0, uint64(8))
 		*(*_bits)(unsafe.Pointer((*_BSet)(unsafe.Pointer(b1 + 136)).Ft)) |= qbe.x_T.Frglob
 		x_bscopy(tls, qbe, b1+120, b1+136)
 		*(*int32)(unsafe.Pointer(bp + 12)) = 0
@@ -11284,9 +11282,9 @@ func s_tmpuse(tls *libc.TLS, qbe *_QBE, _r _Ref, use int32, loop int32, fn uintp
 	defer tls.Free(16)
 	*(*_Ref)(unsafe.Pointer(bp + 12)) = _r
 	var m, t uintptr
-	var v1, v10, v2, v3, v8, v9 _Ref
-	var v11, v13, v4, v6 int32
-	_, _, _, _, _, _, _, _, _, _, _, _ = m, t, v1, v10, v11, v13, v2, v3, v4, v6, v8, v9
+	var v1, v2, v3 _Ref
+	var v4, v6 int32
+	_, _, _, _, _, _, _ = m, t, v1, v2, v3, v4, v6
 	v1 = *(*_Ref)(unsafe.Pointer(bp + 12))
 	*(*_Ref)(unsafe.Pointer(bp + 8)) = v1
 	v2 = v1
@@ -11487,9 +11485,9 @@ func s_tcmp0(tls *libc.TLS, qbe *_QBE, pa uintptr, pb uintptr) (r1 int32) {
 }
 
 func s_tcmp1(tls *libc.TLS, qbe *_QBE, pa uintptr, pb uintptr) (r int32) {
-	var c, v2, v5, v7 int32
+	var c, v2, v5 int32
 	var v1, v4 _uint
-	_, _, _, _, _, _ = c, v1, v2, v4, v5, v7
+	_, _, _, _, _ = c, v1, v2, v4, v5
 	v1 = libc.Uint32FromInt32(*(*int32)(unsafe.Pointer(pb)))
 	v2 = libc.BoolInt32(*(*_bits)(unsafe.Pointer((*_BSet)(unsafe.Pointer(qbe.s_fst)).Ft + uintptr(v1/uint32(_NBit))*8))&(libc.Uint64FromInt32(1)<<(v1%uint32(_NBit))) != uint64(0))
 	goto _3
@@ -11700,13 +11698,13 @@ func s_regcpy(tls *libc.TLS, qbe *_QBE, i uintptr) (r int32) {
 func s_dopm(tls *libc.TLS, qbe *_QBE, b1 uintptr, i uintptr, v uintptr) (r1 uintptr) {
 	bp := tls.Alloc(32)
 	defer tls.Free(32)
-	var i1, v1, v10 uintptr
+	var i1, v1 uintptr
 	var n, t, v4, v7 int32
 	var r _bits
 	var v2, v3 _Ref
 	var v6 _uint
 	var _ /* u at bp+8 */ [1]_BSet
-	_, _, _, _, _, _, _, _, _, _, _ = i1, n, r, t, v1, v10, v2, v3, v4, v6, v7
+	_, _, _, _, _, _, _, _, _, _ = i1, n, r, t, v1, v2, v3, v4, v6, v7
 	x_bsinit(tls, qbe, bp+8, libc.Uint32FromInt32(qbe.s_ntmp)) /* todo, free those */
 	/* consecutive copies from
 	 * registers need to be handled
@@ -11815,16 +11813,16 @@ func x_spill(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 	bp1 := tls.Alloc(96)
 	defer tls.Free(96)
 	var b1, bp, hd, i, m, p, s1, s2, v3 uintptr
-	var j, k, l, v11, v15, v20, v22, v25, v28, v33, v36, v42, v44, v5, v50, v52, v57, v59, v64, v66, v69, v71, v76, v78, v81, v85, v89, v9, v92 int32
+	var j, k, l, v5, v9 int32
 	var lvarg [2]int32
-	var n, v14, v24, v27, v35, v68, v80, v88, v91 _uint
+	var n, v14 _uint
 	var r1 _bits
-	var v17, v18, v19, v31, v32, v39, v40, v41, v47, v48, v49, v54, v55, v56, v6, v61, v62, v63, v7, v73, v74, v75, v8, v83, v84 _Ref
+	var v6, v7, v8 _Ref
 	var _ /* t at bp+12 */ int32
 	var _ /* u at bp+16 */ [1]_BSet
 	var _ /* v at bp+32 */ [1]_BSet
 	var _ /* w at bp+48 */ [1]_BSet
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = b1, bp, hd, i, j, k, l, lvarg, m, n, p, r1, s1, s2, v11, v14, v15, v17, v18, v19, v20, v22, v24, v25, v27, v28, v3, v31, v32, v33, v35, v36, v39, v40, v41, v42, v44, v47, v48, v49, v5, v50, v52, v54, v55, v56, v57, v59, v6, v61, v62, v63, v64, v66, v68, v69, v7, v71, v73, v74, v75, v76, v78, v8, v80, v81, v83, v84, v85, v88, v89, v9, v91, v92
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = b1, bp, hd, i, j, k, l, lvarg, m, n, p, r1, s1, s2, v14, v3, v5, v6, v7, v8, v9
 	qbe.s_tmp = (*_Fn)(unsafe.Pointer(fn)).Ftmp
 	qbe.s_ntmp = (*_Fn)(unsafe.Pointer(fn)).Fntmp
 	x_bsinit(tls, qbe, bp1+16, libc.Uint32FromInt32(qbe.s_ntmp))
@@ -12305,9 +12303,9 @@ func s_sethint1(tls *libc.TLS, qbe *_QBE, t int32, r int32) {
 }
 
 func s_rcopy(tls *libc.TLS, qbe *_QBE, ma uintptr, mb uintptr) {
-	libc.X__builtin___memcpy_chk(tls, ma, mb, uint64(256), ^___predefined_size_t(0))
-	libc.X__builtin___memcpy_chk(tls, ma+256, mb+256, uint64(256), ^___predefined_size_t(0))
-	libc.X__builtin___memcpy_chk(tls, ma+512, mb+512, uint64(256), ^___predefined_size_t(0))
+	libc.Xmemcpy(tls, ma, mb, uint64(256))
+	libc.Xmemcpy(tls, ma+256, mb+256, uint64(256))
+	libc.Xmemcpy(tls, ma+512, mb+512, uint64(256))
 	x_bscopy(tls, qbe, ma+768, mb+768)
 	(*_RMap)(unsafe.Pointer(ma)).Fn = (*_RMap)(unsafe.Pointer(mb)).Fn
 }
@@ -12358,11 +12356,11 @@ func s_radd1(tls *libc.TLS, qbe *_QBE, m uintptr, t int32, r int32) {
 }
 
 func s_ralloctry(tls *libc.TLS, qbe *_QBE, m uintptr, t int32, try int32) (r2 _Ref) {
-	var h, r, r0, r1, v15, v2, v5, v9 int32
+	var h, r, r0, r1, v2 int32
 	var regs _bits
-	var v1, v14, v4, v8 _uint
-	var v11, v7 bool
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = h, r, r0, r1, regs, v1, v11, v14, v15, v2, v4, v5, v7, v8, v9
+	var v1 _uint
+	var v7 bool
+	_, _, _, _, _, _, _, _ = h, r, r0, r1, regs, v1, v2, v7
 	if t < int32(_Tmp0) {
 		return _Ref{
 			F__ccgo0: uint32(_RTmp)&0x7<<0 | libc.Uint32FromInt32(t)&0x1fffffff<<3,
@@ -12483,8 +12481,8 @@ _3:
 	x_bsclr(tls, qbe, m+768, libc.Uint32FromInt32(t))
 	x_bsclr(tls, qbe, m+768, libc.Uint32FromInt32(r))
 	(*_RMap)(unsafe.Pointer(m)).Fn = (*_RMap)(unsafe.Pointer(m)).Fn - 1
-	libc.X__builtin___memmove_chk(tls, m+uintptr(i)*4, m+uintptr(i+int32(1))*4, libc.Uint64FromInt32((*_RMap)(unsafe.Pointer(m)).Fn-i)*uint64(4), ^___predefined_size_t(0))
-	libc.X__builtin___memmove_chk(tls, m+256+uintptr(i)*4, m+256+uintptr(i+int32(1))*4, libc.Uint64FromInt32((*_RMap)(unsafe.Pointer(m)).Fn-i)*uint64(4), ^___predefined_size_t(0))
+	libc.Xmemmove(tls, m+uintptr(i)*4, m+uintptr(i+int32(1))*4, libc.Uint64FromInt32((*_RMap)(unsafe.Pointer(m)).Fn-i)*uint64(4))
+	libc.Xmemmove(tls, m+256+uintptr(i)*4, m+256+uintptr(i+int32(1))*4, libc.Uint64FromInt32((*_RMap)(unsafe.Pointer(m)).Fn-i)*uint64(4))
 	return r
 }
 
@@ -12530,9 +12528,9 @@ const _Moved = 2
 func s_pmrec(tls *libc.TLS, qbe *_QBE, status uintptr, i int32, k uintptr) (r int32) {
 	bp := tls.Alloc(16)
 	defer tls.Free(16)
-	var c, j, v10, v3, v8 int32
-	var v1, v2, v6, v7 _Ref
-	_, _, _, _, _, _, _, _, _ = c, j, v1, v10, v2, v3, v6, v7, v8
+	var c, j, v3 int32
+	var v1, v2 _Ref
+	_, _, _, _, _ = c, j, v1, v2, v3
 	/* note, this routine might emit
 	 * too many large instructions
 	 */
@@ -12629,10 +12627,10 @@ func s_move(tls *libc.TLS, qbe *_QBE, r int32, _to _Ref, m uintptr) {
 	bp := tls.Alloc(16)
 	defer tls.Free(16)
 	*(*_Ref)(unsafe.Pointer(bp + 8)) = _to
-	var n, r1, t, v1, v10, v13, v4, v7 int32
-	var v11, v12, v2, v3 _Ref
+	var n, r1, t, v1, v4 int32
+	var v2, v3 _Ref
 	var v6 _uint
-	_, _, _, _, _, _, _, _, _, _, _, _, _ = n, r1, t, v1, v10, v11, v12, v13, v2, v3, v4, v6, v7
+	_, _, _, _, _, _, _, _ = n, r1, t, v1, v2, v3, v4, v6
 	v2 = *(*_Ref)(unsafe.Pointer(bp + 8))
 	v3 = _Ref{}
 	*(*_Ref)(unsafe.Pointer(bp)) = v2
@@ -12793,8 +12791,8 @@ func s_prio1(tls *libc.TLS, qbe *_QBE, _r1 _Ref, r2 _Ref) (r int32) {
 }
 
 func s_insert(tls *libc.TLS, qbe *_QBE, r uintptr, rs uintptr, p int32) {
-	var i, v1, v2 int32
-	_, _, _ = i, v1, v2
+	var i, v1 int32
+	_, _ = i, v1
 	v1 = p
 	i = v1
 	*(*uintptr)(unsafe.Pointer(rs + uintptr(v1)*8)) = r
@@ -12813,13 +12811,13 @@ func s_doblk(tls *libc.TLS, qbe *_QBE, b1 uintptr, cur uintptr) {
 	bp := tls.Alloc(48)
 	defer tls.Free(48)
 	var i, i1, m, v9 uintptr
-	var nr, r1, rf, rt, t, x, v14, v16, v20, v26, v28, v33, v35, v37, v4, v41, v43, v45, v46, v50, v53, v56, v58, v6, v63 int32
+	var nr, r1, rf, rt, t, x, v14, v4, v6 int32
 	var rs _bits
-	var v1, v11, v12, v13, v18, v19, v2, v23, v24, v25, v3, v30, v31, v32, v38, v39, v40, v48, v49, v61, v62 _Ref
-	var v52, v54, v59 bool
+	var v1, v2, v3 _Ref
+	var v52, v54 bool
 	var v55 _uint
 	var _ /* ra at bp+16 */ [4]uintptr
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = i, i1, m, nr, r1, rf, rs, rt, t, x, v1, v11, v12, v13, v14, v16, v18, v19, v2, v20, v23, v24, v25, v26, v28, v3, v30, v31, v32, v33, v35, v37, v38, v39, v4, v40, v41, v43, v45, v46, v48, v49, v50, v52, v53, v54, v55, v56, v58, v59, v6, v61, v62, v63, v9
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = i, i1, m, nr, r1, rf, rs, rt, t, x, v1, v14, v2, v3, v4, v52, v54, v55, v6, v9
 	v1 = (*_Blk)(unsafe.Pointer(b1)).Fjmp.Farg
 	*(*_Ref)(unsafe.Pointer(bp + 8)) = v1
 	v2 = v1
@@ -13088,8 +13086,8 @@ _7:
 //	 * loop nests from inside out */
 func s_carve(tls *libc.TLS, qbe *_QBE, a uintptr, b uintptr) (r int32) {
 	var ba, bb uintptr
-	var v1, v2 int32
-	_, _, _, _ = ba, bb, v1, v2
+	var v1 int32
+	_, _, _ = ba, bb, v1
 	/* todo, evaluate if this order is really
 	 * better than the simple postorder */
 	ba = *(*uintptr)(unsafe.Pointer(a))
@@ -13115,8 +13113,8 @@ func s_carve(tls *libc.TLS, qbe *_QBE, a uintptr, b uintptr) (r int32) {
 //	/* comparison function to order temporaries
 //	 * for allocation at the end of blocks */
 func s_prio2(tls *libc.TLS, qbe *_QBE, t1 int32, t2 int32) (r int32) {
-	var v1, v2 int32
-	_, _ = v1, v2
+	var v1 int32
+	_ = v1
 	if (*(*_Tmp)(unsafe.Pointer(qbe.s_tmp1 + uintptr(t1)*200))).Fvisit^(*(*_Tmp)(unsafe.Pointer(qbe.s_tmp1 + uintptr(t2)*200))).Fvisit < 0 { /* != signs */
 		if (*(*_Tmp)(unsafe.Pointer(qbe.s_tmp1 + uintptr(t1)*200))).Fvisit != -int32(1) {
 			v1 = +libc.Int32FromInt32(1)
@@ -13144,11 +13142,11 @@ func s_prio2(tls *libc.TLS, qbe *_QBE, t1 int32, t2 int32) (r int32) {
 func x_rega(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 	bp1 := tls.Alloc(1936)
 	defer tls.Free(1936)
-	var b1, b11, beg, blist, blk, bp, end, i, m, p, ps, s, v5, v53 uintptr
-	var j, x, v10, v18, v20, v27, v29, v3, v31, v37, v39, v41, v44, v47, v58, v60, v66, v68, v9 int32
+	var b1, b11, beg, blist, blk, bp, end, i, m, p, ps, s, v5 uintptr
+	var j, x, v10, v3, v9 int32
 	var n, u, v46 _uint
-	var v15, v16, v17, v24, v25, v26, v34, v35, v36, v55, v56, v57, v63, v64, v65 _Ref
-	var v32, v49 bool
+	var v15, v16, v17 _Ref
+	var v32 bool
 	var _ /* cur at bp+312 */ _RMap
 	var _ /* dst at bp+1900 */ _Ref
 	var _ /* old at bp+1104 */ _RMap
@@ -13156,7 +13154,7 @@ func x_rega(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 	var _ /* rl at bp+52 */ [64]int32
 	var _ /* src at bp+1896 */ _Ref
 	var _ /* t at bp+44 */ int32
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = b1, b11, beg, blist, blk, bp, end, i, j, m, n, p, ps, s, u, x, v10, v15, v16, v17, v18, v20, v24, v25, v26, v27, v29, v3, v31, v32, v34, v35, v36, v37, v39, v41, v44, v46, v47, v49, v5, v53, v55, v56, v57, v58, v60, v63, v64, v65, v66, v68, v9
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = b1, b11, beg, blist, blk, bp, end, i, j, m, n, p, ps, s, u, x, v10, v15, v16, v17, v3, v32, v46, v5, v9
 	/* 1. setup */
 	qbe.s_stmov = uint32(0)
 	qbe.s_stblk = uint32(0)
@@ -13241,7 +13239,7 @@ func x_rega(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 		qbe.s_loop = (*_Blk)(unsafe.Pointer(b1)).Floop
 		(*(*_RMap)(unsafe.Pointer(bp1 + 312))).Fn = 0
 		x_bszero(tls, qbe, bp1+312+768)
-		libc.X__builtin___memset_chk(tls, bp1+312+512, 0, uint64(256), ^___predefined_size_t(0))
+		libc.Xmemset(tls, bp1+312+512, 0, uint64(256))
 		x = 0
 		*(*int32)(unsafe.Pointer(bp1 + 44)) = int32(_Tmp0)
 		for {
@@ -13351,7 +13349,7 @@ func x_rega(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 		/* rl maps a register that is live at the
 		 * beginning of s to the one used in all
 		 * predecessors (if any, -1 otherwise) */
-		libc.X__builtin___memset_chk(tls, bp1+52, 0, uint64(256), ^___predefined_size_t(0))
+		libc.Xmemset(tls, bp1+52, 0, uint64(256))
 		/* to find the register of a phi in a
 		 * predecessor, we have to find the
 		 * corresponding argument */
@@ -13793,8 +13791,8 @@ func x_amd64_goabi0_emitdat(tls *libc.TLS, qbe *_QBE, d uintptr, f uintptr) {
 	bp := tls.Alloc(32)
 	defer tls.Free(32)
 	var align, export int32
-	var p uintptr
-	_, _, _ = align, export, p
+
+	_, _ = align, export
 	if !(qbe.x_includeEmited != 0) {
 		qbe.x_includeEmited = int8(1)
 		fprintf(tls, qbe, f, __ccgo_ts+4625, 0)
@@ -13879,8 +13877,8 @@ func x_amd64_goabi0_emitdat(tls *libc.TLS, qbe *_QBE, d uintptr, f uintptr) {
 func x_emitdat(tls *libc.TLS, qbe *_QBE, d uintptr, f uintptr) {
 	bp := tls.Alloc(48)
 	defer tls.Free(48)
-	var p, v1, v2 uintptr
-	_, _, _ = p, v1, v2
+	var p, v1 uintptr
+	_, _ = p, v1
 	if qbe.x_T.FisAmd64GoABI0 != 0 {
 		x_amd64_goabi0_emitdat(tls, qbe, d, f)
 		return
@@ -14389,10 +14387,10 @@ func s_typclass(tls *libc.TLS, qbe *_QBE, a uintptr, t uintptr) {
 func s_retr(tls *libc.TLS, qbe *_QBE, reg uintptr, aret uintptr) (r int32) {
 	bp := tls.Alloc(16)
 	defer tls.Free(16)
-	var ca, k, n, v1, v3 int32
+	var ca, k, n, v1 int32
 	var v4 uintptr
 	var _ /* nr at bp+0 */ [2]int32
-	_, _, _, _, _, _ = ca, k, n, v1, v3, v4
+	_, _, _, _, _ = ca, k, n, v1, v4
 	v1 = libc.Int32FromInt32(0)
 	(*(*[2]int32)(unsafe.Pointer(bp)))[int32(1)] = v1
 	(*(*[2]int32)(unsafe.Pointer(bp)))[0] = v1
@@ -14650,9 +14648,9 @@ func x_amd64_sysv_argregs(tls *libc.TLS, qbe *_QBE, _r _Ref, p uintptr) (r _bits
 }
 
 func s_rarg(tls *libc.TLS, qbe *_QBE, ty int32, ni uintptr, ns uintptr) (r _Ref) {
-	var v1, v3 int32
-	var v2, v4 uintptr
-	_, _, _, _ = v1, v2, v3, v4
+	var v1 int32
+	var v2 uintptr
+	_, _ = v1, v2
 	if ty>>int32(1) == 0 {
 		v2 = ni
 		v1 = *(*int32)(unsafe.Pointer(v2))
@@ -14675,15 +14673,15 @@ func s_selcall(tls *libc.TLS, qbe *_QBE, fn uintptr, i0 uintptr, i1 uintptr, rap
 	bp := tls.Alloc(80)
 	defer tls.Free(80)
 	var a1, ac, i, ra, v6 uintptr
-	var al, ca, v11, v14, v16, v3, v9 int32
+	var al, ca, v3 int32
 	var off, stk _uint
-	var r, r1, r2, v1, v12, v13, v2, v7, v8 _Ref
+	var r, r1, r2, v1, v2 _Ref
 	var _ /* aret at bp+8 */ _AClass
 	var _ /* env at bp+64 */ _Ref
 	var _ /* ni at bp+48 */ int32
 	var _ /* ns at bp+52 */ int32
 	var _ /* reg at bp+56 */ [2]_Ref
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = a1, ac, al, ca, i, off, r, r1, r2, ra, stk, v1, v11, v12, v13, v14, v16, v2, v3, v6, v7, v8, v9
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = a1, ac, al, ca, i, off, r, r1, r2, ra, stk, v1, v2, v3, v6
 	*(*_Ref)(unsafe.Pointer(bp + 64)) = _Ref{}
 	ac = x_alloc(tls, qbe, libc.Uint64FromInt64((int64(i1)-int64(i0))/16)*uint64(40))
 	v1 = *(*_Ref)(unsafe.Pointer(i1 + 8 + 1*4))
@@ -14887,13 +14885,13 @@ func s_selpar(tls *libc.TLS, qbe *_QBE, fn uintptr, i0 uintptr, i1 uintptr) (r1 
 	bp := tls.Alloc(64)
 	defer tls.Free(64)
 	var a1, ac, i uintptr
-	var al, fa, s, v1, v3, v7 int32
+	var al, fa, s, v1 int32
 	var r, v5, v6 _Ref
 	var _ /* aret at bp+8 */ _AClass
 	var _ /* env at bp+56 */ _Ref
 	var _ /* ni at bp+48 */ int32
 	var _ /* ns at bp+52 */ int32
-	_, _, _, _, _, _, _, _, _, _, _, _ = a1, ac, al, fa, i, r, s, v1, v3, v5, v6, v7
+	_, _, _, _, _, _, _, _, _, _ = a1, ac, al, fa, i, r, s, v1, v5, v6
 	*(*_Ref)(unsafe.Pointer(bp + 56)) = _Ref{}
 	ac = x_alloc(tls, qbe, libc.Uint64FromInt64((int64(i1)-int64(i0))/16)*uint64(40))
 	qbe.x_curi = uintptr(unsafe.Pointer(&qbe.x_insb)) + uintptr(_NIns)*16
@@ -15053,10 +15051,10 @@ func s_chpred(tls *libc.TLS, qbe *_QBE, b uintptr, bp uintptr, bp1 uintptr) {
 }
 
 func s_selvaarg(tls *libc.TLS, qbe *_QBE, fn uintptr, b uintptr, i uintptr) {
-	var ap, c, c16, c4, c8, loc, lreg, lstk, nr, r0, r1, v1, v2, v4 _Ref
+	var ap, c, c16, c4, c8, loc, lreg, lstk, nr, r0, r1, v1 _Ref
 	var b0, breg, bstk uintptr
 	var isint, v3 int32
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = ap, b0, breg, bstk, c, c16, c4, c8, isint, loc, lreg, lstk, nr, r0, r1, v1, v2, v3, v4
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = ap, b0, breg, bstk, c, c16, c4, c8, isint, loc, lreg, lstk, nr, r0, r1, v1, v3
 	c4 = x_getcon(tls, qbe, int64(4), fn)
 	c8 = x_getcon(tls, qbe, int64(8), fn)
 	c16 = x_getcon(tls, qbe, int64(16), fn)
@@ -15198,10 +15196,10 @@ func s_selvastart(tls *libc.TLS, qbe *_QBE, fn uintptr, fa int32, ap _Ref) {
 func x_amd64_sysv_abi(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 	bp := tls.Alloc(16)
 	defer tls.Free(16)
-	var b, i, i0, v3, v5 uintptr
+	var b, i, i0, v3 uintptr
 	var fa, ioff, n0, n1 int32
 	var _ /* ral at bp+0 */ uintptr
-	_, _, _, _, _, _, _, _, _ = b, fa, i, i0, ioff, n0, n1, v3, v5
+	_, _, _, _, _, _, _, _ = b, fa, i, i0, ioff, n0, n1, v3
 	b = (*_Fn)(unsafe.Pointer(fn)).Fstart
 	for {
 		if !(b != 0) {
@@ -15449,15 +15447,15 @@ func s_fixarg(tls *libc.TLS, qbe *_QBE, r1 uintptr, k int32, i uintptr, fn uintp
 	bp := tls.Alloc(176)
 	defer tls.Free(176)
 	var m, v12 uintptr
-	var n, op, s, v11, v13, v17, v19, v2, v24, v26, v32, v34, v38, v6, v8 int32
-	var r11, r2, r3, v1, v14, v15, v16, v21, v22, v23, v29, v3, v30, v31, v36, v37, v4, v5 _Ref
-	var v10, v28 bool
+	var n, op, s, v2, v6 int32
+	var r11, r2, r3, v1, v3, v4 _Ref
+	var v10 bool
 	var _ /* a at bp+48 */ _Addr
 	var _ /* buf at bp+12 */ [32]int8
 	var _ /* c at bp+128 */ uintptr
 	var _ /* cc at bp+96 */ _Con
 	var _ /* r0 at bp+136 */ _Ref
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = m, n, op, r11, r2, r3, s, v1, v10, v11, v12, v13, v14, v15, v16, v17, v19, v2, v21, v22, v23, v24, v26, v28, v29, v3, v30, v31, v32, v34, v36, v37, v38, v4, v5, v6, v8
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _ = m, n, op, r11, r2, r3, s, v1, v10, v12, v2, v3, v4, v6
 	v1 = *(*_Ref)(unsafe.Pointer(r1))
 	*(*_Ref)(unsafe.Pointer(bp + 136)) = v1
 	r11 = v1
@@ -15498,7 +15496,7 @@ func s_fixarg(tls *libc.TLS, qbe *_QBE, r1 uintptr, k int32, i uintptr, fn uintp
 		*(*int32)(unsafe.Pointer(v12)) = *(*int32)(unsafe.Pointer(v12)) + 1
 		v2 = *(*int32)(unsafe.Pointer(v12))
 		x_vgrow(tls, qbe, fn+24, libc.Uint64FromInt32(v2))
-		libc.X__builtin___memset_chk(tls, bp+48, 0, uint64(48), ^___predefined_size_t(0))
+		libc.Xmemset(tls, bp+48, 0, uint64(48))
 		(*(*_Addr)(unsafe.Pointer(bp + 48))).Foffset.Ftype1 = int32(_CAddr)
 		if k&int32(1) != 0 {
 			v2 = int32(8)
@@ -15510,7 +15508,7 @@ func s_fixarg(tls *libc.TLS, qbe *_QBE, r1 uintptr, k int32, i uintptr, fn uintp
 		 * add symbol prefixes on the apple
 		 * target variant
 		 */
-		libc.X__builtin___sprintf_chk(tls, bp+12, 0, ^___predefined_size_t(0), __ccgo_ts+5597, libc.VaList(bp+152, uintptr(unsafe.Pointer(&qbe.x_T))+136, n))
+		libc.Xsprintf(tls, bp+12, __ccgo_ts+5597, libc.VaList(bp+152, uintptr(unsafe.Pointer(&qbe.x_T))+136, n))
 		(*(*_Addr)(unsafe.Pointer(bp + 48))).Foffset.Fsym.Fid = x_intern(tls, qbe, bp+12)
 		*(*_Mem)(unsafe.Pointer((*_Fn)(unsafe.Pointer(fn)).Fmem + uintptr((*_Fn)(unsafe.Pointer(fn)).Fnmem-int32(1))*48)) = *(*_Addr)(unsafe.Pointer(bp + 48))
 	} else {
@@ -15658,12 +15656,12 @@ func s_fixarg(tls *libc.TLS, qbe *_QBE, r1 uintptr, k int32, i uintptr, fn uintp
 func s_seladdr(tls *libc.TLS, qbe *_QBE, r1 uintptr, tn uintptr, fn uintptr) {
 	bp := tls.Alloc(64)
 	defer tls.Free(64)
-	var r0, v1, v12, v13, v16, v17, v18, v2, v3, v8, v9 _Ref
-	var v10, v14, v19, v21, v24, v4, v6 int32
+	var r0, v1, v12, v13, v2, v3, v8, v9 _Ref
+	var v10, v14, v4, v6 int32
 	var v23 bool
 	var v25 uintptr
 	var _ /* a at bp+16 */ _Addr
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = r0, v1, v10, v12, v13, v14, v16, v17, v18, v19, v2, v21, v23, v24, v25, v3, v4, v6, v8, v9
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _ = r0, v1, v10, v12, v13, v14, v2, v23, v25, v3, v4, v6, v8, v9
 	r0 = *(*_Ref)(unsafe.Pointer(r1))
 	v1 = r0
 	*(*_Ref)(unsafe.Pointer(bp + 8)) = v1
@@ -15682,7 +15680,7 @@ _5:
 	goto _7
 _7:
 	if v6 == int32(_RTmp) {
-		libc.X__builtin___memset_chk(tls, bp+16, 0, uint64(48), ^___predefined_size_t(0))
+		libc.Xmemset(tls, bp+16, 0, uint64(48))
 		if !(s_amatch(tls, qbe, bp+16, tn, r0, fn) != 0) {
 			return
 		}
@@ -15827,15 +15825,15 @@ func s_sel(tls *libc.TLS, qbe *_QBE, _i _Ins, tn uintptr, fn uintptr) {
 	bp := tls.Alloc(64)
 	defer tls.Free(64)
 	*(*_Ins)(unsafe.Pointer(bp + 12)) = _i
-	var i0, i1, v73, v82 uintptr
-	var j, k, sh, swap, v4, v53, v55, v6, v60, v62, v67, v69, v78, v80 int32
-	var r1, v1, v2, v3, v50, v51, v52, v57, v58, v59, v64, v65, v66, v75, v76, v77 _Ref
+	var i0, i1, v73 uintptr
+	var j, k, sh, swap, v4, v6 int32
+	var r1, v1, v2, v3 _Ref
 	var tmp [7]_Ref
 	var v83 bool
 	var _ /* kc at bp+36 */ int32
 	var _ /* r0 at bp+28 */ _Ref
 	var _ /* x at bp+32 */ int32
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = i0, i1, j, k, r1, sh, swap, tmp, v1, v2, v3, v4, v50, v51, v52, v53, v55, v57, v58, v59, v6, v60, v62, v64, v65, v66, v67, v69, v73, v75, v76, v77, v78, v80, v82, v83
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = i0, i1, j, k, r1, sh, swap, tmp, v1, v2, v3, v4, v6, v73, v83
 	v1 = (*(*_Ins)(unsafe.Pointer(bp + 12))).Fto
 	*(*_Ref)(unsafe.Pointer(bp + 8)) = v1
 	v2 = v1
@@ -16374,13 +16372,13 @@ func s_seljmp(tls *libc.TLS, qbe *_QBE, b1 uintptr, fn uintptr) {
 	bp := tls.Alloc(32)
 	defer tls.Free(32)
 	var fi, t uintptr
-	var swap, v11, v16, v18, v25, v27, v3, v9 int32
-	var v1, v13, v14, v15, v2, v22, v23, v24, v6, v7, v8 _Ref
-	var v20, v21, v5 bool
+	var swap, v11, v16, v3, v9 int32
+	var v1, v13, v2, v6, v7, v8 _Ref
+	var v20, v5 bool
 	var _ /* c at bp+24 */ int32
 	var _ /* k at bp+28 */ int32
 	var _ /* r at bp+20 */ _Ref
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = fi, swap, t, v1, v11, v13, v14, v15, v16, v18, v2, v20, v21, v22, v23, v24, v25, v27, v3, v5, v6, v7, v8, v9
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = fi, swap, t, v1, v11, v13, v16, v2, v20, v3, v5, v6, v7, v8, v9
 	if int32((*_Blk)(unsafe.Pointer(b1)).Fjmp.Ftype1) == int32(_Jret0) || int32((*_Blk)(unsafe.Pointer(b1)).Fjmp.Ftype1) == int32(_Jjmp) || int32((*_Blk)(unsafe.Pointer(b1)).Fjmp.Ftype1) == int32(_Jhlt) {
 		return
 	}
@@ -16675,15 +16673,15 @@ func s_amatch(tls *libc.TLS, qbe *_QBE, a1 uintptr, tn uintptr, r1 _Ref, fn uint
 	bp := tls.Alloc(80)
 	defer tls.Free(80)
 	var c, p uintptr
-	var n, s, v11, v15, v20, v22, v26, v4, v6 int32
-	var v1, v10, v13, v14, v17, v18, v19, v2, v24, v25, v3, v9 _Ref
+	var n, s, v4, v6 int32
+	var v1, v2, v3 _Ref
 	var _ /* co at bp+48 */ _Con
 	var _ /* rb at bp+16 */ _Ref
 	var _ /* ri at bp+20 */ _Ref
 	var _ /* ro at bp+12 */ _Ref
 	var _ /* rs at bp+24 */ _Ref
 	var _ /* v at bp+28 */ [4]_Ref
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = c, n, p, s, v1, v10, v11, v13, v14, v15, v17, v18, v19, v2, v20, v22, v24, v25, v26, v3, v4, v6, v9
+	_, _, _, _, _, _, _, _, _ = c, n, p, s, v1, v2, v3, v4, v6
 	v1 = r1
 	*(*_Ref)(unsafe.Pointer(bp + 8)) = v1
 	v2 = v1
@@ -16704,7 +16702,7 @@ _7:
 		return 0
 	}
 	n = s_refn(tls, qbe, r1, tn, (*_Fn)(unsafe.Pointer(fn)).Fcon)
-	libc.X__builtin___memset_chk(tls, bp+28, 0, uint64(16), ^___predefined_size_t(0))
+	libc.Xmemset(tls, bp+28, 0, uint64(16))
 	p = uintptr(unsafe.Pointer(&qbe.s_pat))
 	for {
 		if !(*(*int32)(unsafe.Pointer(p)) >= 0) {
@@ -16722,7 +16720,7 @@ _7:
 	if *(*int32)(unsafe.Pointer(p)) < 0 {
 		(*(*[4]_Ref)(unsafe.Pointer(bp + 28)))[int32(1)] = r1
 	}
-	libc.X__builtin___memset_chk(tls, bp+48, 0, uint64(32), ^___predefined_size_t(0))
+	libc.Xmemset(tls, bp+48, 0, uint64(32))
 	*(*_Ref)(unsafe.Pointer(bp + 12)) = (*(*[4]_Ref)(unsafe.Pointer(bp + 28)))[0]
 	*(*_Ref)(unsafe.Pointer(bp + 16)) = s_adisp(tls, qbe, bp+48, tn, (*(*[4]_Ref)(unsafe.Pointer(bp + 28)))[int32(1)], fn, int32(1))
 	*(*_Ref)(unsafe.Pointer(bp + 20)) = (*(*[4]_Ref)(unsafe.Pointer(bp + 28)))[int32(2)]
@@ -16817,10 +16815,10 @@ func x_amd64_isel(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 	defer tls.Free(64)
 	var a1 _uint
 	var al, n, v6, v8 int32
-	var b1, i, num, p, sb, v10, v16 uintptr
+	var b1, i, num, p, sb, v10 uintptr
 	var sz _int64_t
 	var v3, v4, v5 _Ref
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = a1, al, b1, i, n, num, p, sb, sz, v10, v16, v3, v4, v5, v6, v8
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = a1, al, b1, i, n, num, p, sb, sz, v10, v3, v4, v5, v6, v8
 	/* assign slots to fast allocs */
 	b1 = (*_Fn)(unsafe.Pointer(fn)).Fstart
 	/* specific to NAlign == 3 */ /* or change n=4 and sz /= 4 below */
@@ -16927,7 +16925,7 @@ func x_amd64_isel(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 			;
 			sb += 8
 		}
-		libc.X__builtin___memset_chk(tls, num, 0, libc.Uint64FromInt32(n)*uint64(12), ^___predefined_size_t(0))
+		libc.Xmemset(tls, num, 0, libc.Uint64FromInt32(n)*uint64(12))
 		s_anumber(tls, qbe, num, b1, (*_Fn)(unsafe.Pointer(fn)).Fcon)
 		s_seljmp(tls, qbe, b1, fn)
 		i = (*_Blk)(unsafe.Pointer(b1)).Fins + uintptr((*_Blk)(unsafe.Pointer(b1)).Fnins)*16
@@ -17043,7 +17041,7 @@ func s_regtoa(tls *libc.TLS, qbe *_QBE, reg int32, sz int32) (r uintptr) {
 	bp := tls.Alloc(16)
 	defer tls.Free(16)
 	if reg >= int32(_XMM0) {
-		libc.X__builtin___sprintf_chk(tls, uintptr(unsafe.Pointer(&qbe.s_buf)), 0, ^___predefined_size_t(0), __ccgo_ts+7054, libc.VaList(bp+8, reg-int32(_XMM0)))
+		libc.Xsprintf(tls, uintptr(unsafe.Pointer(&qbe.s_buf)), __ccgo_ts+7054, libc.VaList(bp+8, reg-int32(_XMM0)))
 		return uintptr(unsafe.Pointer(&qbe.s_buf))
 	} else {
 		return *(*uintptr)(unsafe.Pointer(uintptr(unsafe.Pointer(&qbe.s_rname)) + uintptr(reg)*32 + uintptr(sz)*8))
@@ -17081,13 +17079,13 @@ func s_emitcopy(tls *libc.TLS, qbe *_QBE, r1 _Ref, r2 _Ref, k int32, e uintptr) 
 func s_emitf(tls *libc.TLS, qbe *_QBE, s uintptr, i uintptr, e uintptr) {
 	bp := tls.Alloc(80)
 	defer tls.Free(80)
-	var c, v5, v7 int8
-	var m, v24, v53, v6, v8 uintptr
-	var sz, v23, v28, v3, v30, v41, v43, v47, v51, v57, v59 int32
-	var v1, v2, v25, v26, v27, v38, v39, v40, v45, v46, v49, v50, v54, v55, v56 _Ref
+	var c, v5 int8
+	var m, v6 uintptr
+	var sz, v23, v3 int32
+	var v1, v2, v25 _Ref
 	var _ /* off at bp+16 */ _Con
 	var _ /* ref at bp+12 */ _Ref
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = c, m, sz, v1, v2, v23, v24, v25, v26, v27, v28, v3, v30, v38, v39, v40, v41, v43, v45, v46, v47, v49, v5, v50, v51, v53, v54, v55, v56, v57, v59, v6, v7, v8
+	_, _, _, _, _, _, _, _, _, _ = c, m, sz, v1, v2, v23, v25, v3, v5, v6
 	switch int32(*(*int8)(unsafe.Pointer(s))) {
 	case int32('+'):
 		v1 = *(*_Ref)(unsafe.Pointer(i + 8 + 1*4))
@@ -17374,11 +17372,11 @@ func s_emitins(tls *libc.TLS, qbe *_QBE, _i _Ins, e uintptr) {
 	*(*_Ins)(unsafe.Pointer(bp + 12)) = _i
 	var con, sym, v98 uintptr
 	var ineg _Ins
-	var o, t0, v102, v104, v108, v18, v20, v25, v27, v33, v35, v40, v44, v49, v53, v57, v61, v66, v71, v73, v78, v80, v85, v87, v89, v93, v95 int32
-	var r1, v100, v101, v106, v107, v15, v16, v17, v22, v23, v24, v30, v31, v32, v38, v39, v42, v43, v47, v48, v51, v52, v55, v56, v59, v60, v64, v65, v68, v69, v70, v75, v76, v77, v82, v83, v84, v90, v91, v92, v99 _Ref
+	var o, t0, v18, v20, v25, v27 int32
+	var r1, v15, v16, v17, v22, v23, v24 _Ref
 	var val _int64_t
-	var v29, v37, v46, v63, v97 bool
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = con, ineg, o, r1, sym, t0, val, v100, v101, v102, v104, v106, v107, v108, v15, v16, v17, v18, v20, v22, v23, v24, v25, v27, v29, v30, v31, v32, v33, v35, v37, v38, v39, v40, v42, v43, v44, v46, v47, v48, v49, v51, v52, v53, v55, v56, v57, v59, v60, v61, v63, v64, v65, v66, v68, v69, v70, v71, v73, v75, v76, v77, v78, v80, v82, v83, v84, v85, v87, v89, v90, v91, v92, v93, v95, v97, v98, v99
+	var v29, v37 bool
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = con, ineg, o, r1, sym, t0, val, v15, v16, v17, v18, v20, v22, v23, v24, v25, v27, v29, v37, v98
 	switch int32(*(*uint32)(unsafe.Pointer(bp + 12 + 0)) & 0x3fffffff >> 0) {
 	default:
 		goto _1
@@ -18304,9 +18302,9 @@ func s_argsclass1(tls *libc.TLS, qbe *_QBE, i0 uintptr, i1 uintptr, ac uintptr, 
 }
 
 func s_rarg1(tls *libc.TLS, qbe *_QBE, ty int32, ni uintptr, ns uintptr) (r _Ref) {
-	var v1, v3 int32
-	var v2, v4 uintptr
-	_, _, _, _ = v1, v2, v3, v4
+	var v1 int32
+	var v2 uintptr
+	_, _ = v1, v2
 	if ty>>int32(1) == 0 {
 		v2 = ni
 		v1 = *(*int32)(unsafe.Pointer(v2))
@@ -18328,10 +18326,10 @@ func s_rarg1(tls *libc.TLS, qbe *_QBE, ty int32, ni uintptr, ns uintptr) (r _Ref
 func s_retr1(tls *libc.TLS, qbe *_QBE, reg uintptr, aret uintptr) (r int32) {
 	bp := tls.Alloc(16)
 	defer tls.Free(16)
-	var ca, k, n, v1, v3 int32
+	var ca, k, n, v1 int32
 	var v4 uintptr
 	var _ /* nr at bp+0 */ [2]int32
-	_, _, _, _, _, _ = ca, k, n, v1, v3, v4
+	_, _, _, _, _ = ca, k, n, v1, v4
 	v1 = libc.Int32FromInt32(0)
 	(*(*[2]int32)(unsafe.Pointer(bp)))[int32(1)] = v1
 	(*(*[2]int32)(unsafe.Pointer(bp)))[0] = v1
@@ -18361,13 +18359,13 @@ func s_selpar1(tls *libc.TLS, qbe *_QBE, fn uintptr, i0 uintptr, i1 uintptr) (r1
 	bp := tls.Alloc(64)
 	defer tls.Free(64)
 	var a1, ac, i uintptr
-	var al, fa, s, v1, v3, v7 int32
+	var al, fa, s, v1 int32
 	var r, v5, v6 _Ref
 	var _ /* aret at bp+8 */ _AClass
 	var _ /* env at bp+56 */ _Ref
 	var _ /* ni at bp+48 */ int32
 	var _ /* ns at bp+52 */ int32
-	_, _, _, _, _, _, _, _, _, _, _, _ = a1, ac, al, fa, i, r, s, v1, v3, v5, v6, v7
+	_, _, _, _, _, _, _, _, _, _ = a1, ac, al, fa, i, r, s, v1, v5, v6
 	*(*_Ref)(unsafe.Pointer(bp + 56)) = _Ref{}
 	ac = x_alloc(tls, qbe, libc.Uint64FromInt64((int64(i1)-int64(i0))/16)*uint64(40))
 	qbe.x_curi = uintptr(unsafe.Pointer(&qbe.x_insb)) + uintptr(_NIns)*16
@@ -18535,15 +18533,15 @@ func s_selcall1(tls *libc.TLS, qbe *_QBE, fn uintptr, i0 uintptr, i1 uintptr, ra
 	bp := tls.Alloc(80)
 	defer tls.Free(80)
 	var a1, ac, i, ra, v6 uintptr
-	var al, ca, v11, v14, v16, v3, v9 int32
+	var al, ca, v3 int32
 	var off, stk _uint
-	var r, r1, r2, v1, v12, v13, v2, v7, v8 _Ref
+	var r, r1, r2, v1, v2 _Ref
 	var _ /* aret at bp+8 */ _AClass
 	var _ /* env at bp+64 */ _Ref
 	var _ /* ni at bp+48 */ int32
 	var _ /* ns at bp+52 */ int32
 	var _ /* reg at bp+56 */ [2]_Ref
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = a1, ac, al, ca, i, off, r, r1, r2, ra, stk, v1, v11, v12, v13, v14, v16, v2, v3, v6, v7, v8, v9
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = a1, ac, al, ca, i, off, r, r1, r2, ra, stk, v1, v2, v3, v6
 	*(*_Ref)(unsafe.Pointer(bp + 64)) = _Ref{}
 	ac = x_alloc(tls, qbe, libc.Uint64FromInt64((int64(i1)-int64(i0))/16)*uint64(40))
 	v1 = *(*_Ref)(unsafe.Pointer(i1 + 8 + 1*4))
@@ -18819,10 +18817,10 @@ func s_chpred1(tls *libc.TLS, qbe *_QBE, b uintptr, bp uintptr, bp1 uintptr) {
 }
 
 func s_selvaarg1(tls *libc.TLS, qbe *_QBE, fn uintptr, b uintptr, i uintptr) {
-	var ap, c, c16, c4, c8, loc, lreg, lstk, nr, r0, r1, v1, v2, v4 _Ref
+	var ap, c, c16, c4, c8, loc, lreg, lstk, nr, r0, r1, v1 _Ref
 	var b0, breg, bstk uintptr
 	var isint, v3 int32
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = ap, b0, breg, bstk, c, c16, c4, c8, isint, loc, lreg, lstk, nr, r0, r1, v1, v2, v3, v4
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = ap, b0, breg, bstk, c, c16, c4, c8, isint, loc, lreg, lstk, nr, r0, r1, v1, v3
 	c4 = x_getcon(tls, qbe, int64(4), fn)
 	c8 = x_getcon(tls, qbe, int64(8), fn)
 	c16 = x_getcon(tls, qbe, int64(16), fn)
@@ -18937,10 +18935,10 @@ func s_selvaarg1(tls *libc.TLS, qbe *_QBE, fn uintptr, b uintptr, i uintptr) {
 func s_amd64_goabi0_abi(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 	bp := tls.Alloc(16)
 	defer tls.Free(16)
-	var b, i, i0, v3, v5 uintptr
+	var b, i, i0, v3 uintptr
 	var fa, ioff, n0, n1 int32
 	var _ /* ral at bp+0 */ uintptr
-	_, _, _, _, _, _, _, _, _ = b, fa, i, i0, ioff, n0, n1, v3, v5
+	_, _, _, _, _, _, _, _ = b, fa, i, i0, ioff, n0, n1, v3
 	b = (*_Fn)(unsafe.Pointer(fn)).Fstart
 	for {
 		if !(b != 0) {
@@ -19188,15 +19186,15 @@ func s_fixarg1(tls *libc.TLS, qbe *_QBE, r1 uintptr, k int32, i uintptr, fn uint
 	bp := tls.Alloc(160)
 	defer tls.Free(160)
 	var m, v12 uintptr
-	var n, op, s, v11, v13, v17, v19, v2, v24, v26, v32, v34, v38, v6, v8 int32
-	var r11, r2, r3, v1, v14, v15, v16, v21, v22, v23, v29, v3, v30, v31, v36, v37, v4, v5 _Ref
-	var v10, v28 bool
+	var n, op, s, v2, v6 int32
+	var r11, r2, r3, v1, v3, v4 _Ref
+	var v10 bool
 	var _ /* a at bp+48 */ _Addr
 	var _ /* buf at bp+12 */ [32]int8
 	var _ /* c at bp+128 */ uintptr
 	var _ /* cc at bp+96 */ _Con
 	var _ /* r0 at bp+136 */ _Ref
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = m, n, op, r11, r2, r3, s, v1, v10, v11, v12, v13, v14, v15, v16, v17, v19, v2, v21, v22, v23, v24, v26, v28, v29, v3, v30, v31, v32, v34, v36, v37, v38, v4, v5, v6, v8
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _ = m, n, op, r11, r2, r3, s, v1, v10, v12, v2, v3, v4, v6
 	v1 = *(*_Ref)(unsafe.Pointer(r1))
 	*(*_Ref)(unsafe.Pointer(bp + 136)) = v1
 	r11 = v1
@@ -19237,7 +19235,7 @@ func s_fixarg1(tls *libc.TLS, qbe *_QBE, r1 uintptr, k int32, i uintptr, fn uint
 		*(*int32)(unsafe.Pointer(v12)) = *(*int32)(unsafe.Pointer(v12)) + 1
 		v2 = *(*int32)(unsafe.Pointer(v12))
 		x_vgrow(tls, qbe, fn+24, libc.Uint64FromInt32(v2))
-		libc.X__builtin___memset_chk(tls, bp+48, 0, uint64(48), ^___predefined_size_t(0))
+		libc.Xmemset(tls, bp+48, 0, uint64(48))
 		(*(*_Addr)(unsafe.Pointer(bp + 48))).Foffset.Ftype1 = int32(_CAddr)
 		if k&int32(1) != 0 {
 			v2 = int32(8)
@@ -19250,7 +19248,7 @@ func s_fixarg1(tls *libc.TLS, qbe *_QBE, r1 uintptr, k int32, i uintptr, fn uint
 		 * target variant
 		 */
 		/// sprintf(buf, "\"%sfp%d\"", T.asloc, n);
-		libc.X__builtin___sprintf_chk(tls, bp+12, 0, ^___predefined_size_t(0), __ccgo_ts+7856, libc.VaList(bp+152, n))
+		libc.Xsprintf(tls, bp+12, __ccgo_ts+7856, libc.VaList(bp+152, n))
 		(*(*_Addr)(unsafe.Pointer(bp + 48))).Foffset.Fsym.Fid = x_intern(tls, qbe, bp+12)
 		*(*_Mem)(unsafe.Pointer((*_Fn)(unsafe.Pointer(fn)).Fmem + uintptr((*_Fn)(unsafe.Pointer(fn)).Fnmem-int32(1))*48)) = *(*_Addr)(unsafe.Pointer(bp + 48))
 	} else {
@@ -19600,13 +19598,13 @@ func s_seljmp1(tls *libc.TLS, qbe *_QBE, b1 uintptr, fn uintptr) {
 	bp := tls.Alloc(32)
 	defer tls.Free(32)
 	var fi, t uintptr
-	var swap, v11, v16, v18, v25, v27, v3, v9 int32
-	var v1, v13, v14, v15, v2, v22, v23, v24, v6, v7, v8 _Ref
-	var v20, v21, v5 bool
+	var swap, v11, v16, v3, v9 int32
+	var v1, v13, v2, v6, v7, v8 _Ref
+	var v20, v5 bool
 	var _ /* c at bp+24 */ int32
 	var _ /* k at bp+28 */ int32
 	var _ /* r at bp+20 */ _Ref
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = fi, swap, t, v1, v11, v13, v14, v15, v16, v18, v2, v20, v21, v22, v23, v24, v25, v27, v3, v5, v6, v7, v8, v9
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = fi, swap, t, v1, v11, v13, v16, v2, v20, v3, v5, v6, v7, v8, v9
 	if int32((*_Blk)(unsafe.Pointer(b1)).Fjmp.Ftype1) == int32(_Jret0) || int32((*_Blk)(unsafe.Pointer(b1)).Fjmp.Ftype1) == int32(_Jjmp) || int32((*_Blk)(unsafe.Pointer(b1)).Fjmp.Ftype1) == int32(_Jhlt) {
 		return
 	}
@@ -19761,15 +19759,15 @@ func s_amatch1(tls *libc.TLS, qbe *_QBE, a1 uintptr, tn uintptr, r1 _Ref, fn uin
 	bp := tls.Alloc(80)
 	defer tls.Free(80)
 	var c, p uintptr
-	var n, s, v11, v15, v20, v22, v26, v4, v6 int32
-	var v1, v10, v13, v14, v17, v18, v19, v2, v24, v25, v3, v9 _Ref
+	var n, s, v4, v6 int32
+	var v1, v2, v3 _Ref
 	var _ /* co at bp+48 */ _Con
 	var _ /* rb at bp+16 */ _Ref
 	var _ /* ri at bp+20 */ _Ref
 	var _ /* ro at bp+12 */ _Ref
 	var _ /* rs at bp+24 */ _Ref
 	var _ /* v at bp+28 */ [4]_Ref
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = c, n, p, s, v1, v10, v11, v13, v14, v15, v17, v18, v19, v2, v20, v22, v24, v25, v26, v3, v4, v6, v9
+	_, _, _, _, _, _, _, _, _ = c, n, p, s, v1, v2, v3, v4, v6
 	v1 = r1
 	*(*_Ref)(unsafe.Pointer(bp + 8)) = v1
 	v2 = v1
@@ -19790,7 +19788,7 @@ _7:
 		return 0
 	}
 	n = s_refn1(tls, qbe, r1, tn, (*_Fn)(unsafe.Pointer(fn)).Fcon)
-	libc.X__builtin___memset_chk(tls, bp+28, 0, uint64(16), ^___predefined_size_t(0))
+	libc.Xmemset(tls, bp+28, 0, uint64(16))
 	p = uintptr(unsafe.Pointer(&qbe.s_pat1))
 	for {
 		if !(*(*int32)(unsafe.Pointer(p)) >= 0) {
@@ -19808,7 +19806,7 @@ _7:
 	if *(*int32)(unsafe.Pointer(p)) < 0 {
 		(*(*[4]_Ref)(unsafe.Pointer(bp + 28)))[int32(1)] = r1
 	}
-	libc.X__builtin___memset_chk(tls, bp+48, 0, uint64(32), ^___predefined_size_t(0))
+	libc.Xmemset(tls, bp+48, 0, uint64(32))
 	*(*_Ref)(unsafe.Pointer(bp + 12)) = (*(*[4]_Ref)(unsafe.Pointer(bp + 28)))[0]
 	*(*_Ref)(unsafe.Pointer(bp + 16)) = s_adisp1(tls, qbe, bp+48, tn, (*(*[4]_Ref)(unsafe.Pointer(bp + 28)))[int32(1)], fn, int32(1))
 	*(*_Ref)(unsafe.Pointer(bp + 20)) = (*(*[4]_Ref)(unsafe.Pointer(bp + 28)))[int32(2)]
@@ -19896,12 +19894,12 @@ _27:
 func s_seladdr1(tls *libc.TLS, qbe *_QBE, r1 uintptr, tn uintptr, fn uintptr) {
 	bp := tls.Alloc(64)
 	defer tls.Free(64)
-	var r0, v1, v12, v13, v16, v17, v18, v2, v3, v8, v9 _Ref
-	var v10, v14, v19, v21, v24, v4, v6 int32
+	var r0, v1, v12, v13, v2, v3, v8, v9 _Ref
+	var v10, v14, v4, v6 int32
 	var v23 bool
 	var v25 uintptr
 	var _ /* a at bp+16 */ _Addr
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = r0, v1, v10, v12, v13, v14, v16, v17, v18, v19, v2, v21, v23, v24, v25, v3, v4, v6, v8, v9
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _ = r0, v1, v10, v12, v13, v14, v2, v23, v25, v3, v4, v6, v8, v9
 	r0 = *(*_Ref)(unsafe.Pointer(r1))
 	v1 = r0
 	*(*_Ref)(unsafe.Pointer(bp + 8)) = v1
@@ -19920,7 +19918,7 @@ _5:
 	goto _7
 _7:
 	if v6 == int32(_RTmp) {
-		libc.X__builtin___memset_chk(tls, bp+16, 0, uint64(48), ^___predefined_size_t(0))
+		libc.Xmemset(tls, bp+16, 0, uint64(48))
 		if !(s_amatch1(tls, qbe, bp+16, tn, r0, fn) != 0) {
 			return
 		}
@@ -19991,15 +19989,15 @@ func s_sel1(tls *libc.TLS, qbe *_QBE, _i _Ins, tn uintptr, fn uintptr) {
 	bp := tls.Alloc(64)
 	defer tls.Free(64)
 	*(*_Ins)(unsafe.Pointer(bp + 12)) = _i
-	var i0, i1, v73, v82 uintptr
-	var j, k, sh, swap, v4, v53, v55, v6, v60, v62, v67, v69, v78, v80 int32
-	var r1, v1, v2, v3, v50, v51, v52, v57, v58, v59, v64, v65, v66, v75, v76, v77 _Ref
+	var i0, i1, v73 uintptr
+	var j, k, sh, swap, v4, v6 int32
+	var r1, v1, v2, v3 _Ref
 	var tmp [7]_Ref
 	var v83 bool
 	var _ /* kc at bp+36 */ int32
 	var _ /* r0 at bp+28 */ _Ref
 	var _ /* x at bp+32 */ int32
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = i0, i1, j, k, r1, sh, swap, tmp, v1, v2, v3, v4, v50, v51, v52, v53, v55, v57, v58, v59, v6, v60, v62, v64, v65, v66, v67, v69, v73, v75, v76, v77, v78, v80, v82, v83
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = i0, i1, j, k, r1, sh, swap, tmp, v1, v2, v3, v4, v6, v73, v83
 	v1 = (*(*_Ins)(unsafe.Pointer(bp + 12))).Fto
 	*(*_Ref)(unsafe.Pointer(bp + 8)) = v1
 	v2 = v1
@@ -20530,10 +20528,10 @@ func s_goabi0_isel(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 	defer tls.Free(64)
 	var a1 _uint
 	var al, n, v6, v8 int32
-	var b1, i, num, p, sb, v10, v16 uintptr
+	var b1, i, num, p, sb, v10 uintptr
 	var sz _int64_t
 	var v3, v4, v5 _Ref
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = a1, al, b1, i, n, num, p, sb, sz, v10, v16, v3, v4, v5, v6, v8
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = a1, al, b1, i, n, num, p, sb, sz, v10, v3, v4, v5, v6, v8
 	/* assign slots to fast allocs */
 	b1 = (*_Fn)(unsafe.Pointer(fn)).Fstart
 	/* specific to NAlign == 3 */ /* or change n=4 and sz /= 4 below */
@@ -20640,7 +20638,7 @@ func s_goabi0_isel(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 			;
 			sb += 8
 		}
-		libc.X__builtin___memset_chk(tls, num, 0, libc.Uint64FromInt32(n)*uint64(12), ^___predefined_size_t(0))
+		libc.Xmemset(tls, num, 0, libc.Uint64FromInt32(n)*uint64(12))
 		s_anumber1(tls, qbe, num, b1, (*_Fn)(unsafe.Pointer(fn)).Fcon)
 		s_seljmp1(tls, qbe, b1, fn)
 		i = (*_Blk)(unsafe.Pointer(b1)).Fins + uintptr((*_Blk)(unsafe.Pointer(b1)).Fnins)*16
@@ -20726,7 +20724,7 @@ func s_regtoa1(tls *libc.TLS, qbe *_QBE, reg int32, sz int32) (r uintptr) {
 	bp := tls.Alloc(16)
 	defer tls.Free(16)
 	if reg >= int32(_XMM0) {
-		libc.X__builtin___sprintf_chk(tls, uintptr(unsafe.Pointer(&qbe.s_buf1)), 0, ^___predefined_size_t(0), __ccgo_ts+7921, libc.VaList(bp+8, reg-int32(_XMM0)))
+		libc.Xsprintf(tls, uintptr(unsafe.Pointer(&qbe.s_buf1)), __ccgo_ts+7921, libc.VaList(bp+8, reg-int32(_XMM0)))
 		return uintptr(unsafe.Pointer(&qbe.s_buf1))
 	} else {
 		return *(*uintptr)(unsafe.Pointer(uintptr(unsafe.Pointer(&qbe.s_rname1)) + uintptr(reg)*32 + uintptr(sz)*8))
@@ -20909,13 +20907,13 @@ func s_emitcon1(tls *libc.TLS, qbe *_QBE, con uintptr, e uintptr) (r int8) {
 func s_emitf1(tls *libc.TLS, qbe *_QBE, s uintptr, i uintptr, e uintptr) {
 	bp := tls.Alloc(80)
 	defer tls.Free(80)
-	var c, fpsp, v5, v7 int8
-	var m, v24, v53, v6, v8 uintptr
-	var sz, v23, v28, v3, v30, v41, v43, v47, v51, v57, v59 int32
-	var v1, v2, v25, v26, v27, v38, v39, v40, v45, v46, v49, v50, v54, v55, v56 _Ref
+	var c, v5 int8
+	var m, v6 uintptr
+	var sz, v23, v3 int32
+	var v1, v2, v25 _Ref
 	var _ /* off at bp+16 */ _Con
 	var _ /* ref at bp+12 */ _Ref
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = c, fpsp, m, sz, v1, v2, v23, v24, v25, v26, v27, v28, v3, v30, v38, v39, v40, v41, v43, v45, v46, v47, v49, v5, v50, v51, v53, v54, v55, v56, v57, v59, v6, v7, v8
+	_, _, _, _, _, _, _, _, _, _ = c, m, sz, v1, v2, v23, v25, v3, v5, v6
 	switch int32(*(*int8)(unsafe.Pointer(s))) {
 	case int32('+'):
 		v1 = *(*_Ref)(unsafe.Pointer(i + 8 + 1*4))
@@ -21213,11 +21211,11 @@ func s_emitins1(tls *libc.TLS, qbe *_QBE, _i _Ins, e uintptr) {
 	*(*_Ins)(unsafe.Pointer(bp + 12)) = _i
 	var con, sym, v98 uintptr
 	var ineg _Ins
-	var o, t0, v102, v104, v108, v18, v20, v25, v27, v33, v35, v40, v44, v49, v53, v57, v61, v66, v71, v73, v78, v80, v85, v87, v89, v93, v95 int32
-	var r1, v100, v101, v106, v107, v15, v16, v17, v22, v23, v24, v30, v31, v32, v38, v39, v42, v43, v47, v48, v51, v52, v55, v56, v59, v60, v64, v65, v68, v69, v70, v75, v76, v77, v82, v83, v84, v90, v91, v92, v99 _Ref
+	var o, t0, v18, v20, v25, v27 int32
+	var r1, v15, v16, v17, v22, v23, v24 _Ref
 	var val _int64_t
-	var v29, v37, v46, v63, v97 bool
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = con, ineg, o, r1, sym, t0, val, v100, v101, v102, v104, v106, v107, v108, v15, v16, v17, v18, v20, v22, v23, v24, v25, v27, v29, v30, v31, v32, v33, v35, v37, v38, v39, v40, v42, v43, v44, v46, v47, v48, v49, v51, v52, v53, v55, v56, v57, v59, v60, v61, v63, v64, v65, v66, v68, v69, v70, v71, v73, v75, v76, v77, v78, v80, v82, v83, v84, v85, v87, v89, v90, v91, v92, v93, v95, v97, v98, v99
+	var v29, v37 bool
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = con, ineg, o, r1, sym, t0, val, v15, v16, v17, v18, v20, v22, v23, v24, v25, v27, v29, v37, v98
 	switch int32(*(*uint32)(unsafe.Pointer(bp + 12 + 0)) & 0x3fffffff >> 0) {
 	default:
 		goto _1
@@ -22258,8 +22256,8 @@ func s_typclass2(tls *libc.TLS, qbe *_QBE, c uintptr, t uintptr, gp uintptr, fp 
 	var hfasz, sz _uint64_t
 	var n _uint
 	var v1 int32
-	var v2, v4, v5, v7 uintptr
-	_, _, _, _, _, _, _, _ = hfasz, n, sz, v1, v2, v4, v5, v7
+	var v2 uintptr
+	_, _, _, _, _ = hfasz, n, sz, v1, v2
 	sz = ((*_Typ)(unsafe.Pointer(t)).Fsize + uint64(7)) & libc.Uint64FromInt32(-libc.Int32FromInt32(8))
 	(*_Class)(unsafe.Pointer(c)).Ft = t
 	(*_Class)(unsafe.Pointer(c)).Fclass = 0
@@ -22436,9 +22434,9 @@ func s_selret2(tls *libc.TLS, qbe *_QBE, b uintptr, fn uintptr) {
 }
 
 func s_argsclass2(tls *libc.TLS, qbe *_QBE, i0 uintptr, i1 uintptr, carg uintptr) (r int32) {
-	var c, fp, gp, i, v19, v20, v21, v22, v23 uintptr
+	var c, fp, gp, i, v19 uintptr
 	var envc, nfp, ngp, va int32
-	_, _, _, _, _, _, _, _, _, _, _, _, _ = c, envc, fp, gp, i, nfp, ngp, va, v19, v20, v21, v22, v23
+	_, _, _, _, _, _, _, _, _ = c, envc, fp, gp, i, nfp, ngp, va, v19
 	va = 0
 	envc = 0
 	gp = uintptr(unsafe.Pointer(&qbe.s_gpreg))
@@ -22595,8 +22593,8 @@ func x_arm64_retregs(tls *libc.TLS, qbe *_QBE, _r _Ref, p uintptr) (r _bits) {
 	defer tls.Free(16)
 	*(*_Ref)(unsafe.Pointer(bp)) = _r
 	var b _bits
-	var nfp, ngp, v1, v2 int32
-	_, _, _, _, _ = b, nfp, ngp, v1, v2
+	var nfp, ngp, v1 int32
+	_, _, _, _ = b, nfp, ngp, v1
 	ngp = int32(*(*uint32)(unsafe.Pointer(bp + 0))&0xfffffff8>>3) & int32(3)
 	nfp = int32(*(*uint32)(unsafe.Pointer(bp + 0))&0xfffffff8>>3) >> libc.Int32FromInt32(2) & int32(7)
 	if p != 0 {
@@ -22628,8 +22626,8 @@ func x_arm64_argregs(tls *libc.TLS, qbe *_QBE, _r _Ref, p uintptr) (r _bits) {
 	defer tls.Free(16)
 	*(*_Ref)(unsafe.Pointer(bp)) = _r
 	var b _bits
-	var nfp, ngp, x8, x9, v1, v2 int32
-	_, _, _, _, _, _, _ = b, nfp, ngp, x8, x9, v1, v2
+	var nfp, ngp, x8, x9, v1 int32
+	_, _, _, _, _, _ = b, nfp, ngp, x8, x9, v1
 	ngp = int32(*(*uint32)(unsafe.Pointer(bp + 0))&0xfffffff8>>3) >> libc.Int32FromInt32(5) & int32(15)
 	nfp = int32(*(*uint32)(unsafe.Pointer(bp + 0))&0xfffffff8>>3) >> libc.Int32FromInt32(9) & int32(15)
 	x8 = int32(*(*uint32)(unsafe.Pointer(bp + 0))&0xfffffff8>>3) >> libc.Int32FromInt32(13) & int32(1)
@@ -23067,10 +23065,10 @@ func s_apple_selvaarg(tls *libc.TLS, qbe *_QBE, fn uintptr, b uintptr, i uintptr
 }
 
 func s_arm64_selvaarg(tls *libc.TLS, qbe *_QBE, fn uintptr, b uintptr, i uintptr) {
-	var ap, c16, c24, c28, c8, loc, lreg, lstk, nr, r0, r1, v1, v2, v3, v4 _Ref
+	var ap, c16, c24, c28, c8, loc, lreg, lstk, nr, r0, r1, v1 _Ref
 	var b0, breg, bstk uintptr
 	var isgp int32
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = ap, b0, breg, bstk, c16, c24, c28, c8, isgp, loc, lreg, lstk, nr, r0, r1, v1, v2, v3, v4
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = ap, b0, breg, bstk, c16, c24, c28, c8, isgp, loc, lreg, lstk, nr, r0, r1, v1
 	c8 = x_getcon(tls, qbe, int64(8), fn)
 	c16 = x_getcon(tls, qbe, int64(16), fn)
 	c24 = x_getcon(tls, qbe, int64(24), fn)
@@ -23221,11 +23219,11 @@ func s_arm64_selvastart(tls *libc.TLS, qbe *_QBE, fn uintptr, p _Params, ap _Ref
 func x_arm64_abi(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 	bp := tls.Alloc(16)
 	defer tls.Free(16)
-	var b, i, i0, v3, v5 uintptr
+	var b, i, i0, v3 uintptr
 	var ioff, n0, n1 int32
 	var p _Params
 	var _ /* il at bp+0 */ uintptr
-	_, _, _, _, _, _, _, _, _ = b, i, i0, ioff, n0, n1, p, v3, v5
+	_, _, _, _, _, _, _, _ = b, i, i0, ioff, n0, n1, p, v3
 	b = (*_Fn)(unsafe.Pointer(fn)).Fstart
 	for {
 		if !(b != 0) {
@@ -23375,10 +23373,10 @@ func x_arm64_abi(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 //	 * and returns
 //	 */
 func x_apple_extsb(tls *libc.TLS, qbe *_QBE, fn uintptr) {
-	var b, i, i0, i1, v3, v5, v7, v9 uintptr
+	var b, i, i0, i1, v3 uintptr
 	var j, op int32
 	var r _Ref
-	_, _, _, _, _, _, _, _, _, _, _ = b, i, i0, i1, j, op, r, v3, v5, v7, v9
+	_, _, _, _, _, _, _, _ = b, i, i0, i1, j, op, r, v3
 	b = (*_Fn)(unsafe.Pointer(fn)).Fstart
 	for {
 		if !(b != 0) {
@@ -23547,12 +23545,12 @@ func s_fixarg2(tls *libc.TLS, qbe *_QBE, pr uintptr, k int32, phi int32, fn uint
 	bp := tls.Alloc(112)
 	defer tls.Free(112)
 	var c, v10 uintptr
-	var n, s, v4, v6, v8, v9 int32
+	var n, s, v4, v6 int32
 	var r1, r2, r3, v1, v2, v3 _Ref
 	var _ /* buf at bp+12 */ [32]int8
 	var _ /* cc at bp+48 */ _Con
 	var _ /* r0 at bp+80 */ _Ref
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _ = c, n, r1, r2, r3, s, v1, v10, v2, v3, v4, v6, v8, v9
+	_, _, _, _, _, _, _, _, _, _, _, _ = c, n, r1, r2, r3, s, v1, v10, v2, v3, v4, v6
 	*(*_Ref)(unsafe.Pointer(bp + 80)) = *(*_Ref)(unsafe.Pointer(pr))
 	v1 = *(*_Ref)(unsafe.Pointer(bp + 80))
 	*(*_Ref)(unsafe.Pointer(bp + 8)) = v1
@@ -23622,7 +23620,7 @@ _7:
 			v4 = *(*int32)(unsafe.Pointer(v10))
 			x_vgrow(tls, qbe, fn+16, libc.Uint64FromInt32(v4))
 			c = (*_Fn)(unsafe.Pointer(fn)).Fcon + uintptr((*_Fn)(unsafe.Pointer(fn)).Fncon-int32(1))*32
-			libc.X__builtin___sprintf_chk(tls, bp+12, 0, ^___predefined_size_t(0), __ccgo_ts+5597, libc.VaList(bp+96, uintptr(unsafe.Pointer(&qbe.x_T))+136, n))
+			libc.Xsprintf(tls, bp+12, __ccgo_ts+5597, libc.VaList(bp+96, uintptr(unsafe.Pointer(&qbe.x_T))+136, n))
 			*(*_Con)(unsafe.Pointer(c)) = _Con{
 				Ftype1: int32(_CAddr),
 			}
@@ -23652,11 +23650,11 @@ func s_selcmp2(tls *libc.TLS, qbe *_QBE, arg uintptr, k int32, fn uintptr) (r in
 	bp := tls.Alloc(32)
 	defer tls.Free(32)
 	var c, iarg uintptr
-	var cmp, fix, swap, v11, v13, v4, v6 int32
-	var v1, v10, v2, v3, v8, v9 _Ref
+	var cmp, fix, swap, v4, v6 int32
+	var v1, v2, v3 _Ref
 	var _ /* n at bp+16 */ _int64_t
 	var _ /* r at bp+12 */ _Ref
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = c, cmp, fix, iarg, swap, v1, v10, v11, v13, v2, v3, v4, v6, v8, v9
+	_, _, _, _, _, _, _, _, _, _ = c, cmp, fix, iarg, swap, v1, v2, v3, v4, v6
 	if k>>int32(1) == int32(1) {
 		x_emit(tls, qbe, int32(_Oafcmp), k, _Ref{}, *(*_Ref)(unsafe.Pointer(arg)), *(*_Ref)(unsafe.Pointer(arg + 1*4)))
 		iarg = qbe.x_curi + 8
@@ -23736,9 +23734,9 @@ func s_callable(tls *libc.TLS, qbe *_QBE, _r _Ref, fn uintptr) (r int32) {
 	defer tls.Free(16)
 	*(*_Ref)(unsafe.Pointer(bp + 12)) = _r
 	var c uintptr
-	var v1, v10, v2, v3, v8, v9 _Ref
-	var v11, v13, v4, v6 int32
-	_, _, _, _, _, _, _, _, _, _, _ = c, v1, v10, v11, v13, v2, v3, v4, v6, v8, v9
+	var v1, v2, v3 _Ref
+	var v4, v6 int32
+	_, _, _, _, _, _ = c, v1, v2, v3, v4, v6
 	v1 = *(*_Ref)(unsafe.Pointer(bp + 12))
 	*(*_Ref)(unsafe.Pointer(bp + 8)) = v1
 	v2 = v1
@@ -23881,11 +23879,11 @@ func x_arm64_isel(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 	bp := tls.Alloc(64)
 	defer tls.Free(64)
 	var al, n _uint
-	var b1, i, p, sb, v10, v16 uintptr
+	var b1, i, p, sb, v10 uintptr
 	var sz _int64_t
 	var v3, v4, v5 _Ref
 	var v6, v8 int32
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _ = al, b1, i, n, p, sb, sz, v10, v16, v3, v4, v5, v6, v8
+	_, _, _, _, _, _, _, _, _, _, _, _, _ = al, b1, i, n, p, sb, sz, v10, v3, v4, v5, v6, v8
 	/* assign slots to fast allocs */
 	b1 = (*_Fn)(unsafe.Pointer(fn)).Fstart
 	/* specific to NAlign == 3 */ /* or change n=4 and sz /= 4 below */
@@ -24020,7 +24018,7 @@ func s_rname2(tls *libc.TLS, qbe *_QBE, r int32, k int32) (r1 uintptr) {
 	bp := tls.Alloc(16)
 	defer tls.Free(16)
 	if r == int32(_SP) {
-		libc.X__builtin___sprintf_chk(tls, uintptr(unsafe.Pointer(&qbe.s_buf2)), 0, ^___predefined_size_t(0), __ccgo_ts+6992, 0)
+		libc.Xsprintf(tls, uintptr(unsafe.Pointer(&qbe.s_buf2)), __ccgo_ts+6992, 0)
 	} else {
 		if int32(_R0) <= r && r <= int32(_LR) {
 			switch k {
@@ -24028,11 +24026,11 @@ func s_rname2(tls *libc.TLS, qbe *_QBE, r int32, k int32) (r1 uintptr) {
 				_die_(tls, qbe, __ccgo_ts+10472, __ccgo_ts+10485, 0)
 				fallthrough
 			case int32(_Kw):
-				libc.X__builtin___sprintf_chk(tls, uintptr(unsafe.Pointer(&qbe.s_buf2)), 0, ^___predefined_size_t(0), __ccgo_ts+10499, libc.VaList(bp+8, r-int32(_R0)))
+				libc.Xsprintf(tls, uintptr(unsafe.Pointer(&qbe.s_buf2)), __ccgo_ts+10499, libc.VaList(bp+8, r-int32(_R0)))
 			case int32(_Kx):
 				fallthrough
 			case int32(_Kl):
-				libc.X__builtin___sprintf_chk(tls, uintptr(unsafe.Pointer(&qbe.s_buf2)), 0, ^___predefined_size_t(0), __ccgo_ts+10503, libc.VaList(bp+8, r-int32(_R0)))
+				libc.Xsprintf(tls, uintptr(unsafe.Pointer(&qbe.s_buf2)), __ccgo_ts+10503, libc.VaList(bp+8, r-int32(_R0)))
 				break
 			}
 		} else {
@@ -24042,11 +24040,11 @@ func s_rname2(tls *libc.TLS, qbe *_QBE, r int32, k int32) (r1 uintptr) {
 					_die_(tls, qbe, __ccgo_ts+10472, __ccgo_ts+10485, 0)
 					fallthrough
 				case int32(_Ks):
-					libc.X__builtin___sprintf_chk(tls, uintptr(unsafe.Pointer(&qbe.s_buf2)), 0, ^___predefined_size_t(0), __ccgo_ts+10507, libc.VaList(bp+8, r-int32(_V0)))
+					libc.Xsprintf(tls, uintptr(unsafe.Pointer(&qbe.s_buf2)), __ccgo_ts+10507, libc.VaList(bp+8, r-int32(_V0)))
 				case int32(_Kx):
 					fallthrough
 				case int32(_Kd):
-					libc.X__builtin___sprintf_chk(tls, uintptr(unsafe.Pointer(&qbe.s_buf2)), 0, ^___predefined_size_t(0), __ccgo_ts+10511, libc.VaList(bp+8, r-int32(_V0)))
+					libc.Xsprintf(tls, uintptr(unsafe.Pointer(&qbe.s_buf2)), __ccgo_ts+10511, libc.VaList(bp+8, r-int32(_V0)))
 					break
 				}
 			} else {
@@ -24085,13 +24083,13 @@ _2:
 func s_emitf2(tls *libc.TLS, qbe *_QBE, s uintptr, i uintptr, e uintptr) {
 	bp := tls.Alloc(32)
 	defer tls.Free(32)
-	var c, k, v11, v13, v2, v20, v22, v4 int32
+	var c, k, v2, v4 int32
 	var n _uint64_t
-	var pc, v15, v3, v5, v6 uintptr
+	var pc, v3 uintptr
 	var sp _uint
-	var v10, v16, v17, v18, v19, v7, v8, v9 _Ref
+	var v7, v8, v9 _Ref
 	var _ /* r at bp+12 */ _Ref
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = c, k, n, pc, sp, v10, v11, v13, v15, v16, v17, v18, v19, v2, v20, v22, v3, v4, v5, v6, v7, v8, v9
+	_, _, _, _, _, _, _, _, _, _, _ = c, k, n, pc, sp, v2, v3, v4, v7, v8, v9
 	fputc(tls, qbe, int32('\t'), (*_E1)(unsafe.Pointer(e)).Ff)
 	sp = uint32(0)
 	for {
@@ -24387,10 +24385,10 @@ func s_emitins2(tls *libc.TLS, qbe *_QBE, i uintptr, e uintptr) {
 	bp := tls.Alloc(80)
 	defer tls.Free(80)
 	var c, l, p, rn, v35 uintptr
-	var o, v12, v17, v19, v24, v26, v31, v33, v38 int32
-	var r1, v10, v11, v14, v15, v16, v21, v22, v23, v28, v29, v30, v36, v37 _Ref
+	var o, v12, v17 int32
+	var r1, v10, v11, v14 _Ref
 	var s _uint64_t
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = c, l, o, p, r1, rn, s, v10, v11, v12, v14, v15, v16, v17, v19, v21, v22, v23, v24, v26, v28, v29, v30, v31, v33, v35, v36, v37, v38
+	_, _, _, _, _, _, _, _, _, _, _, _, _ = c, l, o, p, r1, rn, s, v10, v11, v12, v14, v17, v35
 	switch int32(*(*uint32)(unsafe.Pointer(i + 0)) & 0x3fffffff >> 0) {
 	default:
 		goto _1
@@ -24638,9 +24636,9 @@ func x_arm64_emitfn(tls *libc.TLS, qbe *_QBE, fn uintptr, out uintptr) {
 	bp := tls.Alloc(96)
 	defer tls.Free(96)
 	var b, e, i, r, t uintptr
-	var c, lbl, n, s, v13, v4 int32
+	var c, lbl, n, s, v4 int32
 	var o _uint64_t
-	_, _, _, _, _, _, _, _, _, _, _, _ = b, c, e, i, lbl, n, o, r, s, t, v13, v4
+	_, _, _, _, _, _, _, _, _, _, _ = b, c, e, i, lbl, n, o, r, s, t, v4
 	*(*_E1)(unsafe.Pointer(bp)) = _E1{
 		Ff:  out,
 		Ffn: fn,
@@ -25053,8 +25051,8 @@ func x_rv64_retregs(tls *libc.TLS, qbe *_QBE, _r _Ref, p uintptr) (r _bits) {
 	defer tls.Free(16)
 	*(*_Ref)(unsafe.Pointer(bp)) = _r
 	var b _bits
-	var nfp, ngp, v1, v2 int32
-	_, _, _, _, _ = b, nfp, ngp, v1, v2
+	var nfp, ngp, v1 int32
+	_, _, _, _ = b, nfp, ngp, v1
 	ngp = int32(*(*uint32)(unsafe.Pointer(bp + 0))&0xfffffff8>>3) & int32(3)
 	nfp = int32(*(*uint32)(unsafe.Pointer(bp + 0))&0xfffffff8>>3) >> libc.Int32FromInt32(2) & int32(3)
 	if p != 0 {
@@ -25086,8 +25084,8 @@ func x_rv64_argregs(tls *libc.TLS, qbe *_QBE, _r _Ref, p uintptr) (r _bits) {
 	defer tls.Free(16)
 	*(*_Ref)(unsafe.Pointer(bp)) = _r
 	var b _bits
-	var nfp, ngp, t5, v1, v2 int32
-	_, _, _, _, _, _ = b, nfp, ngp, t5, v1, v2
+	var nfp, ngp, t5, v1 int32
+	_, _, _, _, _ = b, nfp, ngp, t5, v1
 	ngp = int32(*(*uint32)(unsafe.Pointer(bp + 0))&0xfffffff8>>3) >> libc.Int32FromInt32(4) & int32(15)
 	nfp = int32(*(*uint32)(unsafe.Pointer(bp + 0))&0xfffffff8>>3) >> libc.Int32FromInt32(8) & int32(15)
 	t5 = int32(*(*uint32)(unsafe.Pointer(bp + 0))&0xfffffff8>>3) >> libc.Int32FromInt32(12) & int32(1)
@@ -25176,8 +25174,8 @@ func s_fpstruct(tls *libc.TLS, qbe *_QBE, t uintptr, off int32, c uintptr) (r in
 func s_typclass3(tls *libc.TLS, qbe *_QBE, c uintptr, t uintptr, fpabi int32, gp uintptr, fp uintptr) {
 	var i int32
 	var n _uint
-	var v1, v4, v5 uintptr
-	_, _, _, _, _ = i, n, v1, v4, v5
+	var v1 uintptr
+	_, _, _ = i, n, v1
 	(*_Class1)(unsafe.Pointer(c)).Ftype1 = t
 	(*_Class1)(unsafe.Pointer(c)).Fclass = 0
 	(*_Class1)(unsafe.Pointer(c)).Fngp = 0
@@ -25321,9 +25319,9 @@ func s_selret3(tls *libc.TLS, qbe *_QBE, b uintptr, fn uintptr) {
 }
 
 func s_argsclass3(tls *libc.TLS, qbe *_QBE, i0 uintptr, i1 uintptr, carg uintptr, retptr int32) (r int32) {
-	var c, fp, gp, i, t, v2, v3, v4, v5, v6, v7, v8 uintptr
+	var c, fp, gp, i, t, v2 uintptr
 	var envc, nfp, ngp, vararg int32
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = c, envc, fp, gp, i, nfp, ngp, t, vararg, v2, v3, v4, v5, v6, v7, v8
+	_, _, _, _, _, _, _, _, _, _ = c, envc, fp, gp, i, nfp, ngp, t, vararg, v2
 	gp = uintptr(unsafe.Pointer(&qbe.s_gpreg1))
 	fp = uintptr(unsafe.Pointer(&qbe.s_fpreg1))
 	ngp = int32(8)
@@ -25442,13 +25440,13 @@ func s_selcall3(tls *libc.TLS, qbe *_QBE, fn uintptr, i0 uintptr, i1 uintptr, il
 	bp := tls.Alloc(80)
 	defer tls.Free(80)
 	var c, ca, i uintptr
-	var cty, j, k, v12, v14, v3, v8 int32
+	var cty, j, k, v3 int32
 	var off, stk _uint64_t
-	var r1, r2, v1, v2, v6, v7 _Ref
+	var r1, r2, v1, v2 _Ref
 	var _ /* cr at bp+8 */ _Class1
 	var _ /* r at bp+56 */ _Ref
 	var _ /* tmp at bp+64 */ [2]_Ref
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = c, ca, cty, i, j, k, off, r1, r2, stk, v1, v12, v14, v2, v3, v6, v7, v8
+	_, _, _, _, _, _, _, _, _, _, _, _, _ = c, ca, cty, i, j, k, off, r1, r2, stk, v1, v2, v3
 	ca = x_alloc(tls, qbe, libc.Uint64FromInt64((int64(i1)-int64(i0))/16)*uint64(48))
 	(*(*_Class1)(unsafe.Pointer(bp + 8))).Fclass = 0
 	v1 = *(*_Ref)(unsafe.Pointer(i1 + 8 + 1*4))
@@ -25680,12 +25678,12 @@ func s_selpar3(tls *libc.TLS, qbe *_QBE, fn uintptr, i0 uintptr, i1 uintptr) (r1
 	bp := tls.Alloc(128)
 	defer tls.Free(128)
 	var c, ca, i, t, v7 uintptr
-	var cty, j, k, nt, s, v2, v5 int32
+	var cty, j, k, nt, s, v2 int32
 	var r _Ref
 	var _ /* cr at bp+0 */ _Class1
 	var _ /* il at bp+48 */ uintptr
 	var _ /* tmp at bp+56 */ [17]_Ref
-	_, _, _, _, _, _, _, _, _, _, _, _, _ = c, ca, cty, i, j, k, nt, r, s, t, v2, v5, v7
+	_, _, _, _, _, _, _, _, _, _, _, _ = c, ca, cty, i, j, k, nt, r, s, t, v2, v7
 	ca = x_alloc(tls, qbe, libc.Uint64FromInt64((int64(i1)-int64(i0))/16)*uint64(48))
 	(*(*_Class1)(unsafe.Pointer(bp))).Fclass = 0
 	qbe.x_curi = uintptr(unsafe.Pointer(&qbe.x_insb)) + uintptr(_NIns)*16
@@ -25851,11 +25849,11 @@ func s_selvastart2(tls *libc.TLS, qbe *_QBE, fn uintptr, p _Params1, ap _Ref) {
 func x_rv64_abi(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 	bp := tls.Alloc(16)
 	defer tls.Free(16)
-	var b, i, i0, v3, v5 uintptr
+	var b, i, i0, v3 uintptr
 	var ioff, n0, n1 int32
 	var p _Params1
 	var _ /* il at bp+0 */ uintptr
-	_, _, _, _, _, _, _, _, _ = b, i, i0, ioff, n0, n1, p, v3, v5
+	_, _, _, _, _, _, _, _ = b, i, i0, ioff, n0, n1, p, v3
 	b = (*_Fn)(unsafe.Pointer(fn)).Fstart
 	for {
 		if !(b != 0) {
@@ -26008,11 +26006,11 @@ func s_fixarg4(tls *libc.TLS, qbe *_QBE, r1 uintptr, k int32, i uintptr, fn uint
 	bp := tls.Alloc(80)
 	defer tls.Free(80)
 	var c, v12 uintptr
-	var n, op, s, v10, v11, v2, v6, v8 int32
-	var r11, v1, v3, v4, v5 _Ref
+	var n, op, s, v2, v6 int32
+	var r11, v1, v3, v4 _Ref
 	var _ /* buf at bp+12 */ [32]int8
 	var _ /* r0 at bp+44 */ _Ref
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = c, n, op, r11, s, v1, v10, v11, v12, v2, v3, v4, v5, v6, v8
+	_, _, _, _, _, _, _, _, _, _, _ = c, n, op, r11, s, v1, v12, v2, v3, v4, v6
 	v1 = *(*_Ref)(unsafe.Pointer(r1))
 	r11 = v1
 	*(*_Ref)(unsafe.Pointer(bp + 44)) = v1
@@ -26066,7 +26064,7 @@ _9:
 			v2 = *(*int32)(unsafe.Pointer(v12))
 			x_vgrow(tls, qbe, fn+16, libc.Uint64FromInt32(v2))
 			c = (*_Fn)(unsafe.Pointer(fn)).Fcon + uintptr((*_Fn)(unsafe.Pointer(fn)).Fncon-int32(1))*32
-			libc.X__builtin___sprintf_chk(tls, bp+12, 0, ^___predefined_size_t(0), __ccgo_ts+5597, libc.VaList(bp+56, uintptr(unsafe.Pointer(&qbe.x_T))+136, n))
+			libc.Xsprintf(tls, bp+12, __ccgo_ts+5597, libc.VaList(bp+56, uintptr(unsafe.Pointer(&qbe.x_T))+136, n))
 			*(*_Con)(unsafe.Pointer(c)) = _Con{
 				Ftype1: int32(_CAddr),
 			}
@@ -26125,9 +26123,9 @@ func s_selcmp3(tls *libc.TLS, qbe *_QBE, _i _Ins, k int32, op int32, fn uintptr)
 	defer tls.Free(16)
 	*(*_Ins)(unsafe.Pointer(bp)) = _i
 	var icmp uintptr
-	var neg, sign, swap, v1, v2, v3 int32
+	var neg, sign, swap, v1 int32
 	var r, r0, r1 _Ref
-	_, _, _, _, _, _, _, _, _, _ = icmp, neg, r, r0, r1, sign, swap, v1, v2, v3
+	_, _, _, _, _, _, _, _ = icmp, neg, r, r0, r1, sign, swap, v1
 	switch op {
 	case int32(_Cieq):
 		r = x_newtmp(tls, qbe, __ccgo_ts+209, k, fn)
@@ -26281,11 +26279,11 @@ func x_rv64_isel(tls *libc.TLS, qbe *_QBE, fn uintptr) {
 	bp := tls.Alloc(64)
 	defer tls.Free(64)
 	var al, v6, v8 int32
-	var b1, i, p, sb, v10, v16 uintptr
+	var b1, i, p, sb, v10 uintptr
 	var n _uint
 	var sz _int64_t
 	var v3, v4, v5 _Ref
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _ = al, b1, i, n, p, sb, sz, v10, v16, v3, v4, v5, v6, v8
+	_, _, _, _, _, _, _, _, _, _, _, _, _ = al, b1, i, n, p, sb, sz, v10, v3, v4, v5, v6, v8
 	/* assign slots to fast allocs */
 	b1 = (*_Fn)(unsafe.Pointer(fn)).Fstart
 	/* specific to NAlign == 3 */ /* or change n=4 and sz /= 4 below */
@@ -26442,12 +26440,12 @@ func s_emitaddr(tls *libc.TLS, qbe *_QBE, c uintptr, f uintptr) {
 func s_emitf3(tls *libc.TLS, qbe *_QBE, s uintptr, i uintptr, fn uintptr, f uintptr) {
 	bp := tls.Alloc(32)
 	defer tls.Free(32)
-	var c, k, v10, v12, v18, v2, v20, v4 int32
+	var c, k, v2, v4 int32
 	var offset _int64_t
-	var pc, v14, v3, v5 uintptr
-	var v15, v16, v17, v6, v7, v8, v9 _Ref
+	var pc, v3 uintptr
+	var v6, v7, v8 _Ref
 	var _ /* r at bp+12 */ _Ref
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = c, k, offset, pc, v10, v12, v14, v15, v16, v17, v18, v2, v20, v3, v4, v5, v6, v7, v8, v9
+	_, _, _, _, _, _, _, _, _, _ = c, k, offset, pc, v2, v3, v4, v6, v7, v8
 	fputc(tls, qbe, int32('\t'), f)
 	for {
 		k = int32(*(*uint32)(unsafe.Pointer(i + 0)) & 0xc0000000 >> 30)
@@ -26579,7 +26577,7 @@ func s_loadaddr1(tls *libc.TLS, qbe *_QBE, c uintptr, rn uintptr, f uintptr) {
 	var _ /* off at bp+0 */ [32]int8
 	if (*_Con)(unsafe.Pointer(c)).Fsym.Ftype1 == int32(_SThr) {
 		if *(*_int64_t)(unsafe.Pointer(c + 16)) != 0 {
-			libc.X__builtin___sprintf_chk(tls, bp, 0, ^___predefined_size_t(0), __ccgo_ts+10855, libc.VaList(bp+40, *(*_int64_t)(unsafe.Pointer(c + 16))))
+			libc.Xsprintf(tls, bp, __ccgo_ts+10855, libc.VaList(bp+40, *(*_int64_t)(unsafe.Pointer(c + 16))))
 		} else {
 			(*(*[32]int8)(unsafe.Pointer(bp)))[0] = 0
 		}
@@ -26619,10 +26617,10 @@ func s_fixmem(tls *libc.TLS, qbe *_QBE, pr uintptr, fn uintptr, f uintptr) {
 	defer tls.Free(32)
 	var c uintptr
 	var s _int64_t
-	var v1, v10, v2, v3, v8, v9 _Ref
-	var v11, v13, v4, v6 int32
+	var v1, v2, v3 _Ref
+	var v4, v6 int32
 	var _ /* r at bp+12 */ _Ref
-	_, _, _, _, _, _, _, _, _, _, _, _ = c, s, v1, v10, v11, v13, v2, v3, v4, v6, v8, v9
+	_, _, _, _, _, _, _ = c, s, v1, v2, v3, v4, v6
 	*(*_Ref)(unsafe.Pointer(bp + 12)) = *(*_Ref)(unsafe.Pointer(pr))
 	v1 = *(*_Ref)(unsafe.Pointer(bp + 12))
 	*(*_Ref)(unsafe.Pointer(bp + 8)) = v1
@@ -26683,10 +26681,10 @@ func s_emitins3(tls *libc.TLS, qbe *_QBE, i uintptr, fn uintptr, f uintptr) {
 	bp := tls.Alloc(64)
 	defer tls.Free(64)
 	var con, rn uintptr
-	var o, v12, v17, v19, v24, v26, v31, v33, v38, v40, v48 int32
+	var o, v12, v17, v19, v24 int32
 	var s _int64_t
-	var v10, v11, v14, v15, v16, v21, v22, v23, v28, v29, v30, v35, v36, v37, v46, v47 _Ref
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = con, o, rn, s, v10, v11, v12, v14, v15, v16, v17, v19, v21, v22, v23, v24, v26, v28, v29, v30, v31, v33, v35, v36, v37, v38, v40, v46, v47, v48
+	var v10, v11, v14, v15, v16, v21 _Ref
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _ = con, o, rn, s, v10, v11, v12, v14, v15, v16, v17, v19, v21, v24
 	switch int32(*(*uint32)(unsafe.Pointer(i + 0)) & 0x3fffffff >> 0) {
 	default:
 		goto _1
@@ -26946,9 +26944,9 @@ _8:
 func x_rv64_emitfn(tls *libc.TLS, qbe *_QBE, fn uintptr, f uintptr) {
 	bp := tls.Alloc(32)
 	defer tls.Free(32)
-	var b, i, pr, s, v13, v14, v4 uintptr
+	var b, i, pr, s, v4 uintptr
 	var frame, lbl, neg, off, r int32
-	_, _, _, _, _, _, _, _, _, _, _, _ = b, frame, i, lbl, neg, off, pr, r, s, v13, v14, v4
+	_, _, _, _, _, _, _, _, _, _ = b, frame, i, lbl, neg, off, pr, r, s, v4
 	x_emitfnlnk(tls, qbe, fn+83, fn+168, f)
 	if (*_Fn)(unsafe.Pointer(fn)).Fvararg != 0 {
 		/* TODO: only need space for registers
