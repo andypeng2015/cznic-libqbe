@@ -9,7 +9,7 @@ require (
 	modernc.org/fileutil v1.3.40
 	modernc.org/gc/v3 v3.1.1
 	modernc.org/goabi0 v0.2.0
-	modernc.org/libc v1.67.3
+	modernc.org/libc v1.67.4
 	modernc.org/token v1.1.0
 )
 
