@@ -116,11 +116,14 @@ void amd64_goabi0_emitdat(Dat *d, FILE *f) {
 		fprintf(f, "#include \"textflag.h\"\n\n");
 	}
 
-	static int dtoa[] = {
-		[DB] = 1,
-		[DH] = 2,
-		[DW] = 4,
-		[DL] = 8
+        static struct {
+                int n;
+                int64_t mask;
+        } di[] = {
+                [DB] = {1, 0xffL},
+                [DH] = {2, 0xffffL},
+                [DW] = {4, 0xffffffffL},
+                [DL] = {8, -1L},
 	};
 
 	int export = d->lnk->export;
@@ -179,7 +182,7 @@ void amd64_goabi0_emitdat(Dat *d, FILE *f) {
 
 		fprintf(f, "DATA ");
 		putB7(d->name, f);
-		int align = dtoa[d->type];
+		int align = di[d->type].n;
 		if (d->isref) {
 			fprintf(f, "+%li(SB)/%i, $", off, align);
 			off += align;
@@ -209,12 +212,16 @@ emitdat(Dat *d, FILE *f)
 		return;
 	}
 
-	static char *dtoa[] = {
-		[DB] = "\t.byte",
-		[DH] = "\t.short",
-		[DW] = "\t.int",
-		[DL] = "\t.quad"
+        static struct {
+                char decl[8];
+                int64_t mask;
+        } di[] = {
+                [DB] = {"\t.byte", 0xffL},
+                [DH] = {"\t.short", 0xffffL},
+                [DW] = {"\t.int", 0xffffffffL},
+                [DL] = {"\t.quad", -1L},
 	};
+
 	static int64_t zero;
 	char *p;
 
@@ -259,12 +266,13 @@ emitdat(Dat *d, FILE *f)
 		else if (d->isref) {
 			p = d->u.ref.name[0] == '"' ? "" : T.assym;
 			fprintf(f, "%s %s%s%+"PRId64"\n",
-				dtoa[d->type], p, d->u.ref.name,
+				di[d->type].decl, p, d->u.ref.name,
 				d->u.ref.off);
 		}
 		else {
 			fprintf(f, "%s %"PRId64"\n",
-				dtoa[d->type], d->u.num);
+				di[d->type].decl,
+				d->u.num & di[d->type].mask);
 		}
 		break;
 	}

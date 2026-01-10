@@ -2,7 +2,7 @@
 .balign 8
 arr:
 	.byte 10
-	.byte -60
+	.byte 196
 	.byte 10
 	.byte 100
 	.byte 200

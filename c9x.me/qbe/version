@@ -1,5 +1,8 @@
-commit 120f316162879b6165deba77815cd4193fb2fb59
+commit e0ded59639848a82878bbcf0b27fb3637f8d9353
 Author: Quentin Carbonneaux <quentin@c9x.me>
-Date:   Fri May 30 17:40:17 2025 +0200
+Date:   Tue Jan 6 20:42:31 2026 +0100
 
-    skip deleted phis in use width scan
+    please as with truncated constants
+    
+    Apple's assembler actually hard
+    crashed on overflows.
