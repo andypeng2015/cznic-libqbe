@@ -53,7 +53,6 @@ var (
 	target  = fmt.Sprintf("%s/%s", goos, goarch)
 	targets = []string{
 		"amd64_apple",
-		//TODO "amd64_goabi0",
 		"amd64_sysv",
 		"arm64",
 		"arm64_apple",
@@ -144,6 +143,14 @@ func main() {
 		"-e", `s/libc\.Xungetc(tls/ungetc(tls, qbe/g`,
 		"-e", `s/_fscanf(tls/fscanf(tls, qbe/g`,
 		result)
+	switch target {
+	case "openbsd/amd64":
+		shell(gsed, "-i.bak",
+			"-e", `s/\&___stdin\>/libc.Xstdin/g`,
+			"-e", `s/\&___stdout\>/libc.Xstdout/g`,
+			"-e", `s/\&___stderr\>/libc.Xstderr/g`,
+			result)
+	}
 	main2lib(result)
 	genTestData(qbe)
 }
