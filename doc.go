@@ -173,19 +173,23 @@
 //	linux/loong64
 //	linux/ppc64le
 //	linux/riscv64
+//	netbsd/amd64
+//	openbsd/amd64
 //
 // The linux/s390x host seems to be currently (upstream@327736b3) broken by
 // unsupported endianess.
 //
 // # Supported targets
 //
-//	GOOS/GOARCH     QBE 'target' argument
-//	-----------     ---------------------
+//	GOOS/GOARCH     QBE 'target' argument        GOABI0 Support
+//	-----------     ---------------------        --------------
 //	darwin/amd64    amd64_apple
 //	darwin/arm64    arm64_apple
 //	freebsd/amd64   amd64_sysv
 //	freebsd/arm64   arm64
-//	linux/amd64     amd64_sysv
+//	netbsd/amd64    amd64_sysv
+//	openbsd/amd64   amd64_sysv
+//	linux/amd64     amd64_sysv                   yes
 //	linux/arm64     arm64
 //	linux/riscv64	rv64
 //
