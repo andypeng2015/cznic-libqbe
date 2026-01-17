@@ -144,7 +144,7 @@ func main() {
 		"-e", `s/_fscanf(tls/fscanf(tls, qbe/g`,
 		result)
 	switch target {
-	case "openbsd/amd64":
+	case "openbsd/amd64", "openbsd/arm64":
 		shell(gsed, "-i.bak",
 			"-e", `s/\&___stdin\>/libc.Xstdin/g`,
 			"-e", `s/\&___stdout\>/libc.Xstdout/g`,

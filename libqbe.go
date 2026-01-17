@@ -343,6 +343,8 @@ func DefaultTarget(goos, goarch string) string {
 		return "arm64"
 	case "linux/riscv64":
 		return "rv64"
+	case "openbsd/arm64":
+		return "arm64"
 	default:
 		return "amd64_sysv"
 	}

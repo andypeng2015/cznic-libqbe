@@ -2,7 +2,7 @@
 // Use of the source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
 
-//go:build (amd64 && (linux || darwin || freebsd || netbsd || openbsd)) || (arm64 && (linux || darwin || freebsd)) || (riscv64 && linux)
+//go:build (amd64 && (linux || darwin || freebsd || netbsd || openbsd)) || (arm64 && (linux || darwin || freebsd || openbsd)) || (riscv64 && linux)
 
 package libqbe // import "modernc.org/libqbe"
 
@@ -108,7 +108,9 @@ func TestExec(t *testing.T) {
 			case
 				"darwin/arm64",
 				"freebsd/arm64",
-				"linux/arm64":
+				"linux/arm64",
+				"netbsd/arm64",
+				"openbsd/arm64":
 
 				if _, ok := m["arm64"]; ok {
 					skip++
@@ -142,7 +144,7 @@ func TestExec(t *testing.T) {
 
 			_, out, err := test0(tls, tempDir, DefaultTarget(goos, goarch), path, driverPath, []string{"a", "b", "c"}, true)
 			if err != nil {
-				t.Error(err)
+				t.Errorf("%s: FAIL err=%v out=%s", path, err, out)
 				return nil
 			}
 

@@ -175,6 +175,7 @@
 //	linux/riscv64
 //	netbsd/amd64
 //	openbsd/amd64
+//	openbsd/arm64
 //
 // The linux/s390x host seems to be currently (upstream@327736b3) broken by
 // unsupported endianess.
@@ -187,11 +188,12 @@
 //	darwin/arm64    arm64_apple
 //	freebsd/amd64   amd64_sysv
 //	freebsd/arm64   arm64
-//	netbsd/amd64    amd64_sysv
-//	openbsd/amd64   amd64_sysv
 //	linux/amd64     amd64_sysv                   yes
 //	linux/arm64     arm64
 //	linux/riscv64	rv64
+//	netbsd/amd64    amd64_sysv
+//	openbsd/amd64   amd64_sysv
+//	openbsd/arm64   arm64
 //
 // All supported hosts can cross compile for any of the supported targets.
 //
